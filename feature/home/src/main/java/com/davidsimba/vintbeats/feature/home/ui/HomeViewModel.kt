@@ -18,7 +18,10 @@ import com.davidsimba.vintbeats.core.model.RecentTrack
 import com.davidsimba.vintbeats.feature.home.domain.QuickAccessItem
 import com.davidsimba.vintbeats.core.model.HomeSectionPlaylists
 import com.davidsimba.vintbeats.core.model.PlaylistItem
+import com.davidsimba.vintbeats.core.common.Connectivity
+import com.davidsimba.vintbeats.core.data.library.OfflineTracksRepository
 import com.davidsimba.vintbeats.core.data.library.SavedArtistRepository
+import kotlinx.coroutines.Job
 import com.davidsimba.vintbeats.core.data.preferences.OnboardingPreferences
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.async
@@ -50,8 +53,19 @@ class HomeViewModel @Inject constructor(
     private val recentCollectionsRepository: RecentCollectionsRepository,
     private val recentlyPlayedRepository: RecentlyPlayedRepository,
     private val recentlyPlayedAlbumsRepository: RecentlyPlayedAlbumsRepository,
+    private val connectivity: Connectivity,
+    offlineTracksRepository: OfflineTracksRepository,
     onboardingPreferences: OnboardingPreferences,
 ) : ViewModel() {
+
+    val isOnline: StateFlow<Boolean> = connectivity.isOnline
+
+    /** Canciones que suenan sin internet; alimenta la playlist "Sin conexión" del Home. */
+    val offlineCount: StateFlow<Int> = offlineTracksRepository.tracks()
+        .map { it.size }
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), 0)
+
+    private var feedJob: Job? = null
 
     private val _quickMix = MutableStateFlow<List<Track>>(emptyList())
     private val _paraPlaylists = MutableStateFlow<List<PlaylistItem>>(emptyList())
@@ -127,9 +141,11 @@ class HomeViewModel @Inject constructor(
         }
     }
 
+    /** Carga el feed. Se vuelve a llamar al recuperar internet para completar lo que faltó. */
     fun loadFeed() {
-        if (_paraPlaylists.value.isNotEmpty() || _quickMix.value.isNotEmpty()) return
-        viewModelScope.launch {
+        if (feedJob?.isActive == true) return
+        if (_quickMix.value.isNotEmpty() && _extraSections.value.isNotEmpty() && _artistRadios.value.isNotEmpty()) return
+        feedJob = viewModelScope.launch {
             _initialLoad.value = true
 
             val artists = artistRepository.getSavedArtists().first()
@@ -152,7 +168,7 @@ class HomeViewModel @Inject constructor(
             _initialLoad.value = false
 
             // Restore from cache if data is from today
-            val cached = homeFeedCache.get()
+            val cached = homeFeedCache.get(allowStale = !connectivity.isOnline.value)
             if (cached != null) {
                 if (cached.quickMix.isNotEmpty()) _quickMix.value = cached.quickMix
                 if (cached.extraSections.isNotEmpty()) _extraSections.value = cached.extraSections
@@ -163,6 +179,8 @@ class HomeViewModel @Inject constructor(
                     cached.artistRadios.isNotEmpty()
                 if (complete) return@launch
             }
+
+            if (!connectivity.isOnline.value) return@launch
 
             // Fetch whatever is still missing (everything on a cache miss), updating the UI as each part completes
             val artistInputs = artists.map { ArtistInput(it.artistId, it.name, it.thumbnailUrl) }

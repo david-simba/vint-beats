@@ -1,5 +1,8 @@
 package com.davidsimba.vintbeats.feature.artist.ui
 
+import com.davidsimba.vintbeats.core.designsystem.components.feedback.LocalIsOnline
+import com.davidsimba.vintbeats.core.designsystem.components.feedback.NoConnectionState
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Spacer
@@ -60,6 +63,11 @@ fun ArtistScreen(
 
     var selectedTrack by remember { mutableStateOf<Track?>(null) }
 
+    val isOnline = LocalIsOnline.current
+    LaunchedEffect(isOnline) {
+        if (isOnline && uiState is ArtistUiState.Error) viewModel.loadArtist()
+    }
+
     Box(modifier = Modifier.fillMaxSize().background(Fondo)) {
         when (val state = uiState) {
             is ArtistUiState.Loading -> {
@@ -70,11 +78,15 @@ fun ArtistScreen(
             }
 
             is ArtistUiState.Error -> {
-                Text(
-                    text = state.message,
-                    color = VintageWhite,
-                    modifier = Modifier.align(Alignment.Center).padding(24.dp)
-                )
+                if (!isOnline) {
+                    NoConnectionState(onRetry = viewModel::loadArtist)
+                } else {
+                    Text(
+                        text = state.message,
+                        color = VintageWhite,
+                        modifier = Modifier.align(Alignment.Center).padding(24.dp)
+                    )
+                }
             }
 
             is ArtistUiState.Success -> {

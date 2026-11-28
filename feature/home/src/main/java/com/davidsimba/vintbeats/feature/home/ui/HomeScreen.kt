@@ -34,6 +34,7 @@ import com.davidsimba.vintbeats.feature.home.ui.components.HomeSectionSkeleton
 import com.davidsimba.vintbeats.feature.home.ui.components.HomeTrackOptionsSheet
 import com.davidsimba.vintbeats.feature.home.ui.components.PlaylistSection
 import com.davidsimba.vintbeats.feature.home.ui.components.isFansSection
+import com.davidsimba.vintbeats.feature.home.ui.components.OfflineSection
 import com.davidsimba.vintbeats.feature.home.ui.components.QuickMixSection
 import com.davidsimba.vintbeats.feature.home.ui.components.QuickMixSkeleton
 import com.davidsimba.vintbeats.feature.home.ui.components.RecentAlbumsSection
@@ -59,6 +60,7 @@ fun HomeScreen(
     onFavoritesClick: () -> Unit = {},
     onArtistClick: (artistId: String) -> Unit = {},
     onQuickMixClick: () -> Unit = {},
+    onOfflineClick: () -> Unit = {},
     onProfileClick: () -> Unit = {},
     viewModel: HomeViewModel = hiltViewModel(),
     trackActionsViewModel: TrackActionsViewModel = hiltViewModel(),
@@ -71,6 +73,8 @@ fun HomeScreen(
     val avatarRobot by viewModel.avatarRobot.collectAsStateWithLifecycle()
     val quickAccess by viewModel.quickAccess.collectAsStateWithLifecycle()
     val recentAlbums by viewModel.recentAlbums.collectAsStateWithLifecycle()
+    val isOnline by viewModel.isOnline.collectAsStateWithLifecycle()
+    val offlineCount by viewModel.offlineCount.collectAsStateWithLifecycle()
 
     val openPlaylist: (String, String?, String?, String?) -> Unit = { id, thumbnailUrl, artistId, artistName ->
         viewModel.recordPlaylist(id, thumbnailUrl, artistId, artistName)
@@ -85,7 +89,8 @@ fun HomeScreen(
             onNavigateToOnboarding()
         }
     }
-    LaunchedEffect(needsOnboarding) {
+    // También al volver el internet: completa lo que no pudo cargar sin conexión.
+    LaunchedEffect(needsOnboarding, isOnline) {
         if (needsOnboarding == false) viewModel.loadFeed()
     }
 
@@ -162,6 +167,12 @@ fun HomeScreen(
                                 }
                             },
                         )
+                    }
+
+                    if (!isOnline) {
+                        item(key = "sin_conexion") {
+                            OfflineSection(count = offlineCount, onClick = onOfflineClick)
+                        }
                     }
 
                     item {

@@ -29,7 +29,7 @@ class PlaylistViewModel @Inject constructor(
         load()
     }
 
-    private fun load() {
+    fun load() {
         viewModelScope.launch {
             _uiState.value = PlaylistUiState.Loading
             val detail = if (artistId != null && artistName != null) {

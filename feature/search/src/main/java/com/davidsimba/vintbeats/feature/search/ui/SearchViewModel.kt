@@ -102,6 +102,12 @@ class SearchViewModel @Inject constructor(
         }
     }
 
+    /** Repite la búsqueda actual (por ejemplo, al volver el internet). */
+    fun retry() {
+        val q = _query.value
+        if (q.length >= 2) search(q)
+    }
+
     private fun search(query: String) {
         viewModelScope.launch {
             _uiState.value = SearchUiState.Loading

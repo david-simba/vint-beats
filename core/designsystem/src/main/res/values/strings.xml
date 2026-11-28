@@ -17,4 +17,17 @@
     <string name="nav_home">Home</string>
     <string name="downloads_title">Downloads</string>
     <string name="favorites_title">Favorites</string>
+    <string name="offline_title">Offline</string>
+    <plurals name="offline_songs">
+        <item quantity="one">%d song available</item>
+        <item quantity="other">%d songs available</item>
+    </plurals>
+    <string name="offline_empty_short">Nothing available yet</string>
+    <string name="offline_empty">Download songs or play them all the way through to listen offline.</string>
+    <string name="no_connection_title">No connection</string>
+    <string name="no_connection_message">Check your internet connection and try again.</string>
+    <string name="no_connection_retry">Retry</string>
+    <string name="snackbar_offline">You\'re offline</string>
+    <string name="snackbar_back_online">Back online</string>
+    <string name="snackbar_unavailable_offline">This song isn\'t available offline</string>
 </resources>

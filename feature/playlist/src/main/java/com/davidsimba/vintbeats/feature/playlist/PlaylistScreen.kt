@@ -1,5 +1,8 @@
 package com.davidsimba.vintbeats.feature.playlist
 
+import com.davidsimba.vintbeats.core.designsystem.components.feedback.LocalIsOnline
+import com.davidsimba.vintbeats.core.designsystem.components.feedback.NoConnectionState
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -72,6 +75,11 @@ fun PlaylistScreen(
 
     var selectedTrack by remember { mutableStateOf<Track?>(null) }
 
+    val isOnline = LocalIsOnline.current
+    LaunchedEffect(isOnline) {
+        if (isOnline && uiState is PlaylistUiState.Error) viewModel.load()
+    }
+
     Box(modifier = Modifier.fillMaxSize()) {
         when (val state = uiState) {
             is PlaylistUiState.Loading -> {
@@ -82,12 +90,16 @@ fun PlaylistScreen(
             }
 
             is PlaylistUiState.Error -> {
-                Text(
-                    text = state.message,
-                    color = VintageGrayMid,
-                    fontSize = 14.sp,
-                    modifier = Modifier.align(Alignment.Center).padding(24.dp)
-                )
+                if (!isOnline) {
+                    NoConnectionState(onRetry = viewModel::load)
+                } else {
+                    Text(
+                        text = state.message,
+                        color = VintageGrayMid,
+                        fontSize = 14.sp,
+                        modifier = Modifier.align(Alignment.Center).padding(24.dp)
+                    )
+                }
             }
 
             is PlaylistUiState.Success -> {

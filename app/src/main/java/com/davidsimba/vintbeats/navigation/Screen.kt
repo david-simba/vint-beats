@@ -33,6 +33,7 @@ sealed class Screen(val route: String) {
     data object QuickMix : Screen("quick_mix")
     data object Favorites : Screen("favorites")
     data object Downloads : Screen("downloads")
+    data object Offline : Screen("offline")
     data object CreatePlaylist : Screen("create_playlist?playlistId={playlistId}") {
         fun route(playlistId: Int? = null) =
             if (playlistId != null) "create_playlist?playlistId=$playlistId" else "create_playlist"

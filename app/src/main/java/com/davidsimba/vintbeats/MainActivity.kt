@@ -17,10 +17,17 @@ import androidx.navigation.compose.rememberNavController
 import com.davidsimba.vintbeats.navigation.NavGraph
 import com.davidsimba.vintbeats.navigation.Screen
 import com.davidsimba.vintbeats.core.designsystem.theme.VintBeatsTheme
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.davidsimba.vintbeats.core.common.Connectivity
+import com.davidsimba.vintbeats.core.designsystem.components.feedback.LocalIsOnline
 import dagger.hilt.android.AndroidEntryPoint
+import javax.inject.Inject
 
 @AndroidEntryPoint
 class MainActivity : ComponentActivity() {
+
+    @Inject lateinit var connectivity: Connectivity
 
     companion object {
         const val EXTRA_OPEN_PLAYER = PlayerLaunch.EXTRA_OPEN_PLAYER
@@ -43,12 +50,15 @@ class MainActivity : ComponentActivity() {
         setContent {
             VintBeatsTheme {
                 val navController = rememberNavController()
-                NavGraph(
-                    navController = navController,
-                    startDestination = Screen.Home.route,
-                    pendingNavRoute = pendingNavRoute,
-                    onPendingNavHandled = { pendingNavRoute = null }
-                )
+                val isOnline by connectivity.isOnline.collectAsStateWithLifecycle()
+                CompositionLocalProvider(LocalIsOnline provides isOnline) {
+                    NavGraph(
+                        navController = navController,
+                        startDestination = Screen.Home.route,
+                        pendingNavRoute = pendingNavRoute,
+                        onPendingNavHandled = { pendingNavRoute = null }
+                    )
+                }
             }
         }
     }

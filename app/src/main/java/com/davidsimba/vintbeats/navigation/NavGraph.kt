@@ -18,6 +18,7 @@ import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.CheckCircle
+import androidx.compose.material.icons.rounded.CloudOff
 import androidx.compose.material.icons.rounded.Download
 import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
@@ -32,6 +33,7 @@ import com.davidsimba.vintbeats.R
 import com.davidsimba.vintbeats.core.common.SnackbarController
 import com.davidsimba.vintbeats.core.common.SnackbarEvent
 import com.davidsimba.vintbeats.core.designsystem.components.feedback.SnackbarPosition
+import com.davidsimba.vintbeats.core.designsystem.components.feedback.LocalIsOnline
 import com.davidsimba.vintbeats.core.designsystem.components.feedback.Snackbar
 import kotlinx.coroutines.delay
 import androidx.hilt.navigation.compose.hiltViewModel
@@ -58,6 +60,7 @@ import com.davidsimba.vintbeats.feature.onboarding.ui.OnboardingScreen
 import com.davidsimba.vintbeats.feature.library.ui.editplaylist.EditPlaylistScreen
 import com.davidsimba.vintbeats.feature.library.ui.createplaylist.CreatePlaylistScreen
 import com.davidsimba.vintbeats.feature.library.ui.downloads.DownloadsScreen
+import com.davidsimba.vintbeats.feature.library.ui.offline.OfflineScreen
 import com.davidsimba.vintbeats.feature.library.ui.favorites.FavoritesScreen
 import com.davidsimba.vintbeats.feature.library.ui.library.LibraryScreen
 import com.davidsimba.vintbeats.feature.library.ui.userplaylist.UserPlaylistScreen
@@ -92,6 +95,7 @@ private val bottomNavRoutes = setOf(
     Screen.Playlist.route,
     Screen.Favorites.route,
     Screen.Downloads.route,
+    Screen.Offline.route,
     Screen.UserPlaylist.route,
     Screen.AddSongs.route,
     Screen.EditPlaylist.route,
@@ -118,6 +122,19 @@ fun NavGraph(
     val downloadStartedMsg = stringResource(R.string.download_started)
     val downloadSuccessMsg = stringResource(R.string.download_success)
     val downloadErrorMsg = stringResource(R.string.download_error)
+
+    // Avisa al perder y al recuperar la conexión (no al abrir la app).
+    val isOnline = LocalIsOnline.current
+    var wasOnline by remember { mutableStateOf(isOnline) }
+    LaunchedEffect(isOnline) {
+        if (isOnline != wasOnline) {
+            SnackbarController.emit(if (isOnline) SnackbarEvent.BackOnline else SnackbarEvent.WentOffline)
+            wasOnline = isOnline
+        }
+    }
+    val offlineMsg = stringResource(DsR.string.snackbar_offline)
+    val backOnlineMsg = stringResource(DsR.string.snackbar_back_online)
+    val unavailableOfflineMsg = stringResource(DsR.string.snackbar_unavailable_offline)
 
     LaunchedEffect(Unit) {
         SnackbarController.events.collect { event ->
@@ -228,6 +245,7 @@ fun NavGraph(
                         },
                         onFavoritesClick = { navController.navigate(Screen.Favorites.route) },
                         onQuickMixClick = { navController.navigate(Screen.QuickMix.route) },
+                        onOfflineClick = { navController.navigate(Screen.Offline.route) },
                         onProfileClick = { navController.navigate(Screen.Profile.route) { launchSingleTop = true } },
                         onArtistClick = { id -> navController.navigate(Screen.Artist.route(id)) }
                     )
@@ -576,6 +594,38 @@ fun NavGraph(
                     )
                 }
                 composable(
+                    route = Screen.Offline.route,
+                    enterTransition = { slideInHorizontally(animationSpec = tween(220), initialOffsetX = { it }) },
+                    exitTransition = { ExitTransition.None },
+                    popEnterTransition = { EnterTransition.None },
+                    popExitTransition = { slideOutHorizontally(animationSpec = tween(220), targetOffsetX = { it }) }
+                ) {
+                    val offlineLabel = stringResource(DsR.string.offline_title)
+                    val offlineState = CollectionPlaybackState(
+                        playingTrackId = playingTrackId,
+                        isTrackPlaying = isTrackPlaying,
+                        playingFromRoute = playingFrom?.route,
+                        thisRoute = Screen.Offline.route,
+                        onSetPlayingFrom = { name ->
+                            playbackViewModel.setPlayingFrom(PlayingFrom(name, Screen.Offline.route))
+                        }
+                    )
+                    OfflineScreen(
+                        onBack = { navController.popBackStack() },
+                        onTrackClick = { track, queue ->
+                            playbackViewModel.setPlayingFrom(PlayingFrom(offlineLabel, Screen.Offline.route))
+                            playbackViewModel.playTrack(track, newQueue = queue.filter { it.id != track.id })
+                        },
+                        onPlayAll = { tracks ->
+                            if (tracks.isNotEmpty()) {
+                                playbackViewModel.setPlayingFrom(PlayingFrom(offlineLabel, Screen.Offline.route))
+                                playbackViewModel.playTrack(tracks.first(), newQueue = tracks.drop(1))
+                            }
+                        },
+                        playbackState = offlineState,
+                    )
+                }
+                composable(
                     route = Screen.Dj.route,
                     enterTransition = { fadeIn(animationSpec = tween(180)) },
                     exitTransition = { fadeOut(animationSpec = tween(180)) },
@@ -667,10 +717,14 @@ fun NavGraph(
                     is SnackbarEvent.DownloadStarted -> downloadStartedMsg
                     is SnackbarEvent.DownloadSuccess -> downloadSuccessMsg
                     is SnackbarEvent.DownloadError -> downloadErrorMsg
+                    is SnackbarEvent.WentOffline -> offlineMsg
+                    is SnackbarEvent.BackOnline -> backOnlineMsg
+                    is SnackbarEvent.TrackUnavailableOffline -> unavailableOfflineMsg
                     null -> ""
                 },
                 icon = when (snackbarEvent) {
-                    is SnackbarEvent.DownloadSuccess -> Icons.Rounded.CheckCircle
+                    is SnackbarEvent.DownloadSuccess, is SnackbarEvent.BackOnline -> Icons.Rounded.CheckCircle
+                    is SnackbarEvent.WentOffline, is SnackbarEvent.TrackUnavailableOffline -> Icons.Rounded.CloudOff
                     else -> Icons.Rounded.Download
                 },
                 visible = snackbarEvent != null,

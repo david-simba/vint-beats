@@ -17,6 +17,10 @@ import androidx.media3.session.MediaController
 import androidx.media3.session.SessionToken
 import com.davidsimba.vintbeats.core.common.QueueController
 import com.davidsimba.vintbeats.core.model.LyricLine
+import com.davidsimba.vintbeats.core.common.CachedAudioIndex
+import com.davidsimba.vintbeats.core.common.Connectivity
+import com.davidsimba.vintbeats.core.common.SnackbarController
+import com.davidsimba.vintbeats.core.common.SnackbarEvent
 import com.davidsimba.vintbeats.core.model.Track
 import com.davidsimba.vintbeats.feature.player.contract.LyricsProvider
 import com.davidsimba.vintbeats.feature.player.contract.PlaybackObserver
@@ -64,6 +68,8 @@ class PlaybackViewModel @OptIn(UnstableApi::class)
     private val observer: PlaybackObserver,
     private val sessionPreferences: PlayerSessionPreferences,
     private val widgetUpdater: NowPlayingWidgetUpdater,
+    private val cachedAudio: CachedAudioIndex,
+    private val connectivity: Connectivity,
     @ApplicationContext private val context: Context
 ) : ViewModel() {
 
@@ -309,16 +315,38 @@ class PlaybackViewModel @OptIn(UnstableApi::class)
         playbackJob = viewModelScope.launch {
             _playerState.value = PlayerState.Loading
             val localPath = withContext(Dispatchers.IO) { library.status(track.id).first().localAudioPath }
-            val uri: String = if (!localPath.isNullOrEmpty() && File(localPath).exists()) {
-                Log.d(TAG, "playTrack: ${track.id} → local file $localPath")
-                Uri.fromFile(File(localPath)).toString()
-            } else {
-                val streamUrl = streamResolver.resolve(track.id)
-                Log.d(TAG, "playTrack: ${track.id} → stream $streamUrl")
-                currentStreamUrl = streamUrl
-                streamUrl
+            var cacheKey: String? = null
+            val uri: String = when {
+                !localPath.isNullOrEmpty() && File(localPath).exists() -> {
+                    Log.d(TAG, "playTrack: ${track.id} → local file $localPath")
+                    Uri.fromFile(File(localPath)).toString()
+                }
+                // Completa en la caché: suena sin internet y sin resolver el stream (más rápido).
+                cachedAudio.isCached(track.id) -> {
+                    Log.d(TAG, "playTrack: ${track.id} → audio cache")
+                    cacheKey = track.id
+                    OFFLINE_PLACEHOLDER_URI + track.id
+                }
+                !connectivity.isOnline.value -> {
+                    Log.w(TAG, "playTrack: ${track.id} unavailable offline")
+                    _playerState.value = PlayerState.Error("No connection")
+                    SnackbarController.emit(SnackbarEvent.TrackUnavailableOffline)
+                    return@launch
+                }
+                else -> {
+                    val streamUrl = runCatching { streamResolver.resolve(track.id) }.getOrElse {
+                        Log.e(TAG, "playTrack: resolve failed for ${track.id}", it)
+                        _playerState.value = PlayerState.Error(it.message ?: "Stream error")
+                        if (!connectivity.isOnline.value) SnackbarController.emit(SnackbarEvent.TrackUnavailableOffline)
+                        return@launch
+                    }
+                    Log.d(TAG, "playTrack: ${track.id} → stream $streamUrl")
+                    currentStreamUrl = streamUrl
+                    cacheKey = track.id
+                    streamUrl
+                }
             }
-            val mediaItem = buildMediaItem(uri, track.title, track.artist, track.albumImageUrl)
+            val mediaItem = buildMediaItem(uri, track.title, track.artist, track.albumImageUrl, cacheKey)
             beforePlayHook?.invoke(track)
             withContext(Dispatchers.Main) {
                 val controller = mediaController ?: run {
@@ -449,9 +477,16 @@ class PlaybackViewModel @OptIn(UnstableApi::class)
         playTrack(previous, newQueue = newQueue, preserveHistory = true)
     }
 
-    private fun buildMediaItem(uri: String, title: String, artist: String, artworkUrl: String?): MediaItem =
+    private fun buildMediaItem(
+        uri: String,
+        title: String,
+        artist: String,
+        artworkUrl: String?,
+        cacheKey: String? = null,
+    ): MediaItem =
         MediaItem.Builder()
             .setUri(uri)
+            .apply { cacheKey?.let { setCustomCacheKey(it) } }
             .setMediaMetadata(
                 MediaMetadata.Builder()
                     .setTitle(title)
@@ -539,6 +574,8 @@ class PlaybackViewModel @OptIn(UnstableApi::class)
 
     companion object {
         private const val TAG = "PlaybackViewModel"
+        // URI sin uso real: con la canción completa en caché, ExoPlayer la sirve por su clave y no toca la red.
+        private const val OFFLINE_PLACEHOLDER_URI = "https://offline.vint.invalid/"
     }
 }
 

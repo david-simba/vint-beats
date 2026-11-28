@@ -8,6 +8,9 @@ sealed class SnackbarEvent {
     object DownloadStarted : SnackbarEvent()
     object DownloadSuccess : SnackbarEvent()
     object DownloadError : SnackbarEvent()
+    object WentOffline : SnackbarEvent()
+    object BackOnline : SnackbarEvent()
+    object TrackUnavailableOffline : SnackbarEvent()
 }
 
 object SnackbarController {

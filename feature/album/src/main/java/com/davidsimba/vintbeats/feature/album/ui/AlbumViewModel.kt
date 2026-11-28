@@ -34,8 +34,9 @@ class AlbumViewModel @Inject constructor(
         loadAlbum()
     }
 
-    private fun loadAlbum() {
+    fun loadAlbum() {
         viewModelScope.launch {
+            _uiState.value = AlbumUiState.Loading
             runCatching { repository.getAlbumDetail(browseId) }
                 .onSuccess { album ->
                     _uiState.value = AlbumUiState.Success(album)

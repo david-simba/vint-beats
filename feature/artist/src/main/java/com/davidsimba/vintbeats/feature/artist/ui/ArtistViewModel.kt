@@ -35,8 +35,9 @@ class ArtistViewModel @Inject constructor(
         loadArtist()
     }
 
-    private fun loadArtist() {
+    fun loadArtist() {
         viewModelScope.launch {
+            _uiState.value = ArtistUiState.Loading
             runCatching { repository.getArtistDetail(browseId) }
                 .onSuccess { detail ->
                     _uiState.value = ArtistUiState.Success(

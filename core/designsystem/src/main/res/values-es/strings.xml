@@ -17,4 +17,17 @@
     <string name="nav_home">Inicio</string>
     <string name="downloads_title">Descargas</string>
     <string name="favorites_title">Favoritos</string>
+    <string name="offline_title">Sin conexión</string>
+    <plurals name="offline_songs">
+        <item quantity="one">%d canción disponible</item>
+        <item quantity="other">%d canciones disponibles</item>
+    </plurals>
+    <string name="offline_empty_short">Aún no hay nada disponible</string>
+    <string name="offline_empty">Descarga canciones o escúchalas completas para oírlas sin conexión.</string>
+    <string name="no_connection_title">Sin conexión</string>
+    <string name="no_connection_message">Revisa tu conexión a internet e inténtalo de nuevo.</string>
+    <string name="no_connection_retry">Reintentar</string>
+    <string name="snackbar_offline">Estás sin conexión</string>
+    <string name="snackbar_back_online">Conexión restablecida</string>
+    <string name="snackbar_unavailable_offline">Esta canción no está disponible sin conexión</string>
 </resources>

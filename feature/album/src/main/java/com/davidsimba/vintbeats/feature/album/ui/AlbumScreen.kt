@@ -1,5 +1,8 @@
 package com.davidsimba.vintbeats.feature.album.ui
 
+import com.davidsimba.vintbeats.core.designsystem.components.feedback.LocalIsOnline
+import com.davidsimba.vintbeats.core.designsystem.components.feedback.NoConnectionState
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -75,6 +78,11 @@ fun AlbumScreen(
 
     var selectedTrack by remember { mutableStateOf<Track?>(null) }
 
+    val isOnline = LocalIsOnline.current
+    LaunchedEffect(isOnline) {
+        if (isOnline && uiState is AlbumUiState.Error) viewModel.loadAlbum()
+    }
+
     Box(modifier = Modifier.fillMaxSize()) {
         when (val state = uiState) {
             is AlbumUiState.Loading -> {
@@ -85,11 +93,15 @@ fun AlbumScreen(
             }
 
             is AlbumUiState.Error -> {
-                Text(
-                    text = state.message,
-                    color = VintageWhite,
-                    modifier = Modifier.align(Alignment.Center).padding(24.dp)
-                )
+                if (!isOnline) {
+                    NoConnectionState(onRetry = viewModel::loadAlbum)
+                } else {
+                    Text(
+                        text = state.message,
+                        color = VintageWhite,
+                        modifier = Modifier.align(Alignment.Center).padding(24.dp)
+                    )
+                }
             }
 
             is AlbumUiState.Success -> {

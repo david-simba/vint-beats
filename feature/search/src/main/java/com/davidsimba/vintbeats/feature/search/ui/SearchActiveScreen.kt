@@ -1,5 +1,8 @@
 package com.davidsimba.vintbeats.feature.search.ui
 
+import com.davidsimba.vintbeats.core.designsystem.components.feedback.LocalIsOnline
+import com.davidsimba.vintbeats.core.designsystem.components.feedback.NoConnectionState
+import androidx.compose.runtime.LaunchedEffect
 import com.davidsimba.vintbeats.core.designsystem.R as DsR
 
 import androidx.activity.compose.BackHandler
@@ -72,6 +75,10 @@ fun SearchActiveScreen(
 
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     val query by viewModel.query.collectAsStateWithLifecycle()
+    val isOnline = LocalIsOnline.current
+    LaunchedEffect(isOnline) {
+        if (isOnline && uiState is SearchUiState.Error) viewModel.retry()
+    }
     val recentSearches by viewModel.recentSearches.collectAsStateWithLifecycle()
     val focusManager = LocalFocusManager.current
 
@@ -265,12 +272,16 @@ fun SearchActiveScreen(
                 color = TextoSecundario,
                 modifier = Modifier.align(Alignment.Center)
             )
-            is SearchUiState.Error -> Text(
-                text = state.message,
-                color = TextoPrincipal,
-                fontSize = 14.sp,
-                modifier = Modifier.align(Alignment.Center)
-            )
+            is SearchUiState.Error -> if (!isOnline) {
+                NoConnectionState(onRetry = viewModel::retry)
+            } else {
+                Text(
+                    text = state.message,
+                    color = TextoPrincipal,
+                    fontSize = 14.sp,
+                    modifier = Modifier.align(Alignment.Center)
+                )
+            }
             else -> {}
         }
     }
