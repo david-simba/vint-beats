@@ -17,17 +17,25 @@
     <string name="nav_home">Home</string>
     <string name="downloads_title">Downloads</string>
     <string name="favorites_title">Favorites</string>
-    <string name="offline_title">Offline</string>
-    <plurals name="offline_songs">
-        <item quantity="one">%d song available</item>
-        <item quantity="other">%d songs available</item>
-    </plurals>
-    <string name="offline_empty_short">Nothing available yet</string>
-    <string name="offline_empty">Download songs or play them all the way through to listen offline.</string>
     <string name="no_connection_title">No connection</string>
     <string name="no_connection_message">Check your internet connection and try again.</string>
     <string name="no_connection_retry">Retry</string>
     <string name="snackbar_offline">You\'re offline</string>
     <string name="snackbar_back_online">Back online</string>
     <string name="snackbar_unavailable_offline">This song isn\'t available offline</string>
+    <string name="offline_section_title">Available offline</string>
+    <string name="offline_recent_title">Recently listened</string>
+    <plurals name="offline_downloads_count">
+        <item quantity="one">%d song you saved</item>
+        <item quantity="other">%d songs you saved</item>
+    </plurals>
+    <plurals name="offline_recent_count">
+        <item quantity="one">%d song saved on its own</item>
+        <item quantity="other">%d songs saved on their own</item>
+    </plurals>
+    <string name="offline_recent_empty_short">Nothing yet</string>
+    <string name="offline_recent_empty">Songs you listen to all the way through will show up here.</string>
+    <string name="offline_play_downloads">Play downloads</string>
+    <string name="offline_play_recent">Play recently listened</string>
+    <string name="offline_badge">NO CONNECTION</string>
 </resources>

@@ -41,6 +41,7 @@ import com.davidsimba.vintbeats.core.designsystem.components.avatar.Avatar
 import com.davidsimba.vintbeats.core.designsystem.components.avatar.AvatarRobot
 import com.davidsimba.vintbeats.feature.profile.ui.components.ProfileCard
 import com.davidsimba.vintbeats.feature.profile.ui.components.ProfileEditPill
+import com.davidsimba.vintbeats.feature.profile.ui.components.ProfileIconNavRow
 import com.davidsimba.vintbeats.feature.profile.ui.components.ProfileNavRow
 import com.davidsimba.vintbeats.feature.profile.ui.components.ProfileRowDivider
 import com.davidsimba.vintbeats.feature.profile.ui.components.ProfileSectionTitle
@@ -53,6 +54,7 @@ fun ProfileScreen(
     onNavigateToEdit: () -> Unit,
     onNavigateToAbout: () -> Unit,
     onNavigateToTerms: () -> Unit,
+    onNavigateToImport: () -> Unit,
     viewModel: ProfileViewModel = hiltViewModel(),
 ) {
     val name by viewModel.name.collectAsStateWithLifecycle()
@@ -132,6 +134,18 @@ fun ProfileScreen(
             subtitle = stringResource(R.string.profile_support_creator_sub),
             onClick = { uriHandler.openUri("https://ko-fi.com/davidsimbaec") },
         )
+
+        Spacer(Modifier.height(24.dp))
+
+        ProfileSectionTitle(stringResource(R.string.profile_section_music))
+        ProfileCard {
+            ProfileIconNavRow(
+                iconRes = R.drawable.ic_import_playlist,
+                title = stringResource(R.string.profile_import_title),
+                subtitle = stringResource(R.string.profile_import_subtitle),
+                onClick = onNavigateToImport,
+            )
+        }
 
         Spacer(Modifier.height(24.dp))
 

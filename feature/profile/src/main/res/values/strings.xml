@@ -47,4 +47,7 @@
     <string name="profile_back">Back</string>
     <string name="edit_profile_robot">Robot %1$s</string>
     <string name="edit_profile_robots_group">Choose a robot</string>
+    <string name="profile_section_music">Your music</string>
+    <string name="profile_import_title">Import playlists</string>
+    <string name="profile_import_subtitle">From Spotify or YouTube Music</string>
 </resources>

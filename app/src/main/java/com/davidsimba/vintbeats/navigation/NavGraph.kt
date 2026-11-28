@@ -60,6 +60,7 @@ import com.davidsimba.vintbeats.feature.onboarding.ui.OnboardingScreen
 import com.davidsimba.vintbeats.feature.library.ui.editplaylist.EditPlaylistScreen
 import com.davidsimba.vintbeats.feature.library.ui.createplaylist.CreatePlaylistScreen
 import com.davidsimba.vintbeats.feature.library.ui.downloads.DownloadsScreen
+import com.davidsimba.vintbeats.feature.library.ui.importer.ImportPlaylistScreen
 import com.davidsimba.vintbeats.feature.library.ui.offline.OfflineScreen
 import com.davidsimba.vintbeats.feature.library.ui.favorites.FavoritesScreen
 import com.davidsimba.vintbeats.feature.library.ui.library.LibraryScreen
@@ -163,7 +164,7 @@ fun NavGraph(
     val playingFrom by playbackViewModel.playingFrom.collectAsStateWithLifecycle()
 
     val hasActivePlayback = currentTrack != null
-    val showMiniPlayer = hasActivePlayback && currentRoute != Screen.Player.route && currentRoute != Screen.EditProfile.route && currentRoute != Screen.About.route && currentRoute != Screen.Terms.route && currentRoute != Screen.CreatePlaylist.route &&
+    val showMiniPlayer = hasActivePlayback && currentRoute != Screen.Player.route && currentRoute != Screen.EditProfile.route && currentRoute != Screen.ImportPlaylist.route && currentRoute != Screen.About.route && currentRoute != Screen.Terms.route && currentRoute != Screen.CreatePlaylist.route &&
         !djImmersive
 
     val miniTitle: String? = currentTrack?.title
@@ -245,7 +246,8 @@ fun NavGraph(
                         },
                         onFavoritesClick = { navController.navigate(Screen.Favorites.route) },
                         onQuickMixClick = { navController.navigate(Screen.QuickMix.route) },
-                        onOfflineClick = { navController.navigate(Screen.Offline.route) },
+                        onDownloadsClick = { navController.navigate(Screen.Downloads.route) },
+                        onRecentlyListenedClick = { navController.navigate(Screen.Offline.route) },
                         onProfileClick = { navController.navigate(Screen.Profile.route) { launchSingleTop = true } },
                         onArtistClick = { id -> navController.navigate(Screen.Artist.route(id)) }
                     )
@@ -600,7 +602,7 @@ fun NavGraph(
                     popEnterTransition = { EnterTransition.None },
                     popExitTransition = { slideOutHorizontally(animationSpec = tween(220), targetOffsetX = { it }) }
                 ) {
-                    val offlineLabel = stringResource(DsR.string.offline_title)
+                    val offlineLabel = stringResource(DsR.string.offline_recent_title)
                     val offlineState = CollectionPlaybackState(
                         playingTrackId = playingTrackId,
                         isTrackPlaying = isTrackPlaying,
@@ -647,7 +649,17 @@ fun NavGraph(
                         onNavigateToEdit = { navController.navigate(Screen.EditProfile.route) },
                         onNavigateToAbout = { navController.navigate(Screen.About.route) },
                         onNavigateToTerms = { navController.navigate(Screen.Terms.route) },
+                        onNavigateToImport = { navController.navigate(Screen.ImportPlaylist.route) },
                     )
+                }
+                composable(
+                    route = Screen.ImportPlaylist.route,
+                    enterTransition = { slideInHorizontally(animationSpec = tween(220), initialOffsetX = { it }) },
+                    exitTransition = { ExitTransition.None },
+                    popEnterTransition = { EnterTransition.None },
+                    popExitTransition = { slideOutHorizontally(animationSpec = tween(220), targetOffsetX = { it }) }
+                ) {
+                    ImportPlaylistScreen(onBack = { navController.popBackStack() })
                 }
                 composable(
                     route = Screen.EditProfile.route,

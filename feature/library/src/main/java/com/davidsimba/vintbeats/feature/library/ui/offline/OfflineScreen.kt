@@ -37,7 +37,7 @@ import com.davidsimba.vintbeats.core.designsystem.theme.vintageBgGradient
 import com.davidsimba.vintbeats.core.model.Track
 import com.davidsimba.vintbeats.core.ui.CollectionPlaybackState
 
-/** "Sin conexión": las canciones que se pueden oír sin internet (descargadas y completas en la caché). */
+/** "Escuchadas hace poco": canciones que ya escuchaste completas y quedaron guardadas solas; suenan sin internet. */
 @Composable
 fun OfflineScreen(
     onBack: () -> Unit,
@@ -49,7 +49,7 @@ fun OfflineScreen(
     val tracks by viewModel.tracks.collectAsStateWithLifecycle()
     val lazyListState = rememberLazyListState()
     val appBarAlpha = rememberScrollAppBarAlpha(lazyListState)
-    val title = stringResource(DsR.string.offline_title)
+    val title = stringResource(DsR.string.offline_recent_title)
 
     Box(modifier = Modifier.fillMaxSize()) {
         LazyColumn(
@@ -60,9 +60,9 @@ fun OfflineScreen(
                 CollectionHeader(
                     title = title,
                     subtitle = if (tracks.isEmpty()) {
-                        stringResource(DsR.string.offline_empty_short)
+                        stringResource(DsR.string.offline_recent_empty_short)
                     } else {
-                        pluralStringResource(DsR.plurals.offline_songs, tracks.size, tracks.size)
+                        pluralStringResource(DsR.plurals.offline_recent_count, tracks.size, tracks.size)
                     },
                     imageUrl = null,
                     placeholderIcon = Icons.Rounded.CloudOff,
@@ -82,7 +82,7 @@ fun OfflineScreen(
                             contentAlignment = Alignment.Center,
                         ) {
                             Text(
-                                text = stringResource(DsR.string.offline_empty),
+                                text = stringResource(DsR.string.offline_recent_empty),
                                 color = VintageGrayMid,
                                 fontSize = 14.sp,
                                 textAlign = TextAlign.Center,

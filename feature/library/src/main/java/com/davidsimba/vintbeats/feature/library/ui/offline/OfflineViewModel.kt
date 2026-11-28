@@ -14,6 +14,6 @@ import javax.inject.Inject
 class OfflineViewModel @Inject constructor(
     repository: OfflineTracksRepository,
 ) : ViewModel() {
-    val tracks: StateFlow<List<Track>> = repository.tracks()
+    val tracks: StateFlow<List<Track>> = repository.cached()
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), emptyList())
 }

@@ -19,6 +19,7 @@ import com.davidsimba.vintbeats.feature.home.domain.QuickAccessItem
 import com.davidsimba.vintbeats.core.model.HomeSectionPlaylists
 import com.davidsimba.vintbeats.core.model.PlaylistItem
 import com.davidsimba.vintbeats.core.common.Connectivity
+import com.davidsimba.vintbeats.core.data.library.OfflineLists
 import com.davidsimba.vintbeats.core.data.library.OfflineTracksRepository
 import com.davidsimba.vintbeats.core.data.library.SavedArtistRepository
 import kotlinx.coroutines.Job
@@ -60,10 +61,9 @@ class HomeViewModel @Inject constructor(
 
     val isOnline: StateFlow<Boolean> = connectivity.isOnline
 
-    /** Canciones que suenan sin internet; alimenta la playlist "Sin conexión" del Home. */
-    val offlineCount: StateFlow<Int> = offlineTracksRepository.tracks()
-        .map { it.size }
-        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), 0)
+    /** Descargadas y escuchadas hace poco: alimentan la sección "Disponible sin conexión" del Inicio. */
+    val offlineLists: StateFlow<OfflineLists> = offlineTracksRepository.lists()
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), OfflineLists())
 
     private var feedJob: Job? = null
 

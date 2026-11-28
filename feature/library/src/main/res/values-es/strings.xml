@@ -58,4 +58,6 @@
     <string name="playlist_cover_change">Cambiar portada</string>
     <string name="playlist_name_label">Nombre</string>
     <string name="playlist_add_songs_later">Podrás agregar canciones después</string>
+    <string name="import_back">Volver</string>
+    <string name="import_title">Importar playlist</string>
 </resources>

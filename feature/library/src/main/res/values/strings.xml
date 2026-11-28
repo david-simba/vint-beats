@@ -58,4 +58,6 @@
     <string name="playlist_cover_change">Change cover</string>
     <string name="playlist_name_label">Name</string>
     <string name="playlist_add_songs_later">You can add songs later</string>
+    <string name="import_back">Back</string>
+    <string name="import_title">Import playlist</string>
 </resources>

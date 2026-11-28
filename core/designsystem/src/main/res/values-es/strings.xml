@@ -17,17 +17,25 @@
     <string name="nav_home">Inicio</string>
     <string name="downloads_title">Descargas</string>
     <string name="favorites_title">Favoritos</string>
-    <string name="offline_title">Sin conexión</string>
-    <plurals name="offline_songs">
-        <item quantity="one">%d canción disponible</item>
-        <item quantity="other">%d canciones disponibles</item>
-    </plurals>
-    <string name="offline_empty_short">Aún no hay nada disponible</string>
-    <string name="offline_empty">Descarga canciones o escúchalas completas para oírlas sin conexión.</string>
     <string name="no_connection_title">Sin conexión</string>
     <string name="no_connection_message">Revisa tu conexión a internet e inténtalo de nuevo.</string>
     <string name="no_connection_retry">Reintentar</string>
     <string name="snackbar_offline">Estás sin conexión</string>
     <string name="snackbar_back_online">Conexión restablecida</string>
     <string name="snackbar_unavailable_offline">Esta canción no está disponible sin conexión</string>
+    <string name="offline_section_title">Disponible sin conexión</string>
+    <string name="offline_recent_title">Escuchadas hace poco</string>
+    <plurals name="offline_downloads_count">
+        <item quantity="one">%d canción que guardaste</item>
+        <item quantity="other">%d canciones que guardaste</item>
+    </plurals>
+    <plurals name="offline_recent_count">
+        <item quantity="one">%d canción guardada sola</item>
+        <item quantity="other">%d canciones guardadas solas</item>
+    </plurals>
+    <string name="offline_recent_empty_short">Aún nada</string>
+    <string name="offline_recent_empty">Las canciones que escuches completas aparecerán aquí.</string>
+    <string name="offline_play_downloads">Reproducir descargas</string>
+    <string name="offline_play_recent">Reproducir escuchadas hace poco</string>
+    <string name="offline_badge">SIN CONEXIÓN</string>
 </resources>
