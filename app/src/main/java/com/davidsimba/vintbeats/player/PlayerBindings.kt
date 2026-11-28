@@ -8,6 +8,7 @@ import com.davidsimba.vintbeats.core.network.YouTubeQueueService
 import com.davidsimba.vintbeats.core.data.recent.RecentlyPlayedRepository
 import com.davidsimba.vintbeats.core.data.library.TrackRepository
 import com.davidsimba.vintbeats.core.data.preferences.OnboardingPreferences
+import com.davidsimba.vintbeats.feature.player.contract.ArtistLookup
 import com.davidsimba.vintbeats.feature.player.contract.LyricsProvider
 import com.davidsimba.vintbeats.feature.player.contract.PlaybackObserver
 import com.davidsimba.vintbeats.feature.player.contract.PlayerLibrary
@@ -45,6 +46,18 @@ class AppLyricsProvider @Inject constructor(
         val fromBackend = backendService.getLyrics(title, artist)
         if (fromBackend.isNotEmpty()) return fromBackend
         return lrcLibService.getSyncedLyrics(title, artist)
+    }
+}
+
+/** Busca al artista por su nombre; con varios artistas ("A, B" o "A & B") usa el primero. */
+class AppArtistLookup @Inject constructor(
+    private val backendService: BackendService,
+) : ArtistLookup {
+    override suspend fun artistId(name: String): String? {
+        val main = name.split(",", "&", " feat.", " ft.", " x ").first().trim()
+        if (main.isEmpty()) return null
+        val results = runCatching { backendService.searchArtists(main, limit = 5) }.getOrNull().orEmpty()
+        return (results.firstOrNull { it.name.equals(main, ignoreCase = true) } ?: results.firstOrNull())?.id
     }
 }
 
@@ -106,6 +119,7 @@ abstract class PlayerBindings {
     @Binds abstract fun streamResolver(impl: AppStreamResolver): StreamResolver
     @Binds abstract fun lyricsProvider(impl: AppLyricsProvider): LyricsProvider
     @Binds abstract fun upNextProvider(impl: AppUpNextProvider): UpNextProvider
+    @Binds abstract fun artistLookup(impl: AppArtistLookup): ArtistLookup
     @Binds abstract fun playerLibrary(impl: AppPlayerLibrary): PlayerLibrary
     @Binds abstract fun playerSettings(impl: AppPlayerSettings): PlayerSettings
     @Binds abstract fun playbackObserver(impl: AppPlaybackObserver): PlaybackObserver

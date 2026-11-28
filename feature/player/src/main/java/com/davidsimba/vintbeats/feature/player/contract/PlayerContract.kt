@@ -21,6 +21,11 @@ interface StreamResolver {
     suspend fun prefetch(trackId: String)
 }
 
+/** Encuentra el id del artista a partir de su nombre, para las canciones que no lo traen (álbumes, descargas, sesión restaurada). */
+interface ArtistLookup {
+    suspend fun artistId(name: String): String?
+}
+
 interface LyricsProvider {
     suspend fun syncedLyrics(title: String, artist: String): List<LyricLine>
 }

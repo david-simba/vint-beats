@@ -22,6 +22,7 @@ import com.davidsimba.vintbeats.core.common.Connectivity
 import com.davidsimba.vintbeats.core.common.SnackbarController
 import com.davidsimba.vintbeats.core.common.SnackbarEvent
 import com.davidsimba.vintbeats.core.model.Track
+import com.davidsimba.vintbeats.feature.player.contract.ArtistLookup
 import com.davidsimba.vintbeats.feature.player.contract.LyricsProvider
 import com.davidsimba.vintbeats.feature.player.contract.PlaybackObserver
 import com.davidsimba.vintbeats.feature.player.contract.PlayerLibrary
@@ -63,6 +64,7 @@ class PlaybackViewModel @OptIn(UnstableApi::class)
     private val streamResolver: StreamResolver,
     private val lyricsProvider: LyricsProvider,
     private val upNextProvider: UpNextProvider,
+    private val artistLookup: ArtistLookup,
     private val library: PlayerLibrary,
     private val settings: PlayerSettings,
     private val observer: PlaybackObserver,
@@ -145,6 +147,15 @@ class PlaybackViewModel @OptIn(UnstableApi::class)
     val playingFrom: StateFlow<PlayingFrom?> = _playingFrom.asStateFlow()
 
     fun setPlayingFrom(source: PlayingFrom?) { _playingFrom.value = source }
+
+    private val artistIdByName = mutableMapOf<String, String>()
+
+    /** Id del artista de [track]: el que trae la canción o, si falta, el que se encuentra por su nombre. */
+    suspend fun resolveArtistId(track: Track): String? {
+        track.artistId?.let { return it }
+        artistIdByName[track.artist]?.let { return it }
+        return artistLookup.artistId(track.artist)?.also { artistIdByName[track.artist] = it }
+    }
 
     /**
      * Se ejecuta con la canción ya resuelta y justo antes de reproducirla (lo usa el DJ para hablar antes de cada tema).

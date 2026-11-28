@@ -388,7 +388,9 @@ fun PlayerScreen(
                                     onToggleFavorite = viewModel::toggleFavorite,
                                     onLyricsClick = { scrollToSection(lyricsTopPx) },
                                     onQueueClick = { scrollToSection(queueTopPx) },
-                                    onArtistClick = it.artistId?.let { id -> { onArtistSelected(id) } }
+                                    onArtistClick = {
+                                        scope.launch { viewModel.resolveArtistId(it)?.let(onArtistSelected) }
+                                    }
                                 )
                                 }
                             }
