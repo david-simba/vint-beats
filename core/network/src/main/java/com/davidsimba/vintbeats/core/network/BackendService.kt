@@ -36,6 +36,15 @@ data class CategoryPlaylistsResult(
     val playlists: List<PlaylistSummary>
 )
 
+/** Canción de una playlist de Spotify: solo título y artista, sin `id`; la app la empareja con Vint. */
+data class SpotifyTrack(val title: String, val artist: String)
+
+data class SpotifyPlaylist(
+    val title: String,
+    val thumbnailUrl: String?,
+    val tracks: List<SpotifyTrack>,
+)
+
 data class DjRecent(val artist: String, val title: String)
 
 sealed interface DjResult {
@@ -177,6 +186,12 @@ class BackendService @Inject constructor(
     suspend fun getPlaylistDetail(playlistId: String): PlaylistDetail? =
         get("/playlist/${playlistId.encode()}") { body ->
             gson.fromJson(body, PlaylistDetail::class.java)
+        }
+
+    /** Lee una playlist pública de Spotify desde su enlace; null si es privada, no existe o falla. */
+    suspend fun getSpotifyPlaylist(link: String): SpotifyPlaylist? =
+        get("/spotify/playlist?url=${link.encode()}") { body ->
+            gson.fromJson(body, SpotifyPlaylist::class.java)
         }
 
     private suspend fun <T> get(path: String, parse: (String) -> T?): T? = withContext(Dispatchers.IO) {
