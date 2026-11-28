@@ -88,6 +88,9 @@ class HomeViewModel @Inject constructor(
     val photoPath: StateFlow<String?> = onboardingPreferences.photoUri
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), null)
 
+    val avatarRobot: StateFlow<String> = onboardingPreferences.avatarRobot
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), "bip")
+
     val photoVersion: StateFlow<Long> = onboardingPreferences.photoVersion
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), 0L)
 

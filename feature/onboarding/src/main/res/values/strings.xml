@@ -1,12 +1,27 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="onboarding_add_photo">Add photo (optional)</string>
+    <string name="onboarding_artist_label">Artist</string>
+    <string name="onboarding_avatar_group">Profile picture</string>
+    <string name="onboarding_avatar_robot">Robot %1$s</string>
+    <string name="onboarding_avatar_upload">Upload a photo</string>
+    <string name="onboarding_avatar_your_photo">Your photo</string>
+    <string name="onboarding_back">Back</string>
     <string name="onboarding_continue">Continue</string>
-    <string name="onboarding_done_count">Done (%d)</string>
+    <string name="onboarding_count_chosen">%1$d chosen</string>
+    <string name="onboarding_count_of">%1$d of %2$d</string>
+    <string name="onboarding_empty_body">Type a name and tap the artist to add them.</string>
+    <string name="onboarding_empty_title">Search for your favorite artists</string>
     <string name="onboarding_name_hint">Your name</string>
     <string name="onboarding_name_question">What\'s your name?</string>
+    <string name="onboarding_no_results">We couldn\'t find “%1$s”. Check the spelling.</string>
     <string name="onboarding_pick_artists">Pick your artists</string>
-    <string name="onboarding_pick_artists_subtitle">Select at least 3</string>
-    <string name="onboarding_select_more">Select %d more</string>
+    <string name="onboarding_pick_artists_subtitle">Search for at least 3. This way your Home and your DJ start with music you like.</string>
+    <string name="onboarding_pick_more">Pick %1$d more</string>
+    <string name="onboarding_progress">Step %1$d of %2$d</string>
+    <string name="onboarding_remove_artist">Remove %1$s</string>
+    <string name="onboarding_search_placeholder">Search artists</string>
+    <string name="onboarding_state_not_selected">Not selected</string>
+    <string name="onboarding_state_selected">Selected</string>
     <string name="onboarding_welcome">Welcome to Vint</string>
+    <string name="onboarding_welcome_subtitle">Choose how you look and tell us your name.</string>
 </resources>

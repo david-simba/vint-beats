@@ -5,6 +5,7 @@ import android.net.Uri
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.davidsimba.vintbeats.core.data.preferences.OnboardingPreferences
+import com.davidsimba.vintbeats.core.designsystem.components.avatar.AvatarRobot
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.Dispatchers
@@ -27,6 +28,9 @@ class ProfileViewModel @Inject constructor(
 
     val photoPath: StateFlow<String?> = prefs.photoUri
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), null)
+
+    val avatarRobot: StateFlow<String> = prefs.avatarRobot
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), "bip")
 
     val photoVersion: StateFlow<Long> = prefs.photoVersion
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), 0L)
@@ -54,6 +58,14 @@ class ProfileViewModel @Inject constructor(
 
     fun saveName(name: String) {
         viewModelScope.launch { prefs.setName(name.trim()) }
+    }
+
+    /** Elegir un robot lo deja como avatar y quita la foto, que tiene prioridad sobre el robot. */
+    fun selectRobot(robot: AvatarRobot) {
+        viewModelScope.launch {
+            prefs.setAvatarRobot(robot.id)
+            prefs.setPhotoUri(null)
+        }
     }
 
     fun onImagePicked(uri: Uri) {

@@ -1,5 +1,6 @@
 package com.davidsimba.vintbeats.core.designsystem.components.avatar
 
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
@@ -10,7 +11,6 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.CameraAlt
 import androidx.compose.material3.Icon
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
@@ -19,21 +19,19 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import coil.compose.AsyncImage
 import coil.request.ImageRequest
 import com.davidsimba.vintbeats.core.designsystem.theme.VintageGrayDeep
-import com.davidsimba.vintbeats.core.designsystem.theme.colorAcento
 import java.io.File
 
 /**
- * Avatar circular: la foto si existe o, si no, la inicial del nombre sobre el color de acento.
+ * Avatar circular: la foto si existe o, si no, el [robot] elegido sobre su color de fondo.
  * Con [showCameraBadge] todo el avatar es un botón (con descripción [clickLabel]) y lleva la insignia de cámara.
  */
 @Composable
@@ -41,10 +39,9 @@ fun Avatar(
     photoPath: String?,
     photoVersion: Long,
     size: Dp = 100.dp,
-    name: String = "",
+    robot: AvatarRobot = AvatarRobot.Default,
     showCameraBadge: Boolean = false,
     clickable: Boolean = showCameraBadge,
-    initialSizeFraction: Float = 0.4f,
     clickLabel: String = "",
     onClick: () -> Unit = {},
 ) {
@@ -71,7 +68,7 @@ fun Avatar(
             modifier = Modifier
                 .matchParentSize()
                 .clip(CircleShape)
-                .background(if (photoPath != null) VintageGrayDeep else colorAcento),
+                .background(if (photoPath != null) VintageGrayDeep else robot.background),
             contentAlignment = Alignment.Center,
         ) {
             if (photoPath != null) {
@@ -86,15 +83,12 @@ fun Avatar(
                     modifier = Modifier.matchParentSize(),
                 )
             } else {
-                val initial = name.trim().firstOrNull()?.uppercase().orEmpty()
-                if (initial.isNotEmpty()) {
-                    Text(
-                        text = initial,
-                        color = Color(0xFF0E0E10),
-                        fontSize = (size.value * initialSizeFraction).sp,
-                        fontWeight = FontWeight.ExtraBold,
-                    )
-                }
+                Image(
+                    painter = painterResource(robot.drawable),
+                    contentDescription = null,
+                    contentScale = ContentScale.Crop,
+                    modifier = Modifier.matchParentSize(),
+                )
             }
         }
         if (showCameraBadge) {

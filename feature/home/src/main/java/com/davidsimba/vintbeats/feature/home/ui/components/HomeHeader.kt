@@ -18,6 +18,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.davidsimba.vintbeats.core.designsystem.components.avatar.Avatar
+import com.davidsimba.vintbeats.core.designsystem.components.avatar.AvatarRobot
 import com.davidsimba.vintbeats.feature.home.R
 import java.time.LocalTime
 
@@ -26,6 +27,7 @@ fun HomeHeader(
     userName: String,
     photoPath: String?,
     photoVersion: Long,
+    avatarRobot: String,
     onProfileClick: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -47,8 +49,7 @@ fun HomeHeader(
             photoPath = photoPath,
             photoVersion = photoVersion,
             size = 44.dp,
-            name = userName,
-            initialSizeFraction = 17f / 44f,
+            robot = AvatarRobot.fromId(avatarRobot),
             onClick = onProfileClick,
             clickLabel = stringResource(R.string.home_open_profile),
             clickable = true,

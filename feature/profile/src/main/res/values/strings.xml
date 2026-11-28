@@ -45,4 +45,6 @@
     <string name="edit_profile_name_help">This is how we will greet you on Home</string>
     <string name="edit_profile_name_help_empty">Enter a name</string>
     <string name="profile_back">Back</string>
+    <string name="edit_profile_robot">Robot %1$s</string>
+    <string name="edit_profile_robots_group">Choose a robot</string>
 </resources>

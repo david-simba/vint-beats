@@ -4,6 +4,7 @@ import android.content.Context
 import android.net.Uri
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.davidsimba.vintbeats.core.designsystem.components.avatar.AvatarRobot
 import com.davidsimba.vintbeats.core.model.Artist
 import com.davidsimba.vintbeats.core.data.library.SavedArtistRepository
 import com.davidsimba.vintbeats.core.data.preferences.OnboardingPreferences
@@ -24,6 +25,8 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.io.File
 import javax.inject.Inject
+
+private const val NAME_MAX_LENGTH = 30
 
 @OptIn(FlowPreview::class)
 @HiltViewModel
@@ -55,6 +58,13 @@ class OnboardingViewModel @Inject constructor(
     private val _photoPath = MutableStateFlow<String?>(null)
     val photoPath: StateFlow<String?> = _photoPath.asStateFlow()
 
+    private val _robot = MutableStateFlow(AvatarRobot.Default)
+    val robot: StateFlow<AvatarRobot> = _robot.asStateFlow()
+
+    /** true si el avatar elegido es la foto propia; false si es un robot. */
+    private val _usePhoto = MutableStateFlow(false)
+    val usePhoto: StateFlow<Boolean> = _usePhoto.asStateFlow()
+
     init {
         _query
             .debounce(400)
@@ -64,7 +74,12 @@ class OnboardingViewModel @Inject constructor(
             .launchIn(viewModelScope)
     }
 
-    fun onNameChange(name: String) { _name.value = name }
+    fun onNameChange(name: String) { _name.value = name.take(NAME_MAX_LENGTH) }
+
+    fun selectRobot(robot: AvatarRobot) {
+        _robot.value = robot
+        _usePhoto.value = false
+    }
 
     fun goToArtists() { if (_name.value.isNotBlank()) _step.value = 1 }
     fun goBack() { _step.value = 0 }
@@ -95,6 +110,8 @@ class OnboardingViewModel @Inject constructor(
                 }.getOrNull()
             }
             _photoPath.value = path
+            // Si falló la copia se mantiene el avatar anterior.
+            if (path != null) _usePhoto.value = true
         }
     }
 
@@ -103,7 +120,9 @@ class OnboardingViewModel @Inject constructor(
         if (artists.size < 3 || _name.value.isBlank()) return
         viewModelScope.launch {
             onboardingPreferences.setName(_name.value.trim())
-            _photoPath.value?.let { onboardingPreferences.setPhotoUri(it) }
+            onboardingPreferences.setAvatarRobot(_robot.value.id)
+            // Con foto se guarda la ruta; con robot se limpia, porque la foto tiene prioridad sobre el robot.
+            onboardingPreferences.setPhotoUri(if (_usePhoto.value) _photoPath.value else null)
             artists.forEach { artistRepository.saveArtist(it.id, it.name, it.thumbnailUrl) }
             onboardingPreferences.setComplete(true)
             onDone()

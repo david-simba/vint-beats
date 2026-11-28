@@ -20,6 +20,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
@@ -41,6 +42,8 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardCapitalization
@@ -55,6 +58,8 @@ import com.davidsimba.vintbeats.core.common.VintCropImageContractOptions
 import com.davidsimba.vintbeats.core.designsystem.components.inputs.TextField
 import com.davidsimba.vintbeats.feature.profile.R
 import com.davidsimba.vintbeats.core.designsystem.components.avatar.Avatar
+import com.davidsimba.vintbeats.core.designsystem.components.avatar.AvatarRobot
+import com.davidsimba.vintbeats.core.designsystem.components.avatar.AvatarRobotOption
 
 private const val NAME_MAX_LENGTH = 30
 
@@ -66,17 +71,18 @@ fun EditProfileScreen(
     val name by viewModel.name.collectAsStateWithLifecycle()
     val photoPath by viewModel.photoPath.collectAsStateWithLifecycle()
     val photoVersion by viewModel.photoVersion.collectAsStateWithLifecycle()
+    val avatarRobot by viewModel.avatarRobot.collectAsStateWithLifecycle()
 
     var editName by remember(name) { mutableStateOf(name) }
-    // La foto se guarda al elegirla; aquí solo se recuerda que cambió para activar "Guardar".
-    var photoPicked by remember { mutableStateOf(false) }
+    // La foto y el robot se guardan al elegirlos; aquí solo se recuerda que el avatar cambió para activar "Guardar".
+    var avatarChanged by remember { mutableStateOf(false) }
     val focusManager = LocalFocusManager.current
 
     val cropImage = rememberLauncherForActivityResult(VintCropImageContract()) { result ->
         if (result.isSuccessful) {
             result.uriContent?.let {
                 viewModel.onImagePicked(it)
-                photoPicked = true
+                avatarChanged = true
             }
         }
     }
@@ -111,7 +117,7 @@ fun EditProfileScreen(
     }
     val nameValid = editName.isNotBlank()
     val nameChanged = editName.trim() != name.trim()
-    val canSave = nameValid && (nameChanged || photoPicked)
+    val canSave = nameValid && (nameChanged || avatarChanged)
     val save = {
         viewModel.saveName(editName)
         focusManager.clearFocus()
@@ -191,7 +197,7 @@ fun EditProfileScreen(
                 photoPath = photoPath,
                 photoVersion = photoVersion,
                 size = 120.dp,
-                name = editName.ifBlank { name },
+                robot = AvatarRobot.fromId(avatarRobot),
                 showCameraBadge = true,
                 clickLabel = stringResource(R.string.edit_profile_change_photo_description),
                 onClick = pickPhoto,
@@ -210,6 +216,28 @@ fun EditProfileScreen(
                     fontSize = 13.sp,
                     fontWeight = FontWeight.Bold,
                 )
+            }
+
+            Spacer(Modifier.height(20.dp))
+            val selectedRobot = AvatarRobot.fromId(avatarRobot)
+            val groupDescription = stringResource(R.string.edit_profile_robots_group)
+            Row(
+                modifier = Modifier
+                    .selectableGroup()
+                    .semantics { contentDescription = groupDescription },
+                horizontalArrangement = Arrangement.spacedBy(14.dp),
+            ) {
+                AvatarRobot.entries.forEach { option ->
+                    AvatarRobotOption(
+                        robot = option,
+                        selected = photoPath == null && selectedRobot == option,
+                        description = stringResource(R.string.edit_profile_robot, option.displayName),
+                        onClick = {
+                            viewModel.selectRobot(option)
+                            avatarChanged = true
+                        },
+                    )
+                }
             }
 
             Spacer(Modifier.height(32.dp))

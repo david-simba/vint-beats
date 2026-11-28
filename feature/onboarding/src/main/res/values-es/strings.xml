@@ -1,12 +1,27 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="onboarding_add_photo">Añadir foto (opcional)</string>
+    <string name="onboarding_artist_label">Artista</string>
+    <string name="onboarding_avatar_group">Foto de perfil</string>
+    <string name="onboarding_avatar_robot">Robot %1$s</string>
+    <string name="onboarding_avatar_upload">Subir una foto</string>
+    <string name="onboarding_avatar_your_photo">Tu foto</string>
+    <string name="onboarding_back">Volver</string>
     <string name="onboarding_continue">Continuar</string>
-    <string name="onboarding_done_count">Listo (%d)</string>
+    <string name="onboarding_count_chosen">%1$d elegidos</string>
+    <string name="onboarding_count_of">%1$d de %2$d</string>
+    <string name="onboarding_empty_body">Escribe un nombre y toca el artista para agregarlo.</string>
+    <string name="onboarding_empty_title">Busca a tus artistas favoritos</string>
     <string name="onboarding_name_hint">Tu nombre</string>
     <string name="onboarding_name_question">¿Cómo te llamas?</string>
+    <string name="onboarding_no_results">No encontramos a “%1$s”. Revisa cómo lo escribiste.</string>
     <string name="onboarding_pick_artists">Elige tus artistas</string>
-    <string name="onboarding_pick_artists_subtitle">Selecciona al menos 3</string>
-    <string name="onboarding_select_more">Selecciona %d más</string>
-    <string name="onboarding_welcome">Bienvenido a Vint</string>
+    <string name="onboarding_pick_artists_subtitle">Busca al menos 3. Así tu Inicio y tu DJ empiezan con música que te gusta.</string>
+    <string name="onboarding_pick_more">Elige %1$d más</string>
+    <string name="onboarding_progress">Paso %1$d de %2$d</string>
+    <string name="onboarding_remove_artist">Quitar a %1$s</string>
+    <string name="onboarding_search_placeholder">Buscar artistas</string>
+    <string name="onboarding_state_not_selected">No elegido</string>
+    <string name="onboarding_state_selected">Elegido</string>
+    <string name="onboarding_welcome">Te damos la bienvenida a Vint</string>
+    <string name="onboarding_welcome_subtitle">Elige cómo te verás y cuéntanos tu nombre.</string>
 </resources>

@@ -23,6 +23,8 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
@@ -34,6 +36,8 @@ fun TextField(
     label: String,
     placeholder: String,
     borderColor: Color,
+    fieldHeight: Dp = 52.dp,
+    textSize: TextUnit = 16.sp,
     modifier: Modifier = Modifier,
     keyboardOptions: KeyboardOptions = KeyboardOptions.Default,
     keyboardActions: KeyboardActions = KeyboardActions.Default,
@@ -45,7 +49,7 @@ fun TextField(
             value = value,
             onValueChange = onValueChange,
             singleLine = true,
-            textStyle = TextStyle(color = Color(0xFFF4F4F5), fontSize = 16.sp, fontWeight = FontWeight.SemiBold),
+            textStyle = TextStyle(color = Color(0xFFF4F4F5), fontSize = textSize, fontWeight = FontWeight.SemiBold),
             cursorBrush = SolidColor(Color.White),
             keyboardOptions = keyboardOptions,
             keyboardActions = keyboardActions,
@@ -53,7 +57,7 @@ fun TextField(
                 Box(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .height(52.dp)
+                        .height(fieldHeight)
                         .clip(RoundedCornerShape(12.dp))
                         .background(Color(0xFF1C1C1F))
                         .border(1.5.dp, borderColor, RoundedCornerShape(12.dp))
@@ -64,7 +68,7 @@ fun TextField(
                         Text(
                             text = placeholder,
                             color = Color(0xFF71717A),
-                            fontSize = 16.sp,
+                            fontSize = textSize,
                             fontWeight = FontWeight.SemiBold,
                         )
                     }

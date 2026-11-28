@@ -1,6 +1,5 @@
 package com.davidsimba.vintbeats.feature.onboarding.ui
 
-import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.PickVisualMediaRequest
@@ -10,50 +9,68 @@ import androidx.compose.animation.slideInHorizontally
 import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
+import androidx.compose.material.icons.rounded.Add
 import androidx.compose.material.icons.rounded.CameraAlt
 import androidx.compose.material.icons.rounded.Check
 import androidx.compose.material.icons.rounded.Close
-import androidx.compose.material3.Button
-import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material.icons.rounded.Search
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.OutlinedTextField
-import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
-import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.PathEffect
+import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardCapitalization
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.hilt.navigation.compose.hiltViewModel
@@ -63,15 +80,24 @@ import com.canhub.cropper.CropImageOptions
 import com.canhub.cropper.CropImageView
 import com.davidsimba.vintbeats.core.common.VintCropImageContract
 import com.davidsimba.vintbeats.core.common.VintCropImageContractOptions
+import com.davidsimba.vintbeats.core.designsystem.components.avatar.Avatar
+import com.davidsimba.vintbeats.core.designsystem.components.avatar.AvatarRobot
+import com.davidsimba.vintbeats.core.designsystem.components.avatar.AvatarRobotOption
+import com.davidsimba.vintbeats.core.designsystem.components.avatar.selectionRing
+import com.davidsimba.vintbeats.core.designsystem.components.inputs.TextField
+import com.davidsimba.vintbeats.core.designsystem.theme.colorAcento
 import com.davidsimba.vintbeats.core.model.Artist
-import com.davidsimba.vintbeats.core.designsystem.components.inputs.SearchField
-import com.davidsimba.vintbeats.core.designsystem.theme.VintageBgDark
-import com.davidsimba.vintbeats.core.designsystem.theme.VintageGrayDeep
-import com.davidsimba.vintbeats.core.designsystem.theme.VintageGrayMid
-import com.davidsimba.vintbeats.core.designsystem.theme.VintageWhite
-import com.davidsimba.vintbeats.core.designsystem.theme.VintageWhiteWarm
-import java.io.File
 import com.davidsimba.vintbeats.feature.onboarding.R
+
+private val ScreenBg = Color(0xFF0E0E10)
+private val White = Color(0xFFF4F4F5)
+private val Dark = Color(0xFF0E0E10)
+private val Muted = Color(0xFFA1A1AA)
+private val Soft = Color(0xFFD4D4D8)
+private val Dim = Color(0xFF71717A)
+private val Track = Color(0xFF27272A)
+private val Field = Color(0xFF1C1C1F)
+private const val MIN_ARTISTS = 3
 
 @Composable
 fun OnboardingScreen(
@@ -94,16 +120,61 @@ fun OnboardingScreen(
         label = "onboarding_step"
     ) { currentStep ->
         when (currentStep) {
-            0 -> NameStep(viewModel = viewModel)
+            0 -> WelcomeStep(viewModel = viewModel)
             else -> ArtistsStep(viewModel = viewModel, onDone = onDone)
         }
     }
 }
 
+/** Barra de progreso de 2 segmentos: [filled] segmentos en acento y el resto en gris. */
 @Composable
-private fun NameStep(viewModel: OnboardingViewModel) {
+private fun ProgressBar(filled: Int, modifier: Modifier = Modifier) {
+    val description = stringResource(R.string.onboarding_progress, filled, 2)
+    Row(
+        modifier = modifier
+            .height(4.dp)
+            .semantics(mergeDescendants = true) { contentDescription = description },
+        horizontalArrangement = Arrangement.spacedBy(6.dp),
+    ) {
+        repeat(2) { index ->
+            Box(
+                Modifier
+                    .weight(1f)
+                    .height(4.dp)
+                    .clip(CircleShape)
+                    .background(if (index < filled) colorAcento else Track)
+            )
+        }
+    }
+}
+
+/** Botón principal de ancho completo: blanco activo, gris desactivado. */
+@Composable
+private fun PrimaryButton(text: String, enabled: Boolean, onClick: () -> Unit, modifier: Modifier = Modifier) {
+    Box(
+        modifier = modifier
+            .fillMaxWidth()
+            .height(54.dp)
+            .clip(CircleShape)
+            .background(if (enabled) White else Track)
+            .clickable(enabled = enabled, role = Role.Button, onClick = onClick),
+        contentAlignment = Alignment.Center,
+    ) {
+        Text(
+            text = text,
+            color = if (enabled) Dark else Dim,
+            fontSize = 16.sp,
+            fontWeight = FontWeight.ExtraBold,
+        )
+    }
+}
+
+@Composable
+private fun WelcomeStep(viewModel: OnboardingViewModel) {
     val name by viewModel.name.collectAsStateWithLifecycle()
     val photoPath by viewModel.photoPath.collectAsStateWithLifecycle()
+    val robot by viewModel.robot.collectAsStateWithLifecycle()
+    val usePhoto by viewModel.usePhoto.collectAsStateWithLifecycle()
 
     val cropImage = rememberLauncherForActivityResult(VintCropImageContract()) { result ->
         if (result.isSuccessful) {
@@ -135,276 +206,431 @@ private fun NameStep(viewModel: OnboardingViewModel) {
             }
         },
     )
+    val pickPhoto = {
+        imagePicker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
+    }
 
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .background(VintageBgDark)
+            .background(ScreenBg)
             .statusBarsPadding()
-            .padding(horizontal = 20.dp)
-            .padding(top = 24.dp),
-        horizontalAlignment = Alignment.CenterHorizontally,
+            .padding(horizontal = 24.dp),
     ) {
-        Text(
-            text = stringResource(R.string.onboarding_welcome),
-            color = VintageWhite,
-            fontSize = 28.sp,
-            fontWeight = FontWeight.Black,
-            modifier = Modifier.fillMaxWidth().padding(bottom = 24.dp),
-        )
+        ProgressBar(filled = 1, modifier = Modifier.fillMaxWidth().padding(top = 20.dp))
 
-        Box(
+        Column(
             modifier = Modifier
-                .size(72.dp)
-                .clip(CircleShape)
-                .background(VintageGrayDeep)
-                .clickable {
-                    imagePicker.launch(
-                        PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)
+                .weight(1f)
+                .verticalScroll(rememberScrollState()),
+            horizontalAlignment = Alignment.CenterHorizontally,
+        ) {
+            Text(
+                text = stringResource(R.string.onboarding_welcome),
+                color = White,
+                fontSize = 30.sp,
+                fontWeight = FontWeight.ExtraBold,
+                lineHeight = 36.sp,
+                modifier = Modifier.fillMaxWidth().padding(top = 28.dp),
+            )
+            Text(
+                text = stringResource(R.string.onboarding_welcome_subtitle),
+                color = Muted,
+                fontSize = 15.sp,
+                modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
+            )
+
+            Spacer(Modifier.height(28.dp))
+            Avatar(
+                photoPath = if (usePhoto) photoPath else null,
+                photoVersion = 0L,
+                robot = robot,
+                size = 112.dp,
+            )
+            Spacer(Modifier.height(20.dp))
+
+            val groupDescription = stringResource(R.string.onboarding_avatar_group)
+            Row(
+                modifier = Modifier
+                    .selectableGroup()
+                    .semantics { contentDescription = groupDescription },
+                horizontalArrangement = Arrangement.spacedBy(14.dp),
+            ) {
+                UploadOption(
+                    photoPath = photoPath,
+                    selected = usePhoto,
+                    onClick = pickPhoto,
+                )
+                AvatarRobot.entries.forEach { option ->
+                    AvatarRobotOption(
+                        robot = option,
+                        selected = !usePhoto && robot == option,
+                        description = stringResource(R.string.onboarding_avatar_robot, option.displayName),
+                        onClick = { viewModel.selectRobot(option) },
                     )
-                },
-            contentAlignment = Alignment.Center,
-        ) {
-            if (photoPath != null) {
-                AsyncImage(
-                    model = File(photoPath!!),
-                    contentDescription = null,
-                    contentScale = ContentScale.Crop,
-                    modifier = Modifier.matchParentSize(),
-                )
-            } else {
-                Icon(
-                    imageVector = Icons.Rounded.CameraAlt,
-                    contentDescription = null,
-                    tint = VintageGrayMid,
-                    modifier = Modifier.size(28.dp),
-                )
+                }
             }
-        }
-        Text(
-            text = stringResource(R.string.onboarding_add_photo),
-            color = VintageGrayDeep,
-            fontSize = 12.sp,
-            modifier = Modifier.padding(top = 8.dp, bottom = 28.dp),
-        )
+            Text(
+                text = if (usePhoto) stringResource(R.string.onboarding_avatar_your_photo) else robot.displayName,
+                color = Dim,
+                fontSize = 12.sp,
+                modifier = Modifier.padding(top = 12.dp),
+            )
 
-        Text(
-            text = stringResource(R.string.onboarding_name_question),
-            color = VintageGrayMid,
-            fontSize = 15.sp,
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(bottom = 24.dp),
-        )
-        OutlinedTextField(
-            value = name,
-            onValueChange = viewModel::onNameChange,
-            placeholder = { Text(stringResource(R.string.onboarding_name_hint), color = VintageGrayDeep) },
-            singleLine = true,
-            shape = RoundedCornerShape(12.dp),
-            colors = OutlinedTextFieldDefaults.colors(
-                focusedBorderColor = VintageWhite,
-                unfocusedBorderColor = VintageGrayDeep,
-                focusedTextColor = VintageWhiteWarm,
-                unfocusedTextColor = VintageWhiteWarm,
-                cursorColor = VintageWhite,
-                focusedContainerColor = VintageBgDark,
-                unfocusedContainerColor = VintageBgDark,
-            ),
-            keyboardOptions = KeyboardOptions(
-                capitalization = KeyboardCapitalization.Words,
-                imeAction = ImeAction.Done,
-            ),
-            keyboardActions = KeyboardActions(onDone = { viewModel.goToArtists() }),
-            modifier = Modifier.fillMaxWidth()
-        )
-        Spacer(Modifier.height(16.dp))
-        Button(
-            onClick = viewModel::goToArtists,
+            Spacer(Modifier.height(28.dp))
+            TextField(
+                value = name,
+                onValueChange = viewModel::onNameChange,
+                label = stringResource(R.string.onboarding_name_question),
+                placeholder = stringResource(R.string.onboarding_name_hint),
+                borderColor = if (name.isNotBlank()) White else Track,
+                fieldHeight = 54.dp,
+                textSize = 17.sp,
+                keyboardOptions = KeyboardOptions(
+                    capitalization = KeyboardCapitalization.Words,
+                    imeAction = ImeAction.Done,
+                ),
+                keyboardActions = KeyboardActions(onDone = { viewModel.goToArtists() }),
+            )
+            Spacer(Modifier.height(20.dp))
+        }
+
+        PrimaryButton(
+            text = stringResource(R.string.onboarding_continue),
             enabled = name.isNotBlank(),
-            shape = RoundedCornerShape(14.dp),
-            colors = ButtonDefaults.buttonColors(
-                containerColor = VintageWhite,
-                contentColor = VintageBgDark,
-                disabledContainerColor = VintageGrayDeep.copy(alpha = 0.3f),
-                disabledContentColor = VintageGrayMid,
-            ),
-            modifier = Modifier
-                .fillMaxWidth()
-                .height(52.dp)
-        ) {
-            Text(text = stringResource(R.string.onboarding_continue), fontWeight = FontWeight.SemiBold, fontSize = 15.sp)
+            onClick = viewModel::goToArtists,
+            modifier = Modifier.padding(top = 12.dp, bottom = 20.dp).navigationBarsPadding(),
+        )
+    }
+}
+
+@Composable
+private fun UploadOption(photoPath: String?, selected: Boolean, onClick: () -> Unit) {
+    val description = stringResource(R.string.onboarding_avatar_upload)
+    Box(
+        modifier = Modifier
+            .size(60.dp)
+            .selectionRing(selected)
+            .clip(CircleShape)
+            .background(Color(0xFF16161A))
+            .drawBehind {
+                if (!(selected && photoPath != null)) {
+                    drawCircle(
+                        color = Color(0xFF52525B),
+                        radius = size.minDimension / 2 - 0.75.dp.toPx(),
+                        style = Stroke(
+                            width = 1.5.dp.toPx(),
+                            pathEffect = PathEffect.dashPathEffect(floatArrayOf(6.dp.toPx(), 5.dp.toPx())),
+                        ),
+                    )
+                }
+            }
+            .selectable(selected = selected, role = Role.RadioButton, onClick = onClick)
+            .semantics { contentDescription = description },
+        contentAlignment = Alignment.Center,
+    ) {
+        if (selected && photoPath != null) {
+            AsyncImage(
+                model = java.io.File(photoPath),
+                contentDescription = null,
+                contentScale = ContentScale.Crop,
+                modifier = Modifier.matchParentSize(),
+            )
+        } else {
+            Icon(Icons.Rounded.CameraAlt, contentDescription = null, tint = Soft, modifier = Modifier.size(26.dp))
         }
     }
 }
 
-@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun ArtistsStep(viewModel: OnboardingViewModel, onDone: () -> Unit) {
     val query by viewModel.query.collectAsStateWithLifecycle()
     val results by viewModel.results.collectAsStateWithLifecycle()
     val selected by viewModel.selected.collectAsStateWithLifecycle()
     val isLoading by viewModel.isLoading.collectAsStateWithLifecycle()
+    val missing = MIN_ARTISTS - selected.size
 
-    Column(
+    Box(
         modifier = Modifier
             .fillMaxSize()
-            .background(VintageBgDark)
+            .background(ScreenBg)
             .statusBarsPadding()
     ) {
-        Row(
-            verticalAlignment = Alignment.CenterVertically,
-            modifier = Modifier.padding(start = 4.dp, end = 20.dp, top = 8.dp)
-        ) {
-            IconButton(onClick = viewModel::goBack) {
-                Icon(
-                    imageVector = Icons.AutoMirrored.Rounded.ArrowBack,
-                    contentDescription = null,
-                    tint = VintageWhite,
-                )
+        Column(modifier = Modifier.fillMaxSize()) {
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                modifier = Modifier.padding(start = 8.dp, end = 20.dp, top = 8.dp),
+            ) {
+                IconButton(onClick = viewModel::goBack, modifier = Modifier.size(44.dp)) {
+                    Icon(
+                        imageVector = Icons.AutoMirrored.Rounded.ArrowBack,
+                        contentDescription = stringResource(R.string.onboarding_back),
+                        tint = White,
+                    )
+                }
+                ProgressBar(filled = 2, modifier = Modifier.weight(1f).padding(start = 4.dp))
             }
-            Column(modifier = Modifier.weight(1f)) {
+
+            Column(modifier = Modifier.padding(horizontal = 20.dp)) {
                 Text(
                     text = stringResource(R.string.onboarding_pick_artists),
-                    color = VintageWhite,
-                    fontSize = 22.sp,
-                    fontWeight = FontWeight.Black,
+                    color = White,
+                    fontSize = 28.sp,
+                    fontWeight = FontWeight.ExtraBold,
+                    modifier = Modifier.padding(top = 20.dp),
                 )
                 Text(
                     text = stringResource(R.string.onboarding_pick_artists_subtitle),
-                    color = VintageGrayMid,
-                    fontSize = 13.sp,
+                    color = Muted,
+                    fontSize = 14.sp,
+                    modifier = Modifier.padding(top = 6.dp),
                 )
+
+                SelectionRow(selected = selected, onRemove = viewModel::toggleArtist)
+                SearchBox(query = query, onQueryChange = viewModel::onQueryChange)
             }
-        }
 
-        if (selected.isNotEmpty()) {
-            FlowRow(
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-                verticalArrangement = Arrangement.spacedBy(8.dp),
-                modifier = Modifier
-                    .padding(horizontal = 16.dp)
-                    .padding(top = 16.dp, bottom = 12.dp)
-            ) {
-                selected.forEach { artist ->
-                    SelectedArtistChip(artist = artist, onRemove = { viewModel.toggleArtist(artist) })
-                }
-            }
-        } else {
-            Spacer(Modifier.height(16.dp))
-        }
-
-        SearchField(
-            query = query,
-            onQueryChange = viewModel::onQueryChange,
-            autoFocus = false,
-        )
-
-        Box(modifier = Modifier.weight(1f).fillMaxWidth()) {
-            if (isLoading) {
-                CircularProgressIndicator(
-                    color = VintageWhite,
-                    modifier = Modifier.align(Alignment.Center)
-                )
-            } else {
-                LazyColumn(contentPadding = PaddingValues(bottom = 16.dp)) {
-                    items(results) { artist ->
-                        ArtistRow(
-                            artist = artist,
-                            isSelected = viewModel.isSelected(artist.id),
-                            onClick = { viewModel.toggleArtist(artist) }
-                        )
+            Box(modifier = Modifier.weight(1f).fillMaxWidth()) {
+                when {
+                    query.length < 2 -> EmptySearchState()
+                    isLoading -> CircularProgressIndicator(
+                        color = White,
+                        modifier = Modifier.align(Alignment.Center),
+                    )
+                    results.isEmpty() -> Text(
+                        text = stringResource(R.string.onboarding_no_results, query),
+                        color = Muted,
+                        fontSize = 14.sp,
+                        textAlign = TextAlign.Center,
+                        modifier = Modifier.align(Alignment.Center).padding(horizontal = 32.dp),
+                    )
+                    else -> LazyColumn(contentPadding = PaddingValues(top = 4.dp, bottom = 120.dp)) {
+                        items(results, key = { it.id }) { artist ->
+                            ArtistRow(
+                                artist = artist,
+                                isSelected = selected.any { it.id == artist.id },
+                                onClick = { viewModel.toggleArtist(artist) },
+                            )
+                        }
                     }
                 }
             }
         }
 
-        Button(
-            onClick = { viewModel.complete(onDone) },
-            enabled = selected.size >= 3,
-            shape = RoundedCornerShape(14.dp),
-            colors = ButtonDefaults.buttonColors(
-                containerColor = VintageWhite,
-                contentColor = VintageBgDark,
-                disabledContainerColor = VintageGrayDeep.copy(alpha = 0.3f),
-                disabledContentColor = VintageGrayMid,
-            ),
+        // Botón fijo con un desvanecido detrás para que la lista no se corte en seco.
+        Column(
             modifier = Modifier
+                .align(Alignment.BottomCenter)
                 .fillMaxWidth()
-                .padding(horizontal = 20.dp, vertical = 16.dp)
-                .height(52.dp)
+                .background(Brush.verticalGradient(listOf(Color.Transparent, ScreenBg)))
+                .padding(horizontal = 20.dp)
+                .padding(top = 32.dp, bottom = 20.dp)
+                .navigationBarsPadding(),
         ) {
-            val label = if (selected.size < 3)
-                stringResource(R.string.onboarding_select_more, 3 - selected.size)
-            else
-                stringResource(R.string.onboarding_done_count, selected.size)
-            Text(text = label, fontWeight = FontWeight.SemiBold, fontSize = 15.sp)
+            PrimaryButton(
+                text = if (missing > 0) {
+                    stringResource(R.string.onboarding_pick_more, missing)
+                } else {
+                    stringResource(R.string.onboarding_continue)
+                },
+                enabled = missing <= 0,
+                onClick = { viewModel.complete(onDone) },
+            )
         }
     }
 }
 
+/** Tres círculos con los últimos artistas elegidos y el contador a la derecha. */
 @Composable
-private fun SelectedArtistChip(artist: Artist, onRemove: () -> Unit) {
+private fun SelectionRow(selected: List<Artist>, onRemove: (Artist) -> Unit) {
+    val visible = selected.takeLast(MIN_ARTISTS)
     Row(
-        modifier = Modifier
-            .clip(RoundedCornerShape(20.dp))
-            .background(VintageWhite.copy(alpha = 0.1f))
-            .padding(start = 6.dp, end = 10.dp, top = 6.dp, bottom = 6.dp),
+        modifier = Modifier.fillMaxWidth().padding(top = 20.dp),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(6.dp)
     ) {
-        AsyncImage(
-            model = artist.thumbnailUrl,
-            contentDescription = null,
-            contentScale = ContentScale.Crop,
-            modifier = Modifier.size(24.dp).clip(CircleShape)
+        repeat(MIN_ARTISTS) { index ->
+            val artist = visible.getOrNull(index)
+            Box(modifier = Modifier.padding(end = 12.dp).size(52.dp)) {
+                if (artist == null) {
+                    Box(
+                        Modifier
+                            .matchParentSize()
+                            .drawBehind {
+                                drawCircle(
+                                    color = Color(0xFF3F3F46),
+                                    radius = size.minDimension / 2 - 0.75.dp.toPx(),
+                                    style = Stroke(
+                                        width = 1.5.dp.toPx(),
+                                        pathEffect = PathEffect.dashPathEffect(
+                                            floatArrayOf(5.dp.toPx(), 4.dp.toPx())
+                                        ),
+                                    ),
+                                )
+                            }
+                    )
+                } else {
+                    AsyncImage(
+                        model = artist.thumbnailUrl,
+                        contentDescription = artist.name,
+                        contentScale = ContentScale.Crop,
+                        modifier = Modifier.matchParentSize().clip(CircleShape).background(Track),
+                    )
+                    val removeDescription = stringResource(R.string.onboarding_remove_artist, artist.name)
+                    // Área táctil de 44dp alrededor de la "x" visible de 20dp.
+                    Box(
+                        modifier = Modifier
+                            .align(Alignment.TopEnd)
+                            .offset(x = 14.dp, y = (-14).dp)
+                            .size(44.dp)
+                            .clip(CircleShape)
+                            .clickable(role = Role.Button) { onRemove(artist) }
+                            .semantics { contentDescription = removeDescription },
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        Box(
+                            modifier = Modifier.size(20.dp).background(Color(0xFF3F3F46), CircleShape),
+                            contentAlignment = Alignment.Center,
+                        ) {
+                            Icon(Icons.Rounded.Close, null, tint = White, modifier = Modifier.size(12.dp))
+                        }
+                    }
+                }
+            }
+        }
+        Spacer(Modifier.weight(1f))
+        val enough = selected.size >= MIN_ARTISTS
+        Text(
+            text = if (enough) {
+                stringResource(R.string.onboarding_count_chosen, selected.size)
+            } else {
+                stringResource(R.string.onboarding_count_of, selected.size, MIN_ARTISTS)
+            },
+            color = if (enough) colorAcento else Muted,
+            fontSize = 13.sp,
+            fontWeight = FontWeight.Bold,
         )
-        Text(text = artist.name, color = VintageWhite, fontSize = 13.sp, fontWeight = FontWeight.Medium)
-        Icon(
-            imageVector = Icons.Rounded.Close,
-            contentDescription = null,
-            tint = VintageGrayMid,
-            modifier = Modifier.size(14.dp).clickable { onRemove() }
+    }
+}
+
+@Composable
+private fun SearchBox(query: String, onQueryChange: (String) -> Unit) {
+    val hasText = query.isNotEmpty()
+    BasicTextField(
+        value = query,
+        onValueChange = onQueryChange,
+        singleLine = true,
+        textStyle = TextStyle(color = White, fontSize = 16.sp, fontWeight = FontWeight.Medium),
+        cursorBrush = SolidColor(White),
+        keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
+        decorationBox = { inner ->
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(50.dp)
+                    .clip(RoundedCornerShape(12.dp))
+                    .background(Field)
+                    .border(1.5.dp, if (hasText) White else Color.Transparent, RoundedCornerShape(12.dp))
+                    .padding(horizontal = 14.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Icon(Icons.Rounded.Search, contentDescription = null, tint = Muted, modifier = Modifier.size(20.dp))
+                Spacer(Modifier.width(10.dp))
+                Box(modifier = Modifier.weight(1f), contentAlignment = Alignment.CenterStart) {
+                    if (!hasText) {
+                        Text(
+                            text = stringResource(R.string.onboarding_search_placeholder),
+                            color = Dim,
+                            fontSize = 16.sp,
+                        )
+                    }
+                    inner()
+                }
+            }
+        },
+        modifier = Modifier.fillMaxWidth().padding(top = 16.dp),
+    )
+}
+
+@Composable
+private fun EmptySearchState() {
+    Column(
+        modifier = Modifier.fillMaxSize().padding(horizontal = 32.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.Center,
+    ) {
+        Box(
+            modifier = Modifier.size(64.dp).background(Field, CircleShape),
+            contentAlignment = Alignment.Center,
+        ) {
+            Icon(Icons.Rounded.Search, contentDescription = null, tint = Muted, modifier = Modifier.size(28.dp))
+        }
+        Text(
+            text = stringResource(R.string.onboarding_empty_title),
+            color = White,
+            fontSize = 17.sp,
+            fontWeight = FontWeight.ExtraBold,
+            textAlign = TextAlign.Center,
+            modifier = Modifier.padding(top = 16.dp),
+        )
+        Text(
+            text = stringResource(R.string.onboarding_empty_body),
+            color = Muted,
+            fontSize = 13.sp,
+            textAlign = TextAlign.Center,
+            modifier = Modifier.padding(top = 6.dp),
         )
     }
 }
 
 @Composable
 private fun ArtistRow(artist: Artist, isSelected: Boolean, onClick: () -> Unit) {
+    val state = stringResource(
+        if (isSelected) R.string.onboarding_state_selected else R.string.onboarding_state_not_selected
+    )
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .clickable(onClick = onClick)
-            .padding(horizontal = 20.dp, vertical = 10.dp),
-        verticalAlignment = Alignment.CenterVertically
+            .height(68.dp)
+            .clickable(role = Role.Button, onClick = onClick)
+            .semantics(mergeDescendants = true) { stateDescription = state }
+            .padding(horizontal = 20.dp),
+        verticalAlignment = Alignment.CenterVertically,
     ) {
-        Box(
-            modifier = Modifier
-                .size(48.dp)
-                .clip(CircleShape)
-                .background(VintageGrayDeep)
-        ) {
-            AsyncImage(
-                model = artist.thumbnailUrl,
-                contentDescription = null,
-                contentScale = ContentScale.Crop,
-                modifier = Modifier.matchParentSize()
+        AsyncImage(
+            model = artist.thumbnailUrl,
+            contentDescription = null,
+            contentScale = ContentScale.Crop,
+            modifier = Modifier.size(52.dp).clip(CircleShape).background(Track),
+        )
+        Column(modifier = Modifier.weight(1f).padding(horizontal = 14.dp)) {
+            Text(
+                text = artist.name,
+                color = White,
+                fontSize = 16.sp,
+                fontWeight = FontWeight.Bold,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
+            Text(
+                text = stringResource(R.string.onboarding_artist_label),
+                color = Muted,
+                fontSize = 12.sp,
             )
         }
-        Spacer(Modifier.width(14.dp))
-        Text(
-            text = artist.name,
-            color = VintageWhiteWarm,
-            fontSize = 15.sp,
-            fontWeight = FontWeight.Medium,
-            modifier = Modifier.weight(1f)
-        )
-        if (isSelected) {
+        Box(
+            modifier = Modifier
+                .size(32.dp)
+                .then(
+                    if (isSelected) Modifier.background(colorAcento, CircleShape)
+                    else Modifier.border(1.5.dp, Color(0xFF52525B), CircleShape)
+                ),
+            contentAlignment = Alignment.Center,
+        ) {
             Icon(
-                imageVector = Icons.Rounded.Check,
+                imageVector = if (isSelected) Icons.Rounded.Check else Icons.Rounded.Add,
                 contentDescription = null,
-                tint = VintageWhite,
-                modifier = Modifier.size(20.dp)
+                tint = if (isSelected) Color.White else Soft,
+                modifier = Modifier.size(18.dp),
             )
         }
     }

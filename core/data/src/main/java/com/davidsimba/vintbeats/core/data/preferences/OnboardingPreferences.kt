@@ -25,6 +25,8 @@ class OnboardingPreferences @Inject constructor(
     val isComplete: Flow<Boolean> = dataStore.data.map { it[KEY_COMPLETE] ?: false }
     val userName: Flow<String> = dataStore.data.map { it[KEY_NAME] ?: "" }
     val photoUri: Flow<String?> = dataStore.data.map { it[KEY_PHOTO_URI] }
+    /** Robot elegido como avatar ("bip", "bop" o "zip"). Si hay foto, la foto tiene prioridad. */
+    val avatarRobot: Flow<String> = dataStore.data.map { it[KEY_AVATAR_ROBOT] ?: "bip" }
     val photoVersion: Flow<Long> = dataStore.data.map { it[KEY_PHOTO_VERSION] ?: 0L }
     val autoDownloadFavorites: Flow<Boolean> = dataStore.data.map { it[KEY_AUTO_DOWNLOAD_FAVORITES] ?: false }
     val showEqualizer: Flow<Boolean> = dataStore.data.map { it[KEY_SHOW_EQUALIZER] ?: false }
@@ -46,6 +48,10 @@ class OnboardingPreferences @Inject constructor(
         }
     }
 
+    suspend fun setAvatarRobot(id: String) {
+        dataStore.edit { it[KEY_AVATAR_ROBOT] = id }
+    }
+
     suspend fun setAutoDownloadFavorites(enabled: Boolean) {
         dataStore.edit { it[KEY_AUTO_DOWNLOAD_FAVORITES] = enabled }
     }
@@ -62,6 +68,7 @@ class OnboardingPreferences @Inject constructor(
         private val KEY_COMPLETE = booleanPreferencesKey("onboarding_complete")
         private val KEY_NAME = stringPreferencesKey("user_name")
         private val KEY_PHOTO_URI = stringPreferencesKey("photo_uri")
+        private val KEY_AVATAR_ROBOT = stringPreferencesKey("avatar_robot")
         private val KEY_PHOTO_VERSION = longPreferencesKey("photo_version")
         private val KEY_AUTO_DOWNLOAD_FAVORITES = booleanPreferencesKey("auto_download_favorites")
         private val KEY_SHOW_EQUALIZER = booleanPreferencesKey("show_equalizer")

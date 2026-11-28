@@ -38,6 +38,7 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.davidsimba.vintbeats.feature.profile.R
 import com.davidsimba.vintbeats.core.designsystem.components.avatar.Avatar
+import com.davidsimba.vintbeats.core.designsystem.components.avatar.AvatarRobot
 import com.davidsimba.vintbeats.feature.profile.ui.components.ProfileCard
 import com.davidsimba.vintbeats.feature.profile.ui.components.ProfileEditPill
 import com.davidsimba.vintbeats.feature.profile.ui.components.ProfileNavRow
@@ -57,6 +58,7 @@ fun ProfileScreen(
     val name by viewModel.name.collectAsStateWithLifecycle()
     val photoPath by viewModel.photoPath.collectAsStateWithLifecycle()
     val photoVersion by viewModel.photoVersion.collectAsStateWithLifecycle()
+    val avatarRobot by viewModel.avatarRobot.collectAsStateWithLifecycle()
     val autoDownload by viewModel.autoDownloadFavorites.collectAsStateWithLifecycle()
     val equalizerEnabled by viewModel.equalizerEnabled.collectAsStateWithLifecycle()
     val coverAsBackground by viewModel.coverAsBackground.collectAsStateWithLifecycle()
@@ -104,7 +106,7 @@ fun ProfileScreen(
                 photoPath = photoPath,
                 photoVersion = photoVersion,
                 size = 72.dp,
-                name = name,
+                robot = AvatarRobot.fromId(avatarRobot),
             )
             Spacer(Modifier.width(16.dp))
             Column(modifier = Modifier.weight(1f)) {

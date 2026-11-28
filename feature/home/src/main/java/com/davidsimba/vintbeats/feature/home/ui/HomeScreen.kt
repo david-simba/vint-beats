@@ -68,6 +68,7 @@ fun HomeScreen(
     val userName by viewModel.userName.collectAsStateWithLifecycle()
     val photoPath by viewModel.photoPath.collectAsStateWithLifecycle()
     val photoVersion by viewModel.photoVersion.collectAsStateWithLifecycle()
+    val avatarRobot by viewModel.avatarRobot.collectAsStateWithLifecycle()
     val quickAccess by viewModel.quickAccess.collectAsStateWithLifecycle()
     val recentAlbums by viewModel.recentAlbums.collectAsStateWithLifecycle()
 
@@ -104,6 +105,7 @@ fun HomeScreen(
                             userName = userName,
                             photoPath = photoPath,
                             photoVersion = photoVersion,
+                            avatarRobot = avatarRobot,
                             onProfileClick = onProfileClick,
                         ) }
                     item { QuickMixSkeleton() }
@@ -133,6 +135,7 @@ fun HomeScreen(
                             userName = userName,
                             photoPath = photoPath,
                             photoVersion = photoVersion,
+                            avatarRobot = avatarRobot,
                             onProfileClick = onProfileClick,
                         ) }
 
