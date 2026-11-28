@@ -38,6 +38,7 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import coil.compose.AsyncImage
 import com.davidsimba.vintbeats.core.data.library.Playlist
+import com.davidsimba.vintbeats.core.designsystem.components.image.CoverMosaic
 import com.davidsimba.vintbeats.core.designsystem.theme.VintageBgDark
 import com.davidsimba.vintbeats.core.designsystem.theme.VintageGrayMid
 import com.davidsimba.vintbeats.core.designsystem.theme.VintageOrangeLight
@@ -153,6 +154,8 @@ private fun PlaylistPickerRow(
                     contentScale = ContentScale.Crop,
                     modifier = Modifier.fillMaxSize().clip(RoundedCornerShape(10.dp))
                 )
+            } else if (playlist.coverUrls.isNotEmpty()) {
+                CoverMosaic(covers = playlist.coverUrls, modifier = Modifier.fillMaxSize())
             } else {
                 Icon(
                     imageVector = Icons.Rounded.LibraryMusic,

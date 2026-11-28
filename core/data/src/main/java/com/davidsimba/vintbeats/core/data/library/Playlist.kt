@@ -8,6 +8,8 @@ data class Playlist(
     val trackCount: Int,
     val createdAt: Long,
     val coverImagePath: String? = null,
+    /** Portadas de las primeras canciones, para la portada por defecto cuando no hay foto propia. */
+    val coverUrls: List<String> = emptyList(),
 )
 
 data class PlaylistInfo(val name: String, val coverImagePath: String?)

@@ -659,7 +659,14 @@ fun NavGraph(
                     popEnterTransition = { EnterTransition.None },
                     popExitTransition = { slideOutHorizontally(animationSpec = tween(220), targetOffsetX = { it }) }
                 ) {
-                    ImportPlaylistScreen(onBack = { navController.popBackStack() })
+                    ImportPlaylistScreen(
+                        onBack = { navController.popBackStack() },
+                        onOpenPlaylist = { id ->
+                            navController.navigate(Screen.UserPlaylist.route(id)) {
+                                popUpTo(Screen.ImportPlaylist.route) { inclusive = true }
+                            }
+                        },
+                    )
                 }
                 composable(
                     route = Screen.EditProfile.route,

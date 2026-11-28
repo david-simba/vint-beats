@@ -63,4 +63,5 @@ private fun PlaylistWithTracksEntity.toDomain() = Playlist(
     trackCount = tracks.size,
     createdAt = playlist.createdAt,
     coverImagePath = playlist.coverImagePath,
+    coverUrls = tracks.mapNotNull { it.trackThumbnailUrl }.take(4),
 )

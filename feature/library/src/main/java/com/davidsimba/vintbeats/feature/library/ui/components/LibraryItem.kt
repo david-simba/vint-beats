@@ -9,5 +9,6 @@ internal data class LibraryItem(
     val subtitle: String,
     val onClick: () -> Unit,
     val imageUrl: String? = null,
+    val imageUrls: List<String> = emptyList(),
     val imageShape: ImageShape = ImageShape.Square,
 )

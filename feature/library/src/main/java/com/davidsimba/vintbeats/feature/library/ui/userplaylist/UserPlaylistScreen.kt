@@ -111,6 +111,7 @@ fun UserPlaylistScreen(
                     title = title,
                     subtitle = subtitle,
                     imageUrl = coverUri,
+                    imageUrls = playlist?.tracks?.mapNotNull { it.trackThumbnailUrl }?.take(4).orEmpty(),
                     placeholderIcon = Icons.Rounded.LibraryMusic,
                     iconTint = VintageOrangeLight,
                     isPlaying = playbackState.isPlayingFrom(playlist?.tracks?.map { it.trackId } ?: emptyList()),

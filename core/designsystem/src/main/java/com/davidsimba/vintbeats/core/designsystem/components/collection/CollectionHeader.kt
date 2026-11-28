@@ -34,6 +34,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import coil.compose.AsyncImage
+import com.davidsimba.vintbeats.core.designsystem.components.image.CoverMosaic
 import com.davidsimba.vintbeats.core.designsystem.R
 import com.davidsimba.vintbeats.core.designsystem.theme.VintageBgDark
 import com.davidsimba.vintbeats.core.designsystem.theme.VintageWhite
@@ -44,6 +45,7 @@ fun CollectionHeader(
     title: String,
     subtitle: String?,
     imageUrl: String?,
+    imageUrls: List<String> = emptyList(),
     placeholderIcon: ImageVector,
     iconTint: Color = VintageWhite,
     containerHeight: Dp = 420.dp,
@@ -65,6 +67,8 @@ fun CollectionHeader(
                 alignment = imageAlignment,
                 modifier = Modifier.fillMaxSize()
             )
+        } else if (imageUrls.isNotEmpty()) {
+            CoverMosaic(covers = imageUrls, modifier = Modifier.fillMaxSize())
         } else {
             Box(
                 modifier = Modifier

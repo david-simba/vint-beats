@@ -85,6 +85,7 @@ fun LibraryScreen(
             ),
             onClick = { onPlaylistClick(playlist.id) },
             imageUrl = playlist.coverImagePath?.let { "file://$it" },
+            imageUrls = playlist.coverUrls,
         )
     }
     val albumItems = savedAlbums.map { album ->
@@ -268,6 +269,7 @@ fun LibraryScreen(
                             subtitle = item.subtitle,
                             onClick = item.onClick,
                             imageUrl = item.imageUrl,
+                            imageUrls = item.imageUrls,
                             imageShape = item.imageShape,
                         )
                     }
@@ -290,6 +292,7 @@ fun LibraryScreen(
                             subtitle = item.subtitle,
                             onClick = item.onClick,
                             imageUrl = item.imageUrl,
+                            imageUrls = item.imageUrls,
                             imageShape = item.imageShape,
                         )
                     }

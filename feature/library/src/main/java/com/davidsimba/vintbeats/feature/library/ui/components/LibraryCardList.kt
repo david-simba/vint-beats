@@ -29,6 +29,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import coil.compose.AsyncImage
+import com.davidsimba.vintbeats.core.designsystem.components.image.CoverMosaic
 import com.davidsimba.vintbeats.core.designsystem.components.layout.ImageShape
 
 /** Fila de 64dp: portada de 52dp (circular para artistas), título y subtítulo. */
@@ -40,6 +41,7 @@ internal fun LibraryCardList(
     subtitle: String,
     onClick: () -> Unit,
     imageUrl: String? = null,
+    imageUrls: List<String> = emptyList(),
     imageShape: ImageShape = ImageShape.Square,
 ) {
     val clipShape = if (imageShape == ImageShape.Circle) CircleShape else RoundedCornerShape(6.dp)
@@ -66,6 +68,8 @@ internal fun LibraryCardList(
                     contentScale = ContentScale.Crop,
                     modifier = Modifier.fillMaxSize(),
                 )
+            } else if (imageUrls.isNotEmpty()) {
+                CoverMosaic(covers = imageUrls, modifier = Modifier.fillMaxSize())
             } else {
                 Icon(
                     imageVector = icon,

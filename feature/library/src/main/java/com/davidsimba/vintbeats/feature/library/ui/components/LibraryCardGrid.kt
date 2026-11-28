@@ -26,6 +26,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import coil.compose.AsyncImage
+import com.davidsimba.vintbeats.core.designsystem.components.image.CoverMosaic
 import com.davidsimba.vintbeats.core.designsystem.components.layout.ImageShape
 
 /** Celda de la vista en cuadrícula: mismos textos y radios que la fila de lista. */
@@ -37,6 +38,7 @@ internal fun LibraryCardGrid(
     subtitle: String,
     onClick: () -> Unit,
     imageUrl: String? = null,
+    imageUrls: List<String> = emptyList(),
     imageShape: ImageShape = ImageShape.Square,
 ) {
     val clipShape = if (imageShape == ImageShape.Circle) CircleShape else RoundedCornerShape(6.dp)
@@ -61,6 +63,8 @@ internal fun LibraryCardGrid(
                     contentScale = ContentScale.Crop,
                     modifier = Modifier.fillMaxSize(),
                 )
+            } else if (imageUrls.isNotEmpty()) {
+                CoverMosaic(covers = imageUrls, modifier = Modifier.fillMaxSize())
             } else {
                 Icon(
                     imageVector = icon,
