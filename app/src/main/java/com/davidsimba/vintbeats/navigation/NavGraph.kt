@@ -649,7 +649,10 @@ fun NavGraph(
                 }
                 composable(
                     route = Screen.Profile.route,
-                    popExitTransition = { fadeOut(animationSpec = tween(180)) }
+                    enterTransition = { slideInHorizontally(animationSpec = tween(260), initialOffsetX = { -it }) },
+                    exitTransition = { ExitTransition.None },
+                    popEnterTransition = { EnterTransition.None },
+                    popExitTransition = { slideOutHorizontally(animationSpec = tween(260), targetOffsetX = { -it }) }
                 ) {
                     ProfileScreen(
                         onBack = { navController.popBackStack() },
