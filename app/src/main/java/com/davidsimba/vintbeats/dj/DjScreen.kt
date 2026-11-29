@@ -385,8 +385,8 @@ private fun Subtitle(text: String) {
         Text(
             text = text,
             color = White,
-            fontSize = 22.sp,
-            lineHeight = 29.sp,
+            fontSize = 18.sp,
+            lineHeight = 25.sp,
             fontWeight = FontWeight.ExtraBold,
             textAlign = TextAlign.Center,
             modifier = Modifier.padding(horizontal = 28.dp),
