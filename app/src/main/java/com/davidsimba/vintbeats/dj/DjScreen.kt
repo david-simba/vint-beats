@@ -9,6 +9,8 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.widthIn
 import kotlin.math.roundToInt
@@ -142,7 +144,8 @@ fun DjScreen(
         Column(
             modifier = Modifier
                 .weight(1f)
-                .fillMaxWidth(),
+                .fillMaxWidth()
+                .verticalScroll(rememberScrollState()),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
             Spacer(Modifier.height(20.dp))
@@ -172,16 +175,14 @@ fun DjScreen(
                 else -> IdleText(userName = userName, error = state.error)
             }
             Spacer(Modifier.height(24.dp))
-        }
-
-        Column(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(horizontal = 20.dp)
-                .padding(bottom = if (live) 24.dp else 120.dp),
-            verticalArrangement = Arrangement.spacedBy(12.dp),
-        ) {
             if (!live) {
+                Column(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(horizontal = 20.dp)
+                        .padding(top = 32.dp, bottom = 120.dp),
+                    verticalArrangement = Arrangement.spacedBy(12.dp),
+                ) {
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
@@ -219,7 +220,18 @@ fun DjScreen(
                         fontWeight = FontWeight.Bold,
                     )
                 }
-            } else {
+                }
+            }
+        }
+
+        if (live) Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 20.dp)
+                .padding(bottom = 24.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp),
+        ) {
+            run {
                 currentTrack?.let { track ->
                     Column(
                         modifier = Modifier
@@ -351,7 +363,7 @@ private fun IdleText(userName: String, error: DjError?) {
             text = if (userName.isBlank()) stringResource(R.string.dj_greeting_no_name)
             else stringResource(R.string.dj_greeting, userName),
             color = White,
-            fontSize = 26.sp,
+            fontSize = 22.sp,
             fontWeight = FontWeight.ExtraBold,
             textAlign = TextAlign.Center,
         )
@@ -364,10 +376,10 @@ private fun IdleText(userName: String, error: DjError?) {
                 }
             ),
             color = if (error == null) Muted else White,
-            fontSize = 15.sp,
-            lineHeight = 22.sp,
+            fontSize = 14.sp,
+            lineHeight = 20.sp,
             textAlign = TextAlign.Center,
-            modifier = Modifier.padding(top = 12.dp),
+            modifier = Modifier.padding(top = 10.dp),
         )
     }
 }
