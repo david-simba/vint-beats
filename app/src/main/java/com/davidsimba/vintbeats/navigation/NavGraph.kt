@@ -283,7 +283,9 @@ fun NavGraph(
                     popExitTransition = { slideOutVertically(animationSpec = tween(300), targetOffsetY = { it }) }
                 ) {
                     OnboardingScreen(
-                        onDone = { navController.popBackStack() }
+                        onDone = { navController.popBackStack() },
+                        onOpenTerms = { navController.navigate(Screen.Terms.route) },
+                        onOpenPrivacy = { navController.navigate(Screen.Privacy.route) },
                     )
                 }
                 navigation(

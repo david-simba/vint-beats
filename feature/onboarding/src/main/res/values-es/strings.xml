@@ -50,5 +50,7 @@
     <string name="onboarding_github_title">Dale una estrella en GitHub</string>
     <string name="onboarding_github_subtitle">El código de Vint es público</string>
     <string name="onboarding_start">Empezar a escuchar</string>
-    <string name="onboarding_support_hint">También lo encuentras en Perfil › Acerca de</string>
+    <string name="onboarding_terms_notice" formatted="true">Al continuar, aceptas los %1$s y la %2$s.</string>
+    <string name="onboarding_terms_link">Términos y Condiciones</string>
+    <string name="onboarding_privacy_link">política de privacidad</string>
 </resources>

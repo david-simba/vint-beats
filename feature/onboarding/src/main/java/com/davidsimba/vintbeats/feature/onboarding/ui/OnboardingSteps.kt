@@ -62,7 +62,13 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.LinkAnnotation
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.TextLinkStyles
+import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.text.withLink
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -421,7 +427,12 @@ private fun SourceCard(
 // ───────────────────────── Paso 5: Apoya y comparte ─────────────────────────
 
 @Composable
-fun SupportStep(onBack: () -> Unit, onFinish: () -> Unit) {
+fun SupportStep(
+    onBack: () -> Unit,
+    onFinish: () -> Unit,
+    onOpenTerms: () -> Unit,
+    onOpenPrivacy: () -> Unit,
+) {
     val context = LocalContext.current
     val uriHandler = LocalUriHandler.current
     val shareText = stringResource(R.string.onboarding_share_text, LANDING_URL)
@@ -432,13 +443,7 @@ fun SupportStep(onBack: () -> Unit, onFinish: () -> Unit) {
         onBack = onBack,
         bottom = {
             PrimaryButton(text = stringResource(R.string.onboarding_start), enabled = true, onClick = onFinish)
-            Text(
-                text = stringResource(R.string.onboarding_support_hint),
-                color = Dim,
-                fontSize = 12.sp,
-                textAlign = TextAlign.Center,
-                modifier = Modifier.fillMaxWidth().padding(top = 12.dp),
-            )
+            LegalNotice(onOpenTerms = onOpenTerms, onOpenPrivacy = onOpenPrivacy)
         },
     ) {
         FloatingHummingbird()
@@ -568,4 +573,32 @@ private fun ActionRow(icon: ImageVector, title: String, subtitle: String, onClic
             modifier = Modifier.size(24.dp),
         )
     }
+}
+
+/** Aviso de aceptación en un solo párrafo, con los dos documentos como enlaces dentro del texto. */
+@Composable
+private fun LegalNotice(onOpenTerms: () -> Unit, onOpenPrivacy: () -> Unit) {
+    val terms = stringResource(R.string.onboarding_terms_link)
+    val privacy = stringResource(R.string.onboarding_privacy_link)
+    val template = stringResource(R.string.onboarding_terms_notice, "\u0001", "\u0002")
+    val linkStyle = TextLinkStyles(
+        style = SpanStyle(color = Muted, fontWeight = FontWeight.Bold, textDecoration = TextDecoration.Underline),
+    )
+    val text = buildAnnotatedString {
+        template.forEach { ch ->
+            when (ch) {
+                '\u0001' -> withLink(LinkAnnotation.Clickable("terms", linkStyle) { onOpenTerms() }) { append(terms) }
+                '\u0002' -> withLink(LinkAnnotation.Clickable("privacy", linkStyle) { onOpenPrivacy() }) { append(privacy) }
+                else -> append(ch)
+            }
+        }
+    }
+    Text(
+        text = text,
+        color = Dim,
+        fontSize = 12.sp,
+        lineHeight = 18.sp,
+        textAlign = TextAlign.Center,
+        modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
+    )
 }

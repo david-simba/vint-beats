@@ -119,6 +119,8 @@ internal fun rememberReduceMotion(): Boolean {
 @Composable
 fun OnboardingScreen(
     onDone: () -> Unit,
+    onOpenTerms: () -> Unit = {},
+    onOpenPrivacy: () -> Unit = {},
     viewModel: OnboardingViewModel = hiltViewModel(),
 ) {
     val step by viewModel.step.collectAsStateWithLifecycle()
@@ -146,7 +148,12 @@ fun OnboardingScreen(
             1 -> ArtistsStep(viewModel = viewModel)
             2 -> ForYouStep(artistNames = selected.map { it.name }, onBack = viewModel::goBack, onNext = viewModel::goNext)
             3 -> ImportStep(onBack = viewModel::goBack, onNext = viewModel::goNext)
-            else -> SupportStep(onBack = viewModel::goBack, onFinish = { viewModel.complete(onDone) })
+            else -> SupportStep(
+                onBack = viewModel::goBack,
+                onFinish = { viewModel.complete(onDone) },
+                onOpenTerms = onOpenTerms,
+                onOpenPrivacy = onOpenPrivacy,
+            )
         }
     }
 }

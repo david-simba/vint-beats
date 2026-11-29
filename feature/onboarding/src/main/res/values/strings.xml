@@ -50,5 +50,7 @@
     <string name="onboarding_github_title">Star it on GitHub</string>
     <string name="onboarding_github_subtitle">Vint\'s code is public</string>
     <string name="onboarding_start">Start listening</string>
-    <string name="onboarding_support_hint">You can also find it in Profile › About</string>
+    <string name="onboarding_terms_notice" formatted="true">By continuing, you accept the %1$s and the %2$s.</string>
+    <string name="onboarding_terms_link">Terms &amp; Conditions</string>
+    <string name="onboarding_privacy_link">Privacy Policy</string>
 </resources>
