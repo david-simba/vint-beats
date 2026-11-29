@@ -16,9 +16,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Home
-import androidx.compose.material.icons.outlined.LibraryMusic
 import androidx.compose.material.icons.outlined.Search
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
@@ -54,10 +52,10 @@ data class BottomNavBarItem(
 )
 
 val bottomNavItems = listOf(
-    BottomNavBarItem(Screen.Home, DsR.string.nav_home, Icons.Outlined.Home),
-    BottomNavBarItem(Screen.Search, R.string.nav_search, Icons.Outlined.Search),
-    BottomNavBarItem(Screen.Dj, R.string.nav_dj, iconRes = R.drawable.ic_dj),
-    BottomNavBarItem(Screen.Library, R.string.nav_library, Icons.Outlined.LibraryMusic),
+    BottomNavBarItem(Screen.Home, DsR.string.nav_home, iconRes = R.drawable.ic_nav_home),
+    BottomNavBarItem(Screen.Search, R.string.nav_search, iconRes = R.drawable.ic_nav_search),
+    BottomNavBarItem(Screen.Dj, R.string.nav_dj, iconRes = R.drawable.ic_nav_dj),
+    BottomNavBarItem(Screen.Library, R.string.nav_library, iconRes = R.drawable.ic_nav_library),
 )
 
 @Composable
