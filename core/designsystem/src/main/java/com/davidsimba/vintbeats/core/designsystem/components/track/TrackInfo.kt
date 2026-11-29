@@ -25,6 +25,7 @@ fun TrackInfo(
     titleWeight: FontWeight = FontWeight.Bold,
     titleColor: Color = VintageWhite,
     artistColor: Color = VintageGrayMid,
+    artistWeight: FontWeight? = null,
     textAlign: TextAlign = TextAlign.Start
 ) {
     Column(
@@ -46,6 +47,7 @@ fun TrackInfo(
             color = artistColor,
             fontSize = artistSize,
             lineHeight = artistSize,
+            fontWeight = artistWeight,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
             textAlign = textAlign

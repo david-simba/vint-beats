@@ -1,11 +1,6 @@
 package com.davidsimba.vintbeats.feature.player.ui.components
 
-import android.provider.Settings
-import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.animation.EnterTransition
-import androidx.compose.animation.ExitTransition
 import androidx.compose.animation.core.Animatable
-import androidx.compose.animation.core.MutableTransitionState
 import androidx.compose.animation.core.InfiniteRepeatableSpec
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.RepeatMode
@@ -14,8 +9,6 @@ import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
-import androidx.compose.animation.expandVertically
-import androidx.compose.animation.shrinkVertically
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -25,7 +18,6 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -42,11 +34,9 @@ import androidx.compose.material.icons.outlined.FavoriteBorder
 import androidx.compose.material.icons.rounded.SkipNext
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.rememberUpdatedState
@@ -59,11 +49,13 @@ import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.graphics.lerp
+import androidx.compose.ui.graphics.painter.Painter
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.input.pointer.PointerEventPass
 import androidx.compose.ui.input.pointer.pointerInput
@@ -101,8 +93,11 @@ fun MiniPlayer(
     onTogglePlayPause: () -> Unit,
     onSkipNext: () -> Unit,
     onSkipPrevious: () -> Unit,
-    /** Con el DJ al aire: texto de la franja superior (p. ej. "Vint al aire"). Null = sin franja. */
-    djLiveLabel: String? = null,
+    /** Con el DJ al aire: subtítulo "DJ IA", botón del colibrí y sin Me gusta / Siguiente. */
+    djLive: Boolean = false,
+    djIcon: Painter? = null,
+    /** Botón del colibrí: abre la pantalla del DJ, desde donde se cambia el rumbo. */
+    onOpenDj: () -> Unit = {},
     onTap: () -> Unit
 ) {
     val isPlaying = playerState is PlayerState.Playing
@@ -120,7 +115,9 @@ fun MiniPlayer(
             .onSizeChanged { componentWidth = it.width.toFloat() }
             .padding(start = 6.dp, end = 6.dp)
             .clip(RoundedCornerShape(12.dp))
-            .pointerInput(Unit) {
+            .pointerInput(djLive) {
+                // Con el DJ al aire no se salta con el gesto: no hay botón Siguiente.
+                if (djLive) return@pointerInput
                 awaitEachGesture {
                     val down = awaitFirstDown(requireUnconsumed = false)
                     while (true) {
@@ -175,7 +172,6 @@ fun MiniPlayer(
         )
 
         Column {
-            DjLiveStrip(label = djLiveLabel, onClick = onTap)
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -212,37 +208,49 @@ fun MiniPlayer(
                         .clipToBounds()
                         .onSizeChanged { textZoneWidth = it.width.toFloat() }
                 ) {
-                    TrackInfo(
-                        title = title,
-                        artist = artist,
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .offset { IntOffset(textOffset, 0) }
-                            .alpha(1f - overallFraction)
-                    )
-                    if (nextTrack != null) {
+                    if (djLive) {
                         TrackInfo(
-                            title = nextTrack.title,
-                            artist = nextTrack.artist,
+                            title = title,
+                            artist = stringResource(R.string.mini_player_dj_subtitle),
+                            artistSize = 12.sp,
+                            artistWeight = FontWeight.Bold,
+                            artistColor = lerp(colorAcento, Color.White, 0.6f),
+                            modifier = Modifier.fillMaxWidth()
+                        )
+                    } else {
+                        TrackInfo(
+                            title = title,
+                            artist = artist,
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .offset { IntOffset(textZoneWidth.roundToInt() + textOffset, 0) }
-                                .alpha(nextFraction)
+                                .offset { IntOffset(textOffset, 0) }
+                                .alpha(1f - overallFraction)
                         )
-                    }
-                    if (previousTrack != null) {
-                        TrackInfo(
-                            title = previousTrack.title,
-                            artist = previousTrack.artist,
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .offset { IntOffset(-textZoneWidth.roundToInt() + textOffset, 0) }
-                                .alpha(prevFraction)
-                        )
+                        if (nextTrack != null) {
+                            TrackInfo(
+                                title = nextTrack.title,
+                                artist = nextTrack.artist,
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .offset { IntOffset(textZoneWidth.roundToInt() + textOffset, 0) }
+                                    .alpha(nextFraction)
+                            )
+                        }
+                        if (previousTrack != null) {
+                            TrackInfo(
+                                title = previousTrack.title,
+                                artist = previousTrack.artist,
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .offset { IntOffset(-textZoneWidth.roundToInt() + textOffset, 0) }
+                                    .alpha(prevFraction)
+                            )
+                        }
                     }
                 }
 
                 Row(verticalAlignment = Alignment.CenterVertically) {
+                    if (!djLive) {
                     IconButton(
                         onClick = onToggleFavorite,
                         modifier = Modifier.size(44.dp)
@@ -255,6 +263,7 @@ fun MiniPlayer(
                             tint = if (isFavorite) colorAcento else VintageWhite,
                             modifier = Modifier.size(24.dp)
                         )
+                    }
                     }
                     IconButton(
                         onClick = onTogglePlayPause,
@@ -269,6 +278,9 @@ fun MiniPlayer(
                             modifier = Modifier.size(28.dp)
                         )
                     }
+                    if (djLive) {
+                        if (djIcon != null) OpenDjButton(djIcon, onOpenDj)
+                    } else {
                     IconButton(
                         onClick = onSkipNext,
                         modifier = Modifier.size(44.dp)
@@ -279,6 +291,7 @@ fun MiniPlayer(
                             tint = VintageWhite,
                             modifier = Modifier.size(24.dp)
                         )
+                    }
                     }
                 }
             }
@@ -292,45 +305,23 @@ fun MiniPlayer(
     }
 }
 
-/** Franja de 28dp sobre el mini player cuando el DJ está al aire; entra y sale con una animación de altura de ~200ms. */
+/** Botón del colibrí: 40dp con fondo colorAcento dentro de un área táctil de 44dp. Abre la pantalla del DJ. */
 @Composable
-private fun DjLiveStrip(label: String?, onClick: () -> Unit) {
-    val context = LocalContext.current
-    val reduceMotion = remember {
-        Settings.Global.getFloat(context.contentResolver, Settings.Global.ANIMATOR_DURATION_SCALE, 1f) == 0f
-    }
-    var lastLabel by remember { mutableStateOf("") }
-    if (label != null) lastLabel = label
-    // Si el mini player aparece con el DJ ya al aire (al volver de otra pantalla), la franja nace visible, sin deslizarse.
-    val visibleState = remember { MutableTransitionState(label != null) }
-    visibleState.targetState = label != null
-    AnimatedVisibility(
-        visibleState = visibleState,
-        enter = if (reduceMotion) EnterTransition.None else expandVertically(tween(200)),
-        exit = if (reduceMotion) ExitTransition.None else shrinkVertically(tween(200)),
+private fun OpenDjButton(icon: Painter, onClick: () -> Unit) {
+    val description = stringResource(R.string.mini_player_dj_open)
+    Box(
+        modifier = Modifier
+            .size(44.dp)
+            .clip(CircleShape)
+            .clickable(role = Role.Button, onClick = onClick)
+            .semantics { contentDescription = description },
+        contentAlignment = Alignment.Center,
     ) {
-        val description = stringResource(R.string.mini_player_dj_live_description, lastLabel)
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .height(28.dp)
-                .background(colorAcento)
-                .clickable(onClick = onClick)
-                .semantics { contentDescription = description }
-                .padding(horizontal = 12.dp),
-            verticalAlignment = Alignment.CenterVertically,
+        Box(
+            modifier = Modifier.size(40.dp).background(colorAcento, CircleShape),
+            contentAlignment = Alignment.Center,
         ) {
-            Box(Modifier.size(6.dp).background(Color.White, CircleShape))
-            Spacer(Modifier.width(8.dp))
-            Text(
-                text = lastLabel.uppercase(),
-                color = Color.White,
-                fontSize = 11.sp,
-                fontWeight = FontWeight.ExtraBold,
-                letterSpacing = 0.6.sp,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
-            )
+            Icon(painter = icon, contentDescription = null, tint = Color.White, modifier = Modifier.size(22.dp))
         }
     }
 }

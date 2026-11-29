@@ -28,6 +28,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import com.davidsimba.vintbeats.R
 import com.davidsimba.vintbeats.core.common.SnackbarController
@@ -192,8 +193,14 @@ fun NavGraph(
                         onTogglePlayPause = playbackViewModel::togglePlayPause,
                         onSkipNext = playbackViewModel::skipToNext,
                         onSkipPrevious = playbackViewModel::skipToPrevious,
-                        djLiveLabel = if (djLive) stringResource(R.string.dj_mini_label) else null,
-                        onTap = { navController.navigate(Screen.Player.route) { launchSingleTop = true } }
+                        djLive = djLive,
+                        djIcon = painterResource(R.drawable.ic_dj),
+                        onOpenDj = { navController.navigate(Screen.Dj.route) { launchSingleTop = true } },
+                        onTap = {
+                            // Con el DJ al aire el mini player lleva a la pantalla del DJ, no al reproductor normal.
+                            val route = if (djLive) Screen.Dj.route else Screen.Player.route
+                            navController.navigate(route) { launchSingleTop = true }
+                        }
                     )
                 }
                 if (showBottomBar) BottomNavBar(navController, djLive = djLive)

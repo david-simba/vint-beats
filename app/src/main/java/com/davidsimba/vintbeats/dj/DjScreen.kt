@@ -10,6 +10,15 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import kotlin.math.roundToInt
+import androidx.compose.foundation.layout.offset
+import androidx.compose.ui.unit.IntOffset
+import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.foundation.gestures.detectHorizontalDragGestures
+import androidx.compose.foundation.gestures.detectTapGestures
+import androidx.compose.animation.core.animateDpAsState
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
@@ -32,6 +41,7 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.ChatBubbleOutline
 import androidx.compose.material.icons.rounded.Pause
+import androidx.compose.material.icons.rounded.SkipNext
 import androidx.compose.material.icons.rounded.PlayArrow
 import androidx.compose.material.icons.rounded.Stop
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -90,6 +100,8 @@ fun DjScreen(
     val userName by djViewModel.userName.collectAsStateWithLifecycle()
     val currentTrack by playbackViewModel.currentTrack.collectAsStateWithLifecycle()
     val playerState by playbackViewModel.playerState.collectAsStateWithLifecycle()
+    val positionMs by playbackViewModel.positionMs.collectAsStateWithLifecycle()
+    val durationMs by playbackViewModel.durationMs.collectAsStateWithLifecycle()
     var showAsk by rememberSaveable { mutableStateOf(false) }
 
     val loading = state.phase == DjPhase.Loading
@@ -208,13 +220,15 @@ fun DjScreen(
                 }
             } else {
                 currentTrack?.let { track ->
-                    Row(
+                    Column(
                         modifier = Modifier
                             .fillMaxWidth()
                             .clip(RoundedCornerShape(16.dp))
                             .background(Color.White.copy(alpha = 0.06f))
-                            .clickable(role = Role.Button, onClick = onOpenPlayer)
-                            .padding(10.dp),
+                            .clickable(role = Role.Button, onClick = onOpenPlayer),
+                    ) {
+                    Row(
+                        modifier = Modifier.fillMaxWidth().padding(start = 10.dp, top = 10.dp, end = 10.dp ),
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
                         AsyncImage(
@@ -258,6 +272,26 @@ fun DjScreen(
                                 modifier = Modifier.size(24.dp),
                             )
                         }
+                        Box(
+                            modifier = Modifier
+                                .size(44.dp)
+                                .clip(CircleShape)
+                                .clickable(role = Role.Button) { playbackViewModel.skipToNext() },
+                            contentAlignment = Alignment.Center,
+                        ) {
+                            Icon(
+                                imageVector = Icons.Rounded.SkipNext,
+                                contentDescription = stringResource(R.string.dj_next),
+                                tint = White,
+                                modifier = Modifier.size(26.dp),
+                            )
+                        }
+                    }
+                    TrackProgress(
+                        progress = if (durationMs > 0) (positionMs.toFloat() / durationMs).coerceIn(0f, 1f) else 0f,
+                        onSeek = { fraction -> if (durationMs > 0) playbackViewModel.seekTo((fraction * durationMs).toLong()) },
+                        modifier = Modifier.fillMaxWidth().padding(horizontal = 10.dp),
+                    )
                     }
                 }
                 Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -445,5 +479,52 @@ private fun AskSheet(onDismiss: () -> Unit, onSend: (String) -> Unit) {
                 )
             }
         }
+    }
+}
+
+/** Barra de progreso de la canción actual: se toca o se arrastra para mover la posición (área táctil de 44dp). */
+@Composable
+private fun TrackProgress(progress: Float, onSeek: (Float) -> Unit, modifier: Modifier = Modifier) {
+    var dragFraction by remember { mutableStateOf<Float?>(null) }
+    var widthPx by remember { mutableStateOf(0f) }
+    val shown = dragFraction ?: progress
+    val barHeight by animateDpAsState(if (dragFraction != null) 6.dp else 3.dp, label = "dj_progress_height")
+    Box(
+        modifier = modifier
+            .height(44.dp)
+            .onSizeChanged { widthPx = it.width.toFloat() }
+            .pointerInput(Unit) {
+                detectTapGestures { offset ->
+                    if (widthPx > 0f) onSeek((offset.x / widthPx).coerceIn(0f, 1f))
+                }
+            }
+            .pointerInput(Unit) {
+                detectHorizontalDragGestures(
+                    onDragStart = { offset -> if (widthPx > 0f) dragFraction = (offset.x / widthPx).coerceIn(0f, 1f) },
+                    onDragEnd = {
+                        dragFraction?.let(onSeek)
+                        dragFraction = null
+                    },
+                    onDragCancel = { dragFraction = null },
+                    onHorizontalDrag = { change, _ ->
+                        if (widthPx > 0f) dragFraction = (change.position.x / widthPx).coerceIn(0f, 1f)
+                    },
+                )
+            },
+        contentAlignment = Alignment.Center,
+    ) {
+        Box(modifier = Modifier.fillMaxWidth().height(barHeight).clip(CircleShape).background(White.copy(alpha = 0.15f))) {
+            Box(modifier = Modifier.fillMaxWidth(shown).fillMaxHeight().background(White))
+        }
+        // Círculo que marca la posición: indica que la barra se puede mover.
+        val thumbSize by animateDpAsState(if (dragFraction != null) 18.dp else 12.dp, label = "dj_progress_thumb")
+        val thumbPx = with(LocalDensity.current) { thumbSize.toPx() }
+        Box(
+            modifier = Modifier
+                .align(Alignment.CenterStart)
+                .offset { IntOffset((shown * widthPx - thumbPx / 2).roundToInt(), 0) }
+                .size(thumbSize)
+                .background(White, CircleShape),
+        )
     }
 }
