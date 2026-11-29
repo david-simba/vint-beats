@@ -124,23 +124,8 @@ fun DjScreen(
                     0f to tint.copy(alpha = tintAlpha),
                     0.75f to Color.Transparent,
                 )
-            )
-            .statusBarsPadding(),
+            ),
     ) {
-        Row(
-            modifier = Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 16.dp),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            Text(
-                text = stringResource(R.string.dj_title),
-                color = White,
-                fontSize = 22.sp,
-                fontWeight = FontWeight.ExtraBold,
-                modifier = Modifier.weight(1f),
-            )
-            if (live) LiveBadge()
-        }
-
         Column(
             modifier = Modifier
                 .weight(1f)
@@ -148,6 +133,19 @@ fun DjScreen(
                 .verticalScroll(rememberScrollState()),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
+            Row(
+                modifier = Modifier.fillMaxWidth().statusBarsPadding().padding(horizontal = 20.dp, vertical = 16.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Text(
+                    text = stringResource(R.string.dj_title),
+                    color = White,
+                    fontSize = 22.sp,
+                    fontWeight = FontWeight.ExtraBold,
+                    modifier = Modifier.weight(1f),
+                )
+                if (live) LiveBadge()
+            }
             Spacer(Modifier.height(20.dp))
             DjOrb(
                 live = live,
