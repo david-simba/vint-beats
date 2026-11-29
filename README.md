@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="app/src/main/res/mipmap-xxxhdpi/ic_launcher_round.webp" width="120"/>
+<img src="assets/logo.png" alt="Vint" width="140"/>
 
 # Vint
 
@@ -24,21 +24,46 @@ A modern Android music app built with Jetpack Compose. Stream, download, and org
 
 ## About
 
-Vint is a music streaming and library app for Android. It streams audio using NewPipe Extractor as the primary source with a custom backend as fallback, supports offline downloads, synced lyrics, playlists, favorites, and a home screen widget — all wrapped in a clean vintage-inspired UI.
+Vint is a music streaming and library app for Android. It streams audio using NewPipe Extractor as the primary source with a custom backend as fallback, and now comes with an **AI DJ**, **playlist import** from Spotify and YouTube Music, offline downloads, synced lyrics and a home screen widget — all in a redesigned, dark, vintage-inspired UI.
+
+Vint has no accounts and collects no personal data: your profile, favorites, playlists and downloads live only on your device.
 
 ---
 
 <div align="center">
-  <img src="assets/vint_screenshot.png"/>
+  <img src="assets/vint-portada.png" alt="Vint — Your music, without limits"/>
 </div>
+
+---
+
+## What's new
+
+The app was redesigned from the ground up and gained several big features:
+
+- **New look** — new hummingbird logo and launcher icon, new bottom navigation icons, and redesigned Home, Search, Library, Profile, Edit profile, About and Terms screens
+- **AI DJ** — an immersive screen with an animated hummingbird that picks songs from your favorite artists, reads an intro, plays the set and talks between tracks. Tap the hummingbird to change direction, or ask for something specific
+- **Playlist import** — bring your playlists from **Spotify** and **YouTube Music** with a preview, live progress and a result screen
+- **New onboarding** — five steps: welcome and profile, choose your artists, For you, import playlists, and support Vint
+- **Offline mode** — an offline playlist on Home, no-connection states and an audio cache by track
+- **Background downloads** — powered by WorkManager, with a progress notification and a failure alert
+- **Mini player** — the DJ hummingbird opens the DJ screen, and the progress bar has a thumb
+- **Profile** — slides in from the left, with Share Vint, Report a problem, Privacy policy and Terms & Conditions pages
+- **Home** — "The best of your artists" and "Fans also listen to" playlist cards, plus your artists and radio
 
 ---
 
 ## Features
 
-- **Search** — Find tracks, artists and albums
+<div align="center">
+  <img src="assets/vint-functions.png" alt="Home, player, synced lyrics and Explore"/>
+</div>
+
+- **AI DJ** — Songs picked for you, with spoken intros and outros between tracks
+- **Playlist import** — From Spotify and YouTube Music, song by song
+- **Search** — Find tracks, artists and albums, and explore by mood and genre
 - **Streaming** — High-bitrate audio via NewPipe Extractor with backend fallback
-- **Downloads** — Save songs offline in `.m4a` format with real-time progress
+- **Downloads** — Save songs offline in `.m4a` format with real-time progress, in the background
+- **Offline mode** — Offline playlist and clear no-connection states
 - **Favorites** — Mark and access your favorite tracks instantly
 - **Playlists** — Create and manage personal playlists with custom covers
 - **Synced Lyrics** — Real-time scrolling lyrics via LrcLib
@@ -47,7 +72,7 @@ Vint is a music streaming and library app for Android. It streams audio using Ne
 - **Equalizer** — System equalizer integration
 - **Auto-download Favorites** — Automatically download songs when favorited
 - **Dynamic Palette** — UI accent colors extracted from album art
-- **Profile** — Personalized profile with photo and display name
+- **Profile** — Personalized profile with avatar or photo and display name
 - **Language Support** — Available in English and Spanish
 
 ---
@@ -67,6 +92,7 @@ Vint is a music streaming and library app for Android. It streams audio using Ne
 | Media Playback | Media3 (ExoPlayer) + MediaSession + custom streaming backend |
 | Image Loading | Coil |
 | Security | AndroidX Security Crypto |
+| Background work | WorkManager |
 | Widget | Glance AppWidget |
 | Navigation | Jetpack Navigation Compose |
 
@@ -75,20 +101,25 @@ Vint is a music streaming and library app for Android. It streams audio using Ne
 ## Architecture
 
 ```
-app/
-├── core/           # Database, network, models, player setup
-├── feature/        # One package per screen (home, search, player, library, profile...)
-│   ├── home/
-│   ├── search/
-│   ├── player/
-│   ├── library/
-│   ├── album/
-│   ├── artist/
-│   ├── playlist/
-│   ├── profile/
-│   └── onboarding/
-├── navigation/     # NavGraph + Screen routes
-└── shared/         # Shared components, ViewModels, theme
+app/                # Application, DI setup, NavGraph + Screen routes, DJ screen
+core/
+├── common/         # Shared utilities
+├── data/           # Repositories
+├── database/       # Room
+├── designsystem/   # Theme, shared components and resources
+├── model/          # Domain models
+├── network/        # Retrofit / OkHttp
+└── ui/             # Shared UI building blocks
+feature/            # One module per screen area
+├── home/
+├── search/
+├── player/
+├── library/        # Library, playlists and playlist import
+├── album/
+├── artist/
+├── playlist/
+├── profile/        # Profile, About, Terms, Privacy, Share, Report
+└── onboarding/
 ```
 
 Each feature follows the pattern: `data` → `domain` → `ui`, with Hilt injecting dependencies across layers.
@@ -152,6 +183,6 @@ All trademarks, music, artwork, and other copyrighted materials remain the prope
 
 <div align="center">
 
-Made by **David Simba** · © 2026 Vint
+Made by **[AndinoDevs](https://andinodevs.com/vint-beats)** · © 2026 Vint
 
 </div>
