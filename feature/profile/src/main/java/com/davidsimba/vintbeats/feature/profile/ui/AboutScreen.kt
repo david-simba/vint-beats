@@ -1,148 +1,119 @@
 package com.davidsimba.vintbeats.feature.profile.ui
 
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.requiredSize
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.statusBarsPadding
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.rounded.ArrowBack
-import androidx.compose.material3.HorizontalDivider
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import coil.compose.AsyncImage
-import com.davidsimba.vintbeats.core.designsystem.theme.VintageGrayDeep
-import com.davidsimba.vintbeats.core.designsystem.theme.VintageGrayMid
-import com.davidsimba.vintbeats.core.designsystem.theme.VintageWhite
-import com.davidsimba.vintbeats.core.designsystem.theme.VintageWhiteWarm
-import com.davidsimba.vintbeats.core.designsystem.theme.vintageBgGradient
+import com.davidsimba.vintbeats.core.designsystem.theme.colorAcento
 import com.davidsimba.vintbeats.feature.profile.R
+import com.davidsimba.vintbeats.feature.profile.ui.components.PageDim
+import com.davidsimba.vintbeats.feature.profile.ui.components.PageMuted
+import com.davidsimba.vintbeats.feature.profile.ui.components.PageText
+import com.davidsimba.vintbeats.feature.profile.ui.components.ProfilePage
+import com.davidsimba.vintbeats.core.designsystem.R as DsR
 
 @Composable
 fun AboutScreen(onBack: () -> Unit) {
-    val appContext = LocalContext.current
+    val context = LocalContext.current
     val versionName = remember {
-        appContext.packageManager.getPackageInfo(appContext.packageName, 0).versionName.orEmpty()
+        runCatching { context.packageManager.getPackageInfo(context.packageName, 0).versionName }
+            .getOrNull()
+            .orEmpty()
     }
-    Column(
-        modifier = Modifier
-            .fillMaxSize()
-            .background(vintageBgGradient)
-            .statusBarsPadding(),
-    ) {
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .height(56.dp),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            IconButton(onClick = onBack) {
-                Icon(
-                    imageVector = Icons.AutoMirrored.Rounded.ArrowBack,
-                    contentDescription = null,
-                    tint = VintageWhite,
-                    modifier = Modifier.size(20.dp),
-                )
-            }
-            Text(
-                text = stringResource(R.string.profile_about),
-                color = VintageWhite,
-                fontSize = 16.sp,
-                fontWeight = FontWeight.SemiBold,
-            )
-        }
 
-        val context = LocalContext.current
+    ProfilePage(title = stringResource(R.string.profile_about), onBack = onBack) {
         Column(
-            modifier = Modifier
-                .weight(1f)
-                .padding(top = 24.dp)
-                .fillMaxWidth(),
+            modifier = Modifier.fillMaxWidth(),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
-            AsyncImage(
-                model = context.packageManager.getApplicationIcon(context.packageName),
-                contentDescription = null,
-                modifier = Modifier
-                    .size(96.dp)
-                    .clip(RoundedCornerShape(22.dp)),
-            )
-
-            Spacer(Modifier.height(20.dp))
-
+            LogoHero(size = 120.dp)
             Text(
                 text = "Vint",
-                color = VintageWhite,
+                color = PageText,
                 fontSize = 32.sp,
                 fontWeight = FontWeight.Black,
+                modifier = Modifier.padding(top = 8.dp),
             )
             Text(
                 text = "${stringResource(R.string.about_version)} $versionName",
-                color = VintageGrayMid,
+                color = PageDim,
                 fontSize = 13.sp,
-                modifier = Modifier.padding(top = 4.dp),
+                modifier = Modifier.padding(top = 2.dp),
             )
-
-            Spacer(Modifier.height(28.dp))
-
             Text(
                 text = stringResource(R.string.about_tagline),
-                color = VintageWhiteWarm,
-                fontSize = 15.sp,
-                fontWeight = FontWeight.Medium,
+                color = PageText,
+                fontSize = 17.sp,
+                fontWeight = FontWeight.ExtraBold,
                 textAlign = TextAlign.Center,
-                modifier = Modifier.padding(horizontal = 40.dp),
+                modifier = Modifier.padding(top = 20.dp),
             )
-            Spacer(Modifier.height(12.dp))
             Text(
                 text = stringResource(R.string.about_description),
-                color = VintageGrayMid,
-                fontSize = 13.sp,
+                color = PageMuted,
+                fontSize = 14.sp,
+                lineHeight = 21.sp,
                 textAlign = TextAlign.Center,
-                lineHeight = 20.sp,
-                modifier = Modifier.padding(horizontal = 40.dp),
+                modifier = Modifier.padding(top = 8.dp, start = 12.dp, end = 12.dp),
             )
         }
 
-        HorizontalDivider(
-            color = VintageGrayDeep,
-            modifier = Modifier.padding(horizontal = 20.dp),
-        )
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(horizontal = 20.dp, vertical = 20.dp),
-            horizontalArrangement = Arrangement.SpaceBetween,
+        Spacer(Modifier.height(28.dp))
+
+        Column(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.spacedBy(2.dp),
         ) {
-            Text(
-                text = stringResource(R.string.about_created_by),
-                color = VintageGrayMid,
-                fontSize = 13.sp,
-            )
-            Text(
-                text = stringResource(R.string.about_copyright),
-                color = VintageGrayMid,
-                fontSize = 13.sp,
-            )
+            Text(text = stringResource(R.string.about_created_by), color = PageDim, fontSize = 12.sp)
+            Text(text = stringResource(R.string.about_copyright), color = PageDim, fontSize = 12.sp)
         }
+    }
+}
+
+/** Colibrí de Vint con un brillo radial suave en acento detrás. */
+@Composable
+internal fun LogoHero(size: androidx.compose.ui.unit.Dp) {
+    Box(
+        modifier = Modifier.fillMaxWidth().height(size + 40.dp),
+        contentAlignment = Alignment.Center,
+    ) {
+        Box(
+            modifier = Modifier
+                .requiredSize(size + 80.dp)
+                .background(
+                    Brush.radialGradient(listOf(colorAcento.copy(alpha = 0.20f), Color.Transparent)),
+                    CircleShape,
+                ),
+        )
+        Image(
+            painter = painterResource(DsR.drawable.dj_colibri_activo),
+            contentDescription = null,
+            contentScale = ContentScale.Fit,
+            modifier = Modifier.size(size),
+        )
     }
 }

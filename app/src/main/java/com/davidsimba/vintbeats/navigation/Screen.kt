@@ -54,5 +54,8 @@ sealed class Screen(val route: String) {
     data object About : Screen("about")
     data object ImportPlaylist : Screen("import_playlist")
     data object Terms : Screen("terms")
+    data object Privacy : Screen("privacy")
+    data object ShareApp : Screen("share_app")
+    data object ReportProblem : Screen("report_problem")
     data object Onboarding : Screen("onboarding")
 }

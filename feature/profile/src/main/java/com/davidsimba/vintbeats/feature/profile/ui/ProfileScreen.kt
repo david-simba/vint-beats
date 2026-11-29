@@ -14,6 +14,11 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.PrivacyTip
+import androidx.compose.material.icons.rounded.Info
+import androidx.compose.material.icons.rounded.Description
+import androidx.compose.material.icons.rounded.Share
+import androidx.compose.material.icons.rounded.BugReport
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material.icons.rounded.Download
 import androidx.compose.material.icons.rounded.Image
@@ -42,7 +47,6 @@ import com.davidsimba.vintbeats.core.designsystem.components.avatar.AvatarRobot
 import com.davidsimba.vintbeats.feature.profile.ui.components.ProfileCard
 import com.davidsimba.vintbeats.feature.profile.ui.components.ProfileEditPill
 import com.davidsimba.vintbeats.feature.profile.ui.components.ProfileIconNavRow
-import com.davidsimba.vintbeats.feature.profile.ui.components.ProfileNavRow
 import com.davidsimba.vintbeats.feature.profile.ui.components.ProfileRowDivider
 import com.davidsimba.vintbeats.feature.profile.ui.components.ProfileSectionTitle
 import com.davidsimba.vintbeats.feature.profile.ui.components.ProfileSupportCard
@@ -54,6 +58,9 @@ fun ProfileScreen(
     onNavigateToEdit: () -> Unit,
     onNavigateToAbout: () -> Unit,
     onNavigateToTerms: () -> Unit,
+    onNavigateToPrivacy: () -> Unit,
+    onNavigateToShare: () -> Unit,
+    onNavigateToReport: () -> Unit,
     onNavigateToImport: () -> Unit,
     viewModel: ProfileViewModel = hiltViewModel(),
 ) {
@@ -178,16 +185,45 @@ fun ProfileScreen(
 
         Spacer(Modifier.height(24.dp))
 
+        ProfileSectionTitle(stringResource(R.string.about_section_support))
+        ProfileCard {
+            ProfileIconNavRow(
+                icon = Icons.Rounded.Share,
+                title = stringResource(R.string.about_share_title),
+                subtitle = stringResource(R.string.about_share_subtitle),
+                onClick = onNavigateToShare,
+            )
+            ProfileRowDivider()
+            ProfileIconNavRow(
+                icon = Icons.Rounded.BugReport,
+                title = stringResource(R.string.about_report_title),
+                subtitle = stringResource(R.string.about_report_subtitle),
+                onClick = onNavigateToReport,
+            )
+        }
+
+        Spacer(Modifier.height(24.dp))
+
         ProfileSectionTitle(stringResource(R.string.profile_section_about))
         ProfileCard {
-            ProfileNavRow(
+            ProfileIconNavRow(
+                icon = Icons.Rounded.Info,
                 title = stringResource(R.string.profile_about),
-                trailingText = versionName.takeIf { it.isNotBlank() }?.let { "v$it" },
+                subtitle = "${stringResource(R.string.about_version)} $versionName",
                 onClick = onNavigateToAbout,
             )
             ProfileRowDivider()
-            ProfileNavRow(
+            ProfileIconNavRow(
+                icon = Icons.Rounded.PrivacyTip,
+                title = stringResource(R.string.about_privacy_title),
+                subtitle = stringResource(R.string.about_privacy_subtitle),
+                onClick = onNavigateToPrivacy,
+            )
+            ProfileRowDivider()
+            ProfileIconNavRow(
+                icon = Icons.Rounded.Description,
                 title = stringResource(R.string.profile_terms),
+                subtitle = stringResource(R.string.about_terms_subtitle),
                 onClick = onNavigateToTerms,
             )
         }

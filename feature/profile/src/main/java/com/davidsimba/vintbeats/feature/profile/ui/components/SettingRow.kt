@@ -230,6 +230,44 @@ fun ProfileIconNavRow(
     }
 }
 
+/** Igual que la fila con ícono de recurso, pero con un [ImageVector] de Material. */
+@Composable
+fun ProfileIconNavRow(
+    icon: ImageVector,
+    title: String,
+    subtitle: String,
+    onClick: () -> Unit,
+) {
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clickable(role = Role.Button, onClick = onClick)
+            .padding(horizontal = 16.dp, vertical = 14.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Box(
+            modifier = Modifier
+                .size(36.dp)
+                .clip(RoundedCornerShape(10.dp))
+                .background(Color(0xFF27272A)),
+            contentAlignment = Alignment.Center,
+        ) {
+            Icon(imageVector = icon, contentDescription = null, tint = Primary, modifier = Modifier.size(18.dp))
+        }
+        Spacer(Modifier.width(14.dp))
+        Column(modifier = Modifier.weight(1f)) {
+            Text(text = title, color = Primary, fontSize = 15.sp, fontWeight = FontWeight.Bold)
+            Text(text = subtitle, color = Secondary, fontSize = 12.sp)
+        }
+        Icon(
+            imageVector = Icons.Rounded.ChevronRight,
+            contentDescription = null,
+            tint = Tertiary,
+            modifier = Modifier.size(18.dp),
+        )
+    }
+}
+
 /** Interruptor de 52x32dp: solo dibuja el estado, el toque lo gestiona la fila. */
 @Composable
 private fun ProfileSwitch(checked: Boolean) {

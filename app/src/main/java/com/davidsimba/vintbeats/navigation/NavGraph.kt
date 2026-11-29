@@ -54,6 +54,9 @@ import com.davidsimba.vintbeats.dj.DjPhase
 import com.davidsimba.vintbeats.dj.DjScreen
 import com.davidsimba.vintbeats.dj.DjViewModel
 import com.davidsimba.vintbeats.feature.profile.ui.ProfileScreen
+import com.davidsimba.vintbeats.feature.profile.ui.PrivacyScreen
+import com.davidsimba.vintbeats.feature.profile.ui.ReportProblemScreen
+import com.davidsimba.vintbeats.feature.profile.ui.ShareAppScreen
 import com.davidsimba.vintbeats.feature.profile.ui.TermsScreen
 import com.davidsimba.vintbeats.feature.library.ui.addsongs.AddSongsScreen
 import com.davidsimba.vintbeats.feature.library.ui.addtoplaylist.AddToPlaylistScreen
@@ -165,7 +168,7 @@ fun NavGraph(
     val playingFrom by playbackViewModel.playingFrom.collectAsStateWithLifecycle()
 
     val hasActivePlayback = currentTrack != null
-    val showMiniPlayer = hasActivePlayback && currentRoute != Screen.Player.route && currentRoute != Screen.Profile.route && currentRoute != Screen.EditProfile.route && currentRoute != Screen.ImportPlaylist.route && currentRoute != Screen.About.route && currentRoute != Screen.Terms.route && currentRoute != Screen.CreatePlaylist.route &&
+    val showMiniPlayer = hasActivePlayback && currentRoute != Screen.Player.route && currentRoute != Screen.Profile.route && currentRoute != Screen.EditProfile.route && currentRoute != Screen.ImportPlaylist.route && currentRoute != Screen.About.route && currentRoute != Screen.Terms.route && currentRoute != Screen.Privacy.route && currentRoute != Screen.ShareApp.route && currentRoute != Screen.ReportProblem.route && currentRoute != Screen.CreatePlaylist.route &&
         !djImmersive
 
     val miniTitle: String? = currentTrack?.title
@@ -659,6 +662,9 @@ fun NavGraph(
                         onNavigateToEdit = { navController.navigate(Screen.EditProfile.route) },
                         onNavigateToAbout = { navController.navigate(Screen.About.route) },
                         onNavigateToTerms = { navController.navigate(Screen.Terms.route) },
+                        onNavigateToPrivacy = { navController.navigate(Screen.Privacy.route) },
+                        onNavigateToShare = { navController.navigate(Screen.ShareApp.route) },
+                        onNavigateToReport = { navController.navigate(Screen.ReportProblem.route) },
                         onNavigateToImport = { navController.navigate(Screen.ImportPlaylist.route) },
                     )
                 }
@@ -695,6 +701,33 @@ fun NavGraph(
                     popExitTransition = { slideOutHorizontally(animationSpec = tween(220), targetOffsetX = { it }) }
                 ) {
                     AboutScreen(onBack = { navController.popBackStack() })
+                }
+                composable(
+                    route = Screen.Privacy.route,
+                    enterTransition = { slideInHorizontally(animationSpec = tween(220), initialOffsetX = { it }) },
+                    exitTransition = { ExitTransition.None },
+                    popEnterTransition = { EnterTransition.None },
+                    popExitTransition = { slideOutHorizontally(animationSpec = tween(220), targetOffsetX = { it }) }
+                ) {
+                    PrivacyScreen(onBack = { navController.popBackStack() })
+                }
+                composable(
+                    route = Screen.ShareApp.route,
+                    enterTransition = { slideInHorizontally(animationSpec = tween(220), initialOffsetX = { it }) },
+                    exitTransition = { ExitTransition.None },
+                    popEnterTransition = { EnterTransition.None },
+                    popExitTransition = { slideOutHorizontally(animationSpec = tween(220), targetOffsetX = { it }) }
+                ) {
+                    ShareAppScreen(onBack = { navController.popBackStack() })
+                }
+                composable(
+                    route = Screen.ReportProblem.route,
+                    enterTransition = { slideInHorizontally(animationSpec = tween(220), initialOffsetX = { it }) },
+                    exitTransition = { ExitTransition.None },
+                    popEnterTransition = { EnterTransition.None },
+                    popExitTransition = { slideOutHorizontally(animationSpec = tween(220), targetOffsetX = { it }) }
+                ) {
+                    ReportProblemScreen(onBack = { navController.popBackStack() })
                 }
                 composable(
                     route = Screen.Terms.route,
