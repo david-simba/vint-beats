@@ -1,10 +1,13 @@
 package com.davidsimba.vintbeats.feature.onboarding.ui
 
+import android.provider.Settings
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.EnterTransition
+import androidx.compose.animation.ExitTransition
 import androidx.compose.animation.slideInHorizontally
 import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.animation.togetherWith
@@ -50,6 +53,7 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -60,6 +64,7 @@ import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
@@ -89,15 +94,27 @@ import com.davidsimba.vintbeats.core.designsystem.theme.colorAcento
 import com.davidsimba.vintbeats.core.model.Artist
 import com.davidsimba.vintbeats.feature.onboarding.R
 
-private val ScreenBg = Color(0xFF0E0E10)
-private val White = Color(0xFFF4F4F5)
-private val Dark = Color(0xFF0E0E10)
-private val Muted = Color(0xFFA1A1AA)
-private val Soft = Color(0xFFD4D4D8)
-private val Dim = Color(0xFF71717A)
-private val Track = Color(0xFF27272A)
-private val Field = Color(0xFF1C1C1F)
+internal val ScreenBg = Color(0xFF0E0E10)
+internal val White = Color(0xFFF4F4F5)
+internal val Dark = Color(0xFF0E0E10)
+internal val Muted = Color(0xFFA1A1AA)
+internal val Soft = Color(0xFFD4D4D8)
+internal val Dim = Color(0xFF71717A)
+internal val Track = Color(0xFF27272A)
+internal val Field = Color(0xFF1C1C1F)
 private const val MIN_ARTISTS = 3
+
+/** Bienvenida, Artistas, Para ti, Importar y Apoya y comparte. */
+internal const val ONBOARDING_STEPS = 5
+
+/** true si el usuario desactivó las animaciones del sistema (escala 0). */
+@Composable
+internal fun rememberReduceMotion(): Boolean {
+    val context = LocalContext.current
+    return remember {
+        Settings.Global.getFloat(context.contentResolver, Settings.Global.ANIMATOR_DURATION_SCALE, 1f) == 0f
+    }
+}
 
 @Composable
 fun OnboardingScreen(
@@ -106,12 +123,17 @@ fun OnboardingScreen(
 ) {
     val step by viewModel.step.collectAsStateWithLifecycle()
 
-    BackHandler(enabled = step == 1) { viewModel.goBack() }
+    val selected by viewModel.selected.collectAsStateWithLifecycle()
+    val reduceMotion = rememberReduceMotion()
+
+    BackHandler(enabled = step > 0) { viewModel.goBack() }
 
     AnimatedContent(
         targetState = step,
         transitionSpec = {
-            if (targetState > initialState) {
+            if (reduceMotion) {
+                EnterTransition.None togetherWith ExitTransition.None
+            } else if (targetState > initialState) {
                 slideInHorizontally { it } togetherWith slideOutHorizontally { -it }
             } else {
                 slideInHorizontally { -it } togetherWith slideOutHorizontally { it }
@@ -121,22 +143,25 @@ fun OnboardingScreen(
     ) { currentStep ->
         when (currentStep) {
             0 -> WelcomeStep(viewModel = viewModel)
-            else -> ArtistsStep(viewModel = viewModel, onDone = onDone)
+            1 -> ArtistsStep(viewModel = viewModel)
+            2 -> ForYouStep(artistNames = selected.map { it.name }, onBack = viewModel::goBack, onNext = viewModel::goNext)
+            3 -> ImportStep(onBack = viewModel::goBack, onNext = viewModel::goNext)
+            else -> SupportStep(onBack = viewModel::goBack, onFinish = { viewModel.complete(onDone) })
         }
     }
 }
 
-/** Barra de progreso de 2 segmentos: [filled] segmentos en acento y el resto en gris. */
+/** Barra de progreso de [ONBOARDING_STEPS] segmentos: [filled] en acento y el resto en gris. */
 @Composable
-private fun ProgressBar(filled: Int, modifier: Modifier = Modifier) {
-    val description = stringResource(R.string.onboarding_progress, filled, 2)
+internal fun ProgressBar(filled: Int, modifier: Modifier = Modifier) {
+    val description = stringResource(R.string.onboarding_progress, filled, ONBOARDING_STEPS)
     Row(
         modifier = modifier
             .height(4.dp)
             .semantics(mergeDescendants = true) { contentDescription = description },
         horizontalArrangement = Arrangement.spacedBy(6.dp),
     ) {
-        repeat(2) { index ->
+        repeat(ONBOARDING_STEPS) { index ->
             Box(
                 Modifier
                     .weight(1f)
@@ -150,7 +175,7 @@ private fun ProgressBar(filled: Int, modifier: Modifier = Modifier) {
 
 /** Botón principal de ancho completo: blanco activo, gris desactivado. */
 @Composable
-private fun PrimaryButton(text: String, enabled: Boolean, onClick: () -> Unit, modifier: Modifier = Modifier) {
+internal fun PrimaryButton(text: String, enabled: Boolean, onClick: () -> Unit, modifier: Modifier = Modifier) {
     Box(
         modifier = modifier
             .fillMaxWidth()
@@ -343,7 +368,7 @@ private fun UploadOption(photoPath: String?, selected: Boolean, onClick: () -> U
 }
 
 @Composable
-private fun ArtistsStep(viewModel: OnboardingViewModel, onDone: () -> Unit) {
+private fun ArtistsStep(viewModel: OnboardingViewModel) {
     val query by viewModel.query.collectAsStateWithLifecycle()
     val results by viewModel.results.collectAsStateWithLifecycle()
     val selected by viewModel.selected.collectAsStateWithLifecycle()
@@ -434,7 +459,7 @@ private fun ArtistsStep(viewModel: OnboardingViewModel, onDone: () -> Unit) {
                     stringResource(R.string.onboarding_continue)
                 },
                 enabled = missing <= 0,
-                onClick = { viewModel.complete(onDone) },
+                onClick = viewModel::goNext,
             )
         }
     }

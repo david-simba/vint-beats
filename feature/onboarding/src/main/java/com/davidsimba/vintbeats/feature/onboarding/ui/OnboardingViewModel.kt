@@ -82,7 +82,8 @@ class OnboardingViewModel @Inject constructor(
     }
 
     fun goToArtists() { if (_name.value.isNotBlank()) _step.value = 1 }
-    fun goBack() { _step.value = 0 }
+    fun goNext() { _step.value = (_step.value + 1).coerceAtMost(ONBOARDING_STEPS - 1) }
+    fun goBack() { _step.value = (_step.value - 1).coerceAtLeast(0) }
 
     fun onQueryChange(query: String) {
         _query.value = query

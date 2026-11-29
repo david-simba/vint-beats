@@ -38,7 +38,7 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
-import com.davidsimba.vintbeats.R
+import com.davidsimba.vintbeats.core.designsystem.R as DsR
 import com.davidsimba.vintbeats.core.designsystem.theme.colorAcento
 
 private val OrbSize = 250.dp
@@ -154,7 +154,7 @@ fun DjOrb(
             if (live && !reduceMotion) MusicNotes(progress = notesProgress)
             val imageWidth = if (live) LiveImageWidth else IdleImageWidth
             Image(
-                painter = painterResource(if (live) R.drawable.dj_colibri_activo else R.drawable.dj_colibri_inactivo),
+                painter = painterResource(if (live) DsR.drawable.dj_colibri_activo else DsR.drawable.dj_colibri_inactivo),
                 contentDescription = null,
                 contentScale = ContentScale.Fit,
                 modifier = Modifier

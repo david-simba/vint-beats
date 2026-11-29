@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Lista con flecha hacia abajo: importar playlists. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M3,5h12v2H3z M3,9h12v2H3z M3,13h8v2H3z M18,5h2v8h-2z M15.5,12h7l-3.5,4z" />
+</vector>
