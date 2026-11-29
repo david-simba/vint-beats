@@ -20,6 +20,7 @@ import com.davidsimba.vintbeats.core.designsystem.theme.VintBeatsTheme
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.davidsimba.vintbeats.core.common.Connectivity
+import com.davidsimba.vintbeats.core.data.download.DownloadWorker
 import com.davidsimba.vintbeats.core.designsystem.components.feedback.LocalIsOnline
 import dagger.hilt.android.AndroidEntryPoint
 import javax.inject.Inject
@@ -71,6 +72,8 @@ class MainActivity : ComponentActivity() {
     private fun handleIntent(intent: Intent?) {
         if (intent?.getBooleanExtra(EXTRA_OPEN_PLAYER, false) == true) {
             pendingNavRoute = Screen.Player.route
+        } else if (intent?.getBooleanExtra(DownloadWorker.EXTRA_OPEN_DOWNLOADS, false) == true) {
+            pendingNavRoute = Screen.Downloads.route
         }
     }
 }

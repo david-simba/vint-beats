@@ -16,7 +16,7 @@ import com.davidsimba.vintbeats.feature.player.contract.PlayerSettings
 import com.davidsimba.vintbeats.feature.player.contract.StreamResolver
 import com.davidsimba.vintbeats.feature.player.contract.TrackLibraryStatus
 import com.davidsimba.vintbeats.feature.player.contract.UpNextProvider
-import com.davidsimba.vintbeats.core.data.download.TrackDownloader
+import com.davidsimba.vintbeats.core.data.download.DownloadScheduler
 import com.davidsimba.vintbeats.core.data.stream.YouTubeStreamService
 import dagger.Binds
 import dagger.Module
@@ -70,7 +70,7 @@ class AppUpNextProvider @Inject constructor(
 /** Puente entre el player y la biblioteca del usuario (favoritos y descargas). */
 class AppPlayerLibrary @Inject constructor(
     private val repository: TrackRepository,
-    private val downloader: TrackDownloader,
+    private val scheduler: DownloadScheduler,
     private val prefs: OnboardingPreferences,
 ) : PlayerLibrary {
 
@@ -91,11 +91,12 @@ class AppPlayerLibrary @Inject constructor(
         repository.toggleFavorite(track)
         if (!wasFavorite && prefs.autoDownloadFavorites.first()) {
             val alreadyDownloaded = !repository.getTrackByVideoId(track.id)?.audioFilePath.isNullOrEmpty()
-            if (!alreadyDownloaded) downloader.download(track)
+            if (!alreadyDownloaded) scheduler.enqueue(track)
         }
     }
 
-    override suspend fun download(track: Track, streamUrl: String?) = downloader.download(track, streamUrl)
+    // La descarga se hace en segundo plano; el enlace de stream se pide de nuevo allí porque puede caducar.
+    override suspend fun download(track: Track, streamUrl: String?) = scheduler.enqueue(track)
 }
 
 class AppPlayerSettings @Inject constructor(

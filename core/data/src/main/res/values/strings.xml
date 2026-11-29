@@ -1,0 +1,7 @@
+<resources>
+    <string name="download_channel_name">Downloads</string>
+    <string name="download_notification_text">Downloading · %1$s</string>
+    <string name="download_error_channel_name">Download errors</string>
+    <string name="download_failed_title">Download failed</string>
+    <string name="download_failed_text">We couldn\'t download %1$s · %2$s</string>
+</resources>

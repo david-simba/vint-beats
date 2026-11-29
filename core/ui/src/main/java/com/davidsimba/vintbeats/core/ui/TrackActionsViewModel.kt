@@ -14,12 +14,12 @@ import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 import com.davidsimba.vintbeats.core.data.download.DownloadProgressStore
-import com.davidsimba.vintbeats.core.data.download.TrackDownloader
+import com.davidsimba.vintbeats.core.data.download.DownloadScheduler
 
 @HiltViewModel
 class TrackActionsViewModel @Inject constructor(
     private val repository: TrackRepository,
-    private val downloader: TrackDownloader,
+    private val scheduler: DownloadScheduler,
     private val prefs: OnboardingPreferences,
     progressStore: DownloadProgressStore,
 ) : ViewModel() {
@@ -51,6 +51,6 @@ class TrackActionsViewModel @Inject constructor(
 
     fun downloadTrack(track: Track) {
         if (downloadingTrackIds.value.contains(track.id)) return
-        viewModelScope.launch { downloader.download(track) }
+        scheduler.enqueue(track)
     }
 }

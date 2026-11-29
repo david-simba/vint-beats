@@ -13,6 +13,10 @@ dependencies {
     api(project(":core:network"))
     api(project(":core:common"))
 
+    api(libs.androidx.work.runtime.ktx)
+    api(libs.androidx.hilt.work)
+    ksp(libs.androidx.hilt.compiler)
+
     implementation(libs.okhttp)
     implementation(libs.datastore.preferences)
     implementation(libs.kotlinx.coroutines.android)
