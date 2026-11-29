@@ -173,7 +173,11 @@ If you find Vint useful, consider supporting development:
 
 ## Legal
 
-Vint is an open-source Android application intended for personal and educational use.
+Vint is proprietary software. Copyright © 2026 AndinoDevs. All rights reserved.
+
+The source code and assets in this repository are published for viewing only. You may not copy, modify, redistribute, sublicense, sell or use them to build derivative or competing products without prior written permission from the owner. See [`LICENSE`](LICENSE) for the full terms.
+
+Third-party libraries used by Vint remain under their own licenses.
 
 The application does not host, store, or distribute copyrighted audio content. Vint acts as a client that retrieves publicly available information and media streams from third-party sources.
 
