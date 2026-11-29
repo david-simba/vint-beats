@@ -10,14 +10,10 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
-import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.outlined.Home
-import androidx.compose.material.icons.outlined.Search
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -40,7 +36,6 @@ import com.davidsimba.vintbeats.R
 import com.davidsimba.vintbeats.navigation.Screen
 import com.davidsimba.vintbeats.core.designsystem.theme.Fondo
 import com.davidsimba.vintbeats.core.designsystem.theme.TextoSecundario
-import com.davidsimba.vintbeats.core.designsystem.theme.colorAcento
 import com.davidsimba.vintbeats.core.designsystem.theme.colorAcentoBarra
 import com.davidsimba.vintbeats.core.designsystem.R as DsR
 
@@ -54,7 +49,7 @@ data class BottomNavBarItem(
 val bottomNavItems = listOf(
     BottomNavBarItem(Screen.Home, DsR.string.nav_home, iconRes = R.drawable.ic_nav_home),
     BottomNavBarItem(Screen.Search, R.string.nav_search, iconRes = R.drawable.ic_nav_search),
-    BottomNavBarItem(Screen.Dj, R.string.nav_dj, iconRes = R.drawable.ic_nav_dj),
+    BottomNavBarItem(Screen.Dj, R.string.nav_dj, iconRes = DsR.drawable.ic_vint_logo),
     BottomNavBarItem(Screen.Library, R.string.nav_library, iconRes = R.drawable.ic_nav_library),
 )
 
@@ -116,18 +111,6 @@ fun BottomNavBar(navController: NavController, djLive: Boolean = false) {
                         contentDescription = null,
                         tint = tint,
                         modifier = Modifier.size(22.dp)
-                    )
-                }
-                if (onAir) {
-                    // Punto "al aire": 8dp en colorAcento con borde de 2dp del color de la barra.
-                    Box(
-                        modifier = Modifier
-                            .align(Alignment.TopCenter)
-                            .offset(x = 10.dp, y = 4.dp)
-                            .size(12.dp)
-                            .background(Fondo, CircleShape)
-                            .padding(2.dp)
-                            .background(colorAcento, CircleShape)
                     )
                 }
                 }

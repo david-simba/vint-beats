@@ -197,7 +197,7 @@ fun NavGraph(
                         onSkipNext = playbackViewModel::skipToNext,
                         onSkipPrevious = playbackViewModel::skipToPrevious,
                         djLive = djLive,
-                        djIcon = painterResource(R.drawable.ic_dj),
+                        djIcon = painterResource(com.davidsimba.vintbeats.core.designsystem.R.drawable.ic_vint_logo),
                         onOpenDj = { navController.navigate(Screen.Dj.route) { launchSingleTop = true } },
                         onTap = {
                             // Con el DJ al aire el mini player lleva a la pantalla del DJ, no al reproductor normal.
