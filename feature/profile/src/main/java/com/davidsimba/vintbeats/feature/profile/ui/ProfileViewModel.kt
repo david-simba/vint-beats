@@ -9,8 +9,10 @@ import com.davidsimba.vintbeats.core.designsystem.components.avatar.AvatarRobot
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -56,30 +58,85 @@ class ProfileViewModel @Inject constructor(
         viewModelScope.launch { prefs.setShowEqualizer(enabled) }
     }
 
-    fun saveName(name: String) {
-        viewModelScope.launch { prefs.setName(name.trim()) }
+    /**
+     * Cambios de avatar sin confirmar. Se guardan de verdad solo con [saveProfile];
+     * si el usuario sale sin guardar, se descartan.
+     */
+    data class AvatarDraft(
+        /** Foto recortada en un archivo temporal (aún no es la foto del perfil). */
+        val photoPath: String? = null,
+        val photoVersion: Long = 0L,
+        /** Robot elegido; al elegirlo se descarta la foto. */
+        val robot: AvatarRobot? = null,
+    ) {
+        val isEmpty get() = photoPath == null && robot == null
     }
 
-    /** Elegir un robot lo deja como avatar y quita la foto, que tiene prioridad sobre el robot. */
-    fun selectRobot(robot: AvatarRobot) {
-        viewModelScope.launch {
-            prefs.setAvatarRobot(robot.id)
-            prefs.setPhotoUri(null)
-        }
+    private val _avatarDraft = MutableStateFlow(AvatarDraft())
+    val avatarDraft: StateFlow<AvatarDraft> = _avatarDraft.asStateFlow()
+
+    private fun draftFile(name: String) = File(context.cacheDir, name)
+
+    private fun deleteDraftPhoto() {
+        _avatarDraft.value.photoPath?.let { File(it).delete() }
     }
 
-    fun onImagePicked(uri: Uri) {
+    /** Elegir un robot lo deja como avatar en borrador y descarta la foto en borrador. */
+    fun stageRobot(robot: AvatarRobot) {
+        deleteDraftPhoto()
+        _avatarDraft.value = AvatarDraft(robot = robot)
+    }
+
+    /** Copia la foto recortada a un archivo temporal; no toca la foto guardada del perfil. */
+    fun stagePhoto(uri: Uri) {
         viewModelScope.launch {
+            val version = System.currentTimeMillis()
             val path = withContext(Dispatchers.IO) {
                 runCatching {
-                    val file = File(context.filesDir, "profile_photo.jpg")
+                    val file = draftFile("profile_photo_draft_$version.jpg")
                     context.contentResolver.openInputStream(uri)?.use { input ->
                         file.outputStream().use { input.copyTo(it) }
                     }
                     file.absolutePath
                 }.getOrNull()
             }
-            path?.let { prefs.setPhotoUri(it) }
+            if (path != null) {
+                deleteDraftPhoto()
+                _avatarDraft.value = AvatarDraft(photoPath = path, photoVersion = version)
+            }
         }
+    }
+
+    /** Guarda el nombre y el avatar en borrador, y avisa cuando todo quedó persistido. */
+    fun saveProfile(name: String, onSaved: () -> Unit) {
+        val draft = _avatarDraft.value
+        viewModelScope.launch {
+            prefs.setName(name.trim())
+            when {
+                draft.photoPath != null -> {
+                    val saved = withContext(Dispatchers.IO) {
+                        runCatching {
+                            val file = File(context.filesDir, "profile_photo.jpg")
+                            File(draft.photoPath).copyTo(file, overwrite = true)
+                            File(draft.photoPath).delete()
+                            file.absolutePath
+                        }.getOrNull()
+                    }
+                    saved?.let { prefs.setPhotoUri(it) }
+                }
+                draft.robot != null -> {
+                    prefs.setAvatarRobot(draft.robot.id)
+                    prefs.setPhotoUri(null)
+                }
+            }
+            _avatarDraft.value = AvatarDraft()
+            onSaved()
+        }
+    }
+
+    override fun onCleared() {
+        // Salir sin guardar descarta la foto temporal.
+        deleteDraftPhoto()
+        super.onCleared()
     }
 }

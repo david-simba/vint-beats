@@ -74,16 +74,18 @@ fun EditProfileScreen(
     val avatarRobot by viewModel.avatarRobot.collectAsStateWithLifecycle()
 
     var editName by remember(name) { mutableStateOf(name) }
-    // La foto y el robot se guardan al elegirlos; aquí solo se recuerda que el avatar cambió para activar "Guardar".
-    var avatarChanged by remember { mutableStateOf(false) }
+    // La foto y el robot elegidos son un borrador: solo se guardan al pulsar "Guardar".
+    val draft by viewModel.avatarDraft.collectAsStateWithLifecycle()
+    val shownPhotoPath = draft.photoPath ?: if (draft.robot != null) null else photoPath
+    val shownPhotoVersion = if (draft.photoPath != null) draft.photoVersion else photoVersion
+    val shownRobot = draft.robot ?: AvatarRobot.fromId(avatarRobot)
+    val avatarChanged = draft.photoPath != null ||
+        (draft.robot != null && (photoPath != null || draft.robot?.id != avatarRobot))
     val focusManager = LocalFocusManager.current
 
     val cropImage = rememberLauncherForActivityResult(VintCropImageContract()) { result ->
         if (result.isSuccessful) {
-            result.uriContent?.let {
-                viewModel.onImagePicked(it)
-                avatarChanged = true
-            }
+            result.uriContent?.let { viewModel.stagePhoto(it) }
         }
     }
     val imagePicker = rememberLauncherForActivityResult(
@@ -119,9 +121,8 @@ fun EditProfileScreen(
     val nameChanged = editName.trim() != name.trim()
     val canSave = nameValid && (nameChanged || avatarChanged)
     val save = {
-        viewModel.saveName(editName)
         focusManager.clearFocus()
-        onBack()
+        viewModel.saveProfile(editName, onSaved = onBack)
     }
 
     Column(
@@ -194,10 +195,10 @@ fun EditProfileScreen(
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
             Avatar(
-                photoPath = photoPath,
-                photoVersion = photoVersion,
+                photoPath = shownPhotoPath,
+                photoVersion = shownPhotoVersion,
                 size = 120.dp,
-                robot = AvatarRobot.fromId(avatarRobot),
+                robot = shownRobot,
                 showCameraBadge = true,
                 clickLabel = stringResource(R.string.edit_profile_change_photo_description),
                 onClick = pickPhoto,
@@ -219,7 +220,6 @@ fun EditProfileScreen(
             }
 
             Spacer(Modifier.height(20.dp))
-            val selectedRobot = AvatarRobot.fromId(avatarRobot)
             val groupDescription = stringResource(R.string.edit_profile_robots_group)
             Row(
                 modifier = Modifier
@@ -230,12 +230,9 @@ fun EditProfileScreen(
                 AvatarRobot.entries.forEach { option ->
                     AvatarRobotOption(
                         robot = option,
-                        selected = photoPath == null && selectedRobot == option,
+                        selected = shownPhotoPath == null && shownRobot == option,
                         description = stringResource(R.string.edit_profile_robot, option.displayName),
-                        onClick = {
-                            viewModel.selectRobot(option)
-                            avatarChanged = true
-                        },
+                        onClick = { viewModel.stageRobot(option) },
                     )
                 }
             }
