@@ -29,12 +29,10 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import com.davidsimba.vintbeats.core.designsystem.components.collection.FloatingBackButton
+import com.davidsimba.vintbeats.core.designsystem.components.feedback.SkeletonBlock
+import com.davidsimba.vintbeats.core.designsystem.components.feedback.TrackRowSkeleton
 import com.davidsimba.vintbeats.core.designsystem.components.feedback.shimmerBrush
-
-@Composable
-private fun SkeletonBlock(brush: Brush, modifier: Modifier, shape: RoundedCornerShape = RoundedCornerShape(6.dp)) {
-    Box(modifier = modifier.clip(shape).background(brush))
-}
 
 /** Estado de carga de toda la pantalla de Artista: cabecera, discografía y canciones. */
 @Composable
@@ -62,33 +60,7 @@ fun ArtistScreenSkeleton(onBack: () -> Unit, modifier: Modifier = Modifier) {
                 }
             }
         }
-        Box(
-            modifier = Modifier
-                .statusBarsPadding()
-                .padding(horizontal = 12.dp, vertical = 8.dp)
-                .size(44.dp)
-                .clip(CircleShape)
-                .background(Color.Black.copy(alpha = 0.4f))
-                .clickable(onClick = onBack),
-            contentAlignment = Alignment.Center,
-        ) {
-            Icon(Icons.AutoMirrored.Rounded.ArrowBack, contentDescription = null, tint = Color.White)
-        }
-    }
-}
-
-@Composable
-private fun TrackRowSkeleton(brush: Brush) {
-    Row(
-        modifier = Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 10.dp),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(14.dp),
-    ) {
-        SkeletonBlock(brush, Modifier.size(54.dp), RoundedCornerShape(8.dp))
-        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-            SkeletonBlock(brush, Modifier.fillMaxWidth(0.6f).height(13.dp), RoundedCornerShape(4.dp))
-            SkeletonBlock(brush, Modifier.fillMaxWidth(0.4f).height(11.dp), RoundedCornerShape(4.dp))
-        }
+        FloatingBackButton(onBack = onBack)
     }
 }
 

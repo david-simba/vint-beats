@@ -18,7 +18,6 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.LibraryMusic
 import androidx.compose.material.icons.rounded.MoreVert
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -42,13 +41,11 @@ import com.davidsimba.vintbeats.core.ui.AddToPlaylistController
 import com.davidsimba.vintbeats.core.ui.CollectionPlaybackState
 import com.davidsimba.vintbeats.core.common.QueueController
 import com.davidsimba.vintbeats.core.ui.TrackActionsViewModel
-import com.davidsimba.vintbeats.core.designsystem.components.collection.CollectionAppBar
+import com.davidsimba.vintbeats.core.designsystem.components.collection.FloatingBackButton
 import com.davidsimba.vintbeats.core.designsystem.components.collection.CollectionHeader
 import com.davidsimba.vintbeats.core.designsystem.components.track.TrackOptionsBottomSheet
 import com.davidsimba.vintbeats.core.designsystem.components.track.TrackCard
-import com.davidsimba.vintbeats.core.designsystem.components.collection.rememberScrollAppBarAlpha
 import com.davidsimba.vintbeats.core.designsystem.theme.VintageBgDark
-import com.davidsimba.vintbeats.core.designsystem.theme.VintageGray
 import com.davidsimba.vintbeats.core.designsystem.theme.vintageBgGradient
 import com.davidsimba.vintbeats.core.designsystem.theme.VintageGrayMid
 import com.davidsimba.vintbeats.core.designsystem.R as DsR
@@ -69,9 +66,6 @@ fun PlaylistScreen(
     val downloadedTrackIds by trackActionsViewModel.downloadedTrackIds.collectAsStateWithLifecycle()
     val downloadingTrackIds by trackActionsViewModel.downloadingTrackIds.collectAsStateWithLifecycle()
     val lazyListState = rememberLazyListState()
-    val appBarAlpha = rememberScrollAppBarAlpha(lazyListState)
-
-    val title = (uiState as? PlaylistUiState.Success)?.detail?.title.orEmpty()
 
     var selectedTrack by remember { mutableStateOf<Track?>(null) }
 
@@ -83,10 +77,7 @@ fun PlaylistScreen(
     Box(modifier = Modifier.fillMaxSize()) {
         when (val state = uiState) {
             is PlaylistUiState.Loading -> {
-                CircularProgressIndicator(
-                    color = VintageGray,
-                    modifier = Modifier.align(Alignment.Center)
-                )
+                PlaylistSkeleton()
             }
 
             is PlaylistUiState.Error -> {
@@ -166,9 +157,7 @@ fun PlaylistScreen(
             }
         }
 
-        CollectionAppBar(
-            title = title,
-            alpha = appBarAlpha,
+        FloatingBackButton(
             onBack = onBack,
             modifier = Modifier.align(Alignment.TopStart).zIndex(1f)
         )

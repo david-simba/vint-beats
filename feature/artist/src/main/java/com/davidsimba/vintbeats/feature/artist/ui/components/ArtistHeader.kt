@@ -32,6 +32,8 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import coil.compose.AsyncImage
+import com.davidsimba.vintbeats.core.designsystem.components.collection.FloatingBackButton
+import com.davidsimba.vintbeats.core.designsystem.components.collection.FloatingCircleButton
 import com.davidsimba.vintbeats.core.designsystem.theme.Fondo
 import com.davidsimba.vintbeats.core.designsystem.theme.Superficie
 import com.davidsimba.vintbeats.core.designsystem.theme.colorAcento
@@ -71,7 +73,7 @@ fun ArtistHeader(
                 .height(HeaderFade)
                 .background(Brush.verticalGradient(listOf(Color.Transparent, Fondo)))
         )
-        ArtistBackButton(onBack = onBack, modifier = Modifier.align(Alignment.TopStart))
+        FloatingBackButton(onBack = onBack, modifier = Modifier.align(Alignment.TopStart))
         ArtistFollowButton(
             isFollowing = isFollowing,
             onToggleFollow = onToggleFollow,
@@ -120,41 +122,6 @@ fun ArtistHeader(
     }
 }
 
-/** Botón circular de 44dp sobre negro al 35%, para los controles que flotan sobre la foto. */
-@Composable
-private fun ArtistFloatingButton(
-    onClick: () -> Unit,
-    modifier: Modifier = Modifier,
-    content: @Composable () -> Unit,
-) {
-    Box(
-        modifier = modifier
-            .statusBarsPadding()
-            .padding(horizontal = 12.dp, vertical = 8.dp)
-            .size(44.dp)
-            .clip(CircleShape)
-            .background(Color.Black.copy(alpha = 0.35f))
-            .clickable(role = Role.Button, onClick = onClick),
-        contentAlignment = Alignment.Center,
-        content = { content() },
-    )
-}
-
-@Composable
-fun ArtistBackButton(
-    onBack: () -> Unit,
-    modifier: Modifier = Modifier,
-) {
-    ArtistFloatingButton(onClick = onBack, modifier = modifier) {
-        Icon(
-            imageVector = Icons.AutoMirrored.Rounded.ArrowBack,
-            contentDescription = stringResource(R.string.artist_back),
-            tint = Color.White,
-            modifier = Modifier.size(24.dp),
-        )
-    }
-}
-
 /** Corazón para seguir al artista: relleno en el color de acento si ya se sigue, solo contorno si no. */
 @Composable
 fun ArtistFollowButton(
@@ -162,7 +129,7 @@ fun ArtistFollowButton(
     onToggleFollow: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    ArtistFloatingButton(onClick = onToggleFollow, modifier = modifier) {
+    FloatingCircleButton(onClick = onToggleFollow, modifier = modifier) {
         Icon(
             imageVector = if (isFollowing) Icons.Rounded.Favorite else Icons.Rounded.FavoriteBorder,
             contentDescription = stringResource(if (isFollowing) R.string.artist_unfollow else R.string.artist_follow),
