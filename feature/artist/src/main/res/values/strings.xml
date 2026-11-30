@@ -25,4 +25,5 @@
     <string name="artist_discography_empty">Nothing here yet.</string>
     <string name="artist_discography_error">Could not load the discography.</string>
     <string name="artist_unfollow">Unfollow</string>
+    <string name="artist_playlist_by">Playlist · %1$s</string>
 </resources>

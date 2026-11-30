@@ -51,12 +51,22 @@ fun ArtistListenSection(
             if (mixLoading) item { ListenCardSkeleton() }
             if (mix != null) {
                 item {
-                    PlaylistCard(
-                        id = artist.id,
-                        name = artist.name,
-                        thumbnailUrl = mixThumbnailUrl,
-                        onClick = onMixClick,
-                    )
+                    Column(modifier = Modifier.width(180.dp)) {
+                        PlaylistCard(
+                            id = artist.id,
+                            name = artist.name,
+                            thumbnailUrl = mixThumbnailUrl,
+                            onClick = onMixClick,
+                        )
+                        Text(
+                            text = stringResource(R.string.artist_playlist_by, artist.name),
+                            color = TextoSecundario,
+                            fontSize = 12.sp,
+                            maxLines = 2,
+                            overflow = TextOverflow.Ellipsis,
+                            modifier = Modifier.padding(top = 8.dp),
+                        )
+                    }
                 }
             }
             if (radioLoading) item { ListenCardSkeleton() }
