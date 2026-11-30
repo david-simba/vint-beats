@@ -64,7 +64,7 @@ class AppArtistLookup @Inject constructor(
 class AppUpNextProvider @Inject constructor(
     private val queueService: YouTubeQueueService,
 ) : UpNextProvider {
-    override suspend fun upNext(trackId: String): List<Track> = queueService.getUpNextTracks(trackId)
+    override suspend fun upNext(track: Track): List<Track> = queueService.getUpNextTracks(track)
 }
 
 /** Puente entre el player y la biblioteca del usuario (favoritos y descargas). */

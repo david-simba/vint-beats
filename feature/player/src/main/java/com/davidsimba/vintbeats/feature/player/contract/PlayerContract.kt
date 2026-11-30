@@ -32,7 +32,7 @@ interface LyricsProvider {
 
 /** Canciones sugeridas a continuación a partir de una canción. */
 interface UpNextProvider {
-    suspend fun upNext(trackId: String): List<Track>
+    suspend fun upNext(track: Track): List<Track>
 }
 
 /** Lo que la biblioteca sabe de una canción y el player necesita mostrar o usar. */

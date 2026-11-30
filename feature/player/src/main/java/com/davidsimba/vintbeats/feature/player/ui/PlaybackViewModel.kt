@@ -319,7 +319,7 @@ class PlaybackViewModel @OptIn(UnstableApi::class)
         if (newQueue == null) {
             _isQueueLoading.value = true
             queueFetchJob = viewModelScope.launch {
-                _queue.value = upNextProvider.upNext(track.id)
+                _queue.value = upNextProvider.upNext(track)
                 _isQueueLoading.value = false
             }
         }
@@ -534,7 +534,7 @@ class PlaybackViewModel @OptIn(UnstableApi::class)
         }
         _isQueueLoading.value = true
         queueFetchJob = viewModelScope.launch {
-            val upNext = upNextProvider.upNext(track.id)
+            val upNext = upNextProvider.upNext(track)
             if (_currentTrack.value?.id == track.id && _queue.value.isEmpty()) _queue.value = upNext
             _isQueueLoading.value = false
         }
