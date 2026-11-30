@@ -47,6 +47,7 @@ import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.navigation
 import androidx.navigation.navArgument
 import com.davidsimba.vintbeats.feature.album.ui.AlbumScreen
+import com.davidsimba.vintbeats.feature.artist.ui.ArtistDiscographyScreen
 import com.davidsimba.vintbeats.feature.artist.ui.ArtistScreen
 import com.davidsimba.vintbeats.feature.profile.ui.AboutScreen
 import com.davidsimba.vintbeats.feature.profile.ui.EditProfileScreen
@@ -96,6 +97,7 @@ private val bottomNavRoutes = setOf(
     Screen.Library.route,
     Screen.Dj.route,
     Screen.Artist.route,
+    Screen.ArtistDiscography.route,
     Screen.Album.route,
     Screen.Playlist.route,
     Screen.Favorites.route,
@@ -373,9 +375,30 @@ fun NavGraph(
                         onAlbumSelected = { album ->
                             navController.navigate(Screen.Album.route(album.id))
                         },
+                        onSeeAllDiscography = { browseId, tab ->
+                            navController.navigate(Screen.ArtistDiscography.route(browseId, tab))
+                        },
                         onNavigateToAddToPlaylist = {
                             navController.navigate(Screen.AddToPlaylist.route)
                         }
+                    )
+                }
+                composable(
+                    route = Screen.ArtistDiscography.route,
+                    arguments = listOf(
+                        navArgument("browseId") { type = NavType.StringType },
+                        navArgument("tab") { type = NavType.StringType; defaultValue = "albums" },
+                    ),
+                    enterTransition = { slideInHorizontally(animationSpec = tween(220), initialOffsetX = { it }) },
+                    exitTransition = { ExitTransition.None },
+                    popEnterTransition = { EnterTransition.None },
+                    popExitTransition = { slideOutHorizontally(animationSpec = tween(220), targetOffsetX = { it }) }
+                ) {
+                    ArtistDiscographyScreen(
+                        onBack = { navController.popBackStack() },
+                        onAlbumSelected = { album ->
+                            navController.navigate(Screen.Album.route(album.id))
+                        },
                     )
                 }
                 composable(

@@ -5,6 +5,7 @@ import com.davidsimba.vintbeats.core.model.Artist
 import com.davidsimba.vintbeats.core.model.Track
 import com.davidsimba.vintbeats.core.model.AlbumDetail
 import com.davidsimba.vintbeats.core.model.ArtistDetail
+import com.davidsimba.vintbeats.core.model.ArtistDiscography
 import com.davidsimba.vintbeats.core.model.ArtistMix
 import com.davidsimba.vintbeats.core.model.ArtistRadio
 import com.davidsimba.vintbeats.core.model.DjItem
@@ -116,6 +117,20 @@ class BackendService @Inject constructor(
 
         ArtistDetail(artist, topTracks, songsBrowseId, albums, mix, radio)
     }
+
+    /** Últimos singles y EPs del artista (el más nuevo primero). Vacío si no hay o falla. */
+    suspend fun getArtistSingles(browseId: String, limit: Int = 7): List<Album> =
+        getList("/artist/$browseId/singles?limit=$limit", "singles")
+
+    /** Discografía completa; null si la petición falla, para poder mostrar un error. */
+    suspend fun getArtistDiscography(browseId: String): ArtistDiscography? =
+        get("/artist/$browseId/discography") { body ->
+            val root = JsonParser.parseString(body).asJsonObject
+            val albumType = object : TypeToken<List<Album>>() {}.type
+            fun list(key: String): List<Album> =
+                gson.fromJson<List<Album>>(root.getAsJsonArray(key), albumType) ?: emptyList()
+            ArtistDiscography(albums = list("albums"), singles = list("singles"), eps = list("eps"))
+        }
 
     suspend fun getArtistMix(artistId: String, artistName: String): ArtistMix? =
         getHomeMix(artistId, artistName)?.takeIf { it.tracks.isNotEmpty() }?.let {

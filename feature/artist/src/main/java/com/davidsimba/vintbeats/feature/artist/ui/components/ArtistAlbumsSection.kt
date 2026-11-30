@@ -11,7 +11,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
@@ -52,16 +52,19 @@ private fun Album.filter(): DiscographyFilter = when (type?.lowercase()) {
 @Composable
 fun ArtistDiscographySection(
     albums: List<Album>,
+    singles: List<Album>,
+    singlesLoading: Boolean,
     onAlbumClick: (Album) -> Unit,
+    onSeeAll: (initialTab: String) -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    // Álbumes y "Sencillos y EP" se muestran siempre (maqueta hasta que el backend envíe el tipo);
-    // Colaboraciones solo si hay datos.
+    // Álbumes y "Sencillos y EP" se muestran siempre; Colaboraciones solo si hay datos.
     val available = DiscographyFilter.entries.filter { f ->
         f != DiscographyFilter.Collaborations || albums.any { it.filter() == f }
     }
     var selected by remember(available) { mutableStateOf(available.first()) }
-    val visible = albums.filter { it.filter() == selected }
+    val visible = if (selected == DiscographyFilter.Singles) singles else albums.filter { it.filter() == selected }
+    val showSinglesSkeleton = selected == DiscographyFilter.Singles && singlesLoading
 
     Column(modifier = modifier) {
         Row(
@@ -77,11 +80,12 @@ fun ArtistDiscographySection(
                 fontWeight = FontWeight.ExtraBold,
                 modifier = Modifier.weight(1f),
             )
-            // Maqueta: aún no hay endpoint ni pantalla de discografía completa.
             Box(
                 modifier = Modifier
                     .height(44.dp)
-                    .clickable(role = Role.Button) { }
+                    .clickable(role = Role.Button) {
+                        onSeeAll(if (selected == DiscographyFilter.Singles) "singles" else "albums")
+                    }
                     .padding(horizontal = 12.dp),
                 contentAlignment = Alignment.Center,
             ) {
@@ -111,7 +115,7 @@ fun ArtistDiscographySection(
                 )
             }
         }
-        if (visible.isEmpty()) {
+        if (visible.isEmpty() && !showSinglesSkeleton) {
             Text(
                 text = stringResource(R.string.artist_no_singles),
                 color = TextoSecundario,
@@ -124,15 +128,19 @@ fun ArtistDiscographySection(
             contentPadding = PaddingValues(horizontal = 20.dp),
             horizontalArrangement = Arrangement.spacedBy(12.dp),
         ) {
-            items(visible, key = { it.id }) { album ->
-                DiscographyCard(album = album, onClick = { onAlbumClick(album) })
+            if (showSinglesSkeleton) {
+                items(3) { ListenCardSkeleton(size = 150.dp) }
+            } else {
+                items(visible, key = { it.id }) { album ->
+                    DiscographyCard(album = album, onClick = { onAlbumClick(album) })
+                }
             }
         }
     }
 }
 
 @Composable
-private fun FilterPill(text: String, selected: Boolean, onClick: () -> Unit) {
+internal fun FilterPill(text: String, selected: Boolean, onClick: () -> Unit) {
     Box(
         modifier = Modifier
             .height(44.dp)
@@ -162,7 +170,7 @@ private fun FilterPill(text: String, selected: Boolean, onClick: () -> Unit) {
 }
 
 @Composable
-private fun DiscographyCard(album: Album, onClick: () -> Unit) {
+internal fun DiscographyCard(album: Album, onClick: () -> Unit, modifier: Modifier = Modifier.width(150.dp)) {
     val typeRes = when (album.type?.lowercase()) {
         "single" -> R.string.artist_type_single
         "ep" -> R.string.artist_type_ep
@@ -173,13 +181,12 @@ private fun DiscographyCard(album: Album, onClick: () -> Unit) {
         ?.let { stringResource(R.string.artist_type_year, typeLabel, it) } ?: typeLabel
 
     Column(
-        modifier = Modifier
-            .width(150.dp)
-            .clickable(role = Role.Button, onClick = onClick)
+        modifier = modifier.clickable(role = Role.Button, onClick = onClick)
     ) {
         Box(
             modifier = Modifier
-                .size(150.dp)
+                .fillMaxWidth()
+                .aspectRatio(1f)
                 .clip(RoundedCornerShape(8.dp))
                 .background(Superficie)
         ) {

@@ -22,4 +22,8 @@
     <string name="artist_no_singles">No singles or EPs available yet.</string>
     <string name="artist_top5_title">Top 5 of %1$s</string>
     <string name="artist_top5_item">Number %1$d, %2$s, %3$s. Play</string>
+    <string name="artist_only_singles">Singles</string>
+    <string name="artist_only_eps">EPs</string>
+    <string name="artist_discography_empty">Nothing here yet.</string>
+    <string name="artist_discography_error">Could not load the discography.</string>
 </resources>

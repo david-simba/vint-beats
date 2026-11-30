@@ -11,6 +11,9 @@ sealed class Screen(val route: String) {
     data object Artist : Screen("artist/{browseId}") {
         fun route(browseId: String) = "artist/${Uri.encode(browseId)}"
     }
+    data object ArtistDiscography : Screen("artist/{browseId}/discography?tab={tab}") {
+        fun route(browseId: String, tab: String = "albums") = "artist/${Uri.encode(browseId)}/discography?tab=$tab"
+    }
     data object Album : Screen("album/{browseId}") {
         fun route(browseId: String) = "album/${Uri.encode(browseId)}"
     }

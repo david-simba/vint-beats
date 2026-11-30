@@ -48,6 +48,7 @@ fun ArtistScreen(
     onMixPlaylistSelected: (playlistId: String) -> Unit = {},
     onPlayArtist: (List<Track>) -> Unit,
     onAlbumSelected: (Album) -> Unit,
+    onSeeAllDiscography: (browseId: String, initialTab: String) -> Unit = { _, _ -> },
     onNavigateToAddToPlaylist: () -> Unit = {},
     viewModel: ArtistViewModel = hiltViewModel(),
     trackActionsViewModel: TrackActionsViewModel = hiltViewModel()
@@ -113,11 +114,14 @@ fun ArtistScreen(
                             },
                         )
                     }
-                    if (state.albums.isNotEmpty()) {
+                    if (state.albums.isNotEmpty() || state.singles.isNotEmpty() || state.singlesLoading) {
                         item {
                             ArtistDiscographySection(
                                 albums = state.albums,
+                                singles = state.singles,
+                                singlesLoading = state.singlesLoading,
                                 onAlbumClick = onAlbumSelected,
+                                onSeeAll = { tab -> onSeeAllDiscography(state.artist.id, tab) },
                                 modifier = Modifier.padding(top = 24.dp),
                             )
                         }

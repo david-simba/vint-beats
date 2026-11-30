@@ -50,10 +50,12 @@ class ArtistViewModel @Inject constructor(
                         radio = null,
                         mixLoading = true,
                         radioLoading = true,
+                        singlesLoading = true,
                     )
                     _isSaved.value = savedArtistRepository.isSaved(detail.artist.id)
                     loadMix(detail.artist.id, detail.artist.name)
                     loadRadio(detail.artist.id)
+                    loadSingles(detail.artist.id)
                 }
                 .onFailure {
                     _uiState.value = ArtistUiState.Error(it.message ?: "Failed to load artist")
@@ -66,6 +68,13 @@ class ArtistViewModel @Inject constructor(
         viewModelScope.launch {
             val mix = runCatching { repository.getArtistMix(artistId, artistName) }.getOrNull()
             _uiState.update { if (it is ArtistUiState.Success) it.copy(mix = mix, mixLoading = false) else it }
+        }
+    }
+
+    private fun loadSingles(artistId: String) {
+        viewModelScope.launch {
+            val singles = runCatching { repository.getArtistSingles(artistId) }.getOrDefault(emptyList())
+            _uiState.update { if (it is ArtistUiState.Success) it.copy(singles = singles, singlesLoading = false) else it }
         }
     }
 

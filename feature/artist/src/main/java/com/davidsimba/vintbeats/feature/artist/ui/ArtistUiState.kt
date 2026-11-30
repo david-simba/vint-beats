@@ -16,6 +16,8 @@ sealed interface ArtistUiState {
         val mix: ArtistMix?,
         val radio: ArtistRadio?,
         /** El mix y la radio llegan después del resto de la página. */
+        val singles: List<Album> = emptyList(),
+        val singlesLoading: Boolean = false,
         val mixLoading: Boolean = false,
         val radioLoading: Boolean = false,
     ) : ArtistUiState
