@@ -194,7 +194,7 @@ fun HomeScreen(
                                 onMenuClick = { selectedTrack = it },
                                 onSeeAllClick = onQuickMixClick,
                             )
-                        } else {
+                        } else if (state.loading.quickMix) {
                             QuickMixSkeleton()
                         }
                     }
@@ -211,10 +211,12 @@ fun HomeScreen(
                             )
                         }
                     }
-                    fans?.let { section ->
-                        item(key = section.title) {
-                            PlaylistSection(section = section, onPlaylistSelected = openPlaylist)
+                    if (fans != null) {
+                        item(key = fans.title) {
+                            PlaylistSection(section = fans, onPlaylistSelected = openPlaylist)
                         }
+                    } else if (state.loading.sections) {
+                        item(key = "skeleton_fans") { HomeSectionSkeleton() }
                     }
                     if (recentAlbums.isNotEmpty()) {
                         item(key = "albumes_recientes") {
@@ -239,6 +241,11 @@ fun HomeScreen(
                                 onRadioSelected = onRadioSelected,
                             )
                         }
+                    } else if (state.loading.radios) {
+                        item(key = "skeleton_radio") { ArtistRadioSkeleton() }
+                    }
+                    if (others.isEmpty() && state.loading.sections) {
+                        item(key = "skeleton_descubre") { HomeSectionSkeleton() }
                     }
                     others.forEach { section ->
                         item(key = section.title) {

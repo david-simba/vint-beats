@@ -11,7 +11,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.rememberLazyListState
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -31,13 +30,13 @@ import com.davidsimba.vintbeats.feature.artist.ui.components.ArtistDiscographySe
 import com.davidsimba.vintbeats.feature.artist.ui.components.ArtistListenSection
 import com.davidsimba.vintbeats.feature.artist.ui.components.ArtistTop5Section
 import com.davidsimba.vintbeats.feature.artist.ui.components.ArtistHeader
+import com.davidsimba.vintbeats.feature.artist.ui.components.ArtistScreenSkeleton
 import com.davidsimba.vintbeats.core.ui.AddToPlaylistController
 import com.davidsimba.vintbeats.core.common.QueueController
 import com.davidsimba.vintbeats.core.ui.TrackActionsViewModel
 import com.davidsimba.vintbeats.core.designsystem.components.track.TrackOptionsBottomSheet
 import com.davidsimba.vintbeats.core.common.toHighRes
 import com.davidsimba.vintbeats.core.designsystem.theme.Fondo
-import com.davidsimba.vintbeats.core.designsystem.theme.VintageGray
 import com.davidsimba.vintbeats.core.designsystem.theme.VintageWhite
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -71,10 +70,7 @@ fun ArtistScreen(
     Box(modifier = Modifier.fillMaxSize().background(Fondo)) {
         when (val state = uiState) {
             is ArtistUiState.Loading -> {
-                CircularProgressIndicator(
-                    modifier = Modifier.align(Alignment.Center),
-                    color = VintageGray
-                )
+                ArtistScreenSkeleton(onBack = onBack, modifier = Modifier.fillMaxSize())
             }
 
             is ArtistUiState.Error -> {
@@ -137,13 +133,15 @@ fun ArtistScreen(
                             )
                         }
                     }
-                    if (state.mix != null || state.radio != null) {
+                    if (state.mix != null || state.radio != null || state.mixLoading || state.radioLoading) {
                         item {
                             ArtistListenSection(
                                 artist = state.artist,
                                 mix = state.mix,
                                 mixThumbnailUrl = state.mix?.thumbnailUrl.toHighRes(),
                                 radio = state.radio,
+                                mixLoading = state.mixLoading,
+                                radioLoading = state.radioLoading,
                                 onMixClick = {
                                     val mix = state.mix ?: return@ArtistListenSection
                                     val mixPlaylistId = mix.playlistId

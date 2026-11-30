@@ -84,7 +84,9 @@ class BackendService @Inject constructor(
     suspend fun searchArtists(query: String, limit: Int = 10): List<Artist> =
         getList("/search/artists?q=${query.encode()}&limit=$limit", "results")
 
-    suspend fun getArtistDetail(browseId: String): ArtistDetail? = get("/artist/$browseId") { body ->
+    /** [lite] omite el mix y la radio (lentos): se piden aparte con [getArtistMix] y [getArtistRadio]. */
+    suspend fun getArtistDetail(browseId: String, lite: Boolean = false): ArtistDetail? =
+        get("/artist/$browseId" + if (lite) "?lite=1" else "") { body ->
         val root = JsonParser.parseString(body).asJsonObject
         val artist = gson.fromJson(root.get("artist"), Artist::class.java)
         val trackType = object : TypeToken<List<Track>>() {}.type
@@ -114,6 +116,11 @@ class BackendService @Inject constructor(
 
         ArtistDetail(artist, topTracks, songsBrowseId, albums, mix, radio)
     }
+
+    suspend fun getArtistMix(artistId: String, artistName: String): ArtistMix? =
+        getHomeMix(artistId, artistName)?.takeIf { it.tracks.isNotEmpty() }?.let {
+            ArtistMix(title = it.title, thumbnailUrl = it.thumbnailUrl, tracks = it.tracks, playlistId = null)
+        }
 
     suspend fun getArtistSongs(songsBrowseId: String): List<Track> =
         getList("/artist/$songsBrowseId/songs", "tracks")

@@ -30,6 +30,8 @@ fun ArtistListenSection(
     mix: ArtistMix?,
     mixThumbnailUrl: String?,
     radio: ArtistRadio?,
+    mixLoading: Boolean,
+    radioLoading: Boolean,
     onMixClick: () -> Unit,
     onRadioClick: () -> Unit,
     modifier: Modifier = Modifier,
@@ -46,6 +48,7 @@ fun ArtistListenSection(
             contentPadding = PaddingValues(start = 20.dp, end = 20.dp),
             horizontalArrangement = Arrangement.spacedBy(12.dp),
         ) {
+            if (mixLoading) item { ListenCardSkeleton() }
             if (mix != null) {
                 item {
                     PlaylistCard(
@@ -56,6 +59,7 @@ fun ArtistListenSection(
                     )
                 }
             }
+            if (radioLoading) item { ListenCardSkeleton() }
             if (radio != null) {
                 item {
                     val names = radio.tracks.map { it.artist }

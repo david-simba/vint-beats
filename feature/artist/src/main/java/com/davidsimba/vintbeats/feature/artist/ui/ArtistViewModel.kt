@@ -10,6 +10,7 @@ import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
@@ -45,14 +46,33 @@ class ArtistViewModel @Inject constructor(
                         topTracks = detail.topTracks,
                         songsBrowseId = detail.songsBrowseId,
                         albums = detail.albums,
-                        mix = detail.mix,
-                        radio = detail.radio,
+                        mix = null,
+                        radio = null,
+                        mixLoading = true,
+                        radioLoading = true,
                     )
                     _isSaved.value = savedArtistRepository.isSaved(detail.artist.id)
+                    loadMix(detail.artist.id, detail.artist.name)
+                    loadRadio(detail.artist.id)
                 }
                 .onFailure {
                     _uiState.value = ArtistUiState.Error(it.message ?: "Failed to load artist")
                 }
+        }
+    }
+
+    // Cada parte se aplica en cuanto llega, sin esperar a las demás.
+    private fun loadMix(artistId: String, artistName: String) {
+        viewModelScope.launch {
+            val mix = runCatching { repository.getArtistMix(artistId, artistName) }.getOrNull()
+            _uiState.update { if (it is ArtistUiState.Success) it.copy(mix = mix, mixLoading = false) else it }
+        }
+    }
+
+    private fun loadRadio(artistId: String) {
+        viewModelScope.launch {
+            val radio = runCatching { repository.getArtistRadio(artistId) }.getOrNull()
+            _uiState.update { if (it is ArtistUiState.Success) it.copy(radio = radio, radioLoading = false) else it }
         }
     }
 

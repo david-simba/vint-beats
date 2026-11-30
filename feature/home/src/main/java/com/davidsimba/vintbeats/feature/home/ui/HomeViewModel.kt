@@ -26,6 +26,8 @@ import kotlinx.coroutines.Job
 import com.davidsimba.vintbeats.core.data.preferences.OnboardingPreferences
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.async
+import kotlinx.coroutines.awaitAll
+import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -36,6 +38,13 @@ import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
+/** Qué partes del feed siguen esperando respuesta de la red. */
+data class FeedLoading(
+    val quickMix: Boolean = false,
+    val sections: Boolean = false,
+    val radios: Boolean = false,
+)
+
 sealed interface HomeUiState {
     object Loading : HomeUiState
     object Empty : HomeUiState
@@ -43,6 +52,7 @@ sealed interface HomeUiState {
         val quickMix: List<Track>,
         val sections: List<HomeSectionPlaylists>,
         val artistRadios: List<ArtistRadioItem>,
+        val loading: FeedLoading = FeedLoading(),
     ) : HomeUiState
 }
 
@@ -72,10 +82,20 @@ class HomeViewModel @Inject constructor(
     private val _extraSections = MutableStateFlow<List<HomeSectionPlaylists>>(emptyList())
     private val _initialLoad = MutableStateFlow(true)
     private val _artistRadios = MutableStateFlow<List<ArtistRadioItem>>(emptyList())
+    private val _feedLoading = MutableStateFlow(FeedLoading())
+
+    private data class Feed(
+        val mix: List<Track>,
+        val para: List<PlaylistItem>,
+        val extra: List<HomeSectionPlaylists>,
+        val initial: Boolean,
+        val radios: List<ArtistRadioItem>,
+    )
 
     val uiState: StateFlow<HomeUiState> = combine(
-        _quickMix, _paraPlaylists, _extraSections, _initialLoad, _artistRadios
-    ) { mix, para, extra, loading, radios ->
+        combine(_quickMix, _paraPlaylists, _extraSections, _initialLoad, _artistRadios, ::Feed),
+        _feedLoading,
+    ) { (mix, para, extra, loading, radios), feedLoading ->
         val sections = buildList {
             if (para.isNotEmpty()) add(HomeSectionPlaylists("Artistas que escuchas", para, isPrimary = true))
             addAll(extra)
@@ -83,7 +103,7 @@ class HomeViewModel @Inject constructor(
         when {
             loading -> HomeUiState.Loading
             mix.isEmpty() && sections.isEmpty() -> HomeUiState.Empty
-            else -> HomeUiState.Success(mix, sections, radios)
+            else -> HomeUiState.Success(mix, sections, radios, feedLoading)
         }
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), HomeUiState.Loading)
 
@@ -185,34 +205,53 @@ class HomeViewModel @Inject constructor(
             // Fetch whatever is still missing (everything on a cache miss), updating the UI as each part completes
             val artistInputs = artists.map { ArtistInput(it.artistId, it.name, it.thumbnailUrl) }
 
+            _feedLoading.value = FeedLoading(
+                quickMix = _quickMix.value.isEmpty(),
+                sections = _extraSections.value.isEmpty(),
+                radios = _artistRadios.value.isEmpty(),
+            )
+
             val mixDeferred = async {
                 if (_quickMix.value.isNotEmpty()) return@async _quickMix.value
-                val mix = backendService.getQuickMix(artistInputs)
-                if (mix.isNotEmpty()) _quickMix.value = mix
-                mix
+                try {
+                    val mix = backendService.getQuickMix(artistInputs)
+                    if (mix.isNotEmpty()) _quickMix.value = mix
+                    mix
+                } finally {
+                    _feedLoading.update { it.copy(quickMix = false) }
+                }
             }
 
             val extraDeferred = async {
                 if (_extraSections.value.isNotEmpty()) return@async _extraSections.value
-                val extra = backendService
-                    .getHomeFeedPlaylists(artistInputs)
-                    .filter { !it.title.startsWith("Porque") }
-                if (extra.isNotEmpty()) _extraSections.value = extra
-                extra
+                try {
+                    val extra = backendService
+                        .getHomeFeedPlaylists(artistInputs)
+                        .filter { !it.title.startsWith("Porque") }
+                    if (extra.isNotEmpty()) _extraSections.value = extra
+                    extra
+                } finally {
+                    _feedLoading.update { it.copy(sections = false) }
+                }
             }
 
+            // Las radios se piden en paralelo y cada una aparece en cuanto llega, en el orden de los artistas.
             val radiosDeferred = async {
                 if (_artistRadios.value.isNotEmpty()) return@async _artistRadios.value
-                val radios = mutableListOf<ArtistRadioItem>()
-                artists.forEach { artist ->
-                    val result = backendService.getArtistRadio(artist.artistId)
-                    if (result != null) {
-                        val (images, tracks) = result
-                        radios.add(ArtistRadioItem(artist.artistId, artist.name, images, tracks))
-                    }
+                try {
+                    val order = artists.mapIndexed { i, a -> a.artistId to i }.toMap()
+                    artists.map { artist ->
+                        async {
+                            backendService.getArtistRadio(artist.artistId)?.let { (images, tracks) ->
+                                val item = ArtistRadioItem(artist.artistId, artist.name, images, tracks)
+                                _artistRadios.update { (it + item).sortedBy { r -> order[r.artistId] ?: Int.MAX_VALUE } }
+                            }
+                        }
+                    }.awaitAll()
+                    _artistRadios.value
+                } finally {
+                    _feedLoading.update { it.copy(radios = false) }
                 }
-                if (radios.isNotEmpty()) _artistRadios.value = radios
-                radios.toList()
             }
 
             val mix = mixDeferred.await()
