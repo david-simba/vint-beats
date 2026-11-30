@@ -101,6 +101,7 @@ class DjViewModel @Inject constructor(
         register(session, isFirstSet = true)
         lastPlayedId = null
         playbackViewModel.beforePlayHook = ::beforePlay
+        playbackViewModel.setFadeBetweenTracks(true)
         _state.value = DjUiState(phase = DjPhase.Live, caption = session.intro)
         val tracks = session.items.map { it.track }
         playbackViewModel.setPlayingFrom(null)
@@ -225,6 +226,7 @@ class DjViewModel @Inject constructor(
         speakJob = null
         speaker.stop()
         playback?.setDucked(false)
+        playback?.setFadeBetweenTracks(false)
         playback?.beforePlayHook = null
         djTrackIds.clear()
         outroAfter.clear()

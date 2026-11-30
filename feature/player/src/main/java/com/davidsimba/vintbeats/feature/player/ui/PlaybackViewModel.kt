@@ -163,7 +163,32 @@ class PlaybackViewModel @OptIn(UnstableApi::class)
      */
     var beforePlayHook: (suspend (Track) -> Unit)? = null
 
+    // El volumen real es el producto de dos niveles independientes: el del DJ hablando (duck)
+    // y el del fundido entre canciones (fade).
+    private var duckLevel = 1f
+    private var fadeLevel = 1f
     private var duckJob: Job? = null
+    private var fadeInJob: Job? = null
+    private var endFadeJob: Job? = null
+
+    /** Con el DJ activo: cada canción se desvanece al final y la siguiente entra con un fundido. */
+    var fadeBetweenTracks = false
+        private set
+
+    private fun applyVolume() {
+        mediaController?.volume = duckLevel * fadeLevel
+    }
+
+    /** Activa o desactiva los fundidos entre canciones (el DJ lo enciende al empezar y lo apaga al parar). */
+    fun setFadeBetweenTracks(enabled: Boolean) {
+        if (fadeBetweenTracks == enabled) return
+        fadeBetweenTracks = enabled
+        fadeInJob?.cancel()
+        endFadeJob?.cancel()
+        fadeLevel = 1f
+        viewModelScope.launch(Dispatchers.Main) { applyVolume() }
+        if (enabled && mediaController?.isPlaying == true) startEndFade()
+    }
 
     /**
      * Baja el volumen del reproductor (o lo restaura) con un fundido corto. El DJ lo usa para
@@ -172,14 +197,55 @@ class PlaybackViewModel @OptIn(UnstableApi::class)
     fun setDucked(ducked: Boolean) {
         duckJob?.cancel()
         duckJob = viewModelScope.launch(Dispatchers.Main) {
-            val controller = mediaController ?: return@launch
             val target = if (ducked) DUCKED_VOLUME else 1f
-            val from = controller.volume
+            val from = duckLevel
             val steps = if (ducked) 4 else 12
             Log.d(TAG, "setDucked($ducked): volume $from -> $target")
             for (i in 1..steps) {
-                controller.volume = from + (target - from) * i / steps
+                duckLevel = from + (target - from) * i / steps
+                applyVolume()
                 delay(50)
+            }
+        }
+    }
+
+    /** Entrada suave de la canción que acaba de empezar. */
+    private fun startFadeIn() {
+        Log.d(TAG, "fade-in start")
+        fadeInJob?.cancel()
+        fadeLevel = 0f
+        applyVolume()
+        fadeInJob = viewModelScope.launch(Dispatchers.Main) {
+            val steps = (FADE_IN_MS / FADE_STEP_MS).toInt()
+            for (i in 1..steps) {
+                delay(FADE_STEP_MS)
+                fadeLevel = i.toFloat() / steps
+                applyVolume()
+            }
+        }
+    }
+
+    /** Vigila el final de la canción y baja el volumen en los últimos [FADE_OUT_MS]. */
+    private fun startEndFade() {
+        endFadeJob?.cancel()
+        if (!fadeBetweenTracks) return
+        endFadeJob = viewModelScope.launch(Dispatchers.Main) {
+            while (true) {
+                val controller = mediaController
+                val duration = controller?.duration ?: C_TIME_UNSET
+                if (controller != null && duration > 0) {
+                    val remaining = duration - controller.currentPosition
+                    if (remaining <= FADE_OUT_MS) {
+                        if (fadeLevel >= 1f) Log.d(TAG, "fade-out start (remaining ${remaining}ms)")
+                        fadeLevel = (remaining.toFloat() / FADE_OUT_MS).coerceIn(0f, 1f)
+                        applyVolume()
+                    } else if (fadeLevel < 1f && fadeInJob?.isActive != true) {
+                        // Se volvió atrás en la canción tras empezar a desvanecerse.
+                        fadeLevel = 1f
+                        applyVolume()
+                    }
+                }
+                delay(FADE_STEP_MS)
             }
         }
     }
@@ -242,7 +308,9 @@ class PlaybackViewModel @OptIn(UnstableApi::class)
                 if (isPlaying) {
                     _playerState.value = PlayerState.Playing
                     startProgressUpdates()
+                    startEndFade()
                 } else {
+                    endFadeJob?.cancel()
                     val isBuffering = mediaController?.playbackState ==
                             Player.STATE_BUFFERING
                     if (!isBuffering && _playerState.value is PlayerState.Playing) {
@@ -384,6 +452,13 @@ class PlaybackViewModel @OptIn(UnstableApi::class)
                 }
                 controller.setMediaItem(mediaItem)
                 controller.prepare()
+                if (fadeBetweenTracks) {
+                    startFadeIn()
+                } else {
+                    fadeInJob?.cancel()
+                    fadeLevel = 1f
+                    applyVolume()
+                }
                 controller.play()
                 // PlayerState.Playing se asigna en onIsPlayingChanged cuando ExoPlayer realmente reproduce
             }
@@ -605,6 +680,11 @@ class PlaybackViewModel @OptIn(UnstableApi::class)
         private const val TAG = "PlaybackViewModel"
         /** Volumen de la música mientras habla el DJ. */
         private const val DUCKED_VOLUME = 0.2f
+        /** Fundidos entre canciones con el DJ activo. */
+        private const val FADE_OUT_MS = 3_000L
+        private const val FADE_IN_MS = 1_500L
+        private const val FADE_STEP_MS = 50L
+        private const val C_TIME_UNSET = Long.MIN_VALUE + 1
         // URI sin uso real: con la canción completa en caché, ExoPlayer la sirve por su clave y no toca la red.
         private const val OFFLINE_PLACEHOLDER_URI = "https://offline.vint.invalid/"
     }

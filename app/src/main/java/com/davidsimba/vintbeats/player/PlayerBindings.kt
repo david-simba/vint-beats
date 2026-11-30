@@ -22,10 +22,13 @@ import dagger.Binds
 import dagger.Module
 import dagger.hilt.InstallIn
 import dagger.hilt.components.SingletonComponent
+import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
+import java.util.concurrent.ConcurrentHashMap
 import javax.inject.Inject
 
 /** NewPipe como fuente principal y el backend como respaldo (ver [YouTubeStreamService]). */
@@ -33,8 +36,37 @@ class AppStreamResolver @Inject constructor(
     private val streamService: YouTubeStreamService,
     private val backendService: BackendService,
 ) : StreamResolver {
-    override suspend fun resolve(trackId: String): String = streamService.getAudioStreamUrl(trackId)
-    override suspend fun prefetch(trackId: String) = backendService.warmStream(trackId)
+    // URLs ya resueltas por adelantado: la siguiente canción arranca sin esperar a NewPipe (~2 s).
+    private val resolved = ConcurrentHashMap<String, Pair<String, Long>>()
+
+    private fun cached(trackId: String): String? {
+        val (url, at) = resolved[trackId] ?: return null
+        if (System.currentTimeMillis() - at > URL_TTL_MS) {
+            resolved.remove(trackId)
+            return null
+        }
+        return url
+    }
+
+    override suspend fun resolve(trackId: String): String =
+        cached(trackId) ?: streamService.getAudioStreamUrl(trackId)
+
+    override suspend fun prefetch(trackId: String) {
+        coroutineScope {
+            launch { backendService.warmStream(trackId) }
+            if (cached(trackId) == null) {
+                launch {
+                    runCatching { streamService.getAudioStreamUrl(trackId) }
+                        .onSuccess { resolved[trackId] = it to System.currentTimeMillis() }
+                }
+            }
+        }
+    }
+
+    private companion object {
+        /** Las URLs de stream caducan en horas; 30 minutos es seguro de sobra. */
+        const val URL_TTL_MS = 30 * 60 * 1000L
+    }
 }
 
 /** Letras del backend y, si no hay, de LrcLib. */
