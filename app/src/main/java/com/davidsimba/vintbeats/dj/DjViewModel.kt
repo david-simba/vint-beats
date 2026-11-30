@@ -14,7 +14,9 @@ import com.davidsimba.vintbeats.core.network.DjResult
 import com.davidsimba.vintbeats.feature.player.ui.PlaybackViewModel
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
+import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.Job
+import kotlin.coroutines.coroutineContext
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -70,6 +72,7 @@ class DjViewModel @Inject constructor(
     private var playback: PlaybackViewModel? = null
     private var sessionJob: Job? = null
     private var monitorJob: Job? = null
+    private var speakJob: Job? = null
     private var fetchingMore = false
 
     private val language: String
@@ -99,14 +102,12 @@ class DjViewModel @Inject constructor(
         lastPlayedId = null
         playbackViewModel.beforePlayHook = ::beforePlay
         _state.value = DjUiState(phase = DjPhase.Live, caption = session.intro)
-        if (session.intro.isNotBlank()) {
-            _state.value = _state.value.copy(speaking = true)
-            speaker.speak(session.intro)
-            _state.value = _state.value.copy(speaking = false)
-        }
         val tracks = session.items.map { it.track }
         playbackViewModel.setPlayingFrom(null)
+        // La canción arranca ya con el volumen bajo y el DJ habla por encima.
+        if (session.intro.isNotBlank()) playbackViewModel.setDucked(true)
         playbackViewModel.playTrack(tracks.first(), newQueue = tracks.drop(1))
+        if (session.intro.isNotBlank()) speakOverMusic(listOf(session.intro))
         monitorQueue(playbackViewModel)
     }
 
@@ -121,20 +122,38 @@ class DjViewModel @Inject constructor(
         if (!isFirstSet && session.intro.isNotBlank()) ids.firstOrNull()?.let { introBefore[it] = session.intro }
     }
 
-    /** Antes de cada canción: si cambia de set, se pausa y el DJ dice el cierre del anterior y la apertura del nuevo. */
-    private suspend fun beforePlay(track: Track) {
+    /**
+     * Antes de cada canción: si cambia de set, el DJ dice el cierre del anterior y la apertura del nuevo.
+     * La canción no se espera: arranca con el volumen bajo y el DJ habla por encima.
+     */
+    private fun beforePlay(track: Track) {
         val lines = listOfNotNull(lastPlayedId?.let { outroAfter.remove(it) }, introBefore.remove(track.id))
         lastPlayedId = track.id
         if (lines.isEmpty()) return
-        playback?.pausePlayback()
-        try {
-            for (line in lines) {
-                _state.value = _state.value.copy(caption = line, speaking = true)
-                speaker.speak(line)
+        playback?.setDucked(true)
+        speakOverMusic(lines)
+    }
+
+    /** Dice las líneas con la música baja y, al terminar (o ser reemplazado por otro turno), sube el volumen. */
+    private fun speakOverMusic(lines: List<String>) {
+        speakJob?.cancel()
+        val job = viewModelScope.launch(start = CoroutineStart.LAZY) {
+            val self = coroutineContext[Job]
+            try {
+                for (line in lines) {
+                    _state.value = _state.value.copy(caption = line, speaking = true)
+                    speaker.speak(line)
+                }
+            } finally {
+                // Si otro turno ya tomó el relevo, él se encarga del volumen y del estado.
+                if (speakJob === self) {
+                    _state.value = _state.value.copy(speaking = false)
+                    playback?.setDucked(false)
+                }
             }
-        } finally {
-            _state.value = _state.value.copy(speaking = false)
         }
+        speakJob = job
+        job.start()
     }
 
     /** Cuando quedan pocas canciones por sonar, pide otra tanda con lo ya reproducido. */
@@ -202,7 +221,10 @@ class DjViewModel @Inject constructor(
     fun stop() {
         sessionJob?.cancel()
         monitorJob?.cancel()
+        speakJob?.cancel()
+        speakJob = null
         speaker.stop()
+        playback?.setDucked(false)
         playback?.beforePlayHook = null
         djTrackIds.clear()
         outroAfter.clear()

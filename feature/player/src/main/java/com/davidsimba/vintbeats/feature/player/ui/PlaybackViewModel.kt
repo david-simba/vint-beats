@@ -163,8 +163,26 @@ class PlaybackViewModel @OptIn(UnstableApi::class)
      */
     var beforePlayHook: (suspend (Track) -> Unit)? = null
 
-    /** Pausa lo que esté sonando (el DJ lo usa para hablar sin música debajo). */
-    suspend fun pausePlayback() = withContext(Dispatchers.Main) { mediaController?.pause() }
+    private var duckJob: Job? = null
+
+    /**
+     * Baja el volumen del reproductor (o lo restaura) con un fundido corto. El DJ lo usa para
+     * que la canción suene por debajo mientras habla.
+     */
+    fun setDucked(ducked: Boolean) {
+        duckJob?.cancel()
+        duckJob = viewModelScope.launch(Dispatchers.Main) {
+            val controller = mediaController ?: return@launch
+            val target = if (ducked) DUCKED_VOLUME else 1f
+            val from = controller.volume
+            val steps = if (ducked) 4 else 12
+            Log.d(TAG, "setDucked($ducked): volume $from -> $target")
+            for (i in 1..steps) {
+                controller.volume = from + (target - from) * i / steps
+                delay(50)
+            }
+        }
+    }
 
     /** Agrega canciones al final de la cola, sin repetir las que ya están. */
     fun appendToQueue(tracks: List<Track>) {
@@ -585,6 +603,8 @@ class PlaybackViewModel @OptIn(UnstableApi::class)
 
     companion object {
         private const val TAG = "PlaybackViewModel"
+        /** Volumen de la música mientras habla el DJ. */
+        private const val DUCKED_VOLUME = 0.2f
         // URI sin uso real: con la canción completa en caché, ExoPlayer la sirve por su clave y no toca la red.
         private const val OFFLINE_PLACEHOLDER_URI = "https://offline.vint.invalid/"
     }
