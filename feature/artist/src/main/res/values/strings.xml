@@ -3,8 +3,6 @@
     <string name="artist_label">Artist</string>
     <string name="artist_back">Back</string>
     <string name="artist_follow">Follow</string>
-    <string name="artist_following">Following</string>
-    <string name="artist_shuffle">Shuffle</string>
     <string name="artist_play">Play %1$s</string>
     <string name="artist_track_options">More options for %1$s</string>
     <string name="artist_listen">Listen</string>
@@ -26,4 +24,5 @@
     <string name="artist_only_eps">EPs</string>
     <string name="artist_discography_empty">Nothing here yet.</string>
     <string name="artist_discography_error">Could not load the discography.</string>
+    <string name="artist_unfollow">Unfollow</string>
 </resources>

@@ -13,6 +13,8 @@ import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
+import androidx.compose.material.icons.rounded.Favorite
+import androidx.compose.material.icons.rounded.FavoriteBorder
 import androidx.compose.material.icons.rounded.PlayArrow
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
@@ -32,6 +34,7 @@ import androidx.compose.ui.unit.sp
 import coil.compose.AsyncImage
 import com.davidsimba.vintbeats.core.designsystem.theme.Fondo
 import com.davidsimba.vintbeats.core.designsystem.theme.Superficie
+import com.davidsimba.vintbeats.core.designsystem.theme.colorAcento
 import com.davidsimba.vintbeats.feature.artist.R
 
 private val HeaderHeight = 380.dp
@@ -42,7 +45,9 @@ private val HeaderFade = 200.dp
 fun ArtistHeader(
     name: String,
     imageUrl: String?,
+    isFollowing: Boolean,
     onBack: () -> Unit,
+    onToggleFollow: () -> Unit,
     onPlay: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -67,6 +72,11 @@ fun ArtistHeader(
                 .background(Brush.verticalGradient(listOf(Color.Transparent, Fondo)))
         )
         ArtistBackButton(onBack = onBack, modifier = Modifier.align(Alignment.TopStart))
+        ArtistFollowButton(
+            isFollowing = isFollowing,
+            onToggleFollow = onToggleFollow,
+            modifier = Modifier.align(Alignment.TopEnd),
+        )
         // Reproducir: a la derecha, a la altura del final del nombre.
         Box(
             modifier = Modifier
@@ -112,24 +122,51 @@ fun ArtistHeader(
 
 /** Botón circular de 44dp sobre negro al 35%, para los controles que flotan sobre la foto. */
 @Composable
-fun ArtistBackButton(
-    onBack: () -> Unit,
+private fun ArtistFloatingButton(
+    onClick: () -> Unit,
     modifier: Modifier = Modifier,
+    content: @Composable () -> Unit,
 ) {
     Box(
         modifier = modifier
             .statusBarsPadding()
-            .padding(start = 12.dp, top = 8.dp)
+            .padding(horizontal = 12.dp, vertical = 8.dp)
             .size(44.dp)
             .clip(CircleShape)
             .background(Color.Black.copy(alpha = 0.35f))
-            .clickable(role = Role.Button, onClick = onBack),
+            .clickable(role = Role.Button, onClick = onClick),
         contentAlignment = Alignment.Center,
-    ) {
+        content = { content() },
+    )
+}
+
+@Composable
+fun ArtistBackButton(
+    onBack: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    ArtistFloatingButton(onClick = onBack, modifier = modifier) {
         Icon(
             imageVector = Icons.AutoMirrored.Rounded.ArrowBack,
             contentDescription = stringResource(R.string.artist_back),
             tint = Color.White,
+            modifier = Modifier.size(24.dp),
+        )
+    }
+}
+
+/** Corazón para seguir al artista: relleno en el color de acento si ya se sigue, solo contorno si no. */
+@Composable
+fun ArtistFollowButton(
+    isFollowing: Boolean,
+    onToggleFollow: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    ArtistFloatingButton(onClick = onToggleFollow, modifier = modifier) {
+        Icon(
+            imageVector = if (isFollowing) Icons.Rounded.Favorite else Icons.Rounded.FavoriteBorder,
+            contentDescription = stringResource(if (isFollowing) R.string.artist_unfollow else R.string.artist_follow),
+            tint = if (isFollowing) colorAcento else Color.White,
             modifier = Modifier.size(24.dp),
         )
     }

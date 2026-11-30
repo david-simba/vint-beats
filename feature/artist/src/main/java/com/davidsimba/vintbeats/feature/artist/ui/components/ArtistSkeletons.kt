@@ -44,16 +44,13 @@ fun ArtistScreenSkeleton(onBack: () -> Unit, modifier: Modifier = Modifier) {
         LazyColumn(userScrollEnabled = false) {
             item { Box(Modifier.fillMaxWidth().height(380.dp).background(brush)) }
             item {
-                Row(
-                    modifier = Modifier.padding(horizontal = 20.dp, vertical = 16.dp),
-                    horizontalArrangement = Arrangement.spacedBy(12.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    SkeletonBlock(brush, Modifier.width(110.dp).height(36.dp), RoundedCornerShape(18.dp))
-                    SkeletonBlock(brush, Modifier.size(36.dp), CircleShape)
+                Column(Modifier.padding(top = 28.dp)) {
+                    SkeletonBlock(brush, Modifier.padding(horizontal = 20.dp, vertical = 4.dp).width(130.dp).height(18.dp))
+                    repeat(4) { TrackRowSkeleton(brush) }
                 }
             }
             item {
+                Spacer(Modifier.height(30.dp))
                 SkeletonBlock(brush, Modifier.padding(horizontal = 20.dp, vertical = 4.dp).width(110.dp).height(18.dp))
                 Spacer(Modifier.height(10.dp))
                 LazyRow(
@@ -64,18 +61,12 @@ fun ArtistScreenSkeleton(onBack: () -> Unit, modifier: Modifier = Modifier) {
                     items(3) { ListenCardSkeleton(brush) }
                 }
             }
-            item {
-                Column(Modifier.padding(top = 28.dp)) {
-                    SkeletonBlock(brush, Modifier.padding(horizontal = 20.dp, vertical = 4.dp).width(130.dp).height(18.dp))
-                    repeat(4) { TrackRowSkeleton(brush) }
-                }
-            }
         }
         Box(
             modifier = Modifier
                 .statusBarsPadding()
-                .padding(8.dp)
-                .size(40.dp)
+                .padding(horizontal = 12.dp, vertical = 8.dp)
+                .size(44.dp)
                 .clip(CircleShape)
                 .background(Color.Black.copy(alpha = 0.4f))
                 .clickable(onClick = onBack),

@@ -25,7 +25,6 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.davidsimba.vintbeats.core.model.Album
 import com.davidsimba.vintbeats.core.model.Track
-import com.davidsimba.vintbeats.feature.artist.ui.components.ArtistActionRow
 import com.davidsimba.vintbeats.feature.artist.ui.components.ArtistDiscographySection
 import com.davidsimba.vintbeats.feature.artist.ui.components.ArtistListenSection
 import com.davidsimba.vintbeats.feature.artist.ui.components.ArtistTop5Section
@@ -92,7 +91,9 @@ fun ArtistScreen(
                         ArtistHeader(
                             name = state.artist.name,
                             imageUrl = state.artist.thumbnailUrl.toHighRes(),
+                            isFollowing = isSaved,
                             onBack = onBack,
+                            onToggleFollow = viewModel::toggleSave,
                             onPlay = {
                                 if (state.topTracks.isNotEmpty() && !isLoadingPlay) {
                                     viewModel.loadPlayQueue { tracks -> onPlayArtist(tracks) }
@@ -100,19 +101,16 @@ fun ArtistScreen(
                             },
                         )
                     }
-                    item {
-                        ArtistActionRow(
-                            isFollowing = isSaved,
-                            onToggleFollow = viewModel::toggleSave,
-                            onShuffle = {
-                                val mixTracks = state.mix?.tracks.orEmpty()
-                                if (mixTracks.isNotEmpty()) {
-                                    onPlayArtist(mixTracks.shuffled())
-                                } else if (!isLoadingPlay) {
-                                    viewModel.loadPlayQueue { tracks -> onPlayArtist(tracks.shuffled()) }
-                                }
-                            },
-                        )
+                    if (state.topTracks.isNotEmpty()) {
+                        item {
+                            ArtistTop5Section(
+                                artistName = state.artist.name,
+                                tracks = state.topTracks,
+                                onTrackClick = onTrackSelected,
+                                onTrackMenuClick = { selectedTrack = it },
+                                modifier = Modifier.padding(top = 28.dp),
+                            )
+                        }
                     }
                     if (state.albums.isNotEmpty() || state.singles.isNotEmpty() || state.singlesLoading) {
                         item {
@@ -122,18 +120,7 @@ fun ArtistScreen(
                                 singlesLoading = state.singlesLoading,
                                 onAlbumClick = onAlbumSelected,
                                 onSeeAll = { tab -> onSeeAllDiscography(state.artist.id, tab) },
-                                modifier = Modifier.padding(top = 24.dp),
-                            )
-                        }
-                    }
-                    if (state.topTracks.isNotEmpty()) {
-                        item {
-                            ArtistTop5Section(
-                                artistName = state.artist.name,
-                                tracks = state.topTracks,
-                                onTrackClick = onTrackSelected,
-                                onTrackLongClick = { selectedTrack = it },
-                                modifier = Modifier.padding(top = 32.dp),
+                                modifier = Modifier.padding(top = 30.dp),
                             )
                         }
                     }
@@ -160,7 +147,7 @@ fun ArtistScreen(
                                         if (tracks.isNotEmpty()) onPlayMixTrack(tracks.first(), tracks.drop(1))
                                     }
                                 },
-                                modifier = Modifier.padding(top = 32.dp),
+                                modifier = Modifier.padding(top = 30.dp),
                             )
                         }
                     }
