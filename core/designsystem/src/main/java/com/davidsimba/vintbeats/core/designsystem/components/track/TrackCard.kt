@@ -11,9 +11,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.Alignment
-import com.davidsimba.vintbeats.core.designsystem.R
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
@@ -107,7 +105,7 @@ fun TrackCard(
 
         TrackInfo(
             title = title,
-            artist = "${stringResource(R.string.label_song)}  •  $artist",
+            artist = artist,
             modifier = Modifier.weight(1f),
             titleSize = 14.sp,
             artistSize = 12.sp

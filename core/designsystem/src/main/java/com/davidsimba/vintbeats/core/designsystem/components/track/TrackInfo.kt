@@ -12,7 +12,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.davidsimba.vintbeats.core.designsystem.theme.VintageGrayMid
+import com.davidsimba.vintbeats.core.designsystem.theme.TextoSecundario
 import com.davidsimba.vintbeats.core.designsystem.theme.VintageWhite
 
 @Composable
@@ -24,7 +24,7 @@ fun TrackInfo(
     artistSize: TextUnit = 11.sp,
     titleWeight: FontWeight = FontWeight.Bold,
     titleColor: Color = VintageWhite,
-    artistColor: Color = VintageGrayMid,
+    artistColor: Color = TextoSecundario,
     artistWeight: FontWeight? = null,
     textAlign: TextAlign = TextAlign.Start
 ) {
