@@ -37,6 +37,8 @@ class ProfileViewModel @Inject constructor(
         viewModelScope.launch { updates.check() }
     }
 
+    fun showUpdate() = updates.showSheet()
+
     val name: StateFlow<String> = prefs.userName
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), "")
 

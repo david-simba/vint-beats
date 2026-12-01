@@ -9,15 +9,12 @@ import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
-import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.remember
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
-import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.sp
@@ -49,6 +46,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import com.davidsimba.vintbeats.core.data.update.DownloadState
 import com.davidsimba.vintbeats.core.data.update.UpdateState
 import com.davidsimba.vintbeats.core.designsystem.theme.Superficie
 import com.davidsimba.vintbeats.core.designsystem.theme.TextoPrincipal
@@ -85,7 +83,12 @@ private fun FloatingHummingbird() {
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun UpdateDialog(update: UpdateState.Available, onDismiss: () -> Unit) {
+fun UpdateDialog(
+    update: UpdateState.Available,
+    download: DownloadState,
+    onDownload: () -> Unit,
+    onDismiss: () -> Unit,
+) {
     val uriHandler = LocalUriHandler.current
     val sheetState = rememberModalBottomSheetState(
         skipPartiallyExpanded = true,
@@ -161,43 +164,20 @@ fun UpdateDialog(update: UpdateState.Available, onDismiss: () -> Unit) {
                     textAlign = TextAlign.Center,
                 )
                 Spacer(Modifier.height(22.dp))
-                Box(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .heightIn(min = 54.dp)
-                        .clip(CircleShape)
-                        .background(colorAcento)
-                        .clickable(role = Role.Button) {
+                UpdateActions(
+                    download = download,
+                    force = update.force,
+                    // Solo los enlaces directos a un APK se bajan dentro de la app.
+                    onDownload = {
+                        if (update.url.startsWith("https://") && update.url.substringBefore('?').endsWith(".apk")) {
+                            onDownload()
+                        } else {
                             uriHandler.openUri(update.url)
-                            if (!update.force) onDismiss()
                         }
-                        .padding(horizontal = 16.dp, vertical = 12.dp),
-                    contentAlignment = Alignment.Center,
-                ) {
-                    Text(
-                        text = stringResource(R.string.update_dialog_confirm),
-                        color = TextoPrincipal,
-                        fontSize = 16.sp,
-                        fontWeight = FontWeight.Bold,
-                    )
-                }
-                if (!update.force) {
-                    Box(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .heightIn(min = 48.dp)
-                            .clip(CircleShape)
-                            .clickable(role = Role.Button, onClick = onDismiss),
-                        contentAlignment = Alignment.Center,
-                    ) {
-                        Text(
-                            text = stringResource(R.string.update_dialog_later),
-                            color = TextoSecundario,
-                            fontSize = 15.sp,
-                            fontWeight = FontWeight.Medium,
-                        )
-                    }
-                }
+                    },
+                    onOpenBrowser = { uriHandler.openUri(update.url) },
+                    onLater = onDismiss,
+                )
                 Spacer(Modifier.height(12.dp))
             }
         }

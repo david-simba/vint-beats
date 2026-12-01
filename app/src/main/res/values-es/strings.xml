@@ -89,4 +89,14 @@
     <string name="update_dialog_confirm">Actualizar ahora</string>
     <string name="update_dialog_later">Más tarde</string>
     <string name="update_dialog_label">VERSIÓN %1$s</string>
+    <string name="update_downloading">Descargando…</string>
+    <string name="update_progress">%1$d%% · %2$.1f MB / %3$.1f MB</string>
+    <string name="update_progress_unknown">%1$.1f MB</string>
+    <string name="update_keep_listening">Puedes seguir escuchando mientras se descarga.</string>
+    <string name="update_install">Instalar</string>
+    <string name="update_allow">Permitir instalación</string>
+    <string name="update_permission_hint">Android necesita tu permiso para que Vint instale la actualización.</string>
+    <string name="update_failed">No se pudo descargar.</string>
+    <string name="update_retry">Reintentar</string>
+    <string name="update_open_browser">Abrir en el navegador</string>
 </resources>

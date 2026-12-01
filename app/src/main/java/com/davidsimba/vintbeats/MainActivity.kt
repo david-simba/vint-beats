@@ -26,7 +26,9 @@ import dagger.hilt.android.AndroidEntryPoint
 import javax.inject.Inject
 import androidx.lifecycle.lifecycleScope
 import com.davidsimba.vintbeats.core.data.update.AppUpdateRepository
+import com.davidsimba.vintbeats.core.data.update.DownloadState
 import com.davidsimba.vintbeats.core.data.update.UpdateState
+import androidx.compose.runtime.LaunchedEffect
 import kotlinx.coroutines.launch
 
 @AndroidEntryPoint
@@ -61,8 +63,21 @@ class MainActivity : ComponentActivity() {
                 val isOnline by connectivity.isOnline.collectAsStateWithLifecycle()
                 val updateState by appUpdates.state.collectAsStateWithLifecycle()
                 val showUpdateDialog by appUpdates.showDialog.collectAsStateWithLifecycle()
+                val download by appUpdates.download.collectAsStateWithLifecycle()
+                // Al terminar la descarga se abre el instalador, aunque la hoja ya esté cerrada.
+                LaunchedEffect(download) {
+                    val ready = download as? DownloadState.Ready ?: return@LaunchedEffect
+                    if (ApkInstaller.canInstall(this@MainActivity) && appUpdates.consumeInstallPrompt()) {
+                        ApkInstaller.install(this@MainActivity, ready.file)
+                    }
+                }
                 (updateState as? UpdateState.Available)?.takeIf { showUpdateDialog }?.let {
-                    UpdateDialog(update = it, onDismiss = appUpdates::dialogDismissed)
+                    UpdateDialog(
+                        update = it,
+                        download = download,
+                        onDownload = { appUpdates.startDownload(it.url) },
+                        onDismiss = appUpdates::dialogDismissed,
+                    )
                 }
                 CompositionLocalProvider(LocalIsOnline provides isOnline) {
                     NavGraph(

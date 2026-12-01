@@ -167,8 +167,8 @@ fun ProfileScreen(
                 },
                 badge = if (update is UpdateState.Available) stringResource(R.string.profile_updates_badge) else null,
                 onClick = {
-                    when (val u = update) {
-                        is UpdateState.Available -> uriHandler.openUri(u.url)
+                    when (update) {
+                        is UpdateState.Available -> viewModel.showUpdate()
                         UpdateState.Checking -> Unit
                         else -> viewModel.checkForUpdate()
                     }
