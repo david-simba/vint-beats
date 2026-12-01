@@ -22,6 +22,7 @@ object ApkInstaller {
         } else {
             Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES, Uri.parse("package:${context.packageName}"))
         }
-        runCatching { context.startActivity(intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }
+        // Sin NEW_TASK: así "atrás" en Ajustes o en el instalador vuelve a Vint. [context] es la Activity.
+        runCatching { context.startActivity(intent) }
     }
 }
