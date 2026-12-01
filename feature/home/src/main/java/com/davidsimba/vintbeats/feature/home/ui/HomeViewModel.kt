@@ -65,6 +65,7 @@ class HomeViewModel @Inject constructor(
     private val recentlyPlayedRepository: RecentlyPlayedRepository,
     private val recentlyPlayedAlbumsRepository: RecentlyPlayedAlbumsRepository,
     private val connectivity: Connectivity,
+    appUpdates: com.davidsimba.vintbeats.core.data.update.AppUpdateRepository,
     offlineTracksRepository: OfflineTracksRepository,
     onboardingPreferences: OnboardingPreferences,
 ) : ViewModel() {
@@ -106,6 +107,8 @@ class HomeViewModel @Inject constructor(
             else -> HomeUiState.Success(mix, sections, radios, feedLoading)
         }
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), HomeUiState.Loading)
+
+    val hasUpdate: StateFlow<Boolean> = appUpdates.hasUpdate
 
     val needsOnboarding: StateFlow<Boolean?> = onboardingPreferences.isComplete
         .map { !it }

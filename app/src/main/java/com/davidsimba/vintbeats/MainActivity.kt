@@ -24,11 +24,16 @@ import com.davidsimba.vintbeats.core.data.download.DownloadWorker
 import com.davidsimba.vintbeats.core.designsystem.components.feedback.LocalIsOnline
 import dagger.hilt.android.AndroidEntryPoint
 import javax.inject.Inject
+import androidx.lifecycle.lifecycleScope
+import com.davidsimba.vintbeats.core.data.update.AppUpdateRepository
+import com.davidsimba.vintbeats.core.data.update.UpdateState
+import kotlinx.coroutines.launch
 
 @AndroidEntryPoint
 class MainActivity : ComponentActivity() {
 
     @Inject lateinit var connectivity: Connectivity
+    @Inject lateinit var appUpdates: AppUpdateRepository
 
     companion object {
         const val EXTRA_OPEN_PLAYER = PlayerLaunch.EXTRA_OPEN_PLAYER
@@ -46,12 +51,19 @@ class MainActivity : ComponentActivity() {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
             notificationPermissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
         }
+        // Una sola consulta por inicio; al rotar la pantalla no se repite.
+        if (savedInstanceState == null) lifecycleScope.launch { appUpdates.check() }
         handleIntent(intent)
         enableEdgeToEdge()
         setContent {
             VintBeatsTheme {
                 val navController = rememberNavController()
                 val isOnline by connectivity.isOnline.collectAsStateWithLifecycle()
+                val updateState by appUpdates.state.collectAsStateWithLifecycle()
+                val showUpdateDialog by appUpdates.showDialog.collectAsStateWithLifecycle()
+                (updateState as? UpdateState.Available)?.takeIf { showUpdateDialog }?.let {
+                    UpdateDialog(update = it, onDismiss = appUpdates::dialogDismissed)
+                }
                 CompositionLocalProvider(LocalIsOnline provides isOnline) {
                     NavGraph(
                         navController = navController,

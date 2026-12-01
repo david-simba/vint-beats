@@ -96,4 +96,10 @@
     <string name="privacy_contact_body">Podemos actualizar esta política y cambiaremos la fecha de arriba cuando lo hagamos. Preguntas: vintbeats.app@gmail.com</string>
     <string name="about_privacy_subtitle">Cómo tratamos tus datos</string>
     <string name="about_terms_subtitle">Las reglas para usar Vint</string>
+    <string name="profile_updates_title">Actualizaciones</string>
+    <string name="profile_updates_checking">Buscando actualizaciones…</string>
+    <string name="profile_updates_up_to_date">Estás al día</string>
+    <string name="profile_updates_failed">No se pudo comprobar. Toca para reintentar</string>
+    <string name="profile_updates_available">Existe una actualización · versión %1$s</string>
+    <string name="profile_updates_badge">Nueva</string>
 </resources>

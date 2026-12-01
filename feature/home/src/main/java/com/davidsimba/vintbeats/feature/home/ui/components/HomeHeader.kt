@@ -1,6 +1,12 @@
 package com.davidsimba.vintbeats.feature.home.ui.components
 
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.CircleShape
+import com.davidsimba.vintbeats.core.designsystem.theme.Fondo
+import com.davidsimba.vintbeats.core.designsystem.theme.colorAcento
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -29,6 +35,7 @@ fun HomeHeader(
     photoVersion: Long,
     avatarRobot: String,
     onProfileClick: () -> Unit,
+    showUpdateDot: Boolean = false,
     modifier: Modifier = Modifier,
 ) {
     val greetingRes = remember {
@@ -45,15 +52,28 @@ fun HomeHeader(
             .padding(horizontal = 20.dp, vertical = 12.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Avatar(
-            photoPath = photoPath,
-            photoVersion = photoVersion,
-            size = 44.dp,
-            robot = AvatarRobot.fromId(avatarRobot),
-            onClick = onProfileClick,
-            clickLabel = stringResource(R.string.home_open_profile),
-            clickable = true,
-        )
+        Box {
+            Avatar(
+                photoPath = photoPath,
+                photoVersion = photoVersion,
+                size = 44.dp,
+                robot = AvatarRobot.fromId(avatarRobot),
+                onClick = onProfileClick,
+                clickLabel = stringResource(R.string.home_open_profile),
+                clickable = true,
+            )
+            if (showUpdateDot) {
+                // Punto rojo: hay una versión nueva; el detalle está en Perfil > Actualizaciones.
+                Box(
+                    modifier = Modifier
+                        .align(Alignment.TopEnd)
+                        .size(12.dp)
+                        .background(Fondo, CircleShape)
+                        .padding(2.dp)
+                        .background(colorAcento, CircleShape),
+                )
+            }
+        }
         Spacer(Modifier.width(12.dp))
         Column(modifier = Modifier.weight(1f)) {
             Text(

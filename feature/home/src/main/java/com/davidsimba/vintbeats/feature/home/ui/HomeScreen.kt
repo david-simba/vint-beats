@@ -69,6 +69,7 @@ fun HomeScreen(
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     val needsOnboarding by viewModel.needsOnboarding.collectAsStateWithLifecycle()
     val userName by viewModel.userName.collectAsStateWithLifecycle()
+    val hasUpdate by viewModel.hasUpdate.collectAsStateWithLifecycle()
     val photoPath by viewModel.photoPath.collectAsStateWithLifecycle()
     val photoVersion by viewModel.photoVersion.collectAsStateWithLifecycle()
     val avatarRobot by viewModel.avatarRobot.collectAsStateWithLifecycle()
@@ -113,6 +114,7 @@ fun HomeScreen(
                             photoVersion = photoVersion,
                             avatarRobot = avatarRobot,
                             onProfileClick = onProfileClick,
+                            showUpdateDot = hasUpdate,
                         ) }
                     item { QuickMixSkeleton() }
                     item { HomeSectionSkeleton() }
@@ -143,6 +145,7 @@ fun HomeScreen(
                             photoVersion = photoVersion,
                             avatarRobot = avatarRobot,
                             onProfileClick = onProfileClick,
+                            showUpdateDot = hasUpdate,
                         ) }
 
                     item(key = "accesos_rapidos") {

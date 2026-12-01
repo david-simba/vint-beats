@@ -46,6 +46,16 @@ data class SpotifyPlaylist(
     val tracks: List<SpotifyTrack>,
 )
 
+/** Respuesta de `/app/version`: la última versión publicada y si la instalada ya quedó atrás. */
+data class AppVersionInfo(
+    val latestVersion: String,
+    val minVersion: String?,
+    val updateUrl: String?,
+    val releaseNotes: String?,
+    val updateAvailable: Boolean,
+    val forceUpdate: Boolean,
+)
+
 data class DjRecent(val artist: String, val title: String)
 
 sealed interface DjResult {
@@ -214,6 +224,12 @@ class BackendService @Inject constructor(
     suspend fun getSpotifyPlaylist(link: String): SpotifyPlaylist? =
         get("/spotify/playlist?url=${link.encode()}") { body ->
             gson.fromJson(body, SpotifyPlaylist::class.java)
+        }
+
+    /** Pregunta al backend si hay una versión más nueva que [current]; null si falla. */
+    suspend fun getAppVersion(current: String): AppVersionInfo? =
+        get("/app/version?current=${current.encode()}") { body ->
+            gson.fromJson(body, AppVersionInfo::class.java)
         }
 
     private suspend fun <T> get(path: String, parse: (String) -> T?): T? = withContext(Dispatchers.IO) {

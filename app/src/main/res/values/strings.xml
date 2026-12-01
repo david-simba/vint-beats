@@ -81,4 +81,9 @@
     <string name="dj_changing">Changing vibes…</string>
     <string name="nav_dj_live">DJ, on air</string>
     <string name="dj_next">Next</string>
+    <string name="update_dialog_title">A new Vint is here</string>
+    <string name="update_dialog_body">Update to get the latest improvements and fixes.</string>
+    <string name="update_dialog_confirm">Update now</string>
+    <string name="update_dialog_later">Later</string>
+    <string name="update_dialog_label">VERSION %1$s</string>
 </resources>

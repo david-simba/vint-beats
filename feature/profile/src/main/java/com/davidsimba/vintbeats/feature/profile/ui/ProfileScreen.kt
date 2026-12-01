@@ -21,6 +21,7 @@ import androidx.compose.material.icons.rounded.Share
 import androidx.compose.material.icons.rounded.BugReport
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material.icons.rounded.Download
+import androidx.compose.material.icons.rounded.SystemUpdate
 import androidx.compose.material.icons.rounded.Image
 import androidx.compose.material.icons.rounded.Tune
 import androidx.compose.material3.Icon
@@ -41,6 +42,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.davidsimba.vintbeats.core.data.update.UpdateState
 import com.davidsimba.vintbeats.feature.profile.R
 import com.davidsimba.vintbeats.core.designsystem.components.avatar.Avatar
 import com.davidsimba.vintbeats.core.designsystem.components.avatar.AvatarRobot
@@ -71,6 +73,7 @@ fun ProfileScreen(
     val autoDownload by viewModel.autoDownloadFavorites.collectAsStateWithLifecycle()
     val equalizerEnabled by viewModel.equalizerEnabled.collectAsStateWithLifecycle()
     val coverAsBackground by viewModel.coverAsBackground.collectAsStateWithLifecycle()
+    val update by viewModel.update.collectAsStateWithLifecycle()
     val uriHandler = LocalUriHandler.current
     val context = LocalContext.current
     val versionName = remember {
@@ -151,6 +154,25 @@ fun ProfileScreen(
                 title = stringResource(R.string.profile_import_title),
                 subtitle = stringResource(R.string.profile_import_subtitle),
                 onClick = onNavigateToImport,
+            )
+            ProfileRowDivider()
+            ProfileIconNavRow(
+                icon = Icons.Rounded.SystemUpdate,
+                title = stringResource(R.string.profile_updates_title),
+                subtitle = when (val u = update) {
+                    UpdateState.Checking -> stringResource(R.string.profile_updates_checking)
+                    UpdateState.UpToDate -> stringResource(R.string.profile_updates_up_to_date)
+                    UpdateState.Failed -> stringResource(R.string.profile_updates_failed)
+                    is UpdateState.Available -> stringResource(R.string.profile_updates_available, u.version)
+                },
+                badge = if (update is UpdateState.Available) stringResource(R.string.profile_updates_badge) else null,
+                onClick = {
+                    when (val u = update) {
+                        is UpdateState.Available -> uriHandler.openUri(u.url)
+                        UpdateState.Checking -> Unit
+                        else -> viewModel.checkForUpdate()
+                    }
+                },
             )
         }
 

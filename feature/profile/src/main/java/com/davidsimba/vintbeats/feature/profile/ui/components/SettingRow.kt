@@ -237,6 +237,7 @@ fun ProfileIconNavRow(
     title: String,
     subtitle: String,
     onClick: () -> Unit,
+    badge: String? = null,
 ) {
     Row(
         modifier = Modifier
@@ -258,6 +259,20 @@ fun ProfileIconNavRow(
         Column(modifier = Modifier.weight(1f)) {
             Text(text = title, color = Primary, fontSize = 15.sp, fontWeight = FontWeight.Bold)
             Text(text = subtitle, color = Secondary, fontSize = 12.sp)
+        }
+        if (badge != null) {
+            Row(
+                modifier = Modifier
+                    .clip(CircleShape)
+                    .background(VintRed.copy(alpha = 0.16f))
+                    .padding(horizontal = 10.dp, vertical = 4.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Box(Modifier.size(7.dp).clip(CircleShape).background(VintRed))
+                Spacer(Modifier.width(6.dp))
+                Text(text = badge, color = VintRed, fontSize = 12.sp, fontWeight = FontWeight.Bold)
+            }
+            Spacer(Modifier.width(8.dp))
         }
         Icon(
             imageVector = Icons.Rounded.ChevronRight,

@@ -6,6 +6,8 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.davidsimba.vintbeats.core.data.preferences.OnboardingPreferences
 import com.davidsimba.vintbeats.core.designsystem.components.avatar.AvatarRobot
+import com.davidsimba.vintbeats.core.data.update.AppUpdateRepository
+import com.davidsimba.vintbeats.core.data.update.UpdateState
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.Dispatchers
@@ -22,8 +24,18 @@ import javax.inject.Inject
 @HiltViewModel
 class ProfileViewModel @Inject constructor(
     private val prefs: OnboardingPreferences,
+    private val updates: AppUpdateRepository,
     @ApplicationContext private val context: Context,
 ) : ViewModel() {
+
+    val update: StateFlow<UpdateState> = updates.state
+
+    init { checkForUpdate() }
+
+    /** Consulta al backend si hay una versión más nueva que la instalada. */
+    fun checkForUpdate() {
+        viewModelScope.launch { updates.check() }
+    }
 
     val name: StateFlow<String> = prefs.userName
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), "")
