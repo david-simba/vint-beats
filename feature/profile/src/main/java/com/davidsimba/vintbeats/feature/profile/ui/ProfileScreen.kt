@@ -19,6 +19,7 @@ import androidx.compose.material.icons.rounded.Info
 import androidx.compose.material.icons.rounded.Description
 import androidx.compose.material.icons.rounded.Share
 import androidx.compose.material.icons.rounded.BugReport
+import androidx.compose.material.icons.rounded.Code
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material.icons.rounded.Download
 import androidx.compose.material.icons.rounded.SystemUpdate
@@ -233,6 +234,13 @@ fun ProfileScreen(
                 title = stringResource(R.string.profile_about),
                 subtitle = "${stringResource(R.string.about_version)} $versionName",
                 onClick = onNavigateToAbout,
+            )
+            ProfileRowDivider()
+            ProfileIconNavRow(
+                icon = Icons.Rounded.Code,
+                title = stringResource(R.string.profile_github_title),
+                subtitle = stringResource(R.string.profile_github_subtitle),
+                onClick = { uriHandler.openUri("https://github.com/david-simba/vint-beats") },
             )
             ProfileRowDivider()
             ProfileIconNavRow(

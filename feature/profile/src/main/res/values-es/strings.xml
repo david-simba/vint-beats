@@ -1,13 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="about_copyright">© 2026 Vint</string>
-    <string name="about_created_by">Creado por AndinoDevs</string>
+    <string name="about_created_by">Creado por David Simba</string>
     <string name="about_description">Vint es una app de música que te permite descubrir, guardar y disfrutar tus canciones y artistas favoritos, todo en un solo lugar.</string>
     <string name="about_tagline">Tu música, sin límites</string>
     <string name="about_version">Versión</string>
     <string name="edit_profile_label_name">Nombre</string>
     <string name="edit_profile_save">Guardar</string>
     <string name="edit_profile_title">Editar perfil</string>
+    <string name="profile_github_subtitle">Ver el repositorio del proyecto</string>
+    <string name="profile_github_title">GitHub</string>
     <string name="profile_about">Acerca de Vint</string>
     <string name="profile_auto_download_subtitle">Al darle Me gusta, la canción se descarga</string>
     <string name="profile_auto_download_title">Descargar favoritos</string>

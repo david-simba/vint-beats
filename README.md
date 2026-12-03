@@ -173,7 +173,7 @@ If you find Vint useful, consider supporting development:
 
 ## Legal
 
-Vint is proprietary software. Copyright © 2026 AndinoDevs. All rights reserved.
+Vint is proprietary software. Copyright © 2026 David Simba. All rights reserved.
 
 The source code and assets in this repository are published for viewing only. You may not copy, modify, redistribute, sublicense, sell or use them to build derivative or competing products without prior written permission from the owner. See [`LICENSE`](LICENSE) for the full terms.
 
@@ -187,6 +187,6 @@ All trademarks, music, artwork, and other copyrighted materials remain the prope
 
 <div align="center">
 
-Made by **[AndinoDevs](https://andinodevs.com/vint-beats)** · © 2026 Vint
+Made by **[David Simba](https://andinodevs.com/vint-beats)** · © 2026 Vint
 
 </div>
