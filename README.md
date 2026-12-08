@@ -187,6 +187,6 @@ All trademarks, music, artwork, and other copyrighted materials remain the prope
 
 <div align="center">
 
-Made by **[David Simba](https://andinodevs.com/vint-beats)** · © 2026 Vint
+Made by **[David Simba](https://ds-studio-ec.vercel.app/vint-beats)** · © 2026 Vint
 
 </div>

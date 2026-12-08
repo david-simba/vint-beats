@@ -43,7 +43,7 @@ internal val PageDim = Color(0xFF71717A)
 internal val PageLine = Color(0xFF27272A)
 
 /** Enlace de descarga de Vint y correo de contacto, compartidos por las páginas de Acerca de. */
-internal const val VINT_LINK = "https://andinodevs.com/vint-beats"
+internal const val VINT_LINK = "https://ds-studio-ec.vercel.app/vint-beats"
 internal const val VINT_EMAIL = "vintbeats.app@gmail.com"
 
 /** Estructura de las páginas internas del Perfil: fondo oscuro, encabezado con volver y contenido con scroll. */

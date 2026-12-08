@@ -76,7 +76,7 @@ import com.davidsimba.vintbeats.core.designsystem.theme.colorAcento
 import com.davidsimba.vintbeats.feature.onboarding.R
 import com.davidsimba.vintbeats.core.designsystem.R as DsR
 
-private const val LANDING_URL = "https://andinodevs.com/vint-beats"
+private const val LANDING_URL = "https://ds-studio-ec.vercel.app/vint-beats"
 private const val KOFI_URL = "https://ko-fi.com/davidsimbaec"
 private const val GITHUB_URL = "https://github.com/david-simba/vint-beats"
 
