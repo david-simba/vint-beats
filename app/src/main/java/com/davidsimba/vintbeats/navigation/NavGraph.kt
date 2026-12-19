@@ -84,6 +84,7 @@ import com.davidsimba.vintbeats.feature.search.ui.SearchActiveScreen
 import com.davidsimba.vintbeats.feature.search.ui.SearchScreen
 import com.davidsimba.vintbeats.feature.search.ui.SearchViewModel
 import com.davidsimba.vintbeats.feature.player.ui.components.MiniPlayer
+import com.davidsimba.vintbeats.feature.player.ui.JamScreen
 import com.davidsimba.vintbeats.core.designsystem.components.background.Background
 import com.davidsimba.vintbeats.navigation.navbar.BottomNavBar
 import kotlin.time.Duration.Companion.milliseconds
@@ -96,6 +97,7 @@ private val bottomNavRoutes = setOf(
     Screen.SearchActive.route,
     Screen.Library.route,
     Screen.Dj.route,
+    Screen.Jam.route,
     Screen.Artist.route,
     Screen.ArtistDiscography.route,
     Screen.Album.route,
@@ -156,6 +158,9 @@ fun NavGraph(
     val djState by djViewModel.state.collectAsStateWithLifecycle()
     // Con el DJ al aire se oculta el mini player (la pantalla del DJ ocupa su espacio); la barra inferior se queda.
     val djLive = djState.phase == DjPhase.Live
+    // En una sala manda la cola compartida: el DJ se apaga.
+    val jam by playbackViewModel.jam.collectAsStateWithLifecycle()
+    LaunchedEffect(jam != null) { if (jam != null) djViewModel.stop() }
     val djImmersive = currentRoute == Screen.Dj.route && djState.phase != DjPhase.Idle
     val showBottomBar = currentRoute in bottomNavRoutes
     val currentTrack by playbackViewModel.currentTrack.collectAsStateWithLifecycle()
@@ -171,11 +176,19 @@ fun NavGraph(
 
     val hasActivePlayback = currentTrack != null
     val showMiniPlayer = hasActivePlayback && currentRoute != Screen.Player.route && currentRoute != Screen.Profile.route && currentRoute != Screen.EditProfile.route && currentRoute != Screen.ImportPlaylist.route && currentRoute != Screen.About.route && currentRoute != Screen.Terms.route && currentRoute != Screen.Privacy.route && currentRoute != Screen.ShareApp.route && currentRoute != Screen.ReportProblem.route && currentRoute != Screen.CreatePlaylist.route &&
-        !djImmersive
+        !djImmersive &&
+        // La sala ya muestra lo que suena con sus controles.
+        !(jam != null && currentRoute == Screen.Jam.route)
 
     val miniTitle: String? = currentTrack?.title
     val miniArtist: String = currentTrack?.artist ?: ""
     val miniThumbnail: String? = currentTrack?.albumImageUrl
+
+    val jamAddedMsg = stringResource(R.string.jam_added)
+    val jamAlreadyPlayingMsg = stringResource(R.string.jam_already_playing)
+    val jamNotAllowedMsg = stringResource(R.string.jam_not_allowed)
+    val jamFailedMsg = stringResource(R.string.jam_failed)
+    val jamEndedMsg = stringResource(R.string.jam_ended)
 
     Scaffold(
         contentWindowInsets = WindowInsets(0),
@@ -452,7 +465,14 @@ fun NavGraph(
                         onPlayingFromClick = playingFrom?.route?.let { route ->
                             { navController.navigate(route) { launchSingleTop = true } }
                         },
-                        viewModel = playbackViewModel
+                        viewModel = playbackViewModel,
+                        onOpenJam = {
+                            navController.popBackStack()
+                            navController.navigate(Screen.Jam.route) {
+                                popUpTo(navController.graph.startDestinationId) { saveState = true }
+                                launchSingleTop = true
+                            }
+                        },
                     )
                 }
                 composable(
@@ -675,6 +695,17 @@ fun NavGraph(
                         onOpenPlayer = { navController.navigate(Screen.Player.route) { launchSingleTop = true } },
                     )
                 }
+                composable(route = Screen.Jam.route) {
+                    JamScreen(
+                        viewModel = playbackViewModel,
+                        onAddSongs = {
+                            navController.navigate(Screen.Search.route) {
+                                popUpTo(navController.graph.startDestinationId) { saveState = true }
+                                launchSingleTop = true
+                            }
+                        },
+                    )
+                }
                 composable(
                     route = Screen.Profile.route,
                     enterTransition = { slideInHorizontally(animationSpec = tween(260), initialOffsetX = { -it }) },
@@ -807,6 +838,11 @@ fun NavGraph(
                     is SnackbarEvent.WentOffline -> offlineMsg
                     is SnackbarEvent.BackOnline -> backOnlineMsg
                     is SnackbarEvent.TrackUnavailableOffline -> unavailableOfflineMsg
+                    is SnackbarEvent.JamAdded -> jamAddedMsg
+                    is SnackbarEvent.JamAlreadyPlaying -> jamAlreadyPlayingMsg
+                    is SnackbarEvent.JamNotAllowed -> jamNotAllowedMsg
+                    is SnackbarEvent.JamFailed -> jamFailedMsg
+                    is SnackbarEvent.JamEnded -> jamEndedMsg
                     null -> ""
                 },
                 icon = when (snackbarEvent) {

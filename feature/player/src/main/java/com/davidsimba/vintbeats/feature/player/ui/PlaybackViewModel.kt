@@ -15,6 +15,14 @@ import androidx.media3.common.Player
 import androidx.media3.common.util.UnstableApi
 import androidx.media3.session.MediaController
 import androidx.media3.session.SessionToken
+import com.davidsimba.vintbeats.core.model.JamCommand
+import com.davidsimba.vintbeats.core.model.JamNotFoundException
+import com.davidsimba.vintbeats.core.model.JamSnapshot
+import com.davidsimba.vintbeats.feature.player.R
+import com.davidsimba.vintbeats.feature.player.contract.JamClient
+import android.os.SystemClock
+import kotlinx.coroutines.CancellationException
+import kotlin.math.abs
 import com.davidsimba.vintbeats.core.common.QueueController
 import com.davidsimba.vintbeats.core.model.LyricLine
 import com.davidsimba.vintbeats.core.common.CachedAudioIndex
@@ -72,6 +80,7 @@ class PlaybackViewModel @OptIn(UnstableApi::class)
     private val widgetUpdater: NowPlayingWidgetUpdater,
     private val cachedAudio: CachedAudioIndex,
     private val connectivity: Connectivity,
+    private val jamClient: JamClient,
     @ApplicationContext private val context: Context
 ) : ViewModel() {
 
@@ -250,8 +259,195 @@ class PlaybackViewModel @OptIn(UnstableApi::class)
         }
     }
 
+    // ── Escuchar juntos ─────────────────────────────────────────────────────
+    // Dentro de una sala manda el servidor: las acciones del usuario se le envían como órdenes
+    // y el reproductor local solo sigue los estados que llegan.
+
+    private val _jam = MutableStateFlow<JamState?>(null)
+    val jam: StateFlow<JamState?> = _jam.asStateFlow()
+
+    private var room: JamSnapshot? = null
+    private var roomReceivedAt = 0L
+    private var roomJob: Job? = null
+    private var loadingId: String? = null
+    /** Tras cargar o reanudar, volver a alinear en cuanto suene (cargar tarda unos segundos). */
+    private var pendingAlign = false
+
+    fun jamLink(id: String): String = jamClient.link(id)
+
+    /** Abre una sala con lo que hay en el reproductor. Devuelve el mensaje de error, si lo hay. */
+    suspend fun createJam(): Int? = jamRequest {
+        val before = _history.value.takeLast(50)
+        val current = _currentTrack.value
+        val tracks = (before + listOfNotNull(current) + _queue.value).take(300)
+        val controller = mediaController
+        val loaded = controller != null && current != null && controller.currentMediaItem?.mediaId == current.id
+        val snapshot = jamClient.create(
+            queue = tracks,
+            index = if (current == null) 0 else before.size,
+            playing = loaded && controller?.playWhenReady == true,
+            position = if (loaded) (controller?.currentPosition ?: 0L) / 1000.0 else 0.0,
+        )
+        connectJam(snapshot.id)
+    }
+
+    /** [input] es el código de la sala o su enlace. */
+    suspend fun joinJam(input: String): Int? {
+        val id = input.trim().trimEnd('/').substringAfterLast('/').lowercase()
+        if (!JAM_ID.matches(id)) return R.string.jam_not_found
+        return jamRequest {
+            jamClient.read(id)
+            connectJam(id)
+        }
+    }
+
+    private suspend fun jamRequest(block: suspend () -> Unit): Int? = try {
+        block()
+        null
+    } catch (e: CancellationException) {
+        throw e
+    } catch (e: JamNotFoundException) {
+        R.string.jam_not_found
+    } catch (e: Exception) {
+        Log.e(TAG, "jam request failed", e)
+        R.string.jam_error
+    }
+
+    private fun connectJam(id: String) {
+        roomJob?.cancel()
+        _jam.value = JamState(id)
+        beforePlayHook = null
+        setFadeBetweenTracks(false)
+        setDucked(false)
+        queueFetchJob?.cancel()
+        _isQueueLoading.value = false
+        _shuffleEnabled.value = false
+        _originalQueue.value = emptyList()
+        _repeatMode.value = Player.REPEAT_MODE_OFF
+        mediaController?.repeatMode = Player.REPEAT_MODE_OFF
+        _playingFrom.value = null
+        roomJob = viewModelScope.launch {
+            var lastRev = 0L
+            while (true) {
+                try {
+                    jamClient.events(id).collect { snapshot ->
+                        if (snapshot.rev > lastRev) {
+                            lastRev = snapshot.rev
+                            applySnapshot(snapshot)
+                        }
+                    }
+                } catch (e: CancellationException) {
+                    throw e
+                } catch (e: JamNotFoundException) {
+                    endJam()
+                    return@launch
+                } catch (e: Exception) {
+                    Log.w(TAG, "jam stream lost, retrying: ${e.message}")
+                }
+                _jam.value = _jam.value?.copy(connected = false)
+                delay(2_000)
+            }
+        }
+    }
+
+    /** Sale de la sala; lo que suena sigue sonando solo en este teléfono. */
+    fun leaveJam() {
+        roomJob?.cancel()
+        room = null
+        pendingAlign = false
+        _jam.value = null
+    }
+
+    private fun endJam() {
+        leaveJam()
+        SnackbarController.emit(SnackbarEvent.JamEnded)
+    }
+
+    private fun applySnapshot(snapshot: JamSnapshot) {
+        room = snapshot
+        roomReceivedAt = SystemClock.elapsedRealtime()
+        _jam.value = JamState(snapshot.id, snapshot.members, connected = true)
+        _history.value = snapshot.queue.take(snapshot.index)
+        _queue.value = snapshot.queue.drop(snapshot.index + 1)
+        syncWithRoom()
+    }
+
+    private fun roomTrack(): Track? = room?.let { it.queue.getOrNull(it.index) }
+
+    private fun isRoomTrackLoaded(): Boolean =
+        roomTrack()?.id.let { it != null && it == mediaController?.currentMediaItem?.mediaId }
+
+    /** Segundo (en ms) por el que va la sala ahora mismo. */
+    private fun roomPositionMs(): Long {
+        val snapshot = room ?: return 0L
+        val elapsed = if (snapshot.playing) SystemClock.elapsedRealtime() - roomReceivedAt else 0L
+        return (snapshot.position * 1000).toLong() + elapsed
+    }
+
+    private fun syncWithRoom() {
+        val snapshot = room ?: return
+        val controller = mediaController ?: return
+        val track = roomTrack()
+        if (track == null) {
+            playbackJob?.cancel()
+            controller.clearMediaItems()
+            _currentTrack.value = null
+            _playerState.value = PlayerState.Idle
+            return
+        }
+        // Ya se está resolviendo: al terminar usará el último estado de la sala.
+        if (playbackJob?.isActive == true && loadingId == track.id) return
+        if (controller.currentMediaItem?.mediaId != track.id || _playerState.value is PlayerState.Error) {
+            startTrack(track, snapshot.queue.drop(snapshot.index + 1), preserveHistory = true)
+            return
+        }
+        _currentTrack.value = track
+        alignWithRoom()
+    }
+
+    private fun alignWithRoom() {
+        val snapshot = room ?: return
+        val controller = mediaController ?: return
+        if (!isRoomTrackLoaded()) return
+        if (!snapshot.playing) controller.pause()
+        val target = roomPositionMs()
+        val tolerance = if (snapshot.playing) 1_500L else 500L
+        if (abs(controller.currentPosition - target) > tolerance) {
+            controller.seekTo(target)
+            _positionMs.value = target
+        }
+        if (snapshot.playing) controller.play()
+    }
+
+    private fun sendToRoom(command: JamCommand) {
+        val id = _jam.value?.id ?: return
+        viewModelScope.launch {
+            try {
+                jamClient.send(id, command)
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: JamNotFoundException) {
+                endJam()
+            } catch (e: Exception) {
+                Log.w(TAG, "jam command failed: ${e.message}")
+                SnackbarController.emit(SnackbarEvent.JamFailed)
+            }
+        }
+    }
+
+    /** En la sala nadie pisa la cola de los demás: la canción elegida suena a continuación. */
+    private fun addToRoom(track: Track) {
+        if (roomTrack()?.id == track.id) {
+            SnackbarController.emit(SnackbarEvent.JamAlreadyPlaying)
+            return
+        }
+        sendToRoom(JamCommand.Add(track, next = true))
+        SnackbarController.emit(SnackbarEvent.JamAdded)
+    }
+
     /** Agrega canciones al final de la cola, sin repetir las que ya están. */
     fun appendToQueue(tracks: List<Track>) {
+        if (room != null) return
         val known = (_queue.value + listOfNotNull(_currentTrack.value) + _history.value).map { it.id }.toSet()
         val fresh = tracks.filter { it.id !in known }
         if (fresh.isEmpty()) return
@@ -288,6 +484,10 @@ class PlaybackViewModel @OptIn(UnstableApi::class)
 
         viewModelScope.launch {
             QueueController.events.collect { track ->
+                if (room != null) {
+                    addToRoom(track)
+                    return@collect
+                }
                 _queue.value = listOf(track) + _queue.value
                 if (_originalQueue.value.isNotEmpty()) {
                     _originalQueue.value = listOf(track) + _originalQueue.value
@@ -300,12 +500,47 @@ class PlaybackViewModel @OptIn(UnstableApi::class)
 
     private fun setupControllerListener(controller: MediaController) {
         controller.addListener(object : Player.Listener {
+            // Cubre también la notificación, el widget y los auriculares, que actúan sobre el reproductor.
+            override fun onPlayWhenReadyChanged(playWhenReady: Boolean, reason: Int) {
+                val snapshot = room ?: return
+                // Las pausas del sistema (llamada, auriculares desconectados) son solo de este teléfono.
+                if (reason != Player.PLAY_WHEN_READY_CHANGE_REASON_USER_REQUEST || !isRoomTrackLoaded()) return
+                if (playWhenReady == snapshot.playing) {
+                    if (playWhenReady) pendingAlign = true
+                    return
+                }
+                sendToRoom(
+                    if (playWhenReady) JamCommand.Resume(roomPositionMs() / 1000.0)
+                    // Sin audio cargado (error), la posición local no sirve: vale la de la sala.
+                    else JamCommand.Pause(
+                        (if (controller.playbackState == Player.STATE_IDLE) roomPositionMs() else controller.currentPosition) / 1000.0
+                    )
+                )
+            }
+
+            override fun onPositionDiscontinuity(
+                oldPosition: Player.PositionInfo,
+                newPosition: Player.PositionInfo,
+                reason: Int,
+            ) {
+                if (room == null || reason != Player.DISCONTINUITY_REASON_SEEK || !isRoomTrackLoaded()) return
+                val target = newPosition.positionMs
+                // Los saltos de la propia sincronización caen donde va la sala.
+                val duration = controller.duration
+                if (abs(target - roomPositionMs()) <= 2_000L || (duration > 0 && target >= duration - 1_000L)) return
+                sendToRoom(JamCommand.Seek(target / 1000.0))
+            }
+
             override fun onRepeatModeChanged(repeatMode: Int) {
                 _repeatMode.value = repeatMode
             }
 
             override fun onIsPlayingChanged(isPlaying: Boolean) {
                 if (isPlaying) {
+                    if (pendingAlign) {
+                        pendingAlign = false
+                        alignWithRoom()
+                    }
                     _playerState.value = PlayerState.Playing
                     startProgressUpdates()
                     startEndFade()
@@ -333,6 +568,12 @@ class PlaybackViewModel @OptIn(UnstableApi::class)
                         else                                          -> "IDLE"
                     }
                 }")
+                // En una sala en pausa la canción carga sin llegar a sonar: ya no está "cargando".
+                if (room != null && playbackState == Player.STATE_READY && !controller.playWhenReady) {
+                    _playerState.value = PlayerState.Idle
+                    _positionMs.value = controller.currentPosition
+                    _durationMs.value = controller.duration.takeIf { it > 0 } ?: 0L
+                }
                 if (playbackState == Player.STATE_ENDED) {
                     _playerState.value = PlayerState.Idle
                     progressJob?.cancel()
@@ -348,6 +589,10 @@ class PlaybackViewModel @OptIn(UnstableApi::class)
     }
 
     fun playTrack(track: Track, newQueue: List<Track>? = null, preserveHistory: Boolean = false) {
+        if (room != null) addToRoom(track) else startTrack(track, newQueue, preserveHistory)
+    }
+
+    private fun startTrack(track: Track, newQueue: List<Track>?, preserveHistory: Boolean) {
         Log.d(TAG, "playTrack: ${track.id} '${track.title}'")
         if (_currentTrack.value?.id == track.id && mediaController?.isPlaying == true) {
             Log.d(TAG, "playTrack: skipped (already playing)")
@@ -409,6 +654,7 @@ class PlaybackViewModel @OptIn(UnstableApi::class)
                 _isQueueLoading.value = false
             }
         }
+        loadingId = track.id
         playbackJob = viewModelScope.launch {
             _playerState.value = PlayerState.Loading
             val localPath = withContext(Dispatchers.IO) { library.status(track.id).first().localAudioPath }
@@ -443,11 +689,21 @@ class PlaybackViewModel @OptIn(UnstableApi::class)
                     streamUrl
                 }
             }
-            val mediaItem = buildMediaItem(uri, track.title, track.artist, track.albumImageUrl, cacheKey)
+            val mediaItem = buildMediaItem(uri, track, cacheKey)
             beforePlayHook?.invoke(track)
             withContext(Dispatchers.Main) {
                 val controller = mediaController ?: run {
                     _playerState.value = PlayerState.Error("Player not ready")
+                    return@withContext
+                }
+                val snapshot = room
+                if (snapshot != null) {
+                    pendingAlign = snapshot.playing
+                    controller.setMediaItem(mediaItem, roomPositionMs())
+                    controller.playWhenReady = snapshot.playing
+                    controller.prepare()
+                    fadeLevel = 1f
+                    applyVolume()
                     return@withContext
                 }
                 controller.setMediaItem(mediaItem)
@@ -467,10 +723,16 @@ class PlaybackViewModel @OptIn(UnstableApi::class)
     }
 
     fun reorderQueue(from: Int, to: Int) {
+        if (room != null) return
         _queue.value = _queue.value.toMutableList().apply { add(to, removeAt(from)) }
     }
 
     fun removeFromQueue(track: Track) {
+        room?.let { snapshot ->
+            val index = _queue.value.indexOf(track)
+            if (index >= 0) sendToRoom(JamCommand.Remove(snapshot.index + 1 + index))
+            return
+        }
         _queue.value = _queue.value.filter { it.id != track.id }
         if (_originalQueue.value.isNotEmpty()) {
             _originalQueue.value = _originalQueue.value.filter { it.id != track.id }
@@ -481,6 +743,10 @@ class PlaybackViewModel @OptIn(UnstableApi::class)
         val queue = _queue.value
         val index = queue.indexOf(track)
         if (index < 0) return
+        room?.let {
+            sendToRoom(JamCommand.Jump(it.index + 1 + index))
+            return
+        }
         val skipped = queue.take(index)
         _currentTrack.value?.let { current ->
             _history.value = _history.value + current + skipped
@@ -510,6 +776,10 @@ class PlaybackViewModel @OptIn(UnstableApi::class)
     }
 
     fun toggleShuffle() {
+        if (room != null) {
+            SnackbarController.emit(SnackbarEvent.JamNotAllowed)
+            return
+        }
         val newValue = !_shuffleEnabled.value
         _shuffleEnabled.value = newValue
         if (newValue) {
@@ -523,6 +793,10 @@ class PlaybackViewModel @OptIn(UnstableApi::class)
     }
 
     fun toggleRepeatMode() {
+        if (room != null) {
+            SnackbarController.emit(SnackbarEvent.JamNotAllowed)
+            return
+        }
         val next = if (_repeatMode.value == Player.REPEAT_MODE_OFF)
             Player.REPEAT_MODE_ONE else Player.REPEAT_MODE_OFF
         _repeatMode.value = next
@@ -540,6 +814,7 @@ class PlaybackViewModel @OptIn(UnstableApi::class)
     }
 
     private fun loadAndPlay() {
+        if (room != null) return syncWithRoom()
         val track = _currentTrack.value ?: return
         playTrack(track, newQueue = _queue.value.takeIf { it.isNotEmpty() })
     }
@@ -550,6 +825,15 @@ class PlaybackViewModel @OptIn(UnstableApi::class)
     }
 
     fun skipToNext() {
+        room?.let { snapshot ->
+            // El final de una canción que la sala ya dejó atrás no cuenta.
+            if (mediaController?.playbackState == Player.STATE_ENDED && !isRoomTrackLoaded()) return
+            sendToRoom(
+                if (snapshot.index < snapshot.queue.lastIndex) JamCommand.Jump(snapshot.index + 1, from = snapshot.index)
+                else JamCommand.Pause(0.0)
+            )
+            return
+        }
         val queue = _queue.value
         Log.d(TAG, "skipToNext: queue size=${queue.size}")
         if (queue.isEmpty()) {
@@ -570,6 +854,10 @@ class PlaybackViewModel @OptIn(UnstableApi::class)
             seekTo(0)
             return
         }
+        room?.let {
+            if (it.index > 0) sendToRoom(JamCommand.Jump(it.index - 1)) else seekTo(0)
+            return
+        }
         val history = _history.value
         if (history.isEmpty()) {
             seekTo(0)
@@ -581,21 +869,16 @@ class PlaybackViewModel @OptIn(UnstableApi::class)
         playTrack(previous, newQueue = newQueue, preserveHistory = true)
     }
 
-    private fun buildMediaItem(
-        uri: String,
-        title: String,
-        artist: String,
-        artworkUrl: String?,
-        cacheKey: String? = null,
-    ): MediaItem =
+    private fun buildMediaItem(uri: String, track: Track, cacheKey: String? = null): MediaItem =
         MediaItem.Builder()
+            .setMediaId(track.id)
             .setUri(uri)
             .apply { cacheKey?.let { setCustomCacheKey(it) } }
             .setMediaMetadata(
                 MediaMetadata.Builder()
-                    .setTitle(title)
-                    .setArtist(artist)
-                    .setArtworkUri(artworkUrl?.toUri())
+                    .setTitle(track.title)
+                    .setArtist(track.artist)
+                    .setArtworkUri(track.albumImageUrl?.toUri())
                     .build()
             )
             .build()
@@ -678,6 +961,7 @@ class PlaybackViewModel @OptIn(UnstableApi::class)
 
     companion object {
         private const val TAG = "PlaybackViewModel"
+        private val JAM_ID = Regex("[a-z0-9]{4,12}")
         /** Volumen de la música mientras habla el DJ. */
         private const val DUCKED_VOLUME = 0.2f
         /** Fundidos entre canciones con el DJ activo. */
@@ -691,3 +975,5 @@ class PlaybackViewModel @OptIn(UnstableApi::class)
 }
 
 data class PlayingFrom(val name: String, val route: String? = null)
+
+data class JamState(val id: String, val members: Int = 0, val connected: Boolean = false)

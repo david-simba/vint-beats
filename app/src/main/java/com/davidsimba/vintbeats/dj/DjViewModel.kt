@@ -25,6 +25,8 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import java.util.Locale
+import com.davidsimba.vintbeats.core.common.SnackbarController
+import com.davidsimba.vintbeats.core.common.SnackbarEvent
 import javax.inject.Inject
 
 enum class DjPhase { Idle, Loading, Live }
@@ -81,6 +83,10 @@ class DjViewModel @Inject constructor(
     /** Empieza una sesión. Sin [userPrompt] usa el último pedido (reintento) o una mezcla general. */
     fun start(playbackViewModel: PlaybackViewModel, userPrompt: String? = null) {
         if (_state.value.phase == DjPhase.Loading) return
+        if (playbackViewModel.jam.value != null) {
+            SnackbarController.emit(SnackbarEvent.JamNotAllowed)
+            return
+        }
         val text = userPrompt?.trim()?.takeIf { it.isNotEmpty() } ?: prompt.ifBlank { defaultPrompt }
         stop()
         prompt = text

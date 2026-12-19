@@ -38,4 +38,31 @@
     <string name="mini_player_dj_subtitle">DJ IA</string>
     <string name="mini_player_dj_open">Abrir el DJ</string>
     <string name="widget_description">Vint</string>
+    <string name="jam_title">Vint Jam</string>
+    <string name="jam_create">Crear sala</string>
+    <string name="jam_code_label">Código o enlace de la sala</string>
+    <string name="jam_join">Unirme</string>
+    <string name="jam_connecting">Conectando…</string>
+    <string name="jam_share">Invitar</string>
+    <string name="jam_share_text">Escucha conmigo en Vint: %1$s</string>
+    <string name="jam_leave">Salir de la sala</string>
+    <string name="jam_not_found">Esa sala ya no existe</string>
+    <string name="jam_error">No se pudo conectar. Inténtalo de nuevo.</string>
+    <string name="jam_top_bar">Jam · %1$d</string>
+    <string name="jam_description">Escuchen la misma música a la vez. Todos pueden añadir canciones.</string>
+    <string name="jam_code">Código %1$s</string>
+    <string name="jam_or">o</string>
+    <string name="jam_room_title">Sala en vivo</string>
+    <string name="jam_now_playing">SONANDO AHORA</string>
+    <string name="jam_paused">EN PAUSA</string>
+    <string name="jam_queue">Cola · %1$d</string>
+    <string name="jam_add">Añadir</string>
+    <string name="jam_previous">Anterior</string>
+    <string name="jam_next">Siguiente</string>
+    <string name="jam_play">Reproducir</string>
+    <string name="jam_pause">Pausar</string>
+    <plurals name="jam_members">
+        <item quantity="one">1 escuchando</item>
+        <item quantity="other">%1$d escuchando</item>
+    </plurals>
 </resources>

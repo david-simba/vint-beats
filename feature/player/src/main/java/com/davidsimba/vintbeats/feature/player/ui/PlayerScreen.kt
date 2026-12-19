@@ -44,6 +44,7 @@ import androidx.compose.material.icons.rounded.CropSquare
 import androidx.compose.material.icons.rounded.Equalizer
 import androidx.compose.material.icons.rounded.Image
 import androidx.compose.material.icons.rounded.FavoriteBorder
+import androidx.compose.material.icons.rounded.Group
 import androidx.compose.material.icons.rounded.HeartBroken
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.rememberModalBottomSheetState
@@ -98,6 +99,7 @@ fun PlayerScreen(
     onAddToPlaylist: (Track) -> Unit = {},
     onPlayingFromClick: (() -> Unit)? = null,
     viewModel: PlaybackViewModel,
+    onOpenJam: () -> Unit = {},
 ) {
     val currentTrack by viewModel.currentTrack.collectAsStateWithLifecycle()
     val hasLocalFile by viewModel.hasLocalFile.collectAsStateWithLifecycle()
@@ -111,6 +113,10 @@ fun PlayerScreen(
     val history by viewModel.history.collectAsStateWithLifecycle()
 
     val playingFrom by viewModel.playingFrom.collectAsStateWithLifecycle()
+    val jam by viewModel.jam.collectAsStateWithLifecycle()
+    // En una sala, la barra superior la anuncia y abre sus opciones.
+    val topBarName = jam?.let { stringResource(R.string.jam_top_bar, it.members.coerceAtLeast(1)) } ?: playingFrom?.name
+    val topBarClick = if (jam != null) onOpenJam else onPlayingFromClick
 
     var showOptionsSheet by remember { mutableStateOf(false) }
     var showLyricsScreen by remember { mutableStateOf(false) }
@@ -344,8 +350,8 @@ fun PlayerScreen(
                             PlayerTopBar(
                                 onBack = onBack,
                                 onMoreOptions = { showOptionsSheet = true },
-                                playingFromName = playingFrom?.name,
-                                onPlayingFromClick = onPlayingFromClick
+                                playingFromName = topBarName,
+                                onPlayingFromClick = topBarClick
                             )
                         }
 
@@ -459,6 +465,7 @@ fun PlayerScreen(
                         backgroundColor = cardBgColor,
                         onTrackClick = viewModel::skipToQueueTrack,
                         onReorder = viewModel::reorderQueue,
+                        canReorder = jam == null,
                         onRemove = viewModel::removeFromQueue,
                         modifier = Modifier
                             .padding(top = 16.dp)
@@ -487,8 +494,8 @@ fun PlayerScreen(
                 PlayerTopBar(
                     onBack = onBack,
                     onMoreOptions = { showOptionsSheet = true },
-                    playingFromName = playingFrom?.name,
-                    onPlayingFromClick = onPlayingFromClick
+                    playingFromName = topBarName,
+                    onPlayingFromClick = topBarClick
                 )
             }
         }
@@ -571,6 +578,16 @@ fun PlayerScreen(
                         scope.launch { sheetState.hide() }.invokeOnCompletion {
                             showOptionsSheet = false
                             viewModel.toggleFavorite()
+                        }
+                    }
+                )
+                BottomSheetMenuItem(
+                    label = stringResource(R.string.jam_title),
+                    icon = Icons.Rounded.Group,
+                    onClick = {
+                        scope.launch { sheetState.hide() }.invokeOnCompletion {
+                            showOptionsSheet = false
+                            onOpenJam()
                         }
                     }
                 )

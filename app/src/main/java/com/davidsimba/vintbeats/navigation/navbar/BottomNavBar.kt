@@ -14,6 +14,9 @@ import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.Group
+import androidx.compose.material.icons.rounded.Group
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -39,18 +42,22 @@ import com.davidsimba.vintbeats.core.designsystem.theme.TextoSecundario
 import com.davidsimba.vintbeats.core.designsystem.theme.colorAcentoBarra
 import com.davidsimba.vintbeats.core.designsystem.R as DsR
 
+/** Cada pestaña tiene un icono de contorno y otro relleno para cuando está seleccionada. */
 data class BottomNavBarItem(
     val screen: Screen,
     @StringRes val label: Int,
     val icon: ImageVector? = null,
+    val selectedIcon: ImageVector? = null,
     @DrawableRes val iconRes: Int? = null,
+    @DrawableRes val selectedIconRes: Int? = null,
 )
 
 val bottomNavItems = listOf(
-    BottomNavBarItem(Screen.Home, DsR.string.nav_home, iconRes = R.drawable.ic_nav_home),
-    BottomNavBarItem(Screen.Search, R.string.nav_search, iconRes = R.drawable.ic_nav_search),
-    BottomNavBarItem(Screen.Dj, R.string.nav_dj, iconRes = DsR.drawable.ic_vint_logo),
-    BottomNavBarItem(Screen.Library, R.string.nav_library, iconRes = R.drawable.ic_nav_library),
+    BottomNavBarItem(Screen.Home, DsR.string.nav_home, iconRes = R.drawable.ic_nav_home, selectedIconRes = R.drawable.ic_nav_home_filled),
+    BottomNavBarItem(Screen.Search, R.string.nav_search, iconRes = R.drawable.ic_nav_search, selectedIconRes = R.drawable.ic_nav_search_filled),
+    BottomNavBarItem(Screen.Jam, R.string.nav_jam, icon = Icons.Outlined.Group, selectedIcon = Icons.Rounded.Group),
+    BottomNavBarItem(Screen.Dj, R.string.nav_dj, iconRes = DsR.drawable.ic_vint_logo_outline, selectedIconRes = DsR.drawable.ic_vint_logo),
+    BottomNavBarItem(Screen.Library, R.string.nav_library, iconRes = R.drawable.ic_nav_library, selectedIconRes = R.drawable.ic_nav_library_filled),
 )
 
 @Composable
@@ -98,16 +105,18 @@ fun BottomNavBar(navController: NavController, djLive: Boolean = false) {
                 horizontalAlignment = Alignment.CenterHorizontally,
             ) {
                 Box {
-                if (item.iconRes != null) {
+                val iconRes = if (selected) item.selectedIconRes else item.iconRes
+                val icon = if (selected) item.selectedIcon else item.icon
+                if (iconRes != null) {
                     Icon(
-                        painter = painterResource(item.iconRes),
+                        painter = painterResource(iconRes),
                         contentDescription = null,
                         tint = tint,
                         modifier = Modifier.size(22.dp)
                     )
-                } else if (item.icon != null) {
+                } else if (icon != null) {
                     Icon(
-                        imageVector = item.icon,
+                        imageVector = icon,
                         contentDescription = null,
                         tint = tint,
                         modifier = Modifier.size(22.dp)

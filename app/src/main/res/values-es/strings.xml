@@ -4,6 +4,7 @@
 
     <!-- Bottom navigation -->
     <string name="nav_search">Buscar</string>
+    <string name="nav_jam">Jam</string>
     <string name="nav_dj">DJ</string>
     <string name="nav_library">Biblioteca</string>
     <string name="nav_profile">Perfil</string>
@@ -99,4 +100,9 @@
     <string name="update_failed">No se pudo descargar.</string>
     <string name="update_retry">Reintentar</string>
     <string name="update_open_browser">Abrir en el navegador</string>
+    <string name="jam_added">Añadida a la sala</string>
+    <string name="jam_already_playing">Esa canción ya está sonando</string>
+    <string name="jam_not_allowed">No disponible durante un Jam</string>
+    <string name="jam_failed">No se pudo enviar el cambio a la sala</string>
+    <string name="jam_ended">La sala terminó</string>
 </resources>

@@ -11,6 +11,11 @@ sealed class SnackbarEvent {
     object WentOffline : SnackbarEvent()
     object BackOnline : SnackbarEvent()
     object TrackUnavailableOffline : SnackbarEvent()
+    object JamAdded : SnackbarEvent()
+    object JamAlreadyPlaying : SnackbarEvent()
+    object JamNotAllowed : SnackbarEvent()
+    object JamFailed : SnackbarEvent()
+    object JamEnded : SnackbarEvent()
 }
 
 object SnackbarController {

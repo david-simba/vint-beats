@@ -3,6 +3,7 @@
 
     <!-- Bottom navigation -->
     <string name="nav_search">Search</string>
+    <string name="nav_jam">Jam</string>
     <string name="nav_dj">DJ</string>
     <string name="nav_library">Library</string>
     <string name="nav_profile">Profile</string>
@@ -96,4 +97,9 @@
     <string name="update_failed">The download failed.</string>
     <string name="update_retry">Try again</string>
     <string name="update_open_browser">Open in browser</string>
+    <string name="jam_added">Added to the room</string>
+    <string name="jam_already_playing">That song is already playing</string>
+    <string name="jam_not_allowed">Not available during a Jam</string>
+    <string name="jam_failed">Couldn\'t send that to the room</string>
+    <string name="jam_ended">The room has ended</string>
 </resources>

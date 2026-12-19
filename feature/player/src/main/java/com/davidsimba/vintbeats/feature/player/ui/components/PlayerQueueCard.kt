@@ -72,6 +72,7 @@ fun PlayerQueueCard(
     onReorder: (from: Int, to: Int) -> Unit,
     onRemove: (Track) -> Unit,
     modifier: Modifier = Modifier,
+    canReorder: Boolean = true,
 ) {
     var expanded by remember { mutableStateOf(false) }
     var localQueue by remember { mutableStateOf(queue) }
@@ -115,7 +116,7 @@ fun PlayerQueueCard(
                     QueueRow(
                         track = track,
                         onClick = { onTrackClick(track) },
-                        handleModifier = Modifier.draggableHandle(),
+                        handleModifier = if (canReorder) Modifier.draggableHandle() else null,
                     )
                 }
             }
@@ -143,7 +144,7 @@ fun PlayerQueueCard(
 private fun QueueRow(
     track: Track,
     onClick: () -> Unit,
-    handleModifier: Modifier,
+    handleModifier: Modifier?,
 ) {
     Row(
         modifier = Modifier
@@ -180,19 +181,21 @@ private fun QueueRow(
                 )
             }
         }
-        val reorderLabel = stringResource(R.string.queue_reorder)
-        Box(
-            modifier = handleModifier
-                .size(44.dp)
-                .semantics { contentDescription = reorderLabel },
-            contentAlignment = Alignment.Center,
-        ) {
-            Icon(
-                imageVector = Icons.Rounded.DragHandle,
-                contentDescription = null,
-                tint = Color(0xFF71717A),
-                modifier = Modifier.size(24.dp),
-            )
+        if (handleModifier != null) {
+            val reorderLabel = stringResource(R.string.queue_reorder)
+            Box(
+                modifier = handleModifier
+                    .size(44.dp)
+                    .semantics { contentDescription = reorderLabel },
+                contentAlignment = Alignment.Center,
+            ) {
+                Icon(
+                    imageVector = Icons.Rounded.DragHandle,
+                    contentDescription = null,
+                    tint = Color(0xFF71717A),
+                    modifier = Modifier.size(24.dp),
+                )
+            }
         }
     }
 }
