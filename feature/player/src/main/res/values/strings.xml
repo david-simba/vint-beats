@@ -52,12 +52,8 @@
     <string name="jam_description">Play the same music at the same time. Everyone can add songs.</string>
     <string name="jam_code">Code %1$s</string>
     <string name="jam_or">or</string>
-    <string name="jam_room_title">Live room</string>
-    <string name="jam_now_playing">NOW PLAYING</string>
-    <string name="jam_paused">PAUSED</string>
-    <string name="jam_queue">Queue · %1$d</string>
+    <string name="jam_queue">Next songs · %1$d</string>
     <string name="jam_add">Add</string>
-    <string name="jam_previous">Previous</string>
     <string name="jam_next">Next</string>
     <string name="jam_play">Play</string>
     <string name="jam_pause">Pause</string>
@@ -65,4 +61,6 @@
         <item quantity="one">1 listening</item>
         <item quantity="other">%1$d listening</item>
     </plurals>
+    <string name="jam_live">LIVE</string>
+    <string name="jam_exit">Leave</string>
 </resources>

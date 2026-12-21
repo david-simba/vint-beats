@@ -87,6 +87,7 @@ import com.davidsimba.vintbeats.core.designsystem.theme.Superficie
 import com.davidsimba.vintbeats.core.designsystem.theme.colorAcento
 import com.davidsimba.vintbeats.feature.player.ui.PlaybackViewModel
 import com.davidsimba.vintbeats.feature.player.ui.PlayerState
+import com.davidsimba.vintbeats.feature.player.ui.components.TrackProgress
 
 private val White = Color(0xFFF4F4F5)
 private val Dark = Color(0xFF0E0E10)
@@ -492,79 +493,4 @@ private fun AskSheet(onDismiss: () -> Unit, onSend: (String) -> Unit) {
             }
         }
     }
-}
-
-/**
- * Línea de tiempo de la canción: el tiempo transcurrido al inicio de la barra y la duración al final.
- * Se toca o se arrastra para mover la posición (área táctil de 44dp).
- */
-@Composable
-private fun TrackProgress(progress: Float, durationMs: Long, onSeek: (Float) -> Unit, modifier: Modifier = Modifier) {
-    var dragFraction by remember { mutableStateOf<Float?>(null) }
-    var widthPx by remember { mutableStateOf(0f) }
-    val shown = dragFraction ?: progress
-    val barHeight by animateDpAsState(if (dragFraction != null) 6.dp else 3.dp, label = "dj_progress_height")
-    val thumbSize by animateDpAsState(if (dragFraction != null) 18.dp else 12.dp, label = "dj_progress_thumb")
-    val thumbPx = with(LocalDensity.current) { thumbSize.toPx() }
-    Row(modifier = modifier.height(44.dp), verticalAlignment = Alignment.CenterVertically) {
-        Text(
-            text = formatTime((shown * durationMs).toLong()),
-            color = Muted,
-            fontSize = 11.sp,
-            fontWeight = FontWeight.SemiBold,
-            modifier = Modifier.widthIn(min = 34.dp),
-        )
-        Box(
-            modifier = Modifier
-                .weight(1f)
-                .fillMaxHeight()
-                .padding(horizontal = 8.dp)
-                .onSizeChanged { widthPx = it.width.toFloat() }
-                .pointerInput(Unit) {
-                    detectTapGestures { offset ->
-                        if (widthPx > 0f) onSeek((offset.x / widthPx).coerceIn(0f, 1f))
-                    }
-                }
-                .pointerInput(Unit) {
-                    detectHorizontalDragGestures(
-                        onDragStart = { offset -> if (widthPx > 0f) dragFraction = (offset.x / widthPx).coerceIn(0f, 1f) },
-                        onDragEnd = {
-                            dragFraction?.let(onSeek)
-                            dragFraction = null
-                        },
-                        onDragCancel = { dragFraction = null },
-                        onHorizontalDrag = { change, _ ->
-                            if (widthPx > 0f) dragFraction = (change.position.x / widthPx).coerceIn(0f, 1f)
-                        },
-                    )
-                },
-            contentAlignment = Alignment.Center,
-        ) {
-            Box(modifier = Modifier.fillMaxWidth().height(barHeight).clip(CircleShape).background(White.copy(alpha = 0.15f))) {
-                Box(modifier = Modifier.fillMaxWidth(shown).fillMaxHeight().background(White))
-            }
-            // Círculo que marca la posición: indica que la barra se puede mover.
-            Box(
-                modifier = Modifier
-                    .align(Alignment.CenterStart)
-                    .offset { IntOffset((shown * widthPx - thumbPx / 2).roundToInt(), 0) }
-                    .size(thumbSize)
-                    .background(White, CircleShape),
-            )
-        }
-        Text(
-            text = formatTime(durationMs),
-            color = Muted,
-            fontSize = 11.sp,
-            fontWeight = FontWeight.SemiBold,
-            textAlign = TextAlign.End,
-            modifier = Modifier.widthIn(min = 34.dp),
-        )
-    }
-}
-
-/** "m:ss" a partir de milisegundos. */
-private fun formatTime(ms: Long): String {
-    val totalSeconds = (ms.coerceAtLeast(0L) / 1000).toInt()
-    return "%d:%02d".format(totalSeconds / 60, totalSeconds % 60)
 }

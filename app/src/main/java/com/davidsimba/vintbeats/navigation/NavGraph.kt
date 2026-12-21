@@ -20,6 +20,10 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.CheckCircle
 import androidx.compose.material.icons.rounded.CloudOff
 import androidx.compose.material.icons.rounded.Download
+import androidx.compose.material.icons.rounded.Group
+import androidx.compose.ui.graphics.vector.rememberVectorPainter
+import com.davidsimba.vintbeats.feature.player.R as PlayerR
+import com.davidsimba.vintbeats.feature.player.ui.components.MiniPlayerLive
 import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -190,6 +194,19 @@ fun NavGraph(
     val jamFailedMsg = stringResource(R.string.jam_failed)
     val jamEndedMsg = stringResource(R.string.jam_ended)
 
+    val openTab: (String) -> Unit = { route ->
+        navController.navigate(route) {
+            popUpTo(navController.graph.startDestinationId) { saveState = true }
+            launchSingleTop = true
+        }
+    }
+    val djSubtitle = stringResource(PlayerR.string.mini_player_dj_subtitle)
+    val djOpenDescription = stringResource(PlayerR.string.mini_player_dj_open)
+    val jamSubtitle = stringResource(PlayerR.string.jam_top_bar, jam?.members?.coerceAtLeast(1) ?: 1)
+    val jamOpenDescription = stringResource(PlayerR.string.jam_title)
+    val djPainter = painterResource(DsR.drawable.ic_vint_logo)
+    val jamPainter = rememberVectorPainter(Icons.Rounded.Group)
+
     Scaffold(
         contentWindowInsets = WindowInsets(0),
         bottomBar = {
@@ -211,13 +228,22 @@ fun NavGraph(
                         onTogglePlayPause = playbackViewModel::togglePlayPause,
                         onSkipNext = playbackViewModel::skipToNext,
                         onSkipPrevious = playbackViewModel::skipToPrevious,
-                        djLive = djLive,
-                        djIcon = painterResource(com.davidsimba.vintbeats.core.designsystem.R.drawable.ic_vint_logo),
-                        onOpenDj = { navController.navigate(Screen.Dj.route) { launchSingleTop = true } },
+                        live = when {
+                            jam != null -> MiniPlayerLive(jamSubtitle, jamPainter, jamOpenDescription) { openTab(Screen.Jam.route) }
+                            djLive -> MiniPlayerLive(djSubtitle, djPainter, djOpenDescription) {
+                                navController.navigate(Screen.Dj.route) { launchSingleTop = true }
+                            }
+                            else -> null
+                        },
                         onTap = {
                             // Con el DJ al aire el mini player lleva a la pantalla del DJ, no al reproductor normal.
-                            val route = if (djLive) Screen.Dj.route else Screen.Player.route
-                            navController.navigate(route) { launchSingleTop = true }
+                            // En una sala lleva a la pantalla del Jam.
+                            if (jam != null) {
+                                openTab(Screen.Jam.route)
+                            } else {
+                                val route = if (djLive) Screen.Dj.route else Screen.Player.route
+                                navController.navigate(route) { launchSingleTop = true }
+                            }
                         }
                     )
                 }
@@ -698,12 +724,8 @@ fun NavGraph(
                 composable(route = Screen.Jam.route) {
                     JamScreen(
                         viewModel = playbackViewModel,
-                        onAddSongs = {
-                            navController.navigate(Screen.Search.route) {
-                                popUpTo(navController.graph.startDestinationId) { saveState = true }
-                                launchSingleTop = true
-                            }
-                        },
+                        onAddSongs = { openTab(Screen.Search.route) },
+                        onOpenPlayer = { navController.navigate(Screen.Player.route) { launchSingleTop = true } },
                     )
                 }
                 composable(

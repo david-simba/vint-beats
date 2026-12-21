@@ -93,11 +93,8 @@ fun MiniPlayer(
     onTogglePlayPause: () -> Unit,
     onSkipNext: () -> Unit,
     onSkipPrevious: () -> Unit,
-    /** Con el DJ al aire: subtítulo "DJ IA", botón del colibrí y sin Me gusta / Siguiente. */
-    djLive: Boolean = false,
-    djIcon: Painter? = null,
-    /** Botón del colibrí: abre la pantalla del DJ, desde donde se cambia el rumbo. */
-    onOpenDj: () -> Unit = {},
+    /** Con una sesión en vivo (DJ o Jam): su subtítulo y su botón, sin Me gusta / Siguiente. */
+    live: MiniPlayerLive? = null,
     onTap: () -> Unit
 ) {
     val isPlaying = playerState is PlayerState.Playing
@@ -115,9 +112,9 @@ fun MiniPlayer(
             .onSizeChanged { componentWidth = it.width.toFloat() }
             .padding(start = 6.dp, end = 6.dp)
             .clip(RoundedCornerShape(12.dp))
-            .pointerInput(djLive) {
-                // Con el DJ al aire no se salta con el gesto: no hay botón Siguiente.
-                if (djLive) return@pointerInput
+            .pointerInput(live != null) {
+                // En una sesión en vivo no se salta con el gesto: no hay botón Siguiente.
+                if (live != null) return@pointerInput
                 awaitEachGesture {
                     val down = awaitFirstDown(requireUnconsumed = false)
                     while (true) {
@@ -208,10 +205,10 @@ fun MiniPlayer(
                         .clipToBounds()
                         .onSizeChanged { textZoneWidth = it.width.toFloat() }
                 ) {
-                    if (djLive) {
+                    if (live != null) {
                         TrackInfo(
                             title = title,
-                            artist = stringResource(R.string.mini_player_dj_subtitle),
+                            artist = live.subtitle,
                             artistSize = 12.sp,
                             artistWeight = FontWeight.Bold,
                             artistColor = lerp(colorAcento, Color.White, 0.6f),
@@ -250,7 +247,7 @@ fun MiniPlayer(
                 }
 
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    if (!djLive) {
+                    if (live == null) {
                     IconButton(
                         onClick = onToggleFavorite,
                         modifier = Modifier.size(44.dp)
@@ -278,8 +275,8 @@ fun MiniPlayer(
                             modifier = Modifier.size(28.dp)
                         )
                     }
-                    if (djLive) {
-                        if (djIcon != null) OpenDjButton(djIcon, onOpenDj)
+                    if (live != null) {
+                        LiveButton(live)
                     } else {
                     IconButton(
                         onClick = onSkipNext,
@@ -305,23 +302,30 @@ fun MiniPlayer(
     }
 }
 
-/** Botón del colibrí: 40dp con fondo colorAcento dentro de un área táctil de 44dp. Abre la pantalla del DJ. */
+/** Sesión en vivo que anuncia el mini player. [onOpen] lleva a su pantalla. */
+class MiniPlayerLive(
+    val subtitle: String,
+    val icon: Painter,
+    val openDescription: String,
+    val onOpen: () -> Unit,
+)
+
+/** 40dp con fondo colorAcento dentro de un área táctil de 44dp. */
 @Composable
-private fun OpenDjButton(icon: Painter, onClick: () -> Unit) {
-    val description = stringResource(R.string.mini_player_dj_open)
+private fun LiveButton(live: MiniPlayerLive) {
     Box(
         modifier = Modifier
             .size(44.dp)
             .clip(CircleShape)
-            .clickable(role = Role.Button, onClick = onClick)
-            .semantics { contentDescription = description },
+            .clickable(role = Role.Button, onClick = live.onOpen)
+            .semantics { contentDescription = live.openDescription },
         contentAlignment = Alignment.Center,
     ) {
         Box(
             modifier = Modifier.size(40.dp).background(colorAcento, CircleShape),
             contentAlignment = Alignment.Center,
         ) {
-            Icon(painter = icon, contentDescription = null, tint = Color.White, modifier = Modifier.size(22.dp))
+            Icon(painter = live.icon, contentDescription = null, tint = Color.White, modifier = Modifier.size(22.dp))
         }
     }
 }

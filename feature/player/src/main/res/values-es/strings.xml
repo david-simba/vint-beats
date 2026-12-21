@@ -52,12 +52,8 @@
     <string name="jam_description">Escuchen la misma música a la vez. Todos pueden añadir canciones.</string>
     <string name="jam_code">Código %1$s</string>
     <string name="jam_or">o</string>
-    <string name="jam_room_title">Sala en vivo</string>
-    <string name="jam_now_playing">SONANDO AHORA</string>
-    <string name="jam_paused">EN PAUSA</string>
-    <string name="jam_queue">Cola · %1$d</string>
+    <string name="jam_queue">Siguientes canciones · %1$d</string>
     <string name="jam_add">Añadir</string>
-    <string name="jam_previous">Anterior</string>
     <string name="jam_next">Siguiente</string>
     <string name="jam_play">Reproducir</string>
     <string name="jam_pause">Pausar</string>
@@ -65,4 +61,6 @@
         <item quantity="one">1 escuchando</item>
         <item quantity="other">%1$d escuchando</item>
     </plurals>
+    <string name="jam_live">EN VIVO</string>
+    <string name="jam_exit">Salir</string>
 </resources>

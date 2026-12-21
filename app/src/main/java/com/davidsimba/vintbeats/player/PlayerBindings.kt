@@ -29,6 +29,13 @@ import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import java.util.concurrent.ConcurrentHashMap
+import android.util.Log
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.CoroutineStart
+import kotlinx.coroutines.Deferred
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.async
 import javax.inject.Inject
 
 /** NewPipe como fuente principal y el backend como respaldo (ver [YouTubeStreamService]). */
@@ -36,8 +43,11 @@ class AppStreamResolver @Inject constructor(
     private val streamService: YouTubeStreamService,
     private val backendService: BackendService,
 ) : StreamResolver {
-    // URLs ya resueltas por adelantado: la siguiente canción arranca sin esperar a NewPipe (~2 s).
+    // URLs ya resueltas: repetir o pasar a una canción preparada no vuelve a esperar a NewPipe.
     private val resolved = ConcurrentHashMap<String, Pair<String, Long>>()
+    // Resoluciones en curso, con su propio scope: si el player pide una que se está preparando, se suma a ella.
+    private val inFlight = ConcurrentHashMap<String, Deferred<String>>()
+    private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
 
     private fun cached(trackId: String): String? {
         val (url, at) = resolved[trackId] ?: return null
@@ -48,19 +58,33 @@ class AppStreamResolver @Inject constructor(
         return url
     }
 
-    override suspend fun resolve(trackId: String): String =
-        cached(trackId) ?: streamService.getAudioStreamUrl(trackId)
+    override suspend fun resolve(trackId: String): String {
+        cached(trackId)?.let { return it }
+        val request = inFlight.computeIfAbsent(trackId) {
+            scope.async(start = CoroutineStart.LAZY) {
+                val started = System.currentTimeMillis()
+                try {
+                    streamService.getAudioStreamUrl(trackId).also {
+                        resolved[trackId] = it to System.currentTimeMillis()
+                        Log.d("StreamResolver", "[$trackId] resolved in ${System.currentTimeMillis() - started} ms")
+                    }
+                } finally {
+                    inFlight.remove(trackId)
+                }
+            }
+        }
+        return request.await()
+    }
 
     override suspend fun prefetch(trackId: String) {
         coroutineScope {
             launch { backendService.warmStream(trackId) }
-            if (cached(trackId) == null) {
-                launch {
-                    runCatching { streamService.getAudioStreamUrl(trackId) }
-                        .onSuccess { resolved[trackId] = it to System.currentTimeMillis() }
-                }
-            }
+            launch { runCatching { resolve(trackId) } }
         }
+    }
+
+    override fun invalidate(trackId: String) {
+        resolved.remove(trackId)
     }
 
     private companion object {

@@ -19,6 +19,9 @@ interface StreamResolver {
 
     /** Precalienta la fuente de una canción cercana en la cola. No es crítico. */
     suspend fun prefetch(trackId: String)
+
+    /** Olvida la URL de una canción que falló al reproducirse, para resolverla de nuevo. */
+    fun invalidate(trackId: String)
 }
 
 /** Encuentra el id del artista a partir de su nombre, para las canciones que no lo traen (álbumes, descargas, sesión restaurada). */

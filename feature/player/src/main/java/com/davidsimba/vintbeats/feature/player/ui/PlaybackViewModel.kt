@@ -370,6 +370,7 @@ class PlaybackViewModel @OptIn(UnstableApi::class)
         _history.value = snapshot.queue.take(snapshot.index)
         _queue.value = snapshot.queue.drop(snapshot.index + 1)
         syncWithRoom()
+        prefetchAdjacentTracks()
     }
 
     private fun roomTrack(): Track? = room?.let { it.queue.getOrNull(it.index) }
@@ -582,6 +583,7 @@ class PlaybackViewModel @OptIn(UnstableApi::class)
 
             override fun onPlayerError(error: androidx.media3.common.PlaybackException) {
                 Log.e(TAG, "ExoPlayer error: ${error.errorCodeName} — ${error.message}")
+                controller.currentMediaItem?.mediaId?.let(streamResolver::invalidate)
                 _playerState.value = PlayerState.Error(error.message ?: "Playback error")
                 progressJob?.cancel()
             }
@@ -652,6 +654,7 @@ class PlaybackViewModel @OptIn(UnstableApi::class)
             queueFetchJob = viewModelScope.launch {
                 _queue.value = upNextProvider.upNext(track)
                 _isQueueLoading.value = false
+                prefetchAdjacentTracks()
             }
         }
         loadingId = track.id
@@ -699,7 +702,8 @@ class PlaybackViewModel @OptIn(UnstableApi::class)
                 val snapshot = room
                 if (snapshot != null) {
                     pendingAlign = snapshot.playing
-                    controller.setMediaItem(mediaItem, roomPositionMs())
+                    // Un pequeño adelanto compensa lo que tarda en arrancar y evita un segundo salto.
+                    controller.setMediaItem(mediaItem, roomPositionMs() + if (snapshot.playing) START_LEAD_MS else 0L)
                     controller.playWhenReady = snapshot.playing
                     controller.prepare()
                     fadeLevel = 1f
@@ -718,8 +722,8 @@ class PlaybackViewModel @OptIn(UnstableApi::class)
                 controller.play()
                 // PlayerState.Playing se asigna en onIsPlayingChanged cuando ExoPlayer realmente reproduce
             }
-            prefetchAdjacentTracks()
         }
+        prefetchAdjacentTracks()
     }
 
     fun reorderQueue(from: Int, to: Int) {
@@ -930,7 +934,7 @@ class PlaybackViewModel @OptIn(UnstableApi::class)
     private fun prefetchAdjacentTracks() {
         prefetchJob?.cancel()
         val adjacent = buildList {
-            _queue.value.firstOrNull()?.let { add(it) }
+            addAll(_queue.value.take(2))
             _history.value.lastOrNull()?.let { add(it) }
         }
         if (adjacent.isEmpty()) return
@@ -968,6 +972,7 @@ class PlaybackViewModel @OptIn(UnstableApi::class)
         private const val FADE_OUT_MS = 3_000L
         private const val FADE_IN_MS = 1_500L
         private const val FADE_STEP_MS = 50L
+        private const val START_LEAD_MS = 700L
         private const val C_TIME_UNSET = Long.MIN_VALUE + 1
         // URI sin uso real: con la canción completa en caché, ExoPlayer la sirve por su clave y no toca la red.
         private const val OFFLINE_PLACEHOLDER_URI = "https://offline.vint.invalid/"
