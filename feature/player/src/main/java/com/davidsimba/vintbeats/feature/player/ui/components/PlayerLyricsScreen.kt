@@ -1,5 +1,7 @@
 package com.davidsimba.vintbeats.feature.player.ui.components
 
+import kotlin.math.roundToInt
+import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.LinearOutSlowInEasing
 import androidx.compose.animation.core.RepeatMode
@@ -43,6 +45,7 @@ import androidx.compose.material.icons.rounded.SkipPrevious
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.Text
+import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -243,10 +246,24 @@ private fun LyricsList(
                     listState.animateScrollBy(delta, tween(600, easing = LinearOutSlowInEasing))
                 }
             } else {
-                listState.scrollToItem(currentIndex)
+                listState.scrollToItem(currentIndex, -(targetPx - listState.layoutInfo.beforeContentPadding).roundToInt())
             }
         } finally {
             programmatic[0] = false
+        }
+    }
+
+    // "Volver a la línea actual" solo hace falta si la línea activa ya no se ve. Cuenta como visible
+    // mientras su centro no quede fuera de la lista ni en lo más apagado de los degradados.
+    val currentLineVisible by remember(listState, currentIndex, density) {
+        derivedStateOf {
+            val info = listState.layoutInfo
+            val line = info.visibleItemsInfo.firstOrNull { it.index == currentIndex }
+                ?: return@derivedStateOf false
+            val center = line.offset + line.size / 2
+            val top = info.viewportStartOffset + listState.topFadePx(with(density) { TopFade.toPx() }) / 2
+            val bottom = info.viewportEndOffset - with(density) { (BottomFade / 2).toPx() }
+            center >= top && center <= bottom
         }
     }
 
@@ -262,15 +279,17 @@ private fun LyricsList(
                 .graphicsLayer { compositingStrategy = CompositingStrategy.Offscreen }
                 .drawWithContent {
                     drawContent()
-                    val top = TopFade.toPx()
+                    val top = listState.topFadePx(TopFade.toPx())
                     val bottom = BottomFade.toPx()
-                    drawRect(
-                        brush = Brush.verticalGradient(
-                            0f to Color.Transparent, 1f to Color.Black, startY = 0f, endY = top
-                        ),
-                        size = Size(size.width, top),
-                        blendMode = BlendMode.DstIn,
-                    )
+                    if (top > 0f) {
+                        drawRect(
+                            brush = Brush.verticalGradient(
+                                0f to Color.Transparent, 1f to Color.Black, startY = 0f, endY = top
+                            ),
+                            size = Size(size.width, top),
+                            blendMode = BlendMode.DstIn,
+                        )
+                    }
                     drawRect(
                         brush = Brush.verticalGradient(
                             0f to Color.Black, 1f to Color.Transparent,
@@ -309,7 +328,7 @@ private fun LyricsList(
         }
 
         AnimatedVisibility(
-            visible = paused && currentIndex >= 0,
+            visible = paused && currentIndex >= 0 && !currentLineVisible,
             modifier = Modifier
                 .align(Alignment.BottomCenter)
                 .padding(bottom = 16.dp),
@@ -333,6 +352,10 @@ private fun LyricsList(
         }
     }
 }
+
+/** Alto del degradado de arriba: crece con el scroll, así al inicio no tapa la primera línea. */
+private fun LazyListState.topFadePx(maxPx: Float): Float =
+    if (firstVisibleItemIndex > 0) maxPx else minOf(firstVisibleItemScrollOffset.toFloat(), maxPx)
 
 @Composable
 private fun LyricsSkeleton() {
