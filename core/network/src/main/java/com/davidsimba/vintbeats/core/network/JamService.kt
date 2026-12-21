@@ -17,6 +17,7 @@ import okhttp3.Request
 import okhttp3.RequestBody.Companion.toRequestBody
 import okhttp3.Response
 import java.io.IOException
+import java.util.UUID
 import java.util.concurrent.TimeUnit
 import javax.inject.Inject
 import javax.inject.Named
@@ -30,6 +31,9 @@ class JamService @Inject constructor(
 ) {
     // El servidor exige las claves anulables (artistId, albumImageUrl) aunque vayan en null.
     private val gson = GsonBuilder().serializeNulls().create()
+
+    // Identifica a este oyente: al reconectar, el servidor reemplaza su conexión y no cuenta a otro.
+    private val listenerId = UUID.randomUUID().toString()
 
     // El servidor manda un latido cada 20 s: 45 s de silencio es una conexión muerta.
     private val streamClient by lazy { client.newBuilder().readTimeout(45, TimeUnit.SECONDS).build() }
@@ -60,7 +64,7 @@ class JamService @Inject constructor(
     /** Estados de la sala en vivo (SSE). Termina con error si se corta la conexión. */
     fun events(id: String): Flow<JamSnapshot> = callbackFlow {
         val call = streamClient.newCall(
-            Request.Builder().url("$baseUrl/jam/$id/events").header("Accept", "text/event-stream").build()
+            Request.Builder().url("$baseUrl/jam/$id/events?client=$listenerId").header("Accept", "text/event-stream").build()
         )
         launch(Dispatchers.IO) {
             try {
