@@ -30,6 +30,17 @@ val ExoFontFamily = FontFamily(
     },
 )
 
+/** Orbitron, la letra de los títulos del estilo Futuro. */
+@OptIn(androidx.compose.ui.text.ExperimentalTextApi::class)
+val OrbitronFontFamily = FontFamily(
+    listOf(
+        FontWeight.Normal to 400, FontWeight.Medium to 500, FontWeight.SemiBold to 600,
+        FontWeight.Bold to 700, FontWeight.ExtraBold to 800,
+    ).map { (weight, value) ->
+        Font(R.font.orbitron_variable, weight, variationSettings = FontVariation.Settings(FontVariation.weight(value)))
+    },
+)
+
 val VintBeatsTypography = vintTypography(SoraFontFamily)
 
 /** La misma escala de Material con la letra del estilo. */

@@ -488,6 +488,7 @@ internal fun LyricsProgressBar(
     positionMs: Long,
     durationMs: Long,
     onSeek: (Long) -> Unit,
+    color: Color = Color.White,
 ) {
     var isDragging by remember { mutableStateOf(false) }
     var dragFraction by remember { mutableFloatStateOf(0f) }
@@ -531,19 +532,19 @@ internal fun LyricsProgressBar(
                 val thumbR = 7.dp.toPx()
                 val cy = size.height / 2f
                 drawRoundRect(
-                    color = Color.White.copy(alpha = 0.25f),
+                    color = color.copy(alpha = 0.25f),
                     topLeft = Offset(0f, cy - trackH / 2),
                     size = Size(size.width, trackH),
                     cornerRadius = androidx.compose.ui.geometry.CornerRadius(trackH / 2),
                 )
                 val thumbX = (size.width * display).coerceIn(thumbR, size.width - thumbR)
                 drawRoundRect(
-                    color = Color.White,
+                    color = color,
                     topLeft = Offset(0f, cy - trackH / 2),
                     size = Size(thumbX, trackH),
                     cornerRadius = androidx.compose.ui.geometry.CornerRadius(trackH / 2),
                 )
-                drawCircle(color = Color.White, radius = thumbR, center = Offset(thumbX, cy))
+                drawCircle(color = color, radius = thumbR, center = Offset(thumbX, cy))
             }
     )
 }

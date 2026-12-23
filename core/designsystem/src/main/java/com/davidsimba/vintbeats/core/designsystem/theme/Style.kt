@@ -43,11 +43,23 @@ data class VintColors(
 
 /** Un estilo completo de la app: colores y letra. Las formas del reproductor vendrán después. */
 @Immutable
-data class VintStyle(val id: String, val colors: VintColors, val fontFamily: FontFamily)
+data class VintStyle(
+    val id: String,
+    val colors: VintColors,
+    val fontFamily: FontFamily,
+    /** Letra de los títulos grandes. */
+    val displayFontFamily: FontFamily,
+    /** Qué diseño del reproductor se dibuja. */
+    val playerLayout: PlayerLayoutKind,
+)
+
+enum class PlayerLayoutKind { Classic, Futuro }
 
 val VintStyleVint = VintStyle(
     id = "vint",
     fontFamily = SoraFontFamily,
+    displayFontFamily = SoraFontFamily,
+    playerLayout = PlayerLayoutKind.Classic,
     colors = VintColors(
         page = Color(0xFF0E0E10),
         surface = Color(0xFF1C1C1F),
@@ -71,6 +83,8 @@ val VintStyleVint = VintStyle(
 val VintStyleFuturo = VintStyle(
     id = "futuro",
     fontFamily = ExoFontFamily,
+    displayFontFamily = OrbitronFontFamily,
+    playerLayout = PlayerLayoutKind.Futuro,
     colors = VintColors(
         page = Color(0xFF05080F),
         surface = Color(0xFF0B1424),
@@ -98,6 +112,12 @@ fun vintStyleById(id: String?): VintStyle = VintStyles.firstOrNull { it.id == id
 val LocalVintStyle = staticCompositionLocalOf { VintStyleVint }
 
 object VintTheme {
+    val displayFont: FontFamily
+        @Composable @ReadOnlyComposable get() = LocalVintStyle.current.displayFontFamily
+
+    val playerLayout: PlayerLayoutKind
+        @Composable @ReadOnlyComposable get() = LocalVintStyle.current.playerLayout
+
     val colors: VintColors
         @Composable @ReadOnlyComposable get() = LocalVintStyle.current.colors
 }

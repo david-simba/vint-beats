@@ -1,5 +1,7 @@
 package com.davidsimba.vintbeats.feature.player.ui
 
+import com.davidsimba.vintbeats.core.designsystem.theme.PlayerLayoutKind
+import com.davidsimba.vintbeats.core.designsystem.theme.VintTheme
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
 import androidx.compose.material.icons.Icons
@@ -47,7 +49,10 @@ fun PlayerScreen(
         onArtistClick = { track -> scope.launch { viewModel.resolveArtistId(track)?.let(onArtistSelected) } },
     )
 
-    ClassicPlayerLayout(state = state, actions = actions)
+    when (VintTheme.playerLayout) {
+        PlayerLayoutKind.Classic -> ClassicPlayerLayout(state = state, actions = actions)
+        PlayerLayoutKind.Futuro -> FuturoPlayerLayout(state = state, actions = actions)
+    }
 
     val hasLocalFile = state.hasLocalFile
     val isDownloading = state.isDownloading
