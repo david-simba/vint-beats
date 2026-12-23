@@ -62,9 +62,15 @@ interface PlayerSettings {
     /** false (por defecto): portada como cuadro sobre el player; true: portada a pantalla completa de fondo. */
     val coverAsBackground: Flow<Boolean>
     suspend fun setCoverAsBackground(asBackground: Boolean)
+
+    /** Si el usuario activó guardar las estadísticas de escucha (apagado por defecto). */
+    val analyticsEnabled: Flow<Boolean>
 }
 
-/** Avisa al host de que empezó una canción (historial reciente, etc.). */
-fun interface PlaybackObserver {
+/** Avisa al host de lo que pasa con la reproducción (historial reciente, estadísticas, etc.). */
+interface PlaybackObserver {
     suspend fun onTrackStarted(track: Track)
+
+    /** Pasaron [ms] escuchando [track]; [countsAsPlay] marca la vez que ya cuenta como reproducción. */
+    suspend fun onListened(track: Track, ms: Long, countsAsPlay: Boolean)
 }

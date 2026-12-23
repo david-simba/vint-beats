@@ -106,4 +106,25 @@
     <string name="profile_by_studio_name">DS Studio</string>
     <string name="profile_by_studio_suffix">" · David Simba"</string>
     <string name="profile_by_studio_open">Open the DS Studio page</string>
+    <string name="profile_analytics_title">Save statistics</string>
+    <string name="profile_analytics_subtitle">Your most played artists and songs, only on this phone</string>
+    <string name="profile_stats_title">Your statistics</string>
+    <string name="profile_stats_subtitle">What you listen to most</string>
+    <string name="stats_title">Your statistics</string>
+    <string name="stats_empty">No data yet. Listen to some music and your favorite artists and songs will show up here.</string>
+    <string name="stats_plays">Plays</string>
+    <string name="stats_time">Listened</string>
+    <string name="stats_artists">Artists</string>
+    <string name="stats_top_artists">Most played artists</string>
+    <string name="stats_top_tracks">Most played songs</string>
+    <string name="stats_clear">Clear statistics</string>
+    <string name="stats_clear_title">Clear your statistics?</string>
+    <string name="stats_clear_body">The data saved on this phone is deleted. This cannot be undone.</string>
+    <string name="stats_clear_confirm">Clear</string>
+    <string name="stats_clear_cancel">Cancel</string>
+    <string name="stats_local_note">Saved only on this phone</string>
+    <plurals name="stats_plays_count">
+        <item quantity="one">%d play</item>
+        <item quantity="other">%d plays</item>
+    </plurals>
 </resources>

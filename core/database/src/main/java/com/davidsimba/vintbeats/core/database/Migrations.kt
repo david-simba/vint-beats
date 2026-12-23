@@ -23,3 +23,21 @@ val MIGRATION_1_2 = object : Migration(1, 2) {
         )
     }
 }
+
+/** Añade las estadísticas de escucha (solo se llenan si el usuario las activa). */
+val MIGRATION_2_3 = object : Migration(2, 3) {
+    override fun migrate(db: SupportSQLiteDatabase) {
+        db.execSQL(
+            "CREATE TABLE IF NOT EXISTS `listening_stats` (" +
+                "`trackId` TEXT NOT NULL, " +
+                "`title` TEXT NOT NULL, " +
+                "`artist` TEXT NOT NULL, " +
+                "`artistId` TEXT, " +
+                "`thumbnailUrl` TEXT, " +
+                "`plays` INTEGER NOT NULL, " +
+                "`listenedMs` INTEGER NOT NULL, " +
+                "`lastPlayedAt` INTEGER NOT NULL, " +
+                "PRIMARY KEY(`trackId`))"
+        )
+    }
+}

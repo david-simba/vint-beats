@@ -106,4 +106,25 @@
     <string name="profile_by_studio_name">DS Studio</string>
     <string name="profile_by_studio_suffix">" · David Simba"</string>
     <string name="profile_by_studio_open">Abrir la página de DS Studio</string>
+    <string name="profile_analytics_title">Guardar estadísticas</string>
+    <string name="profile_analytics_subtitle">Tus artistas y canciones más escuchados, solo en este teléfono</string>
+    <string name="profile_stats_title">Tus estadísticas</string>
+    <string name="profile_stats_subtitle">Lo que más escuchas</string>
+    <string name="stats_title">Tus estadísticas</string>
+    <string name="stats_empty">Aún no hay datos. Escucha música y aquí verás tus artistas y canciones favoritos.</string>
+    <string name="stats_plays">Reproducciones</string>
+    <string name="stats_time">Escuchado</string>
+    <string name="stats_artists">Artistas</string>
+    <string name="stats_top_artists">Artistas más escuchados</string>
+    <string name="stats_top_tracks">Canciones más escuchadas</string>
+    <string name="stats_clear">Borrar estadísticas</string>
+    <string name="stats_clear_title">¿Borrar tus estadísticas?</string>
+    <string name="stats_clear_body">Se eliminan los datos guardados en este teléfono. No se puede deshacer.</string>
+    <string name="stats_clear_confirm">Borrar</string>
+    <string name="stats_clear_cancel">Cancelar</string>
+    <string name="stats_local_note">Se guardan solo en este teléfono</string>
+    <plurals name="stats_plays_count">
+        <item quantity="one">%d reproducción</item>
+        <item quantity="other">%d reproducciones</item>
+    </plurals>
 </resources>

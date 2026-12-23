@@ -54,6 +54,13 @@ class ProfileViewModel @Inject constructor(
     val autoDownloadFavorites: StateFlow<Boolean> = prefs.autoDownloadFavorites
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), false)
 
+    val analyticsEnabled: StateFlow<Boolean> = prefs.analyticsEnabled
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), false)
+
+    fun setAnalyticsEnabled(enabled: Boolean) {
+        viewModelScope.launch { prefs.setAnalyticsEnabled(enabled) }
+    }
+
     val coverAsBackground: StateFlow<Boolean> = prefs.coverAsBackground
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), false)
 

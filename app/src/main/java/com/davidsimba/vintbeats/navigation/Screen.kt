@@ -54,6 +54,7 @@ sealed class Screen(val route: String) {
     data object Dj : Screen("dj")
     data object Jam : Screen("jam")
     data object Profile : Screen("profile")
+    data object Stats : Screen("stats")
     data object EditProfile : Screen("edit_profile")
     data object About : Screen("about")
     data object ImportPlaylist : Screen("import_playlist")

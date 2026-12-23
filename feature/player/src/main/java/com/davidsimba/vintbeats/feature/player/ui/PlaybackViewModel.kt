@@ -138,6 +138,9 @@ class PlaybackViewModel @OptIn(UnstableApi::class)
     private val _history = MutableStateFlow<List<Track>>(emptyList())
     val history: StateFlow<List<Track>> = _history.asStateFlow()
 
+    private val analyticsEnabled: StateFlow<Boolean> = settings.analyticsEnabled
+        .stateIn(viewModelScope, SharingStarted.Eagerly, false)
+
     val coverAsBackground: StateFlow<Boolean> = settings.coverAsBackground
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), false)
 
@@ -267,6 +270,11 @@ class PlaybackViewModel @OptIn(UnstableApi::class)
     private var roomReceivedAt = 0L
     private var roomJob: Job? = null
     private var loadingId: String? = null
+
+    // Estadísticas de escucha (solo si el usuario las activó): tiempo de la canción actual y si ya contó.
+    private var statsTrackId: String? = null
+    private var statsListenedMs = 0L
+    private var statsPlayCounted = false
 
     /** Canción que ya se reintentó tras un fallo, para no entrar en bucle. Se limpia cuando suena. */
     private var retriedTrackId: String? = null
@@ -472,6 +480,26 @@ class PlaybackViewModel @OptIn(UnstableApi::class)
                 Log.e(TAG, "Failed to connect to PlaybackService", e)
             }
         }, ContextCompat.getMainExecutor(context))
+
+        // Estadísticas de escucha (solo con la opción activada): cada 5 s de reproducción se suma ese tiempo
+        // a la canción y, pasados 30 s (o la mitad si es muy corta), cuenta como una reproducción.
+        viewModelScope.launch {
+            while (true) {
+                delay(STATS_TICK_MS)
+                if (!analyticsEnabled.value || _playerState.value !is PlayerState.Playing) continue
+                val track = _currentTrack.value ?: continue
+                if (track.id != statsTrackId) {
+                    statsTrackId = track.id
+                    statsListenedMs = 0L
+                    statsPlayCounted = false
+                }
+                statsListenedMs += STATS_TICK_MS
+                val needed = _durationMs.value.takeIf { it > 0 }?.let { minOf(STATS_PLAY_MS, it / 2) } ?: STATS_PLAY_MS
+                val countsAsPlay = !statsPlayCounted && statsListenedMs >= needed
+                if (countsAsPlay) statsPlayCounted = true
+                runCatching { observer.onListened(track, STATS_TICK_MS, countsAsPlay) }
+            }
+        }
 
         // Receive next/previous triggered by notification buttons or track end.
         viewModelScope.launch {
@@ -1003,6 +1031,8 @@ class PlaybackViewModel @OptIn(UnstableApi::class)
         private const val FADE_IN_MS = 1_500L
         private const val FADE_STEP_MS = 50L
         private const val START_LEAD_MS = 700L
+        private const val STATS_TICK_MS = 5_000L
+        private const val STATS_PLAY_MS = 30_000L
         private const val C_TIME_UNSET = Long.MIN_VALUE + 1
         // URI sin uso real: con la canción completa en caché, ExoPlayer la sirve por su clave y no toca la red.
         private const val OFFLINE_PLACEHOLDER_URI = "https://offline.vint.invalid/"

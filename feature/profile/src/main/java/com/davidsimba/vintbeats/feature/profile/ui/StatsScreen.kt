@@ -1,0 +1,239 @@
+package com.davidsimba.vintbeats.feature.profile.ui
+
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import androidx.hilt.navigation.compose.hiltViewModel
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import coil.compose.AsyncImage
+import com.davidsimba.vintbeats.core.data.stats.ArtistStat
+import com.davidsimba.vintbeats.core.data.stats.TrackStat
+import com.davidsimba.vintbeats.core.designsystem.theme.colorAcento
+import com.davidsimba.vintbeats.feature.profile.R
+import com.davidsimba.vintbeats.feature.profile.ui.components.PageBg
+import com.davidsimba.vintbeats.feature.profile.ui.components.PageCard
+import com.davidsimba.vintbeats.feature.profile.ui.components.PageDim
+import com.davidsimba.vintbeats.feature.profile.ui.components.PageLine
+import com.davidsimba.vintbeats.feature.profile.ui.components.PageMuted
+import com.davidsimba.vintbeats.feature.profile.ui.components.PageText
+import com.davidsimba.vintbeats.feature.profile.ui.components.ProfilePage
+
+@Composable
+fun StatsScreen(onBack: () -> Unit, viewModel: StatsViewModel = hiltViewModel()) {
+    val totals by viewModel.totals.collectAsStateWithLifecycle()
+    val artists by viewModel.artists.collectAsStateWithLifecycle()
+    val tracks by viewModel.tracks.collectAsStateWithLifecycle()
+    var confirmClear by remember { mutableStateOf(false) }
+
+    ProfilePage(title = stringResource(R.string.stats_title), onBack = onBack) {
+        val current = totals
+        if (current == null) return@ProfilePage
+        if (current.isEmpty) {
+            Text(
+                text = stringResource(R.string.stats_empty),
+                color = PageMuted,
+                fontSize = 15.sp,
+                lineHeight = 22.sp,
+                textAlign = TextAlign.Center,
+                modifier = Modifier.fillMaxWidth().padding(top = 80.dp, start = 12.dp, end = 12.dp),
+            )
+            return@ProfilePage
+        }
+
+        Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+            SummaryCard(current.plays.toString(), stringResource(R.string.stats_plays), Modifier.weight(1f))
+            SummaryCard(formatListened(current.listenedMs), stringResource(R.string.stats_time), Modifier.weight(1f))
+            SummaryCard(current.artists.toString(), stringResource(R.string.stats_artists), Modifier.weight(1f))
+        }
+
+        if (artists.isNotEmpty()) {
+            SectionTitle(stringResource(R.string.stats_top_artists))
+            val most = artists.first().plays.coerceAtLeast(1)
+            Column(
+                modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(20.dp)).background(PageCard).padding(vertical = 6.dp),
+            ) {
+                artists.forEachIndexed { index, artist -> ArtistRow(index + 1, artist, most) }
+            }
+        }
+
+        if (tracks.isNotEmpty()) {
+            SectionTitle(stringResource(R.string.stats_top_tracks))
+            Column(
+                modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(20.dp)).background(PageCard).padding(vertical = 6.dp),
+            ) {
+                tracks.forEachIndexed { index, track -> TrackRow(index + 1, track) }
+            }
+        }
+
+        Text(
+            text = stringResource(R.string.stats_clear),
+            color = colorAcento,
+            fontSize = 14.sp,
+            fontWeight = FontWeight.Bold,
+            textAlign = TextAlign.Center,
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(top = 28.dp)
+                .clip(RoundedCornerShape(12.dp))
+                .clickable(role = Role.Button) { confirmClear = true }
+                .padding(vertical = 12.dp),
+        )
+        Text(
+            text = stringResource(R.string.stats_local_note),
+            color = PageDim,
+            fontSize = 12.sp,
+            textAlign = TextAlign.Center,
+            modifier = Modifier.fillMaxWidth().padding(top = 4.dp),
+        )
+    }
+
+    if (confirmClear) {
+        AlertDialog(
+            onDismissRequest = { confirmClear = false },
+            title = { Text(stringResource(R.string.stats_clear_title)) },
+            text = { Text(stringResource(R.string.stats_clear_body)) },
+            confirmButton = {
+                TextButton(onClick = { confirmClear = false; viewModel.clear() }) {
+                    Text(stringResource(R.string.stats_clear_confirm), color = colorAcento)
+                }
+            },
+            dismissButton = {
+                TextButton(onClick = { confirmClear = false }) { Text(stringResource(R.string.stats_clear_cancel)) }
+            },
+        )
+    }
+}
+
+@Composable
+private fun SummaryCard(value: String, label: String, modifier: Modifier = Modifier) {
+    Column(
+        modifier = modifier.clip(RoundedCornerShape(18.dp)).background(PageCard).padding(vertical = 16.dp, horizontal = 8.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+    ) {
+        Text(value, color = PageText, fontSize = 22.sp, fontWeight = FontWeight.ExtraBold, maxLines = 1)
+        Text(label, color = PageMuted, fontSize = 12.sp, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.padding(top = 2.dp))
+    }
+}
+
+@Composable
+private fun SectionTitle(text: String) {
+    Text(
+        text = text,
+        color = PageText,
+        fontSize = 18.sp,
+        fontWeight = FontWeight.ExtraBold,
+        modifier = Modifier.padding(top = 28.dp, bottom = 12.dp),
+    )
+}
+
+@Composable
+private fun ArtistRow(rank: Int, artist: ArtistStat, most: Int) {
+    Row(
+        modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Rank(rank)
+        Cover(artist.thumbnailUrl, artist.name, CircleShape)
+        Column(modifier = Modifier.weight(1f).padding(start = 12.dp)) {
+            Text(artist.name, color = PageText, fontSize = 15.sp, fontWeight = FontWeight.Bold, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            Box(
+                modifier = Modifier.padding(top = 6.dp).fillMaxWidth().height(4.dp).clip(CircleShape).background(PageLine),
+            ) {
+                Box(
+                    modifier = Modifier.fillMaxHeight().fillMaxWidth(artist.plays.toFloat() / most).clip(CircleShape).background(PageText),
+                )
+            }
+        }
+        Text(
+            text = pluralStringResource(R.plurals.stats_plays_count, artist.plays, artist.plays),
+            color = PageMuted,
+            fontSize = 13.sp,
+            modifier = Modifier.padding(start = 12.dp),
+        )
+    }
+}
+
+@Composable
+private fun TrackRow(rank: Int, track: TrackStat) {
+    Row(
+        modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Rank(rank)
+        Cover(track.thumbnailUrl, track.title, RoundedCornerShape(8.dp))
+        Column(modifier = Modifier.weight(1f).padding(start = 12.dp)) {
+            Text(track.title, color = PageText, fontSize = 15.sp, fontWeight = FontWeight.Bold, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            Text(track.artist, color = PageMuted, fontSize = 13.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
+        }
+        Text(
+            text = pluralStringResource(R.plurals.stats_plays_count, track.plays, track.plays),
+            color = PageMuted,
+            fontSize = 13.sp,
+            modifier = Modifier.padding(start = 12.dp),
+        )
+    }
+}
+
+@Composable
+private fun Rank(rank: Int) {
+    Text(
+        text = rank.toString(),
+        color = if (rank == 1) PageText else PageDim,
+        fontSize = 14.sp,
+        fontWeight = FontWeight.ExtraBold,
+        textAlign = TextAlign.Center,
+        modifier = Modifier.width(26.dp),
+    )
+}
+
+@Composable
+private fun Cover(url: String?, description: String, shape: androidx.compose.ui.graphics.Shape) {
+    AsyncImage(
+        model = url,
+        contentDescription = description,
+        contentScale = ContentScale.Crop,
+        modifier = Modifier.size(44.dp).clip(shape).background(PageLine),
+    )
+}
+
+/** "3 h 20 min" o "45 min"; con menos de un minuto, "<1 min". */
+private fun formatListened(ms: Long): String {
+    val minutes = ms / 60_000
+    return when {
+        minutes < 1 -> "<1 min"
+        minutes < 60 -> "$minutes min"
+        else -> "${minutes / 60} h ${minutes % 60} min"
+    }
+}

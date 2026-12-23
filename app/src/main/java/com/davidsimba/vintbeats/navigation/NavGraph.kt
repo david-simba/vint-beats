@@ -59,6 +59,7 @@ import com.davidsimba.vintbeats.dj.DjPhase
 import com.davidsimba.vintbeats.dj.DjScreen
 import com.davidsimba.vintbeats.dj.DjViewModel
 import com.davidsimba.vintbeats.feature.profile.ui.ProfileScreen
+import com.davidsimba.vintbeats.feature.profile.ui.StatsScreen
 import com.davidsimba.vintbeats.feature.profile.ui.PrivacyScreen
 import com.davidsimba.vintbeats.feature.profile.ui.ReportProblemScreen
 import com.davidsimba.vintbeats.feature.profile.ui.ShareAppScreen
@@ -179,7 +180,7 @@ fun NavGraph(
     val playingFrom by playbackViewModel.playingFrom.collectAsStateWithLifecycle()
 
     val hasActivePlayback = currentTrack != null
-    val showMiniPlayer = hasActivePlayback && currentRoute != Screen.Player.route && currentRoute != Screen.Profile.route && currentRoute != Screen.EditProfile.route && currentRoute != Screen.ImportPlaylist.route && currentRoute != Screen.About.route && currentRoute != Screen.Terms.route && currentRoute != Screen.Privacy.route && currentRoute != Screen.ShareApp.route && currentRoute != Screen.ReportProblem.route && currentRoute != Screen.CreatePlaylist.route &&
+    val showMiniPlayer = hasActivePlayback && currentRoute != Screen.Player.route && currentRoute != Screen.Profile.route && currentRoute != Screen.Stats.route && currentRoute != Screen.EditProfile.route && currentRoute != Screen.ImportPlaylist.route && currentRoute != Screen.About.route && currentRoute != Screen.Terms.route && currentRoute != Screen.Privacy.route && currentRoute != Screen.ShareApp.route && currentRoute != Screen.ReportProblem.route && currentRoute != Screen.CreatePlaylist.route &&
         !djImmersive &&
         // La sala ya muestra lo que suena con sus controles.
         !(jam != null && currentRoute == Screen.Jam.route)
@@ -744,7 +745,17 @@ fun NavGraph(
                         onNavigateToShare = { navController.navigate(Screen.ShareApp.route) },
                         onNavigateToReport = { navController.navigate(Screen.ReportProblem.route) },
                         onNavigateToImport = { navController.navigate(Screen.ImportPlaylist.route) },
+                        onNavigateToStats = { navController.navigate(Screen.Stats.route) },
                     )
+                }
+                composable(
+                    route = Screen.Stats.route,
+                    enterTransition = { slideInHorizontally(animationSpec = tween(220), initialOffsetX = { it }) },
+                    exitTransition = { ExitTransition.None },
+                    popEnterTransition = { EnterTransition.None },
+                    popExitTransition = { slideOutHorizontally(animationSpec = tween(220), targetOffsetX = { it }) }
+                ) {
+                    StatsScreen(onBack = { navController.popBackStack() })
                 }
                 composable(
                     route = Screen.ImportPlaylist.route,

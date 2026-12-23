@@ -23,6 +23,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.BarChart
 import androidx.compose.material.icons.rounded.PrivacyTip
 import androidx.compose.material.icons.rounded.Info
 import androidx.compose.material.icons.rounded.Description
@@ -73,6 +74,7 @@ fun ProfileScreen(
     onNavigateToShare: () -> Unit,
     onNavigateToReport: () -> Unit,
     onNavigateToImport: () -> Unit,
+    onNavigateToStats: () -> Unit,
     viewModel: ProfileViewModel = hiltViewModel(),
 ) {
     val name by viewModel.name.collectAsStateWithLifecycle()
@@ -81,6 +83,7 @@ fun ProfileScreen(
     val avatarRobot by viewModel.avatarRobot.collectAsStateWithLifecycle()
     val autoDownload by viewModel.autoDownloadFavorites.collectAsStateWithLifecycle()
     val coverAsBackground by viewModel.coverAsBackground.collectAsStateWithLifecycle()
+    val analytics by viewModel.analyticsEnabled.collectAsStateWithLifecycle()
     val update by viewModel.update.collectAsStateWithLifecycle()
     val uriHandler = LocalUriHandler.current
     val context = LocalContext.current
@@ -163,6 +166,15 @@ fun ProfileScreen(
                 subtitle = stringResource(R.string.profile_import_subtitle),
                 onClick = onNavigateToImport,
             )
+            if (analytics) {
+                ProfileRowDivider()
+                ProfileIconNavRow(
+                    icon = Icons.Rounded.BarChart,
+                    title = stringResource(R.string.profile_stats_title),
+                    subtitle = stringResource(R.string.profile_stats_subtitle),
+                    onClick = onNavigateToStats,
+                )
+            }
         }
 
         Spacer(Modifier.height(24.dp))
@@ -183,6 +195,14 @@ fun ProfileScreen(
                 subtitle = stringResource(R.string.profile_cover_background_subtitle),
                 checked = coverAsBackground,
                 onCheckedChange = viewModel::setCoverAsBackground,
+            )
+            ProfileRowDivider()
+            ProfileToggleRow(
+                icon = Icons.Rounded.BarChart,
+                title = stringResource(R.string.profile_analytics_title),
+                subtitle = stringResource(R.string.profile_analytics_subtitle),
+                checked = analytics,
+                onCheckedChange = viewModel::setAnalyticsEnabled,
             )
         }
 

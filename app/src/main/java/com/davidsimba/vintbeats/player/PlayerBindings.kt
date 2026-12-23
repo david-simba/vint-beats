@@ -6,6 +6,7 @@ import com.davidsimba.vintbeats.core.network.BackendService
 import com.davidsimba.vintbeats.core.network.LrcLibService
 import com.davidsimba.vintbeats.core.network.YouTubeQueueService
 import com.davidsimba.vintbeats.core.data.recent.RecentlyPlayedRepository
+import com.davidsimba.vintbeats.core.data.stats.ListeningStatsRepository
 import com.davidsimba.vintbeats.core.data.library.TrackRepository
 import com.davidsimba.vintbeats.core.data.preferences.OnboardingPreferences
 import com.davidsimba.vintbeats.feature.player.contract.ArtistLookup
@@ -160,12 +161,16 @@ class AppPlayerSettings @Inject constructor(
 ) : PlayerSettings {
     override val coverAsBackground: Flow<Boolean> = prefs.coverAsBackground
     override suspend fun setCoverAsBackground(asBackground: Boolean) = prefs.setCoverAsBackground(asBackground)
+    override val analyticsEnabled: Flow<Boolean> = prefs.analyticsEnabled
 }
 
 class AppPlaybackObserver @Inject constructor(
     private val recentlyPlayed: RecentlyPlayedRepository,
+    private val stats: ListeningStatsRepository,
 ) : PlaybackObserver {
     override suspend fun onTrackStarted(track: Track) = recentlyPlayed.save(track)
+
+    override suspend fun onListened(track: Track, ms: Long, countsAsPlay: Boolean) = stats.record(track, ms, countsAsPlay)
 }
 
 @Module
