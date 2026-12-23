@@ -1,5 +1,7 @@
 package com.davidsimba.vintbeats.feature.library.ui.editplaylist
 
+import com.davidsimba.vintbeats.core.designsystem.theme.Spacing
+import com.davidsimba.vintbeats.core.designsystem.theme.Radius
 import com.davidsimba.vintbeats.core.designsystem.R as DsR
 
 import androidx.compose.foundation.background
@@ -73,7 +75,7 @@ fun EditPlaylistScreen(
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(start = 4.dp, end = 16.dp, top = 4.dp, bottom = 8.dp),
+                .padding(start = Spacing.xs, end = Spacing.lg, top = Spacing.xs, bottom = Spacing.sm),
             verticalAlignment = Alignment.CenterVertically
         ) {
             IconButton(onClick = onBack) {
@@ -122,7 +124,7 @@ private fun EditTrackRow(
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(horizontal = 16.dp, vertical = 10.dp),
+            .padding(horizontal = Spacing.lg, vertical = Spacing.md),
         verticalAlignment = Alignment.CenterVertically
     ) {
         Icon(
@@ -137,7 +139,7 @@ private fun EditTrackRow(
         Box(
             modifier = Modifier
                 .size(44.dp)
-                .clip(RoundedCornerShape(8.dp))
+                .clip(RoundedCornerShape(Radius.sm))
                 .background(VintageGrayDeep)
         ) {
             AsyncImage(

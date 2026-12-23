@@ -1,5 +1,7 @@
 package com.davidsimba.vintbeats.feature.profile.ui
 
+import com.davidsimba.vintbeats.core.designsystem.theme.Spacing
+import com.davidsimba.vintbeats.core.designsystem.theme.Radius
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -67,7 +69,7 @@ fun StatsScreen(onBack: () -> Unit, viewModel: StatsViewModel = hiltViewModel())
                 fontSize = 15.sp,
                 lineHeight = 22.sp,
                 textAlign = TextAlign.Center,
-                modifier = Modifier.fillMaxWidth().padding(top = 80.dp, start = 12.dp, end = 12.dp),
+                modifier = Modifier.fillMaxWidth().padding(top = 80.dp, start = Spacing.md, end = Spacing.md),
             )
             return@ProfilePage
         }
@@ -82,7 +84,7 @@ fun StatsScreen(onBack: () -> Unit, viewModel: StatsViewModel = hiltViewModel())
             SectionTitle(stringResource(R.string.stats_top_artists))
             val most = artists.first().plays.coerceAtLeast(1)
             Column(
-                modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(20.dp)).background(PageCard).padding(vertical = 6.dp),
+                modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(Radius.xl)).background(PageCard).padding(vertical = Spacing.sm),
             ) {
                 artists.forEachIndexed { index, artist -> ArtistRow(index + 1, artist, most) }
             }
@@ -91,7 +93,7 @@ fun StatsScreen(onBack: () -> Unit, viewModel: StatsViewModel = hiltViewModel())
         if (tracks.isNotEmpty()) {
             SectionTitle(stringResource(R.string.stats_top_tracks))
             Column(
-                modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(20.dp)).background(PageCard).padding(vertical = 6.dp),
+                modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(Radius.xl)).background(PageCard).padding(vertical = Spacing.sm),
             ) {
                 tracks.forEachIndexed { index, track -> TrackRow(index + 1, track) }
             }
@@ -105,17 +107,17 @@ fun StatsScreen(onBack: () -> Unit, viewModel: StatsViewModel = hiltViewModel())
             textAlign = TextAlign.Center,
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(top = 28.dp)
-                .clip(RoundedCornerShape(12.dp))
+                .padding(top = Spacing.xxxl)
+                .clip(RoundedCornerShape(Radius.md))
                 .clickable(role = Role.Button) { confirmClear = true }
-                .padding(vertical = 12.dp),
+                .padding(vertical = Spacing.md),
         )
         Text(
             text = stringResource(R.string.stats_local_note),
             color = PageDim,
             fontSize = 12.sp,
             textAlign = TextAlign.Center,
-            modifier = Modifier.fillMaxWidth().padding(top = 4.dp),
+            modifier = Modifier.fillMaxWidth().padding(top = Spacing.xs),
         )
     }
 
@@ -139,7 +141,7 @@ fun StatsScreen(onBack: () -> Unit, viewModel: StatsViewModel = hiltViewModel())
 @Composable
 private fun SummaryCard(value: String, label: String, modifier: Modifier = Modifier) {
     Column(
-        modifier = modifier.clip(RoundedCornerShape(18.dp)).background(PageCard).padding(vertical = 16.dp, horizontal = 8.dp),
+        modifier = modifier.clip(RoundedCornerShape(Radius.xl)).background(PageCard).padding(vertical = Spacing.lg, horizontal = Spacing.sm),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         Text(value, color = PageText, fontSize = 22.sp, fontWeight = FontWeight.ExtraBold, maxLines = 1)
@@ -161,12 +163,12 @@ private fun SectionTitle(text: String) {
 @Composable
 private fun ArtistRow(rank: Int, artist: ArtistStat, most: Int) {
     Row(
-        modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp),
+        modifier = Modifier.fillMaxWidth().padding(horizontal = Spacing.lg, vertical = Spacing.sm),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Rank(rank)
         Cover(artist.thumbnailUrl, artist.name, CircleShape)
-        Column(modifier = Modifier.weight(1f).padding(start = 12.dp)) {
+        Column(modifier = Modifier.weight(1f).padding(start = Spacing.md)) {
             Text(artist.name, color = PageText, fontSize = 15.sp, fontWeight = FontWeight.Bold, maxLines = 1, overflow = TextOverflow.Ellipsis)
             Box(
                 modifier = Modifier.padding(top = 6.dp).fillMaxWidth().height(4.dp).clip(CircleShape).background(PageLine),
@@ -188,12 +190,12 @@ private fun ArtistRow(rank: Int, artist: ArtistStat, most: Int) {
 @Composable
 private fun TrackRow(rank: Int, track: TrackStat) {
     Row(
-        modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp),
+        modifier = Modifier.fillMaxWidth().padding(horizontal = Spacing.lg, vertical = Spacing.sm),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Rank(rank)
-        Cover(track.thumbnailUrl, track.title, RoundedCornerShape(8.dp))
-        Column(modifier = Modifier.weight(1f).padding(start = 12.dp)) {
+        Cover(track.thumbnailUrl, track.title, RoundedCornerShape(Radius.sm))
+        Column(modifier = Modifier.weight(1f).padding(start = Spacing.md)) {
             Text(track.title, color = PageText, fontSize = 15.sp, fontWeight = FontWeight.Bold, maxLines = 1, overflow = TextOverflow.Ellipsis)
             Text(track.artist, color = PageMuted, fontSize = 13.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
         }

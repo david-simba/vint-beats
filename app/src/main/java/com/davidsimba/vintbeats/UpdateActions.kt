@@ -1,5 +1,6 @@
 package com.davidsimba.vintbeats
 
+import com.davidsimba.vintbeats.core.designsystem.theme.Spacing
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -95,7 +96,7 @@ private fun DownloadProgress(download: DownloadState.Downloading) {
         }
         Box(
             Modifier
-                .padding(top = 8.dp)
+                .padding(top = Spacing.sm)
                 .fillMaxWidth()
                 .height(6.dp)
                 .clip(CircleShape)
@@ -115,7 +116,7 @@ private fun Hint(text: String) {
         color = TextoSecundario.copy(alpha = 0.8f),
         fontSize = 12.sp,
         textAlign = TextAlign.Center,
-        modifier = Modifier.fillMaxWidth().padding(bottom = 10.dp),
+        modifier = Modifier.fillMaxWidth().padding(bottom = Spacing.md),
     )
 }
 
@@ -128,7 +129,7 @@ private fun PrimaryButton(text: String, onClick: () -> Unit) {
             .clip(CircleShape)
             .background(colorAcento)
             .clickable(role = Role.Button, onClick = onClick)
-            .padding(horizontal = 16.dp, vertical = 12.dp),
+            .padding(horizontal = Spacing.lg, vertical = Spacing.md),
         contentAlignment = Alignment.Center,
     ) {
         Text(text, color = TextoPrincipal, fontSize = 16.sp, fontWeight = FontWeight.Bold)

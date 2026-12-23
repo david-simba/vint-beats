@@ -1,5 +1,7 @@
 package com.davidsimba.vintbeats.feature.player.ui
 
+import com.davidsimba.vintbeats.core.designsystem.theme.Spacing
+import com.davidsimba.vintbeats.core.designsystem.theme.Radius
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.RectangleShape
@@ -286,7 +288,7 @@ fun PlayerScreen(
                         translationX = lerp(coverX, 0f, f)
                         translationY = lerp(coverY0, 0f, f) - extraScroll
                         // Esquinas: 12dp en reposo, rectas en el header (en coordenadas locales).
-                        shape = RoundedCornerShape(lerp(12.dp.toPx(), 0f, f))
+                        shape = RoundedCornerShape(lerp(Radius.md.toPx(), 0f, f))
                         clip = true
                     }
             )
@@ -359,7 +361,7 @@ fun PlayerScreen(
                                 modifier = Modifier
                                     .weight(1f)
                                     .fillMaxWidth()
-                                    .padding(horizontal = 24.dp, vertical = 12.dp),
+                                    .padding(horizontal = Spacing.xxl, vertical = Spacing.md),
                                 contentAlignment = Alignment.Center
                             ) {
                                 Spacer(
@@ -416,7 +418,7 @@ fun PlayerScreen(
                                     .onGloballyPositioned {
                                         controlsBottomPx = it.positionInRoot().y + outerScrollState.value + it.size.height
                                     }
-                                    .padding(horizontal = 24.dp)
+                                    .padding(horizontal = Spacing.xxl)
                             )
 
                             Spacer(Modifier.height(32.dp))
@@ -429,7 +431,7 @@ fun PlayerScreen(
                         .fillMaxWidth()
                         .background(paletteColor)
                         .onSizeChanged { lyricsBlockPx = it.height.toFloat() }
-                        .padding(horizontal = 16.dp)
+                        .padding(horizontal = Spacing.lg)
                 ) {
                     PlayerLyricsCard(
                         lines = syncedLyrics,
@@ -438,7 +440,7 @@ fun PlayerScreen(
                         cardBgColor = cardBgColor,
                         onExpand = { showLyricsScreen = true },
                         modifier = Modifier
-                            .padding(top = 16.dp)
+                            .padding(top = Spacing.lg)
                             .onGloballyPositioned { lyricsTopPx = it.positionInRoot().y + outerScrollState.value }
                     )
                     PlayerQueueCard(
@@ -450,7 +452,7 @@ fun PlayerScreen(
                         canReorder = jam == null,
                         onRemove = viewModel::removeFromQueue,
                         modifier = Modifier
-                            .padding(top = 16.dp)
+                            .padding(top = Spacing.lg)
                             .onGloballyPositioned { queueTopPx = it.positionInRoot().y + outerScrollState.value }
                     )
                     // Abajo: 40dp más la barra de gestos.

@@ -1,5 +1,7 @@
 package com.davidsimba.vintbeats.feature.search.ui.components
 
+import com.davidsimba.vintbeats.core.designsystem.theme.Spacing
+import com.davidsimba.vintbeats.core.designsystem.theme.Radius
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
@@ -64,7 +66,7 @@ fun SearchInput(
     }
     val description = stringResource(R.string.search_field_description)
     val hint = stringResource(R.string.search_hint)
-    val shape = RoundedCornerShape(10.dp)
+    val shape = RoundedCornerShape(Radius.md)
 
     Row(
         modifier = modifier
@@ -81,7 +83,7 @@ fun SearchInput(
                     Modifier
                 }
             )
-            .padding(horizontal = 14.dp),
+            .padding(horizontal = Spacing.lg),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         leading()

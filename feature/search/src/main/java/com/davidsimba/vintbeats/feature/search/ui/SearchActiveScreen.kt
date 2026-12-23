@@ -1,5 +1,7 @@
 package com.davidsimba.vintbeats.feature.search.ui
 
+import com.davidsimba.vintbeats.core.designsystem.theme.Spacing
+import com.davidsimba.vintbeats.core.designsystem.theme.Radius
 import com.davidsimba.vintbeats.core.designsystem.components.feedback.LocalIsOnline
 import com.davidsimba.vintbeats.core.designsystem.components.feedback.NoConnectionState
 import androidx.compose.runtime.LaunchedEffect
@@ -95,7 +97,7 @@ fun SearchActiveScreen(
                     autoFocus = true,
                     modifier = Modifier
                         .background(Fondo)
-                        .padding(horizontal = 20.dp, vertical = 12.dp),
+                        .padding(horizontal = Spacing.xl, vertical = Spacing.md),
                     leading = {
                         IconButton(onClick = onBack, modifier = Modifier.size(44.dp)) {
                             Icon(
@@ -114,7 +116,7 @@ fun SearchActiveScreen(
                     Row(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .padding(start = 20.dp, end = 4.dp, top = 8.dp, bottom = 4.dp),
+                            .padding(start = Spacing.xl, end = Spacing.xs, top = Spacing.sm, bottom = Spacing.xs),
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         Text(
@@ -297,11 +299,11 @@ private fun RecentSearchRow(
         modifier = Modifier
             .fillMaxWidth()
             .clickable(onClick = onClick)
-            .padding(start = 16.dp, end = 4.dp, top = 4.dp, bottom = 6.dp),
+            .padding(start = Spacing.lg, end = Spacing.xs, top = Spacing.xs, bottom = Spacing.sm),
         verticalAlignment = Alignment.CenterVertically
     ) {
         val thumbnailShape = if (item.type == RecentSearch.Type.ARTIST) CircleShape
-                             else RoundedCornerShape(6.dp)
+                             else RoundedCornerShape(Radius.sm)
         AsyncImage(
             model = item.thumbnailUrl,
             contentDescription = null,

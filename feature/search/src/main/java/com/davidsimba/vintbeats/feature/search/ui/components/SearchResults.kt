@@ -1,5 +1,7 @@
 package com.davidsimba.vintbeats.feature.search.ui.components
 
+import com.davidsimba.vintbeats.core.designsystem.theme.Spacing
+import com.davidsimba.vintbeats.core.designsystem.theme.Radius
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
@@ -42,7 +44,7 @@ fun SearchSectionTitle(text: String, modifier: Modifier = Modifier) {
         fontWeight = FontWeight.ExtraBold,
         modifier = modifier
             .fillMaxWidth()
-            .padding(start = 20.dp, end = 20.dp, top = 20.dp, bottom = 8.dp),
+            .padding(start = Spacing.xl, end = Spacing.xl, top = Spacing.xl, bottom = Spacing.sm),
     )
 }
 
@@ -63,7 +65,7 @@ fun SearchResultRow(
             .height(60.dp)
             .semantics { contentDescription = description }
             .clickable(role = Role.Button, onClick = onClick)
-            .padding(horizontal = 20.dp),
+            .padding(horizontal = Spacing.xl),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         AsyncImage(
@@ -72,7 +74,7 @@ fun SearchResultRow(
             contentScale = ContentScale.Crop,
             modifier = Modifier
                 .size(52.dp)
-                .clip(if (circular) CircleShape else RoundedCornerShape(6.dp))
+                .clip(if (circular) CircleShape else RoundedCornerShape(Radius.sm))
                 .background(Superficie),
         )
         Spacer(Modifier.width(12.dp))
@@ -101,7 +103,7 @@ fun SearchNoResults(query: String, modifier: Modifier = Modifier) {
     Column(
         modifier = modifier
             .fillMaxWidth()
-            .padding(horizontal = 32.dp, vertical = 64.dp),
+            .padding(horizontal = Spacing.xxxl, vertical = 64.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         Text(

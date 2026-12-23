@@ -1,5 +1,6 @@
 package com.davidsimba.vintbeats.feature.home.ui.components
 
+import com.davidsimba.vintbeats.core.designsystem.theme.Spacing
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -49,7 +50,7 @@ fun HomeHeader(
     Row(
         modifier = modifier
             .fillMaxWidth()
-            .padding(horizontal = 20.dp, vertical = 12.dp),
+            .padding(horizontal = Spacing.xl, vertical = Spacing.md),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Box {

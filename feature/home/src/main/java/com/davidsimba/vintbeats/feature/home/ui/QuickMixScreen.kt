@@ -1,5 +1,6 @@
 package com.davidsimba.vintbeats.feature.home.ui
 
+import com.davidsimba.vintbeats.core.designsystem.theme.Spacing
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.PaddingValues
@@ -60,7 +61,7 @@ fun QuickMixScreen(
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(start = 8.dp, end = 20.dp, bottom = 12.dp),
+                    .padding(start = Spacing.sm, end = Spacing.xl, bottom = Spacing.md),
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(4.dp),
             ) {

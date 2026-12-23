@@ -1,5 +1,7 @@
 package com.davidsimba.vintbeats.feature.home.ui.components
 
+import com.davidsimba.vintbeats.core.designsystem.theme.Spacing
+import com.davidsimba.vintbeats.core.designsystem.theme.Radius
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -51,7 +53,7 @@ fun ArtistsSection(
         )
         // Sin padding a la derecha: el carrusel llega hasta el borde de la pantalla.
         LazyRow(
-            contentPadding = PaddingValues(start = 20.dp),
+            contentPadding = PaddingValues(start = Spacing.xl),
             horizontalArrangement = Arrangement.spacedBy(16.dp),
         ) {
             items(artists, key = { it.id }) { artist ->
@@ -61,7 +63,7 @@ fun ArtistsSection(
                 Column(
                     modifier = Modifier
                         .width(AVATAR_SIZE)
-                        .clip(RoundedCornerShape(8.dp))
+                        .clip(RoundedCornerShape(Radius.sm))
                         .semantics(mergeDescendants = true) { contentDescription = description }
                         .clickable(role = Role.Button) { onArtistClick(artistId) },
                     horizontalAlignment = Alignment.CenterHorizontally,

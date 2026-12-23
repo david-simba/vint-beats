@@ -1,5 +1,6 @@
 package com.davidsimba.vintbeats.core.designsystem.components.layout
 
+import com.davidsimba.vintbeats.core.designsystem.theme.Radius
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -23,10 +24,10 @@ fun ColorDot(
     Box(
         modifier = modifier
             .size(32.dp)
-            .clip(RoundedCornerShape(8.dp))
+            .clip(RoundedCornerShape(Radius.sm))
             .background(color)
             .then(
-                if (selected) Modifier.border(2.dp, VintageWhite, RoundedCornerShape(10.dp))
+                if (selected) Modifier.border(2.dp, VintageWhite, RoundedCornerShape(Radius.md))
                 else Modifier
             )
             .clickable { onClick() }

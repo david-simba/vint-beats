@@ -1,5 +1,7 @@
 package com.davidsimba.vintbeats.feature.playlist
 
+import com.davidsimba.vintbeats.core.designsystem.theme.Spacing
+import com.davidsimba.vintbeats.core.designsystem.theme.Radius
 import com.davidsimba.vintbeats.core.designsystem.theme.VintageRedLight
 import com.davidsimba.vintbeats.core.designsystem.components.collection.FloatingCircleButton
 import androidx.compose.ui.graphics.Color
@@ -96,7 +98,7 @@ fun PlaylistScreen(
                         text = state.message,
                         color = VintageGrayMid,
                         fontSize = 14.sp,
-                        modifier = Modifier.align(Alignment.Center).padding(24.dp)
+                        modifier = Modifier.align(Alignment.Center).padding(Spacing.xxl)
                     )
                 }
             }
@@ -132,7 +134,7 @@ fun PlaylistScreen(
                         Column(
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .clip(RoundedCornerShape(topStart = 16.dp, topEnd = 16.dp))
+                                .clip(RoundedCornerShape(topStart = Radius.lg, topEnd = Radius.lg))
                                 .background(VintageBgDark)
                         ) {
                             Spacer(Modifier.height(6.dp))

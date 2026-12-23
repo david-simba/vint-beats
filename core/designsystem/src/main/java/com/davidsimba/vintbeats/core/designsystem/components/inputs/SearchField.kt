@@ -1,5 +1,7 @@
 package com.davidsimba.vintbeats.core.designsystem.components.inputs
 
+import com.davidsimba.vintbeats.core.designsystem.theme.Spacing
+import com.davidsimba.vintbeats.core.designsystem.theme.Radius
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
@@ -50,7 +52,7 @@ fun SearchField(
         modifier = modifier
             .fillMaxWidth()
             .background(VintageBgDark)
-            .padding(horizontal = 16.dp, vertical = 12.dp)
+            .padding(horizontal = Spacing.lg, vertical = Spacing.md)
     ) {
         TextField(
             value = query,
@@ -58,7 +60,7 @@ fun SearchField(
             placeholder = { Text(stringResource(R.string.search_placeholder), color = VintageGray) },
             leadingIcon = leadingIcon,
             singleLine = true,
-            shape = RoundedCornerShape(12.dp),
+            shape = RoundedCornerShape(Radius.md),
             colors = TextFieldDefaults.colors(
                 focusedContainerColor = VintageWhite,
                 unfocusedContainerColor = VintageWhite,

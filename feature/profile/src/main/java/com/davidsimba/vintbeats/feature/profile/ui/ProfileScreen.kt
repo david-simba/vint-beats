@@ -1,5 +1,7 @@
 package com.davidsimba.vintbeats.feature.profile.ui
 
+import com.davidsimba.vintbeats.core.designsystem.theme.Spacing
+import com.davidsimba.vintbeats.core.designsystem.theme.Radius
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.buildAnnotatedString
@@ -99,7 +101,7 @@ fun ProfileScreen(
             .background(Color(0xFF0E0E10))
             .statusBarsPadding()
             .verticalScroll(rememberScrollState())
-            .padding(horizontal = 20.dp)
+            .padding(horizontal = Spacing.xl)
             .padding(bottom = 120.dp),
     ) {
         Row(
@@ -290,12 +292,12 @@ fun ProfileScreen(
             textAlign = TextAlign.Center,
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(top = 28.dp)
-                .clip(RoundedCornerShape(8.dp))
+                .padding(top = Spacing.xxxl)
+                .clip(RoundedCornerShape(Radius.sm))
                 .clickable(role = Role.Button, onClickLabel = stringResource(R.string.profile_by_studio_open)) {
                     uriHandler.openUri(STUDIO_URL)
                 }
-                .padding(vertical = 8.dp),
+                .padding(vertical = Spacing.sm),
         )
     }
 }

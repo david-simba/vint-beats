@@ -1,5 +1,6 @@
 package com.davidsimba.vintbeats.feature.artist.ui
 
+import com.davidsimba.vintbeats.core.designsystem.theme.Spacing
 import com.davidsimba.vintbeats.core.designsystem.components.feedback.LocalIsOnline
 import com.davidsimba.vintbeats.core.designsystem.components.feedback.NoConnectionState
 import androidx.compose.runtime.LaunchedEffect
@@ -80,7 +81,7 @@ fun ArtistScreen(
                     Text(
                         text = state.message,
                         color = VintageWhite,
-                        modifier = Modifier.align(Alignment.Center).padding(24.dp)
+                        modifier = Modifier.align(Alignment.Center).padding(Spacing.xxl)
                     )
                 }
             }

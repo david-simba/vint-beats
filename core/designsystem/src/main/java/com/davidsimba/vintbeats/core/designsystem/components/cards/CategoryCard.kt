@@ -1,5 +1,7 @@
 package com.davidsimba.vintbeats.core.designsystem.components.cards
 
+import com.davidsimba.vintbeats.core.designsystem.theme.Spacing
+import com.davidsimba.vintbeats.core.designsystem.theme.Radius
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.RepeatMode
 import androidx.compose.animation.core.animateFloat
@@ -37,10 +39,10 @@ fun CategoryCard(
     Box(
         modifier = modifier
             .aspectRatio(1.6f)
-            .clip(RoundedCornerShape(12.dp))
+            .clip(RoundedCornerShape(Radius.md))
             .background(Brush.verticalGradient(listOf(color, VintageBgBase)))
             .clickable(onClick = onClick)
-            .padding(horizontal = 14.dp, vertical = 12.dp),
+            .padding(horizontal = Spacing.lg, vertical = Spacing.md),
         contentAlignment = Alignment.CenterStart
     ) {
         Text(
@@ -68,7 +70,7 @@ fun CategoryCardSkeleton(modifier: Modifier = Modifier) {
     Box(
         modifier = modifier
             .aspectRatio(1.6f)
-            .clip(RoundedCornerShape(12.dp))
+            .clip(RoundedCornerShape(Radius.md))
             .background(VintageGrayDeep.copy(alpha = alpha))
     )
 }

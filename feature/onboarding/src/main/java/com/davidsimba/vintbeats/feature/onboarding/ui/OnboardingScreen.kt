@@ -1,5 +1,7 @@
 package com.davidsimba.vintbeats.feature.onboarding.ui
 
+import com.davidsimba.vintbeats.core.designsystem.theme.Spacing
+import com.davidsimba.vintbeats.core.designsystem.theme.Radius
 import android.provider.Settings
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -247,9 +249,9 @@ private fun WelcomeStep(viewModel: OnboardingViewModel) {
             .fillMaxSize()
             .background(ScreenBg)
             .statusBarsPadding()
-            .padding(horizontal = 24.dp),
+            .padding(horizontal = Spacing.xxl),
     ) {
-        ProgressBar(filled = 1, modifier = Modifier.fillMaxWidth().padding(top = 20.dp))
+        ProgressBar(filled = 1, modifier = Modifier.fillMaxWidth().padding(top = Spacing.xl))
 
         Column(
             modifier = Modifier
@@ -263,13 +265,13 @@ private fun WelcomeStep(viewModel: OnboardingViewModel) {
                 fontSize = 30.sp,
                 fontWeight = FontWeight.ExtraBold,
                 lineHeight = 36.sp,
-                modifier = Modifier.fillMaxWidth().padding(top = 28.dp),
+                modifier = Modifier.fillMaxWidth().padding(top = Spacing.xxxl),
             )
             Text(
                 text = stringResource(R.string.onboarding_welcome_subtitle),
                 color = Muted,
                 fontSize = 15.sp,
-                modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
+                modifier = Modifier.fillMaxWidth().padding(top = Spacing.sm),
             )
 
             Spacer(Modifier.height(28.dp))
@@ -400,7 +402,7 @@ private fun ArtistsStep(viewModel: OnboardingViewModel) {
                         tint = White,
                     )
                 }
-                ProgressBar(filled = 2, modifier = Modifier.weight(1f).padding(start = 4.dp))
+                ProgressBar(filled = 2, modifier = Modifier.weight(1f).padding(start = Spacing.xs))
             }
 
             Column(modifier = Modifier.padding(horizontal = 20.dp)) {
@@ -434,9 +436,9 @@ private fun ArtistsStep(viewModel: OnboardingViewModel) {
                         color = Muted,
                         fontSize = 14.sp,
                         textAlign = TextAlign.Center,
-                        modifier = Modifier.align(Alignment.Center).padding(horizontal = 32.dp),
+                        modifier = Modifier.align(Alignment.Center).padding(horizontal = Spacing.xxxl),
                     )
-                    else -> LazyColumn(contentPadding = PaddingValues(top = 4.dp, bottom = 120.dp)) {
+                    else -> LazyColumn(contentPadding = PaddingValues(top = Spacing.xs, bottom = 120.dp)) {
                         items(results, key = { it.id }) { artist ->
                             ArtistRow(
                                 artist = artist,
@@ -455,8 +457,8 @@ private fun ArtistsStep(viewModel: OnboardingViewModel) {
                 .align(Alignment.BottomCenter)
                 .fillMaxWidth()
                 .background(Brush.verticalGradient(listOf(Color.Transparent, ScreenBg)))
-                .padding(horizontal = 20.dp)
-                .padding(top = 32.dp, bottom = 20.dp)
+                .padding(horizontal = Spacing.xl)
+                .padding(top = Spacing.xxxl, bottom = Spacing.xl)
                 .navigationBarsPadding(),
         ) {
             PrimaryButton(
@@ -477,7 +479,7 @@ private fun ArtistsStep(viewModel: OnboardingViewModel) {
 private fun SelectionRow(selected: List<Artist>, onRemove: (Artist) -> Unit) {
     val visible = selected.takeLast(MIN_ARTISTS)
     Row(
-        modifier = Modifier.fillMaxWidth().padding(top = 20.dp),
+        modifier = Modifier.fillMaxWidth().padding(top = Spacing.xl),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         repeat(MIN_ARTISTS) { index ->
@@ -559,10 +561,10 @@ private fun SearchBox(query: String, onQueryChange: (String) -> Unit) {
                 modifier = Modifier
                     .fillMaxWidth()
                     .height(50.dp)
-                    .clip(RoundedCornerShape(12.dp))
+                    .clip(RoundedCornerShape(Radius.md))
                     .background(Field)
-                    .border(1.5.dp, if (hasText) White else Color.Transparent, RoundedCornerShape(12.dp))
-                    .padding(horizontal = 14.dp),
+                    .border(1.5.dp, if (hasText) White else Color.Transparent, RoundedCornerShape(Radius.md))
+                    .padding(horizontal = Spacing.lg),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Icon(Icons.Rounded.Search, contentDescription = null, tint = Muted, modifier = Modifier.size(20.dp))
@@ -579,14 +581,14 @@ private fun SearchBox(query: String, onQueryChange: (String) -> Unit) {
                 }
             }
         },
-        modifier = Modifier.fillMaxWidth().padding(top = 16.dp),
+        modifier = Modifier.fillMaxWidth().padding(top = Spacing.lg),
     )
 }
 
 @Composable
 private fun EmptySearchState() {
     Column(
-        modifier = Modifier.fillMaxSize().padding(horizontal = 32.dp),
+        modifier = Modifier.fillMaxSize().padding(horizontal = Spacing.xxxl),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center,
     ) {
@@ -625,7 +627,7 @@ private fun ArtistRow(artist: Artist, isSelected: Boolean, onClick: () -> Unit) 
             .height(68.dp)
             .clickable(role = Role.Button, onClick = onClick)
             .semantics(mergeDescendants = true) { stateDescription = state }
-            .padding(horizontal = 20.dp),
+            .padding(horizontal = Spacing.xl),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         AsyncImage(
@@ -634,7 +636,7 @@ private fun ArtistRow(artist: Artist, isSelected: Boolean, onClick: () -> Unit) 
             contentScale = ContentScale.Crop,
             modifier = Modifier.size(52.dp).clip(CircleShape).background(Track),
         )
-        Column(modifier = Modifier.weight(1f).padding(horizontal = 14.dp)) {
+        Column(modifier = Modifier.weight(1f).padding(horizontal = Spacing.lg)) {
             Text(
                 text = artist.name,
                 color = White,

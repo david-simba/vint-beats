@@ -1,5 +1,7 @@
 package com.davidsimba.vintbeats.feature.artist.ui.components
 
+import com.davidsimba.vintbeats.core.designsystem.theme.Spacing
+import com.davidsimba.vintbeats.core.designsystem.theme.Radius
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -70,7 +72,7 @@ fun ArtistDiscographySection(
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(start = 20.dp, end = 8.dp, bottom = 8.dp),
+                .padding(start = Spacing.xl, end = Spacing.sm, bottom = Spacing.sm),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Text(
@@ -86,7 +88,7 @@ fun ArtistDiscographySection(
                     .clickable(role = Role.Button) {
                         onSeeAll(if (selected == DiscographyFilter.Singles) "singles" else "albums")
                     }
-                    .padding(horizontal = 12.dp),
+                    .padding(horizontal = Spacing.md),
                 contentAlignment = Alignment.Center,
             ) {
                 Text(
@@ -98,7 +100,7 @@ fun ArtistDiscographySection(
             }
         }
         LazyRow(
-            contentPadding = PaddingValues(horizontal = 20.dp),
+            contentPadding = PaddingValues(horizontal = Spacing.xl),
             horizontalArrangement = Arrangement.spacedBy(8.dp),
         ) {
             items(available) { filter ->
@@ -125,7 +127,7 @@ fun ArtistDiscographySection(
         }
         LazyRow(
             modifier = Modifier.padding(top = 12.dp),
-            contentPadding = PaddingValues(horizontal = 20.dp),
+            contentPadding = PaddingValues(horizontal = Spacing.xl),
             horizontalArrangement = Arrangement.spacedBy(12.dp),
         ) {
             if (showSinglesSkeleton) {
@@ -156,7 +158,7 @@ internal fun FilterPill(text: String, selected: Boolean, onClick: () -> Unit) {
                     if (selected) Modifier.background(Color(0xFFF4F4F5))
                     else Modifier.border(1.dp, Color(0xFF3F3F46), shape)
                 )
-                .padding(horizontal = 16.dp),
+                .padding(horizontal = Spacing.lg),
             contentAlignment = Alignment.Center,
         ) {
             Text(
@@ -187,7 +189,7 @@ internal fun DiscographyCard(album: Album, onClick: () -> Unit, modifier: Modifi
             modifier = Modifier
                 .fillMaxWidth()
                 .aspectRatio(1f)
-                .clip(RoundedCornerShape(8.dp))
+                .clip(RoundedCornerShape(Radius.sm))
                 .background(Superficie)
         ) {
             AsyncImage(

@@ -1,5 +1,6 @@
 package com.davidsimba.vintbeats.feature.home.ui
 
+import com.davidsimba.vintbeats.core.designsystem.theme.Spacing
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.PaddingValues
@@ -130,7 +131,7 @@ fun HomeScreen(
                     fontSize = 14.sp,
                     modifier = Modifier
                         .align(Alignment.Center)
-                        .padding(32.dp)
+                        .padding(Spacing.xxxl)
                 )
             }
 

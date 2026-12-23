@@ -1,5 +1,6 @@
 package com.davidsimba.vintbeats.core.designsystem.components.collection
 
+import com.davidsimba.vintbeats.core.designsystem.theme.Spacing
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
@@ -33,7 +34,7 @@ fun FloatingCircleButton(
     Box(
         modifier = modifier
             .statusBarsPadding()
-            .padding(horizontal = 12.dp, vertical = 8.dp)
+            .padding(horizontal = Spacing.md, vertical = Spacing.sm)
             .size(44.dp)
             .clip(CircleShape)
             .background(Color.Black.copy(alpha = 0.35f))

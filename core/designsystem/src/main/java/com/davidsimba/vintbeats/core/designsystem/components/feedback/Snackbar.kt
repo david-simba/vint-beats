@@ -1,5 +1,7 @@
 package com.davidsimba.vintbeats.core.designsystem.components.feedback
 
+import com.davidsimba.vintbeats.core.designsystem.theme.Spacing
+import com.davidsimba.vintbeats.core.designsystem.theme.Radius
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -55,12 +57,12 @@ fun Snackbar(
         Row(
             modifier = Modifier
                 .then(if (position == SnackbarPosition.TOP) Modifier.statusBarsPadding() else Modifier.navigationBarsPadding())
-                .padding(horizontal = 16.dp, vertical = 12.dp)
+                .padding(horizontal = Spacing.lg, vertical = Spacing.md)
                 .background(
                     color = VintageBgDark.copy(alpha = 0.95f),
-                    shape = RoundedCornerShape(12.dp)
+                    shape = RoundedCornerShape(Radius.md)
                 )
-                .padding(horizontal = 16.dp, vertical = 12.dp),
+                .padding(horizontal = Spacing.lg, vertical = Spacing.md),
             verticalAlignment = Alignment.CenterVertically
         ) {
             Icon(

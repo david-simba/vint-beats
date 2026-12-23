@@ -1,5 +1,6 @@
 package com.davidsimba.vintbeats.core.designsystem.components.buttons
 
+import com.davidsimba.vintbeats.core.designsystem.theme.Radius
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Surface
@@ -22,7 +23,7 @@ fun FilterChip(
 ) {
     Surface(
         onClick = onClick,
-        shape = RoundedCornerShape(20.dp),
+        shape = RoundedCornerShape(Radius.xl),
         color = if (selected) VintageBgBase else VintageBgBase.copy(alpha = 0f),
         border = if (selected) null else BorderStroke(0.5.dp, VintageWhite.copy(alpha = 0.5f)),
         modifier = modifier,

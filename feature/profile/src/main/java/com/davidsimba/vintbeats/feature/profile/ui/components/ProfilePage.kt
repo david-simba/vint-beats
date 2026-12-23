@@ -1,5 +1,6 @@
 package com.davidsimba.vintbeats.feature.profile.ui.components
 
+import com.davidsimba.vintbeats.core.designsystem.theme.Spacing
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
@@ -85,8 +86,8 @@ fun ProfilePage(
             modifier = Modifier
                 .weight(1f)
                 .verticalScroll(rememberScrollState())
-                .padding(horizontal = 20.dp)
-                .padding(top = 16.dp, bottom = 32.dp)
+                .padding(horizontal = Spacing.xl)
+                .padding(top = Spacing.lg, bottom = Spacing.xxxl)
                 .navigationBarsPadding(),
             content = content,
         )

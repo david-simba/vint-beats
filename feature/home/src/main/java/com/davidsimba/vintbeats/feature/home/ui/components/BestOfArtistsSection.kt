@@ -1,5 +1,6 @@
 package com.davidsimba.vintbeats.feature.home.ui.components
 
+import com.davidsimba.vintbeats.core.designsystem.theme.Spacing
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -35,7 +36,7 @@ fun BestOfArtistsSection(
         )
         // Sin padding a la derecha: el carrusel llega hasta el borde de la pantalla.
         LazyRow(
-            contentPadding = PaddingValues(start = 20.dp),
+            contentPadding = PaddingValues(start = Spacing.xl),
             horizontalArrangement = Arrangement.spacedBy(12.dp),
         ) {
             items(artists, key = { it.id }) { artist ->

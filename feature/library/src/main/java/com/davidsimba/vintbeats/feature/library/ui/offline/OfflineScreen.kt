@@ -1,5 +1,7 @@
 package com.davidsimba.vintbeats.feature.library.ui.offline
 
+import com.davidsimba.vintbeats.core.designsystem.theme.Spacing
+import com.davidsimba.vintbeats.core.designsystem.theme.Radius
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -74,11 +76,11 @@ fun OfflineScreen(
                 Column(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .clip(RoundedCornerShape(topStart = 16.dp, topEnd = 16.dp)),
+                        .clip(RoundedCornerShape(topStart = Radius.lg, topEnd = Radius.lg)),
                 ) {
                     if (tracks.isEmpty()) {
                         Box(
-                            modifier = Modifier.fillMaxWidth().padding(vertical = 64.dp, horizontal = 32.dp),
+                            modifier = Modifier.fillMaxWidth().padding(vertical = 64.dp, horizontal = Spacing.xxxl),
                             contentAlignment = Alignment.Center,
                         ) {
                             Text(

@@ -1,5 +1,6 @@
 package com.davidsimba.vintbeats.feature.profile.ui
 
+import com.davidsimba.vintbeats.core.designsystem.theme.Spacing
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContracts
@@ -135,7 +136,7 @@ fun EditProfileScreen(
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(start = 8.dp, end = 12.dp, top = 4.dp),
+                .padding(start = Spacing.sm, end = Spacing.md, top = Spacing.xs),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             IconButton(onClick = onBack, modifier = Modifier.size(44.dp)) {
@@ -151,7 +152,7 @@ fun EditProfileScreen(
                 color = Color(0xFFF4F4F5),
                 fontSize = 20.sp,
                 fontWeight = FontWeight.ExtraBold,
-                modifier = Modifier.weight(1f).padding(start = 4.dp),
+                modifier = Modifier.weight(1f).padding(start = Spacing.xs),
             )
             val pillColor by animateColorAsState(
                 if (canSave) Color(0xFFF4F4F5) else Color(0xFF27272A),
@@ -174,7 +175,7 @@ fun EditProfileScreen(
                         .height(36.dp)
                         .clip(CircleShape)
                         .background(pillColor)
-                        .padding(horizontal = 16.dp),
+                        .padding(horizontal = Spacing.lg),
                     contentAlignment = Alignment.Center,
                 ) {
                     Text(
@@ -191,7 +192,7 @@ fun EditProfileScreen(
             modifier = Modifier
                 .weight(1f)
                 .verticalScroll(rememberScrollState())
-                .padding(top = 32.dp, bottom = 20.dp),
+                .padding(top = Spacing.xxxl, bottom = Spacing.xl),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
             Avatar(
@@ -208,7 +209,7 @@ fun EditProfileScreen(
                 modifier = Modifier
                     .height(44.dp)
                     .clickable(role = Role.Button) { pickPhoto() }
-                    .padding(horizontal = 16.dp),
+                    .padding(horizontal = Spacing.lg),
                 contentAlignment = Alignment.Center,
             ) {
                 Text(
@@ -239,7 +240,7 @@ fun EditProfileScreen(
 
             Spacer(Modifier.height(32.dp))
 
-            Column(modifier = Modifier.fillMaxWidth().padding(horizontal = 20.dp)) {
+            Column(modifier = Modifier.fillMaxWidth().padding(horizontal = Spacing.xl)) {
                 val borderColor = when {
                     !nameValid -> Color(0xFFE5484D)
                     nameChanged -> Color(0xFFF4F4F5)
@@ -258,7 +259,7 @@ fun EditProfileScreen(
                     keyboardActions = KeyboardActions(onDone = { if (canSave) save() }),
                 )
                 Row(
-                    modifier = Modifier.fillMaxWidth().padding(top = 6.dp),
+                    modifier = Modifier.fillMaxWidth().padding(top = Spacing.sm),
                     horizontalArrangement = Arrangement.SpaceBetween,
                 ) {
                     Text(

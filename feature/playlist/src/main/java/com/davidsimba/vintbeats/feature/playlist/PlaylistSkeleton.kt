@@ -1,5 +1,7 @@
 package com.davidsimba.vintbeats.feature.playlist
 
+import com.davidsimba.vintbeats.core.designsystem.theme.Spacing
+import com.davidsimba.vintbeats.core.designsystem.theme.Radius
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -44,13 +46,13 @@ fun PlaylistSkeleton(modifier: Modifier = Modifier) {
                         .background(Brush.verticalGradient(0.45f to Color.Transparent, 1f to VintageBgDark))
                 )
                 Row(
-                    modifier = Modifier.align(Alignment.BottomStart).fillMaxWidth().padding(20.dp),
+                    modifier = Modifier.align(Alignment.BottomStart).fillMaxWidth().padding(Spacing.xl),
                     verticalAlignment = Alignment.Bottom,
                 ) {
                     Column(Modifier.weight(1f)) {
                         SkeletonBlock(brush, Modifier.fillMaxWidth(0.7f).height(28.dp))
                         Spacer(Modifier.height(8.dp))
-                        SkeletonBlock(brush, Modifier.width(90.dp).height(14.dp), RoundedCornerShape(4.dp))
+                        SkeletonBlock(brush, Modifier.width(90.dp).height(14.dp), RoundedCornerShape(Radius.xs))
                     }
                     Spacer(Modifier.width(12.dp))
                     SkeletonBlock(brush, Modifier.size(52.dp), CircleShape)
@@ -61,7 +63,7 @@ fun PlaylistSkeleton(modifier: Modifier = Modifier) {
             Column(
                 Modifier
                     .fillMaxWidth()
-                    .clip(RoundedCornerShape(topStart = 16.dp, topEnd = 16.dp))
+                    .clip(RoundedCornerShape(topStart = Radius.lg, topEnd = Radius.lg))
                     .background(VintageBgDark)
             ) {
                 Spacer(Modifier.height(6.dp))

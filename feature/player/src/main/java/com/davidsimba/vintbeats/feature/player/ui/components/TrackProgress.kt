@@ -1,5 +1,6 @@
 package com.davidsimba.vintbeats.feature.player.ui.components
 
+import com.davidsimba.vintbeats.core.designsystem.theme.Spacing
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.gestures.detectHorizontalDragGestures
@@ -63,7 +64,7 @@ fun TrackProgress(progress: Float, durationMs: Long, onSeek: (Float) -> Unit, mo
             modifier = Modifier
                 .weight(1f)
                 .fillMaxHeight()
-                .padding(horizontal = 8.dp)
+                .padding(horizontal = Spacing.sm)
                 .onSizeChanged { widthPx = it.width.toFloat() }
                 .pointerInput(Unit) {
                     detectTapGestures { offset ->

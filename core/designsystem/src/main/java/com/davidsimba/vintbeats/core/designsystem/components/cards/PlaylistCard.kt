@@ -1,5 +1,7 @@
 package com.davidsimba.vintbeats.core.designsystem.components.cards
 
+import com.davidsimba.vintbeats.core.designsystem.theme.Spacing
+import com.davidsimba.vintbeats.core.designsystem.theme.Radius
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -64,7 +66,7 @@ fun PlaylistCard(
             modifier = modifier
                 .width(180.dp)
                 .height(180.dp)
-                .clip(RoundedCornerShape(8.dp))
+                .clip(RoundedCornerShape(Radius.sm))
                 .clickable(onClick = onClick)
         )
         return
@@ -77,7 +79,7 @@ fun PlaylistCard(
         modifier = modifier
             .width(180.dp)
             .height(180.dp)
-            .clip(RoundedCornerShape(8.dp))
+            .clip(RoundedCornerShape(Radius.sm))
             .clickable(onClick = onClick)
     ) {
         Column(modifier = Modifier.matchParentSize()) {
@@ -103,7 +105,7 @@ fun PlaylistCard(
             textAlign = TextAlign.Center,
             modifier = Modifier
                 .align(Alignment.TopCenter)
-                .padding(top = 12.dp)
+                .padding(top = Spacing.md)
         )
 
         Image(
@@ -113,7 +115,7 @@ fun PlaylistCard(
             modifier = Modifier
                 .size(32.dp)
                 .align(Alignment.TopStart)
-                .padding(top = 6.dp, start = 6.dp)
+                .padding(top = Spacing.sm, start = Spacing.sm)
         )
 
         AsyncImage(
@@ -136,7 +138,7 @@ fun PlaylistCard(
             textAlign = TextAlign.Center,
             modifier = Modifier
                 .align(Alignment.BottomCenter)
-                .padding(bottom = 12.dp, start = 12.dp, end = 12.dp)
+                .padding(bottom = Spacing.md, start = Spacing.md, end = Spacing.md)
         )
     }
 }

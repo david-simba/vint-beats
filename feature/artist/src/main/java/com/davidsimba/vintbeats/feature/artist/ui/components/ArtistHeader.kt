@@ -1,5 +1,6 @@
 package com.davidsimba.vintbeats.feature.artist.ui.components
 
+import com.davidsimba.vintbeats.core.designsystem.theme.Spacing
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
@@ -83,7 +84,7 @@ fun ArtistHeader(
         Box(
             modifier = Modifier
                 .align(Alignment.BottomEnd)
-                .padding(end = 20.dp, bottom = 12.dp)
+                .padding(end = Spacing.xl, bottom = Spacing.md)
                 .size(56.dp)
                 .clip(CircleShape)
                 .background(Color.White)
@@ -100,7 +101,7 @@ fun ArtistHeader(
         Column(
             modifier = Modifier
                 .align(Alignment.BottomStart)
-                .padding(start = 20.dp, end = 88.dp, bottom = 12.dp)
+                .padding(start = Spacing.xl, end = 88.dp, bottom = Spacing.md)
         ) {
             Text(
                 text = stringResource(R.string.artist_label),

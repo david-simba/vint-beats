@@ -1,5 +1,6 @@
 package com.davidsimba.vintbeats.core.designsystem.components.feedback
 
+import com.davidsimba.vintbeats.core.designsystem.theme.Radius
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.AlertDialog as MaterialAlertDialog
 import androidx.compose.material3.Text
@@ -28,7 +29,7 @@ fun AlertDialog(
     MaterialAlertDialog(
         onDismissRequest = onDismiss,
         containerColor = VintageBgBase,
-        shape = RoundedCornerShape(16.dp),
+        shape = RoundedCornerShape(Radius.lg),
         title = {
             Text(
                 text = title,

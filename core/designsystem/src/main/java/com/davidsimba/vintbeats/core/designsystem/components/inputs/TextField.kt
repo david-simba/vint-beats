@@ -1,5 +1,7 @@
 package com.davidsimba.vintbeats.core.designsystem.components.inputs
 
+import com.davidsimba.vintbeats.core.designsystem.theme.Spacing
+import com.davidsimba.vintbeats.core.designsystem.theme.Radius
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Box
@@ -58,10 +60,10 @@ fun TextField(
                     modifier = Modifier
                         .fillMaxWidth()
                         .height(fieldHeight)
-                        .clip(RoundedCornerShape(12.dp))
+                        .clip(RoundedCornerShape(Radius.md))
                         .background(Color(0xFF1C1C1F))
-                        .border(1.5.dp, borderColor, RoundedCornerShape(12.dp))
-                        .padding(horizontal = 16.dp),
+                        .border(1.5.dp, borderColor, RoundedCornerShape(Radius.md))
+                        .padding(horizontal = Spacing.lg),
                     contentAlignment = Alignment.CenterStart,
                 ) {
                     if (value.isEmpty()) {

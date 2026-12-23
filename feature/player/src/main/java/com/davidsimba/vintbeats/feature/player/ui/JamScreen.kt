@@ -1,5 +1,7 @@
 package com.davidsimba.vintbeats.feature.player.ui
 
+import com.davidsimba.vintbeats.core.designsystem.theme.Spacing
+import com.davidsimba.vintbeats.core.designsystem.theme.Radius
 import android.content.Intent
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
@@ -118,7 +120,7 @@ private fun JamLobby(viewModel: PlaybackViewModel) {
             .statusBarsPadding()
             .imePadding()
             .verticalScroll(rememberScrollState())
-            .padding(horizontal = 20.dp, vertical = 16.dp),
+            .padding(horizontal = Spacing.xl, vertical = Spacing.lg),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         Text(
@@ -173,7 +175,7 @@ private fun JamLobby(viewModel: PlaybackViewModel) {
                 .clip(CircleShape)
                 .background(CardColor)
                 .border(1.dp, Line, CircleShape)
-                .padding(start = 18.dp, end = 7.dp),
+                .padding(start = Spacing.xl, end = Spacing.sm),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Icon(Icons.Rounded.Link, contentDescription = null, tint = Tertiary, modifier = Modifier.size(20.dp))
@@ -225,7 +227,7 @@ private fun JamRoom(
     ) {
         LazyColumn(
             modifier = Modifier.fillMaxSize().statusBarsPadding(),
-            contentPadding = PaddingValues(horizontal = 20.dp, vertical = 16.dp),
+            contentPadding = PaddingValues(horizontal = Spacing.xl, vertical = Spacing.lg),
         ) {
             item {
                 Row(verticalAlignment = Alignment.CenterVertically) {
@@ -273,7 +275,7 @@ private fun JamRoom(
                         color = Tertiary,
                         fontSize = 13.sp,
                         textAlign = TextAlign.Center,
-                        modifier = Modifier.fillMaxWidth().padding(vertical = 24.dp),
+                        modifier = Modifier.fillMaxWidth().padding(vertical = Spacing.xxl),
                     )
                 }
             }
@@ -285,7 +287,7 @@ private fun JamRoom(
 @Composable
 private fun LiveBadge(connected: Boolean) {
     Row(
-        modifier = Modifier.height(28.dp).clip(CircleShape).background(Soft).padding(horizontal = 12.dp),
+        modifier = Modifier.height(28.dp).clip(CircleShape).background(Soft).padding(horizontal = Spacing.md),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Box(Modifier.size(7.dp).clip(CircleShape).background(if (connected) colorAcento else Tertiary))
@@ -305,16 +307,16 @@ private fun PlayerCard(viewModel: PlaybackViewModel, track: Track, onOpenPlayer:
     Column(
         modifier = Modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(16.dp))
+            .clip(RoundedCornerShape(Radius.lg))
             .background(Color.White.copy(alpha = 0.06f))
             .clickable(role = Role.Button, onClick = onOpenPlayer),
     ) {
         Row(
-            modifier = Modifier.fillMaxWidth().padding(start = 10.dp, top = 10.dp, end = 10.dp),
+            modifier = Modifier.fillMaxWidth().padding(start = Spacing.md, top = Spacing.md, end = Spacing.md),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Cover(track.albumImageUrl, 48.dp, 8.dp)
-            Column(Modifier.weight(1f).padding(horizontal = 12.dp)) {
+            Column(Modifier.weight(1f).padding(horizontal = Spacing.md)) {
                 Text(track.title, color = Color.White, fontSize = 15.sp, fontWeight = FontWeight.ExtraBold, maxLines = 1, overflow = TextOverflow.Ellipsis)
                 Text(track.artist, color = Secondary, fontSize = 12.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
             }
@@ -341,7 +343,7 @@ private fun PlayerCard(viewModel: PlaybackViewModel, track: Track, onOpenPlayer:
             progress = if (durationMs > 0) (positionMs.toFloat() / durationMs).coerceIn(0f, 1f) else 0f,
             durationMs = durationMs,
             onSeek = { fraction -> if (durationMs > 0) viewModel.seekTo((fraction * durationMs).toLong()) },
-            modifier = Modifier.fillMaxWidth().padding(horizontal = 10.dp),
+            modifier = Modifier.fillMaxWidth().padding(horizontal = Spacing.md),
         )
     }
 }
@@ -349,7 +351,7 @@ private fun PlayerCard(viewModel: PlaybackViewModel, track: Track, onOpenPlayer:
 @Composable
 private fun QueueRow(track: Track, onClick: () -> Unit) {
     Row(
-        modifier = Modifier.fillMaxWidth().clickable(onClick = onClick).padding(vertical = 8.dp),
+        modifier = Modifier.fillMaxWidth().clickable(onClick = onClick).padding(vertical = Spacing.sm),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Cover(track.albumImageUrl, 48.dp, 8.dp)
@@ -364,7 +366,7 @@ private fun QueueRow(track: Track, onClick: () -> Unit) {
                 track.durationText,
                 color = Secondary,
                 fontSize = 11.sp,
-                modifier = Modifier.clip(CircleShape).background(CardColor).padding(horizontal = 10.dp, vertical = 4.dp),
+                modifier = Modifier.clip(CircleShape).background(CardColor).padding(horizontal = Spacing.md, vertical = Spacing.xs),
             )
         }
     }
@@ -401,7 +403,7 @@ private fun JoinPill(text: String, enabled: Boolean, onClick: () -> Unit) {
             .clip(CircleShape)
             .background(if (enabled) Color.White else Line)
             .clickable(enabled = enabled, role = Role.Button, onClick = onClick)
-            .padding(horizontal = 16.dp),
+            .padding(horizontal = Spacing.lg),
         contentAlignment = Alignment.Center,
     ) {
         Text(text, color = if (enabled) ScreenColor else Tertiary, fontSize = 13.sp, fontWeight = FontWeight.ExtraBold)

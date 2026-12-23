@@ -1,5 +1,7 @@
 package com.davidsimba.vintbeats.feature.library.ui.importer
 
+import com.davidsimba.vintbeats.core.designsystem.theme.Spacing
+import com.davidsimba.vintbeats.core.designsystem.theme.Radius
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.border
@@ -251,8 +253,8 @@ private fun SourceStep(onSelect: (ImportSource) -> Unit) {
     Column(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(horizontal = 20.dp)
-            .padding(top = 20.dp),
+            .padding(horizontal = Spacing.xl)
+            .padding(top = Spacing.xl),
         verticalArrangement = Arrangement.spacedBy(20.dp),
     ) {
         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -282,10 +284,10 @@ private fun SourceOption(source: ImportSource, onClick: () -> Unit) {
         modifier = Modifier
             .fillMaxWidth()
             .height(76.dp)
-            .clip(RoundedCornerShape(16.dp))
+            .clip(RoundedCornerShape(Radius.lg))
             .background(CardColor)
             .clickable(role = Role.Button, onClick = onClick)
-            .padding(horizontal = 16.dp),
+            .padding(horizontal = Spacing.lg),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Box(
@@ -343,8 +345,8 @@ private fun LinkStep(
             modifier = Modifier
                 .weight(1f)
                 .verticalScroll(rememberScrollState())
-                .padding(horizontal = 20.dp)
-                .padding(top = 20.dp),
+                .padding(horizontal = Spacing.xl)
+                .padding(top = Spacing.xl),
             verticalArrangement = Arrangement.spacedBy(20.dp),
         ) {
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -395,7 +397,7 @@ private fun LinkStep(
             isLoading = state.isLoading,
             onClick = onSearch,
             modifier = Modifier
-                .padding(horizontal = 20.dp, vertical = 16.dp)
+                .padding(horizontal = Spacing.xl, vertical = Spacing.lg)
                 .navigationBarsPadding(),
         )
     }
@@ -410,7 +412,7 @@ private fun LinkField(
 ) {
     val clipboard = LocalClipboardManager.current
     val focus = LocalFocusManager.current
-    val shape = RoundedCornerShape(12.dp)
+    val shape = RoundedCornerShape(Radius.md)
     Row(
         modifier = Modifier
             .fillMaxWidth()
@@ -418,7 +420,7 @@ private fun LinkField(
             .clip(shape)
             .background(CardColor)
             .border(1.5.dp, if (link.isEmpty()) IconCircle else Primary, shape)
-            .padding(start = 16.dp, end = 7.dp),
+            .padding(start = Spacing.lg, end = Spacing.sm),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Box(modifier = Modifier.weight(1f), contentAlignment = Alignment.CenterStart) {
@@ -454,7 +456,7 @@ private fun LinkField(
                     .clickable(role = Role.Button) {
                         clipboard.getText()?.text?.trim()?.takeIf { it.isNotEmpty() }?.let(onLinkChange)
                     }
-                    .padding(horizontal = 16.dp),
+                    .padding(horizontal = Spacing.lg),
                 contentAlignment = Alignment.Center,
             ) {
                 Text(
@@ -486,7 +488,7 @@ private fun OpenSourceButton(text: String, onClick: () -> Unit) {
             .clip(CircleShape)
             .border(BorderStroke(1.dp, Color(0xFF3F3F46)), CircleShape)
             .clickable(role = Role.Button, onClick = onClick)
-            .padding(horizontal = 20.dp),
+            .padding(horizontal = Spacing.xl),
         horizontalArrangement = Arrangement.Center,
         verticalAlignment = Alignment.CenterVertically,
     ) {
@@ -550,8 +552,8 @@ private fun PreviewStep(
                 .weight(1f)
                 .fillMaxWidth()
                 .verticalScroll(rememberScrollState())
-                .padding(horizontal = 20.dp)
-                .padding(top = 20.dp),
+                .padding(horizontal = Spacing.xl)
+                .padding(top = Spacing.xl),
             verticalArrangement = Arrangement.spacedBy(20.dp),
         ) {
             Row(verticalAlignment = Alignment.CenterVertically) {
@@ -612,7 +614,7 @@ private fun PreviewStep(
             text = stringResource(R.string.import_preview_action),
             onClick = onImport,
             modifier = Modifier
-                .padding(horizontal = 20.dp, vertical = 16.dp)
+                .padding(horizontal = Spacing.xl, vertical = Spacing.lg)
                 .navigationBarsPadding(),
         )
     }
@@ -660,7 +662,7 @@ private fun SongRow(
         modifier = modifier.fillMaxWidth().height(52.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        val shape = RoundedCornerShape(6.dp)
+        val shape = RoundedCornerShape(Radius.sm)
         Box(
             modifier = Modifier.size(40.dp).clip(shape).background(CardColor),
             contentAlignment = Alignment.Center,
@@ -723,8 +725,8 @@ private fun ImportingStep(
     Column(
         modifier = modifier
             .fillMaxWidth()
-            .padding(horizontal = 20.dp)
-            .padding(top = 20.dp),
+            .padding(horizontal = Spacing.xl)
+            .padding(top = Spacing.xl),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         Text(
@@ -818,8 +820,8 @@ private fun ResultStep(
                 .weight(1f)
                 .fillMaxWidth()
                 .verticalScroll(rememberScrollState())
-                .padding(horizontal = 24.dp)
-                .padding(top = if (playlistId != null) 40.dp else 20.dp),
+                .padding(horizontal = Spacing.xxl)
+                .padding(top = if (playlistId != null) 40.dp else Spacing.xl),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
             if (playlistId != null) {
@@ -838,7 +840,7 @@ private fun ResultStep(
         }
         Column(
             modifier = Modifier
-                .padding(horizontal = 20.dp, vertical = 16.dp)
+                .padding(horizontal = Spacing.xl, vertical = Spacing.lg)
                 .navigationBarsPadding(),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
@@ -848,7 +850,7 @@ private fun ResultStep(
                     modifier = Modifier
                         .defaultMinSize(minHeight = 48.dp)
                         .clickable(role = Role.Button, onClick = onImportAnother)
-                        .padding(horizontal = 16.dp),
+                        .padding(horizontal = Spacing.lg),
                     contentAlignment = Alignment.Center,
                 ) {
                     Text(
@@ -944,9 +946,9 @@ private fun MissingTracksCard(tracks: List<ImportTrack>, showAll: Boolean, onSho
     Column(
         modifier = Modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(14.dp))
+            .clip(RoundedCornerShape(Radius.lg))
             .background(CardColor)
-            .padding(horizontal = 16.dp, vertical = 12.dp),
+            .padding(horizontal = Spacing.lg, vertical = Spacing.md),
         verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         Text(

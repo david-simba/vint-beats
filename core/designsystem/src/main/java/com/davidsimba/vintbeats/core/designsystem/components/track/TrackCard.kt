@@ -1,5 +1,7 @@
 package com.davidsimba.vintbeats.core.designsystem.components.track
 
+import com.davidsimba.vintbeats.core.designsystem.theme.Spacing
+import com.davidsimba.vintbeats.core.designsystem.theme.Radius
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -43,14 +45,14 @@ fun TrackCard(
         modifier = modifier
             .fillMaxWidth()
             .then(if (effectiveOnClick != null) Modifier.clickable(onClick = effectiveOnClick) else Modifier)
-            .padding(horizontal = 16.dp, vertical = 10.dp),
+            .padding(horizontal = Spacing.lg, vertical = Spacing.md),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(14.dp)
     ) {
         Box(
             modifier = Modifier
                 .size(imageSize)
-                .clip(RoundedCornerShape(8.dp))
+                .clip(RoundedCornerShape(Radius.sm))
                 .background(VintageGrayDeep)
         ) {
             AsyncImage(
@@ -96,7 +98,7 @@ fun TrackCard(
                         color = VintageWhite.copy(0.75f),
                         modifier = Modifier
                             .align(Alignment.BottomEnd)
-                            .padding(end = 4.dp)
+                            .padding(end = Spacing.xs)
                             .size(width = imageSize * 0.4f, height = imageSize * 0.25f)
                     )
                 }

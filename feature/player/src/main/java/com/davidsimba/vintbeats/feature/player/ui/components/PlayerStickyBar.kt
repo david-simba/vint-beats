@@ -1,5 +1,7 @@
 package com.davidsimba.vintbeats.feature.player.ui.components
 
+import com.davidsimba.vintbeats.core.designsystem.theme.Spacing
+import com.davidsimba.vintbeats.core.designsystem.theme.Radius
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
@@ -64,7 +66,7 @@ fun PlayerStickyBar(
             .statusBarsPadding()
             .height(PlayerStickyBarHeight)
             .clickable(role = Role.Button, onClick = onClick)
-            .padding(start = 16.dp, end = 16.dp, top = 8.dp, bottom = 8.dp),
+            .padding(start = Spacing.lg, end = Spacing.lg, top = Spacing.sm, bottom = Spacing.sm),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         AsyncImage(
@@ -73,7 +75,7 @@ fun PlayerStickyBar(
             contentScale = ContentScale.Crop,
             modifier = Modifier
                 .size(40.dp)
-                .clip(RoundedCornerShape(6.dp)),
+                .clip(RoundedCornerShape(Radius.sm)),
         )
         Spacer(Modifier.width(12.dp))
         Column(modifier = Modifier.weight(1f)) {

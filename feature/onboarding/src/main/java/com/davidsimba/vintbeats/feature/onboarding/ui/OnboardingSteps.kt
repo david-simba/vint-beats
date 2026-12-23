@@ -1,5 +1,7 @@
 package com.davidsimba.vintbeats.feature.onboarding.ui
 
+import com.davidsimba.vintbeats.core.designsystem.theme.Spacing
+import com.davidsimba.vintbeats.core.designsystem.theme.Radius
 import android.content.Intent
 import androidx.compose.animation.core.EaseInOutSine
 import androidx.compose.animation.core.LinearEasing
@@ -94,7 +96,7 @@ private fun StepHeader(filled: Int, onBack: () -> Unit) {
                 tint = White,
             )
         }
-        ProgressBar(filled = filled, modifier = Modifier.weight(1f).padding(start = 4.dp))
+        ProgressBar(filled = filled, modifier = Modifier.weight(1f).padding(start = Spacing.xs))
     }
 }
 
@@ -118,14 +120,14 @@ private fun StepScaffold(
                 .weight(1f)
                 .fillMaxWidth()
                 .verticalScroll(rememberScrollState())
-                .padding(horizontal = 24.dp),
+                .padding(horizontal = Spacing.xxl),
             content = content,
         )
         Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(horizontal = 24.dp)
-                .padding(top = 12.dp, bottom = 20.dp)
+                .padding(horizontal = Spacing.xxl)
+                .padding(top = Spacing.md, bottom = Spacing.xl)
                 .navigationBarsPadding(),
             content = bottom,
         )
@@ -140,14 +142,14 @@ private fun StepTitle(title: String, body: String) {
         fontSize = 28.sp,
         lineHeight = 34.sp,
         fontWeight = FontWeight.ExtraBold,
-        modifier = Modifier.fillMaxWidth().padding(top = 20.dp),
+        modifier = Modifier.fillMaxWidth().padding(top = Spacing.xl),
     )
     Text(
         text = body,
         color = Muted,
         fontSize = 15.sp,
         lineHeight = 21.sp,
-        modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
+        modifier = Modifier.fillMaxWidth().padding(top = Spacing.sm),
     )
 }
 
@@ -177,10 +179,10 @@ fun ForYouStep(artistNames: List<String>, onBack: () -> Unit, onNext: () -> Unit
         Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .clip(RoundedCornerShape(20.dp))
+                .clip(RoundedCornerShape(Radius.xl))
                 .background(Field)
-                .border(1.dp, Track, RoundedCornerShape(20.dp))
-                .padding(16.dp),
+                .border(1.dp, Track, RoundedCornerShape(Radius.xl))
+                .padding(Spacing.lg),
             verticalArrangement = Arrangement.spacedBy(14.dp),
         ) {
             Row(verticalAlignment = Alignment.CenterVertically) {
@@ -232,7 +234,7 @@ private fun RefreshPill() {
         modifier = Modifier
             .clip(CircleShape)
             .background(colorAcento.copy(alpha = 0.15f))
-            .padding(horizontal = 10.dp, vertical = 6.dp),
+            .padding(horizontal = Spacing.md, vertical = Spacing.sm),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Icon(
@@ -256,8 +258,8 @@ private fun RefreshPill() {
 @Composable
 private fun ForYouRow(tile: Color, artist: String) {
     Row(verticalAlignment = Alignment.CenterVertically) {
-        Box(Modifier.size(44.dp).clip(RoundedCornerShape(8.dp)).background(tile))
-        Column(modifier = Modifier.weight(1f).padding(horizontal = 12.dp)) {
+        Box(Modifier.size(44.dp).clip(RoundedCornerShape(Radius.sm)).background(tile))
+        Column(modifier = Modifier.weight(1f).padding(horizontal = Spacing.md)) {
             Box(Modifier.fillMaxWidth(0.6f).height(10.dp).clip(CircleShape).background(Track))
             Text(
                 text = stringResource(R.string.onboarding_foryou_because, artist),
@@ -332,10 +334,10 @@ private fun ProfilePreviewCard() {
     Column(
         modifier = Modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(20.dp))
+            .clip(RoundedCornerShape(Radius.xl))
             .background(Field)
-            .border(1.dp, Track, RoundedCornerShape(20.dp))
-            .padding(16.dp),
+            .border(1.dp, Track, RoundedCornerShape(Radius.xl))
+            .padding(Spacing.lg),
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Box(Modifier.size(40.dp).clip(CircleShape).background(Track))
@@ -354,9 +356,9 @@ private fun ProfilePreviewCard() {
             modifier = Modifier
                 .fillMaxWidth()
                 .height(56.dp)
-                .clip(RoundedCornerShape(14.dp))
-                .border(1.5.dp, colorAcento, RoundedCornerShape(14.dp))
-                .padding(horizontal = 12.dp, vertical = 10.dp),
+                .clip(RoundedCornerShape(Radius.lg))
+                .border(1.5.dp, colorAcento, RoundedCornerShape(Radius.lg))
+                .padding(horizontal = Spacing.md, vertical = Spacing.md),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Box(
@@ -370,7 +372,7 @@ private fun ProfilePreviewCard() {
                     modifier = Modifier.size(20.dp),
                 )
             }
-            Column(modifier = Modifier.weight(1f).padding(horizontal = 12.dp)) {
+            Column(modifier = Modifier.weight(1f).padding(horizontal = Spacing.md)) {
                 Text(
                     text = stringResource(R.string.onboarding_import_row_title),
                     color = White,
@@ -397,10 +399,10 @@ private fun SourceCard(
 ) {
     Column(
         modifier = modifier
-            .clip(RoundedCornerShape(16.dp))
+            .clip(RoundedCornerShape(Radius.lg))
             .background(Field)
-            .border(1.dp, Track, RoundedCornerShape(16.dp))
-            .padding(vertical = 18.dp),
+            .border(1.dp, Track, RoundedCornerShape(Radius.lg))
+            .padding(vertical = Spacing.xl),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         Box(
@@ -454,7 +456,7 @@ fun SupportStep(
             lineHeight = 34.sp,
             fontWeight = FontWeight.ExtraBold,
             textAlign = TextAlign.Center,
-            modifier = Modifier.fillMaxWidth().padding(top = 4.dp),
+            modifier = Modifier.fillMaxWidth().padding(top = Spacing.xs),
         )
         Text(
             text = stringResource(R.string.onboarding_support_body),
@@ -462,7 +464,7 @@ fun SupportStep(
             fontSize = 15.sp,
             lineHeight = 21.sp,
             textAlign = TextAlign.Center,
-            modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
+            modifier = Modifier.fillMaxWidth().padding(top = Spacing.sm),
         )
         Spacer(Modifier.height(24.dp))
         Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -507,7 +509,7 @@ private fun FloatingHummingbird() {
     )
     val rise = with(LocalDensity.current) { 8.dp.toPx() }
     Box(
-        modifier = Modifier.fillMaxWidth().height(210.dp).padding(top = 8.dp),
+        modifier = Modifier.fillMaxWidth().height(210.dp).padding(top = Spacing.sm),
         contentAlignment = Alignment.Center,
     ) {
         Box(
@@ -536,11 +538,11 @@ private fun ActionRow(icon: ImageVector, title: String, subtitle: String, onClic
         modifier = Modifier
             .fillMaxWidth()
             .height(76.dp)
-            .clip(RoundedCornerShape(18.dp))
+            .clip(RoundedCornerShape(Radius.xl))
             .background(Field)
-            .border(1.dp, Track, RoundedCornerShape(18.dp))
+            .border(1.dp, Track, RoundedCornerShape(Radius.xl))
             .clickable(role = Role.Button, onClick = onClick)
-            .padding(horizontal = 14.dp),
+            .padding(horizontal = Spacing.lg),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Box(
@@ -549,7 +551,7 @@ private fun ActionRow(icon: ImageVector, title: String, subtitle: String, onClic
         ) {
             Icon(imageVector = icon, contentDescription = null, tint = colorAcento, modifier = Modifier.size(22.dp))
         }
-        Column(modifier = Modifier.weight(1f).padding(horizontal = 12.dp)) {
+        Column(modifier = Modifier.weight(1f).padding(horizontal = Spacing.md)) {
             Text(
                 text = title,
                 color = White,
@@ -599,6 +601,6 @@ private fun LegalNotice(onOpenTerms: () -> Unit, onOpenPrivacy: () -> Unit) {
         fontSize = 12.sp,
         lineHeight = 18.sp,
         textAlign = TextAlign.Center,
-        modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
+        modifier = Modifier.fillMaxWidth().padding(top = Spacing.sm),
     )
 }

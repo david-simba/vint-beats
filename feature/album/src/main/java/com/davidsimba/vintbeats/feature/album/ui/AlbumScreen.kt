@@ -1,5 +1,7 @@
 package com.davidsimba.vintbeats.feature.album.ui
 
+import com.davidsimba.vintbeats.core.designsystem.theme.Spacing
+import com.davidsimba.vintbeats.core.designsystem.theme.Radius
 import com.davidsimba.vintbeats.core.ui.downloadAllState
 import com.davidsimba.vintbeats.core.designsystem.components.feedback.LocalIsOnline
 import com.davidsimba.vintbeats.core.designsystem.components.feedback.NoConnectionState
@@ -101,7 +103,7 @@ fun AlbumScreen(
                     Text(
                         text = state.message,
                         color = VintageWhite,
-                        modifier = Modifier.align(Alignment.Center).padding(24.dp)
+                        modifier = Modifier.align(Alignment.Center).padding(Spacing.xxl)
                     )
                 }
             }
@@ -136,7 +138,7 @@ fun AlbumScreen(
                         Column(
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .clip(RoundedCornerShape(topStart = 16.dp, topEnd = 16.dp))
+                                .clip(RoundedCornerShape(topStart = Radius.lg, topEnd = Radius.lg))
                                 .background(VintageBgDark)
                         ) {
                             if (state.album.tracks.isNotEmpty()) {

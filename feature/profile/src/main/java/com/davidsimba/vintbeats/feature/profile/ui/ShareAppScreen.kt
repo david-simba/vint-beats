@@ -1,5 +1,7 @@
 package com.davidsimba.vintbeats.feature.profile.ui
 
+import com.davidsimba.vintbeats.core.designsystem.theme.Spacing
+import com.davidsimba.vintbeats.core.designsystem.theme.Radius
 import android.content.Intent
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -80,7 +82,7 @@ fun ShareAppScreen(onBack: () -> Unit) {
             fontSize = 14.sp,
             lineHeight = 21.sp,
             textAlign = TextAlign.Center,
-            modifier = Modifier.fillMaxWidth().padding(top = 8.dp, start = 8.dp, end = 8.dp),
+            modifier = Modifier.fillMaxWidth().padding(top = Spacing.sm, start = Spacing.sm, end = Spacing.sm),
         )
 
         Spacer(Modifier.height(28.dp))
@@ -96,10 +98,10 @@ fun ShareAppScreen(onBack: () -> Unit) {
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .clip(RoundedCornerShape(14.dp))
+                .clip(RoundedCornerShape(Radius.lg))
                 .background(PageCard)
-                .border(1.dp, PageLine, RoundedCornerShape(14.dp))
-                .padding(start = 16.dp),
+                .border(1.dp, PageLine, RoundedCornerShape(Radius.lg))
+                .padding(start = Spacing.lg),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.SpaceBetween,
         ) {
@@ -154,7 +156,7 @@ fun ShareAppScreen(onBack: () -> Unit) {
             color = PageDim,
             fontSize = 12.sp,
             textAlign = TextAlign.Center,
-            modifier = Modifier.fillMaxWidth().padding(top = 14.dp),
+            modifier = Modifier.fillMaxWidth().padding(top = Spacing.lg),
         )
     }
 }

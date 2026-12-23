@@ -1,5 +1,7 @@
 package com.davidsimba.vintbeats.navigation.navbar
 
+import com.davidsimba.vintbeats.core.designsystem.theme.Spacing
+import com.davidsimba.vintbeats.core.designsystem.theme.Radius
 import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
 import androidx.compose.foundation.background
@@ -69,7 +71,7 @@ fun BottomNavBar(navController: NavController, djLive: Boolean = false) {
         modifier = Modifier
             .fillMaxWidth()
             .background(Fondo)
-            .padding(top = 12.dp)
+            .padding(top = Spacing.md)
             .navigationBarsPadding(),
         horizontalArrangement = Arrangement.SpaceEvenly,
         verticalAlignment = Alignment.CenterVertically
@@ -83,7 +85,7 @@ fun BottomNavBar(navController: NavController, djLive: Boolean = false) {
 
             Column(
                 modifier = Modifier
-                    .clip(RoundedCornerShape(12.dp))
+                    .clip(RoundedCornerShape(Radius.md))
                     .heightIn(min = 40.dp)
                     .clickable(role = Role.Tab) {
                         if (currentRoute != item.screen.route) {

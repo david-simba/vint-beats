@@ -1,5 +1,7 @@
 package com.davidsimba.vintbeats.feature.artist.ui.components
 
+import com.davidsimba.vintbeats.core.designsystem.theme.Spacing
+import com.davidsimba.vintbeats.core.designsystem.theme.Radius
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.combinedClickable
@@ -122,7 +124,7 @@ private fun Top5Row(
                     onClick = onClick,
                     onLongClick = onMenuClick,
                 )
-                .padding(start = 20.dp),
+                .padding(start = Spacing.xl),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Box(modifier = Modifier.width(NumberWidth), contentAlignment = Alignment.Center) {
@@ -151,7 +153,7 @@ private fun Top5Row(
                 contentScale = ContentScale.Crop,
                 modifier = Modifier
                     .size(CoverSize)
-                    .clip(RoundedCornerShape(8.dp))
+                    .clip(RoundedCornerShape(Radius.sm))
                     .background(Superficie),
             )
             Spacer(Modifier.width(12.dp))

@@ -1,5 +1,7 @@
 package com.davidsimba.vintbeats.feature.search.ui.components
 
+import com.davidsimba.vintbeats.core.designsystem.theme.Spacing
+import com.davidsimba.vintbeats.core.designsystem.theme.Radius
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
@@ -38,7 +40,7 @@ fun ExploreCard(
     Box(
         modifier = modifier
             .height(96.dp)
-            .clip(RoundedCornerShape(10.dp))
+            .clip(RoundedCornerShape(Radius.md))
             .background(color)
             .semantics { contentDescription = description }
             .clickable(role = Role.Button, onClick = onClick)
@@ -50,7 +52,7 @@ fun ExploreCard(
                 .offset(x = 14.dp, y = 14.dp)
                 .size(56.dp)
                 .rotate(20f)
-                .background(Color.White.copy(alpha = 0.2f), RoundedCornerShape(8.dp))
+                .background(Color.White.copy(alpha = 0.2f), RoundedCornerShape(Radius.sm))
         )
         Text(
             text = title,
@@ -62,7 +64,7 @@ fun ExploreCard(
             modifier = Modifier
                 .align(Alignment.TopStart)
                 .fillMaxWidth(0.8f)
-                .padding(12.dp)
+                .padding(Spacing.md)
         )
     }
 }
@@ -72,7 +74,7 @@ fun ExploreCardSkeleton(modifier: Modifier = Modifier) {
     Box(
         modifier = modifier
             .height(96.dp)
-            .clip(RoundedCornerShape(10.dp))
+            .clip(RoundedCornerShape(Radius.md))
             .background(Superficie)
     )
 }

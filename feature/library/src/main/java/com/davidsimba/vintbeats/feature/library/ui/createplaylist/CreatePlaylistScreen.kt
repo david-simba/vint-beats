@@ -1,5 +1,7 @@
 package com.davidsimba.vintbeats.feature.library.ui.createplaylist
 
+import com.davidsimba.vintbeats.core.designsystem.theme.Spacing
+import com.davidsimba.vintbeats.core.designsystem.theme.Radius
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContracts
@@ -128,7 +130,7 @@ fun CreatePlaylistScreen(
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(top = 4.dp, start = 8.dp, end = 20.dp),
+                .padding(top = Spacing.xs, start = Spacing.sm, end = Spacing.xl),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             IconButton(onClick = onBack, modifier = Modifier.size(44.dp)) {
@@ -152,8 +154,8 @@ fun CreatePlaylistScreen(
             modifier = Modifier
                 .weight(1f)
                 .verticalScroll(rememberScrollState())
-                .padding(horizontal = 20.dp)
-                .padding(top = 28.dp, bottom = 20.dp),
+                .padding(horizontal = Spacing.xl)
+                .padding(top = Spacing.xxxl, bottom = Spacing.xl),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
             val pickCover = {
@@ -162,7 +164,7 @@ fun CreatePlaylistScreen(
             Box(
                 modifier = Modifier
                     .size(200.dp)
-                    .clip(RoundedCornerShape(14.dp))
+                    .clip(RoundedCornerShape(Radius.lg))
                     .background(Color(0xFF16161A))
                     .then(
                         if (hasCover) Modifier else Modifier.drawBehind {
@@ -185,12 +187,12 @@ fun CreatePlaylistScreen(
                         model = File(viewModel.coverImagePath!!),
                         contentDescription = null,
                         contentScale = ContentScale.Crop,
-                        modifier = Modifier.fillMaxSize().clip(RoundedCornerShape(14.dp)),
+                        modifier = Modifier.fillMaxSize().clip(RoundedCornerShape(Radius.lg)),
                     )
                     Box(
                         modifier = Modifier
                             .align(Alignment.BottomEnd)
-                            .padding(8.dp)
+                            .padding(Spacing.sm)
                             .size(32.dp)
                             .clip(CircleShape)
                             .background(Color.Black.copy(alpha = 0.6f)),
@@ -262,14 +264,14 @@ fun CreatePlaylistScreen(
                             modifier = Modifier
                                 .fillMaxWidth()
                                 .height(52.dp)
-                                .clip(RoundedCornerShape(12.dp))
+                                .clip(RoundedCornerShape(Radius.md))
                                 .background(Color(0xFF1C1C1F))
                                 .border(
                                     1.5.dp,
                                     if (name.isEmpty()) Color(0xFF27272A) else Color(0xFFF4F4F5),
-                                    RoundedCornerShape(12.dp),
+                                    RoundedCornerShape(Radius.md),
                                 )
-                                .padding(horizontal = 16.dp),
+                                .padding(horizontal = Spacing.lg),
                             contentAlignment = Alignment.CenterStart,
                         ) {
                             if (name.isEmpty()) {
@@ -293,7 +295,7 @@ fun CreatePlaylistScreen(
                     color = Color(0xFF71717A),
                     fontSize = 12.sp,
                     textAlign = TextAlign.End,
-                    modifier = Modifier.fillMaxWidth().padding(top = 6.dp),
+                    modifier = Modifier.fillMaxWidth().padding(top = Spacing.sm),
                 )
             }
 
@@ -313,7 +315,7 @@ fun CreatePlaylistScreen(
                 modifier = Modifier
                     .fillMaxWidth()
                     .height(52.dp)
-                    .clip(RoundedCornerShape(26.dp))
+                    .clip(RoundedCornerShape(Radius.xxl))
                     .background(buttonColor)
                     .clickable(enabled = canSave, role = Role.Button) { viewModel.save(onCreated) },
                 contentAlignment = Alignment.Center,

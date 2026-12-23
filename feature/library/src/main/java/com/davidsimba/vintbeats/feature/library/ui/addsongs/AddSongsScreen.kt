@@ -1,5 +1,6 @@
 package com.davidsimba.vintbeats.feature.library.ui.addsongs
 
+import com.davidsimba.vintbeats.core.designsystem.theme.Spacing
 import com.davidsimba.vintbeats.core.designsystem.R as DsR
 
 import androidx.activity.compose.BackHandler
@@ -42,7 +43,7 @@ fun AddSongsScreen(
     val addedTrackIds by viewModel.addedTrackIds.collectAsStateWithLifecycle()
 
     Box(modifier = Modifier.fillMaxSize().statusBarsPadding()) {
-        LazyColumn(contentPadding = PaddingValues(bottom = 32.dp)) {
+        LazyColumn(contentPadding = PaddingValues(bottom = Spacing.xxxl)) {
             stickyHeader {
                 SearchField(
                     query = query,

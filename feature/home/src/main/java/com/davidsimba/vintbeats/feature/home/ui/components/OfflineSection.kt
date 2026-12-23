@@ -1,5 +1,7 @@
 package com.davidsimba.vintbeats.feature.home.ui.components
 
+import com.davidsimba.vintbeats.core.designsystem.theme.Spacing
+import com.davidsimba.vintbeats.core.designsystem.theme.Radius
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -67,12 +69,12 @@ fun OfflineSection(
         )
         Column(
             modifier = Modifier
-                .padding(horizontal = 20.dp)
-                .padding(top = 12.dp)
+                .padding(horizontal = Spacing.xl)
+                .padding(top = Spacing.md)
                 .fillMaxWidth()
-                .clip(RoundedCornerShape(16.dp))
+                .clip(RoundedCornerShape(Radius.lg))
                 .background(CardColor)
-                .padding(horizontal = 14.dp, vertical = 6.dp),
+                .padding(horizontal = Spacing.lg, vertical = Spacing.sm),
         ) {
             AnimatedVisibility(visible = !isOnline) { OfflineBadge() }
             if (downloaded.isNotEmpty()) {
@@ -111,7 +113,7 @@ private fun OfflineBadge() {
                 .height(24.dp)
                 .clip(CircleShape)
                 .background(Color(0xFF2A2A2E))
-                .padding(horizontal = 10.dp),
+                .padding(horizontal = Spacing.md),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Box(Modifier.size(6.dp).background(Muted, CircleShape))
@@ -144,7 +146,7 @@ private fun OfflineRow(
         verticalAlignment = Alignment.CenterVertically,
     ) {
         OverlappedCovers(tracks)
-        Column(modifier = Modifier.weight(1f).padding(horizontal = 14.dp)) {
+        Column(modifier = Modifier.weight(1f).padding(horizontal = Spacing.lg)) {
             Text(
                 text = title,
                 color = TextoPrincipal,
@@ -185,7 +187,7 @@ private fun OverlappedCovers(tracks: List<Track>) {
 
 @Composable
 private fun Cover(track: Track?, size: Int, modifier: Modifier = Modifier) {
-    val shape = RoundedCornerShape(7.dp)
+    val shape = RoundedCornerShape(Radius.sm)
     Box(
         modifier = modifier
             .size(size.dp)

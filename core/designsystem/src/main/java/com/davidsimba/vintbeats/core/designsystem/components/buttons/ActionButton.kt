@@ -1,5 +1,6 @@
 package com.davidsimba.vintbeats.core.designsystem.components.buttons
 
+import com.davidsimba.vintbeats.core.designsystem.theme.Radius
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.padding
@@ -26,7 +27,7 @@ fun ActionButton(
 ) {
     Surface(
         onClick = onClick,
-        shape = RoundedCornerShape(20.dp),
+        shape = RoundedCornerShape(Radius.xl),
         color = VintageWhite.copy(alpha = 0.08f),
         modifier = modifier,
     ) {

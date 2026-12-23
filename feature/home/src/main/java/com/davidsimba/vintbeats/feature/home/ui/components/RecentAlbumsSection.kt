@@ -1,5 +1,7 @@
 package com.davidsimba.vintbeats.feature.home.ui.components
 
+import com.davidsimba.vintbeats.core.designsystem.theme.Spacing
+import com.davidsimba.vintbeats.core.designsystem.theme.Radius
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -44,7 +46,7 @@ fun RecentAlbumsSection(
             modifier = Modifier.padding(start = 20.dp, end = 20.dp, bottom = 12.dp)
         )
         LazyRow(
-            contentPadding = PaddingValues(horizontal = 16.dp),
+            contentPadding = PaddingValues(horizontal = Spacing.lg),
             horizontalArrangement = Arrangement.spacedBy(12.dp)
         ) {
             items(albums, key = { it.albumId }) { album ->
@@ -56,7 +58,7 @@ fun RecentAlbumsSection(
                         modifier = Modifier
                             .width(180.dp)
                             .height(180.dp)
-                            .clip(RoundedCornerShape(8.dp))
+                            .clip(RoundedCornerShape(Radius.sm))
                             .background(VintageGrayDeep)
                             .clickable { onAlbumClick(album) }
                     )

@@ -1,5 +1,7 @@
 package com.davidsimba.vintbeats.feature.library.ui.components
 
+import com.davidsimba.vintbeats.core.designsystem.theme.Spacing
+import com.davidsimba.vintbeats.core.designsystem.theme.Radius
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -57,7 +59,7 @@ internal fun LibraryFilterPill(label: String, selected: Boolean, onClick: () -> 
                     if (selected) Modifier.background(LibraryPrimary)
                     else Modifier.border(BorderStroke(1.dp, Color(0xFF3F3F46)), CircleShape)
                 )
-                .padding(horizontal = 16.dp),
+                .padding(horizontal = Spacing.lg),
             contentAlignment = Alignment.Center,
         ) {
             Text(
@@ -119,16 +121,16 @@ private fun PinnedCard(
 ) {
     Column(
         modifier = modifier
-            .clip(RoundedCornerShape(14.dp))
+            .clip(RoundedCornerShape(Radius.lg))
             .background(LibraryCardColor)
             .clickable(role = Role.Button, onClick = onClick)
-            .padding(12.dp),
+            .padding(Spacing.md),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         Box(
             modifier = Modifier
                 .size(48.dp)
-                .clip(RoundedCornerShape(10.dp))
+                .clip(RoundedCornerShape(Radius.md))
                 .background(iconBg),
             contentAlignment = Alignment.Center,
         ) { icon() }
@@ -162,7 +164,7 @@ internal fun LibraryEmptyState(
                     ),
                 )
             }
-            .padding(horizontal = 24.dp, vertical = 28.dp),
+            .padding(horizontal = Spacing.xxl, vertical = Spacing.xxxl),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         Box(
@@ -203,7 +205,7 @@ internal fun LibraryEmptyState(
                     .clip(CircleShape)
                     .background(VintRed)
                     .clickable(role = Role.Button, onClick = onAction)
-                    .padding(horizontal = 24.dp),
+                    .padding(horizontal = Spacing.xxl),
                 contentAlignment = Alignment.Center,
             ) {
                 Text(

@@ -1,5 +1,7 @@
 package com.davidsimba.vintbeats.feature.home.ui.components
 
+import com.davidsimba.vintbeats.core.designsystem.theme.Spacing
+import com.davidsimba.vintbeats.core.designsystem.theme.Radius
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -50,7 +52,7 @@ fun QuickMixSection(
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(horizontal = 20.dp),
+                .padding(horizontal = Spacing.xl),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.SpaceBetween,
         ) {
@@ -65,7 +67,7 @@ fun QuickMixSection(
                     modifier = Modifier
                         .heightIn(min = 44.dp)
                         .clickable(onClick = onSeeAllClick)
-                        .padding(start = 12.dp),
+                        .padding(start = Spacing.md),
                     contentAlignment = Alignment.CenterEnd,
                 ) {
                     Text(
@@ -98,7 +100,7 @@ internal fun ParaTiRow(
             .fillMaxWidth()
             .height(60.dp)
             .clickable(onClick = onClick)
-            .padding(start = 20.dp),
+            .padding(start = Spacing.xl),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(12.dp),
     ) {
@@ -108,7 +110,7 @@ internal fun ParaTiRow(
             contentScale = ContentScale.Crop,
             modifier = Modifier
                 .size(52.dp)
-                .clip(RoundedCornerShape(6.dp))
+                .clip(RoundedCornerShape(Radius.sm))
                 .background(Superficie),
         )
         Column(modifier = Modifier.weight(1f)) {

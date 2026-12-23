@@ -1,5 +1,6 @@
 package com.davidsimba.vintbeats.feature.library.ui.userplaylist
 
+import com.davidsimba.vintbeats.core.designsystem.theme.Radius
 import com.davidsimba.vintbeats.core.ui.downloadAllState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -133,7 +134,7 @@ fun UserPlaylistScreen(
                 Column(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .clip(RoundedCornerShape(topStart = 16.dp, topEnd = 16.dp))
+                        .clip(RoundedCornerShape(topStart = Radius.lg, topEnd = Radius.lg))
                         .background(VintageBgDark),
                 ) {
                     if (playlist?.tracks.isNullOrEmpty()) {

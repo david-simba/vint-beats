@@ -1,5 +1,6 @@
 package com.davidsimba.vintbeats.core.designsystem.components.layout
 
+import com.davidsimba.vintbeats.core.designsystem.theme.Radius
 import androidx.compose.animation.core.InfiniteRepeatableSpec
 import androidx.compose.animation.core.RepeatMode
 import androidx.compose.animation.core.animateFloat
@@ -79,7 +80,7 @@ fun EqualizerBars(
                 modifier = Modifier
                     .weight(1f)
                     .fillMaxHeight(fraction)
-                    .background(color, RoundedCornerShape(topStart = 2.dp, topEnd = 2.dp))
+                    .background(color, RoundedCornerShape(topStart = Radius.xs, topEnd = Radius.xs))
             )
         }
     }

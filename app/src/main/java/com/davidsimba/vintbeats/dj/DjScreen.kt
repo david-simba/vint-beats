@@ -1,5 +1,7 @@
 package com.davidsimba.vintbeats.dj
 
+import com.davidsimba.vintbeats.core.designsystem.theme.Spacing
+import com.davidsimba.vintbeats.core.designsystem.theme.Radius
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.fadeIn
@@ -135,7 +137,7 @@ fun DjScreen(
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
             Row(
-                modifier = Modifier.fillMaxWidth().statusBarsPadding().padding(horizontal = 20.dp, vertical = 16.dp),
+                modifier = Modifier.fillMaxWidth().statusBarsPadding().padding(horizontal = Spacing.xl, vertical = Spacing.lg),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Text(
@@ -178,8 +180,8 @@ fun DjScreen(
                 Column(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .padding(horizontal = 20.dp)
-                        .padding(top = 32.dp, bottom = 120.dp),
+                        .padding(horizontal = Spacing.xl)
+                        .padding(top = Spacing.xxxl, bottom = 120.dp),
                     verticalArrangement = Arrangement.spacedBy(12.dp),
                 ) {
                 Row(
@@ -207,7 +209,7 @@ fun DjScreen(
                         .heightIn(min = 44.dp)
                         .clip(CircleShape)
                         .clickable(role = Role.Button) { showAsk = true }
-                        .padding(horizontal = 16.dp),
+                        .padding(horizontal = Spacing.lg),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     Icon(Icons.Outlined.ChatBubbleOutline, null, tint = Soft, modifier = Modifier.size(16.dp))
@@ -226,8 +228,8 @@ fun DjScreen(
         if (live) Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(horizontal = 20.dp)
-                .padding(bottom = 24.dp),
+                .padding(horizontal = Spacing.xl)
+                .padding(bottom = Spacing.xxl),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
             run {
@@ -235,21 +237,21 @@ fun DjScreen(
                     Column(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .clip(RoundedCornerShape(16.dp))
+                            .clip(RoundedCornerShape(Radius.lg))
                             .background(Color.White.copy(alpha = 0.06f))
                             .clickable(role = Role.Button, onClick = onOpenPlayer),
                     ) {
                     Row(
-                        modifier = Modifier.fillMaxWidth().padding(start = 10.dp, top = 10.dp, end = 10.dp ),
+                        modifier = Modifier.fillMaxWidth().padding(start = Spacing.md, top = Spacing.md, end = Spacing.md ),
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
                         AsyncImage(
                             model = track.albumImageUrl,
                             contentDescription = null,
                             contentScale = ContentScale.Crop,
-                            modifier = Modifier.size(48.dp).clip(RoundedCornerShape(8.dp)).background(Superficie),
+                            modifier = Modifier.size(48.dp).clip(RoundedCornerShape(Radius.sm)).background(Superficie),
                         )
-                        Column(modifier = Modifier.weight(1f).padding(horizontal = 12.dp)) {
+                        Column(modifier = Modifier.weight(1f).padding(horizontal = Spacing.md)) {
                             Text(
                                 text = track.title,
                                 color = White,
@@ -303,7 +305,7 @@ fun DjScreen(
                         progress = if (durationMs > 0) (positionMs.toFloat() / durationMs).coerceIn(0f, 1f) else 0f,
                         durationMs = durationMs,
                         onSeek = { fraction -> if (durationMs > 0) playbackViewModel.seekTo((fraction * durationMs).toLong()) },
-                        modifier = Modifier.fillMaxWidth().padding(horizontal = 10.dp),
+                        modifier = Modifier.fillMaxWidth().padding(horizontal = Spacing.md),
                     )
                     }
                 }
@@ -337,7 +339,7 @@ private fun LiveBadge() {
             .height(28.dp)
             .clip(CircleShape)
             .background(Color.White.copy(alpha = 0.08f))
-            .padding(horizontal = 12.dp),
+            .padding(horizontal = Spacing.md),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Box(Modifier.size(7.dp).clip(CircleShape).background(colorAcento))
@@ -437,8 +439,8 @@ private fun AskSheet(onDismiss: () -> Unit, onSend: (String) -> Unit) {
                 .fillMaxWidth()
                 .imePadding()
                 .navigationBarsPadding()
-                .padding(horizontal = 20.dp)
-                .padding(bottom = 20.dp),
+                .padding(horizontal = Spacing.xl)
+                .padding(bottom = Spacing.xl),
         ) {
             TextField(
                 value = prompt,
@@ -464,10 +466,10 @@ private fun AskSheet(onDismiss: () -> Unit, onSend: (String) -> Unit) {
                     Box(
                         modifier = Modifier
                             .heightIn(min = 44.dp)
-                            .clip(RoundedCornerShape(22.dp))
-                            .border(1.dp, Color(0xFF3F3F46), RoundedCornerShape(22.dp))
+                            .clip(RoundedCornerShape(Radius.xl))
+                            .border(1.dp, Color(0xFF3F3F46), RoundedCornerShape(Radius.xl))
                             .clickable(role = Role.Button) { prompt = text }
-                            .padding(horizontal = 16.dp),
+                            .padding(horizontal = Spacing.lg),
                         contentAlignment = Alignment.Center,
                     ) {
                         Text(text = text, color = White, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)

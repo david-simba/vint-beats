@@ -1,5 +1,6 @@
 package com.davidsimba.vintbeats.feature.player.widget
 
+import com.davidsimba.vintbeats.core.designsystem.theme.Spacing
 import android.annotation.SuppressLint
 import android.content.Context
 import android.content.Intent
@@ -69,7 +70,7 @@ class NowPlayingWidget : GlanceAppWidget() {
                     .fillMaxSize()
                     .background(ColorProvider(R.color.widget_bg))
                     .cornerRadius(16.dp)
-                    .padding(horizontal = 10.dp, vertical = 6.dp)
+                    .padding(horizontal = Spacing.md, vertical = Spacing.sm)
                     .clickable(actionStartActivity(openIntent)),
                 contentAlignment = Alignment.Center
             ) {
@@ -130,7 +131,7 @@ class NowPlayingWidget : GlanceAppWidget() {
                     Image(
                         provider = ImageProvider(R.drawable.ic_music_note),
                         contentDescription = null,
-                        modifier = GlanceModifier.size(22.dp).padding(12.dp)
+                        modifier = GlanceModifier.size(22.dp).padding(Spacing.md)
                     )
                 }
             }

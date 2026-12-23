@@ -1,5 +1,7 @@
 package com.davidsimba.vintbeats.core.designsystem.components.cards
 
+import com.davidsimba.vintbeats.core.designsystem.theme.Spacing
+import com.davidsimba.vintbeats.core.designsystem.theme.Radius
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -48,7 +50,7 @@ fun RadioCard(
         modifier = modifier
             .width(180.dp)
             .height(180.dp)
-            .clip(RoundedCornerShape(8.dp))
+            .clip(RoundedCornerShape(Radius.sm))
             .background(Brush.verticalGradient(listOf(accent, accentDeep)))
             .clickable(onClick = onClick)
     ) {
@@ -58,8 +60,8 @@ fun RadioCard(
             modifier = Modifier
                 .fillMaxWidth()
                 .align(Alignment.TopStart)
-                .padding(vertical = 12.dp)
-                .padding(start = 6.dp, end = 12.dp)
+                .padding(vertical = Spacing.md)
+                .padding(start = Spacing.sm, end = Spacing.md)
         ) {
             Image(
                 painter = painterResource(R.drawable.ic_vint_logo),
@@ -115,7 +117,7 @@ fun RadioCard(
             overflow = TextOverflow.Ellipsis,
             modifier = Modifier
                 .align(Alignment.BottomStart)
-                .padding(bottom = 12.dp, start = 12.dp)
+                .padding(bottom = Spacing.md, start = Spacing.md)
         )
     }
 }

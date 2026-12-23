@@ -1,5 +1,7 @@
 package com.davidsimba.vintbeats.feature.player.ui.components
 
+import com.davidsimba.vintbeats.core.designsystem.theme.Spacing
+import com.davidsimba.vintbeats.core.designsystem.theme.Radius
 import androidx.compose.ui.draw.clip
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.animation.core.RepeatMode
@@ -149,7 +151,7 @@ fun PlayerLyricsCard(
                             modifier = Modifier
                                 .fillMaxWidth()
                                 .padding(vertical = verticalPadding)
-                                .padding(end = 8.dp)
+                                .padding(end = Spacing.sm)
                                 .graphicsLayer { this.alpha = alpha }
                         )
                     }
@@ -201,7 +203,7 @@ private fun LyricsSkeleton() {
                     .height(12.dp)
                     .background(
                         color = VintageWhite.copy(alpha = alpha),
-                        shape = RoundedCornerShape(6.dp)
+                        shape = RoundedCornerShape(Radius.sm)
                     )
             )
         }

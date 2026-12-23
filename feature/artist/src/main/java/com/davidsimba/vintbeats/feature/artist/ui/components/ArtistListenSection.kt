@@ -1,5 +1,6 @@
 package com.davidsimba.vintbeats.feature.artist.ui.components
 
+import com.davidsimba.vintbeats.core.designsystem.theme.Spacing
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -45,7 +46,7 @@ fun ArtistListenSection(
             modifier = Modifier.padding(start = 20.dp, end = 20.dp, bottom = 12.dp),
         )
         LazyRow(
-            contentPadding = PaddingValues(start = 20.dp, end = 20.dp),
+            contentPadding = PaddingValues(start = Spacing.xl, end = Spacing.xl),
             horizontalArrangement = Arrangement.spacedBy(12.dp),
         ) {
             if (mixLoading) item { ListenCardSkeleton() }

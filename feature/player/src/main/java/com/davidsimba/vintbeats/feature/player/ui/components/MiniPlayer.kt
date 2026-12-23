@@ -1,5 +1,7 @@
 package com.davidsimba.vintbeats.feature.player.ui.components
 
+import com.davidsimba.vintbeats.core.designsystem.theme.Spacing
+import com.davidsimba.vintbeats.core.designsystem.theme.Radius
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.InfiniteRepeatableSpec
 import androidx.compose.animation.core.LinearEasing
@@ -110,8 +112,8 @@ fun MiniPlayer(
     Box(
         modifier = modifier
             .onSizeChanged { componentWidth = it.width.toFloat() }
-            .padding(start = 6.dp, end = 6.dp)
-            .clip(RoundedCornerShape(12.dp))
+            .padding(start = Spacing.sm, end = Spacing.sm)
+            .clip(RoundedCornerShape(Radius.md))
             .pointerInput(live != null) {
                 // En una sesión en vivo no se salta con el gesto: no hay botón Siguiente.
                 if (live != null) return@pointerInput
@@ -173,14 +175,14 @@ fun MiniPlayer(
                 modifier = Modifier
                     .fillMaxWidth()
                     .clickable(onClick = onTap)
-                    .padding(horizontal = 16.dp, vertical = 10.dp),
+                    .padding(horizontal = Spacing.lg, vertical = Spacing.md),
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(14.dp)
             ) {
                 Box(
                     modifier = Modifier
                         .size(46.dp)
-                        .clip(RoundedCornerShape(8.dp))
+                        .clip(RoundedCornerShape(Radius.sm))
                         .background(VintageGrayDeep)
                 ) {
                     AsyncImage(

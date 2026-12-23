@@ -1,5 +1,7 @@
 package com.davidsimba.vintbeats.feature.profile.ui.components
 
+import com.davidsimba.vintbeats.core.designsystem.theme.Spacing
+import com.davidsimba.vintbeats.core.designsystem.theme.Radius
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.tween
@@ -67,7 +69,7 @@ fun ProfileCard(modifier: Modifier = Modifier, content: @Composable ColumnScope.
     Column(
         modifier = modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(14.dp))
+            .clip(RoundedCornerShape(Radius.lg))
             .background(CardColor),
         content = content,
     )
@@ -92,7 +94,7 @@ fun ProfileEditPill(text: String, onClick: () -> Unit) {
                 .height(32.dp)
                 .clip(CircleShape)
                 .border(BorderStroke(1.dp, Color(0xFF3F3F46)), CircleShape)
-                .padding(horizontal = 14.dp),
+                .padding(horizontal = Spacing.lg),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Icon(
@@ -113,10 +115,10 @@ fun ProfileSupportCard(title: String, subtitle: String, onClick: () -> Unit) {
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(14.dp))
+            .clip(RoundedCornerShape(Radius.lg))
             .background(CardColor)
             .clickable(role = Role.Button, onClick = onClick)
-            .padding(horizontal = 16.dp, vertical = 14.dp),
+            .padding(horizontal = Spacing.lg, vertical = Spacing.lg),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Box(
@@ -160,13 +162,13 @@ fun ProfileToggleRow(
         modifier = Modifier
             .fillMaxWidth()
             .toggleable(value = checked, role = Role.Switch, onValueChange = onCheckedChange)
-            .padding(horizontal = 16.dp, vertical = 14.dp),
+            .padding(horizontal = Spacing.lg, vertical = Spacing.lg),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Box(
             modifier = Modifier
                 .size(36.dp)
-                .clip(RoundedCornerShape(10.dp))
+                .clip(RoundedCornerShape(Radius.md))
                 .background(Color(0xFF27272A)),
             contentAlignment = Alignment.Center,
         ) {
@@ -199,13 +201,13 @@ fun ProfileIconNavRow(
         modifier = Modifier
             .fillMaxWidth()
             .clickable(role = Role.Button, onClick = onClick)
-            .padding(horizontal = 16.dp, vertical = 14.dp),
+            .padding(horizontal = Spacing.lg, vertical = Spacing.lg),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Box(
             modifier = Modifier
                 .size(36.dp)
-                .clip(RoundedCornerShape(10.dp))
+                .clip(RoundedCornerShape(Radius.md))
                 .background(Color(0xFF27272A)),
             contentAlignment = Alignment.Center,
         ) {
@@ -243,13 +245,13 @@ fun ProfileIconNavRow(
         modifier = Modifier
             .fillMaxWidth()
             .clickable(role = Role.Button, onClick = onClick)
-            .padding(horizontal = 16.dp, vertical = 14.dp),
+            .padding(horizontal = Spacing.lg, vertical = Spacing.lg),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Box(
             modifier = Modifier
                 .size(36.dp)
-                .clip(RoundedCornerShape(10.dp))
+                .clip(RoundedCornerShape(Radius.md))
                 .background(Color(0xFF27272A)),
             contentAlignment = Alignment.Center,
         ) {
@@ -265,7 +267,7 @@ fun ProfileIconNavRow(
                 modifier = Modifier
                     .clip(CircleShape)
                     .background(VintRed.copy(alpha = 0.16f))
-                    .padding(horizontal = 10.dp, vertical = 4.dp),
+                    .padding(horizontal = Spacing.md, vertical = Spacing.xs),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Box(Modifier.size(7.dp).clip(CircleShape).background(VintRed))
@@ -322,7 +324,7 @@ fun ProfileNavRow(title: String, trailingText: String? = null, onClick: () -> Un
             .fillMaxWidth()
             .defaultMinSize(minHeight = 56.dp)
             .clickable(role = Role.Button, onClick = onClick)
-            .padding(horizontal = 16.dp),
+            .padding(horizontal = Spacing.lg),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Text(

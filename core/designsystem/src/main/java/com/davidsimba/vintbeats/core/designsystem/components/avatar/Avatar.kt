@@ -1,5 +1,6 @@
 package com.davidsimba.vintbeats.core.designsystem.components.avatar
 
+import com.davidsimba.vintbeats.core.designsystem.theme.Spacing
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -97,7 +98,7 @@ fun Avatar(
                     .size(38.dp)
                     .align(Alignment.BottomEnd)
                     .background(Color(0xFF0E0E10), CircleShape)
-                    .padding(4.dp)
+                    .padding(Spacing.xs)
                     .clip(CircleShape)
                     .background(Color(0xFFF4F4F5)),
                 contentAlignment = Alignment.Center,

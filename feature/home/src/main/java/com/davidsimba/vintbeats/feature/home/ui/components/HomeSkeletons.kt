@@ -1,5 +1,7 @@
 package com.davidsimba.vintbeats.feature.home.ui.components
 
+import com.davidsimba.vintbeats.core.designsystem.theme.Spacing
+import com.davidsimba.vintbeats.core.designsystem.theme.Radius
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -29,10 +31,10 @@ fun QuickMixSkeleton() {
     Column(modifier = Modifier.padding(bottom = 12.dp)) {
         Box(
             modifier = Modifier
-                .padding(horizontal = 20.dp, vertical = 4.dp)
+                .padding(horizontal = Spacing.xl, vertical = Spacing.xs)
                 .width(110.dp)
                 .height(18.dp)
-                .clip(RoundedCornerShape(6.dp))
+                .clip(RoundedCornerShape(Radius.sm))
                 .background(brush)
         )
         Spacer(Modifier.height(14.dp))
@@ -40,14 +42,14 @@ fun QuickMixSkeleton() {
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(horizontal = 20.dp, vertical = 10.dp),
+                    .padding(horizontal = Spacing.xl, vertical = Spacing.md),
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(14.dp)
             ) {
                 Box(
                     modifier = Modifier
                         .size(54.dp)
-                        .clip(RoundedCornerShape(8.dp))
+                        .clip(RoundedCornerShape(Radius.sm))
                         .background(brush)
                 )
                 Column(
@@ -58,21 +60,21 @@ fun QuickMixSkeleton() {
                         modifier = Modifier
                             .fillMaxWidth(0.6f)
                             .height(13.dp)
-                            .clip(RoundedCornerShape(4.dp))
+                            .clip(RoundedCornerShape(Radius.xs))
                             .background(brush)
                     )
                     Box(
                         modifier = Modifier
                             .fillMaxWidth(0.4f)
                             .height(11.dp)
-                            .clip(RoundedCornerShape(4.dp))
+                            .clip(RoundedCornerShape(Radius.xs))
                             .background(brush)
                     )
                 }
                 Box(
                     modifier = Modifier
                         .size(20.dp)
-                        .clip(RoundedCornerShape(4.dp))
+                        .clip(RoundedCornerShape(Radius.xs))
                         .background(brush)
                 )
             }
@@ -87,15 +89,15 @@ fun HomeSectionSkeleton() {
     Column(modifier = Modifier.padding(bottom = 28.dp)) {
         Box(
             modifier = Modifier
-                .padding(horizontal = 20.dp, vertical = 4.dp)
+                .padding(horizontal = Spacing.xl, vertical = Spacing.xs)
                 .width(130.dp)
                 .height(18.dp)
-                .clip(RoundedCornerShape(6.dp))
+                .clip(RoundedCornerShape(Radius.sm))
                 .background(brush)
         )
         Spacer(Modifier.height(10.dp))
         LazyRow(
-            contentPadding = PaddingValues(horizontal = 20.dp),
+            contentPadding = PaddingValues(horizontal = Spacing.xl),
             horizontalArrangement = Arrangement.spacedBy(12.dp),
             userScrollEnabled = false
         ) {
@@ -105,7 +107,7 @@ fun HomeSectionSkeleton() {
                         modifier = Modifier
                             .width(180.dp)
                             .height(180.dp)
-                            .clip(RoundedCornerShape(8.dp))
+                            .clip(RoundedCornerShape(Radius.sm))
                     ) {
                         Column(modifier = Modifier.matchParentSize()) {
                             Box(modifier = Modifier.fillMaxWidth().weight(1f).background(brush))
@@ -115,19 +117,19 @@ fun HomeSectionSkeleton() {
                         Box(
                             modifier = Modifier
                                 .align(Alignment.TopStart)
-                                .padding(top = 6.dp, start = 6.dp)
+                                .padding(top = Spacing.sm, start = Spacing.sm)
                                 .size(24.dp)
-                                .clip(RoundedCornerShape(4.dp))
+                                .clip(RoundedCornerShape(Radius.xs))
                                 .background(brush)
                         )
                         // "This is" label
                         Box(
                             modifier = Modifier
                                 .align(Alignment.TopCenter)
-                                .padding(top = 14.dp)
+                                .padding(top = Spacing.lg)
                                 .width(36.dp)
                                 .height(10.dp)
-                                .clip(RoundedCornerShape(4.dp))
+                                .clip(RoundedCornerShape(Radius.xs))
                                 .background(brush)
                         )
                         // Artist image block
@@ -136,17 +138,17 @@ fun HomeSectionSkeleton() {
                                 .width(108.dp)
                                 .height(100.dp)
                                 .align(Alignment.Center)
-                                .clip(RoundedCornerShape(2.dp))
+                                .clip(RoundedCornerShape(Radius.xs))
                                 .background(brush)
                         )
                         // Artist name
                         Box(
                             modifier = Modifier
                                 .align(Alignment.BottomCenter)
-                                .padding(bottom = 12.dp)
+                                .padding(bottom = Spacing.md)
                                 .width(90.dp)
                                 .height(12.dp)
-                                .clip(RoundedCornerShape(4.dp))
+                                .clip(RoundedCornerShape(Radius.xs))
                                 .background(brush)
                         )
                     }
@@ -156,7 +158,7 @@ fun HomeSectionSkeleton() {
                         modifier = Modifier
                             .width(120.dp)
                             .height(10.dp)
-                            .clip(RoundedCornerShape(4.dp))
+                            .clip(RoundedCornerShape(Radius.xs))
                             .background(brush)
                     )
                 }
@@ -172,15 +174,15 @@ fun ArtistRadioSkeleton() {
     Column(modifier = Modifier.padding(bottom = 28.dp)) {
         Box(
             modifier = Modifier
-                .padding(horizontal = 20.dp, vertical = 4.dp)
+                .padding(horizontal = Spacing.xl, vertical = Spacing.xs)
                 .width(60.dp)
                 .height(18.dp)
-                .clip(RoundedCornerShape(6.dp))
+                .clip(RoundedCornerShape(Radius.sm))
                 .background(brush)
         )
         Spacer(Modifier.height(10.dp))
         LazyRow(
-            contentPadding = PaddingValues(horizontal = 20.dp),
+            contentPadding = PaddingValues(horizontal = Spacing.xl),
             horizontalArrangement = Arrangement.spacedBy(12.dp),
             userScrollEnabled = false
         ) {
@@ -190,7 +192,7 @@ fun ArtistRadioSkeleton() {
                         modifier = Modifier
                             .width(180.dp)
                             .height(180.dp)
-                            .clip(RoundedCornerShape(8.dp))
+                            .clip(RoundedCornerShape(Radius.sm))
                     ) {
                         Column(modifier = Modifier.matchParentSize()) {
                             Box(modifier = Modifier.fillMaxWidth().weight(1f).background(brush))
@@ -200,19 +202,19 @@ fun ArtistRadioSkeleton() {
                         Box(
                             modifier = Modifier
                                 .align(Alignment.TopStart)
-                                .padding(top = 12.dp, start = 6.dp)
+                                .padding(top = Spacing.md, start = Spacing.sm)
                                 .size(24.dp)
-                                .clip(RoundedCornerShape(4.dp))
+                                .clip(RoundedCornerShape(Radius.xs))
                                 .background(brush)
                         )
                         // "Radio" label
                         Box(
                             modifier = Modifier
                                 .align(Alignment.TopEnd)
-                                .padding(top = 16.dp, end = 12.dp)
+                                .padding(top = Spacing.lg, end = Spacing.md)
                                 .width(36.dp)
                                 .height(10.dp)
-                                .clip(RoundedCornerShape(4.dp))
+                                .clip(RoundedCornerShape(Radius.xs))
                                 .background(brush)
                         )
                         // 3 circles
@@ -248,10 +250,10 @@ fun ArtistRadioSkeleton() {
                         Box(
                             modifier = Modifier
                                 .align(Alignment.BottomStart)
-                                .padding(bottom = 12.dp, start = 12.dp)
+                                .padding(bottom = Spacing.md, start = Spacing.md)
                                 .width(80.dp)
                                 .height(12.dp)
-                                .clip(RoundedCornerShape(4.dp))
+                                .clip(RoundedCornerShape(Radius.xs))
                                 .background(brush)
                         )
                     }
@@ -261,7 +263,7 @@ fun ArtistRadioSkeleton() {
                         modifier = Modifier
                             .width(120.dp)
                             .height(10.dp)
-                            .clip(RoundedCornerShape(4.dp))
+                            .clip(RoundedCornerShape(Radius.xs))
                             .background(brush)
                     )
                 }

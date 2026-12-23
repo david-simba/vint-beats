@@ -1,5 +1,7 @@
 package com.davidsimba.vintbeats.feature.home.ui.components
 
+import com.davidsimba.vintbeats.core.designsystem.theme.Spacing
+import com.davidsimba.vintbeats.core.designsystem.theme.Radius
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -45,8 +47,8 @@ fun QuickAccessSection(
     Column(
         modifier = modifier
             .fillMaxWidth()
-            .padding(horizontal = 20.dp)
-            .padding(top = 8.dp, bottom = 16.dp),
+            .padding(horizontal = Spacing.xl)
+            .padding(top = Spacing.sm, bottom = Spacing.lg),
         verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         items.take(MAX_ITEMS).chunked(2).forEach { row ->
@@ -74,7 +76,7 @@ private fun QuickAccessTile(
     Row(
         modifier = modifier
             .height(48.dp)
-            .clip(RoundedCornerShape(8.dp))
+            .clip(RoundedCornerShape(Radius.sm))
             .background(Superficie)
             .clickable(onClick = onClick),
         verticalAlignment = Alignment.CenterVertically,

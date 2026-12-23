@@ -1,5 +1,7 @@
 package com.davidsimba.vintbeats.feature.search.ui.components
 
+import com.davidsimba.vintbeats.core.designsystem.theme.Spacing
+import com.davidsimba.vintbeats.core.designsystem.theme.Radius
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -52,8 +54,8 @@ fun LazyListScope.exploreGrid(
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(horizontal = 20.dp)
-                    .padding(bottom = 8.dp),
+                    .padding(horizontal = Spacing.xl)
+                    .padding(bottom = Spacing.sm),
                 horizontalArrangement = Arrangement.spacedBy(8.dp)
             ) {
                 ExploreCardSkeleton(modifier = Modifier.weight(1f))
@@ -68,8 +70,8 @@ fun LazyListScope.exploreGrid(
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(horizontal = 20.dp)
-                .padding(bottom = 8.dp),
+                .padding(horizontal = Spacing.xl)
+                .padding(bottom = Spacing.sm),
             horizontalArrangement = Arrangement.spacedBy(8.dp)
         ) {
             row.forEach { category ->
@@ -112,7 +114,7 @@ fun CategorySheetContent(
         }
         is CategorySheetState.Success -> {
             val result = state.result
-            LazyColumn(contentPadding = PaddingValues(bottom = 32.dp)) {
+            LazyColumn(contentPadding = PaddingValues(bottom = Spacing.xxxl)) {
                 item {
                     Text(
                         text = result.title,
@@ -137,7 +139,7 @@ fun PlaylistRow(playlist: PlaylistSummary, onClick: () -> Unit) {
         modifier = Modifier
             .fillMaxWidth()
             .clickable(onClick = onClick)
-            .padding(horizontal = 16.dp, vertical = 10.dp),
+            .padding(horizontal = Spacing.lg, vertical = Spacing.md),
         verticalAlignment = Alignment.CenterVertically
     ) {
         AsyncImage(
@@ -146,7 +148,7 @@ fun PlaylistRow(playlist: PlaylistSummary, onClick: () -> Unit) {
             contentScale = ContentScale.Crop,
             modifier = Modifier
                 .size(56.dp)
-                .clip(RoundedCornerShape(8.dp))
+                .clip(RoundedCornerShape(Radius.sm))
                 .background(VintageBgDark)
         )
         Spacer(Modifier.width(14.dp))

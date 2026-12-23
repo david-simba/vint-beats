@@ -1,5 +1,6 @@
 package com.davidsimba.vintbeats.feature.home.ui.components
 
+import com.davidsimba.vintbeats.core.designsystem.theme.Spacing
 import com.davidsimba.vintbeats.core.designsystem.R as DsR
 
 import androidx.compose.foundation.layout.Arrangement
@@ -35,7 +36,7 @@ fun ArtistRadioSection(
             modifier = Modifier.padding(start = 20.dp, end = 20.dp, bottom = 12.dp)
         )
         LazyRow(
-            contentPadding = PaddingValues(horizontal = 16.dp),
+            contentPadding = PaddingValues(horizontal = Spacing.lg),
             horizontalArrangement = Arrangement.spacedBy(12.dp)
         ) {
             items(radios, key = { it.artistId }) { radio ->

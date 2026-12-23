@@ -1,5 +1,6 @@
 package com.davidsimba.vintbeats.feature.library.ui.downloads
 
+import com.davidsimba.vintbeats.core.designsystem.theme.Radius
 import com.davidsimba.vintbeats.core.designsystem.R as DsR
 
 import androidx.compose.foundation.background
@@ -100,7 +101,7 @@ fun DownloadsScreen(
                 Column(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .clip(RoundedCornerShape(topStart = 16.dp, topEnd = 16.dp))
+                        .clip(RoundedCornerShape(topStart = Radius.lg, topEnd = Radius.lg))
                 ) {
                     if (downloads.isEmpty()) {
                         Box(

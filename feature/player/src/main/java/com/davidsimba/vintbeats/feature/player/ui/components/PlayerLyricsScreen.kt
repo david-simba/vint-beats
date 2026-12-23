@@ -1,5 +1,7 @@
 package com.davidsimba.vintbeats.feature.player.ui.components
 
+import com.davidsimba.vintbeats.core.designsystem.theme.Spacing
+import com.davidsimba.vintbeats.core.designsystem.theme.Radius
 import kotlin.math.roundToInt
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.animation.AnimatedVisibility
@@ -132,7 +134,7 @@ fun PlayerLyricsScreen(
                     textAlign = TextAlign.Center,
                     modifier = Modifier
                         .align(Alignment.Center)
-                        .padding(horizontal = 24.dp)
+                        .padding(horizontal = Spacing.xxl)
                 )
                 else -> LyricsList(
                     lines = lines,
@@ -168,7 +170,7 @@ private fun LyricsHeader(
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(horizontal = 4.dp, vertical = 4.dp),
+            .padding(horizontal = Spacing.xs, vertical = Spacing.xs),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         IconButton(onClick = onClose, modifier = Modifier.size(44.dp)) {
@@ -180,7 +182,7 @@ private fun LyricsHeader(
             )
         }
         Column(
-            modifier = Modifier.weight(1f).padding(horizontal = 8.dp),
+            modifier = Modifier.weight(1f).padding(horizontal = Spacing.sm),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
             Text(
@@ -273,7 +275,7 @@ private fun LyricsList(
         LazyColumn(
             state = listState,
             verticalArrangement = Arrangement.spacedBy(18.dp),
-            contentPadding = PaddingValues(top = 16.dp, bottom = 120.dp),
+            contentPadding = PaddingValues(top = Spacing.lg, bottom = 120.dp),
             modifier = Modifier
                 .fillMaxSize()
                 .graphicsLayer { compositingStrategy = CompositingStrategy.Offscreen }
@@ -321,7 +323,7 @@ private fun LyricsList(
                     modifier = Modifier
                         .fillMaxWidth()
                         .clickable(onClickLabel = goToLine, role = Role.Button) { onSeek(line.timeMs) }
-                        .padding(horizontal = 24.dp)
+                        .padding(horizontal = Spacing.xxl)
                         .graphicsLayer { this.alpha = alpha }
                 )
             }
@@ -331,7 +333,7 @@ private fun LyricsList(
             visible = paused && currentIndex >= 0 && !currentLineVisible,
             modifier = Modifier
                 .align(Alignment.BottomCenter)
-                .padding(bottom = 16.dp),
+                .padding(bottom = Spacing.lg),
         ) {
             Box(
                 modifier = Modifier
@@ -339,7 +341,7 @@ private fun LyricsList(
                     .clip(CircleShape)
                     .background(Color.White)
                     .clickable(role = Role.Button) { paused = false }
-                    .padding(horizontal = 20.dp),
+                    .padding(horizontal = Spacing.xl),
                 contentAlignment = Alignment.Center,
             ) {
                 Text(
@@ -368,7 +370,7 @@ private fun LyricsSkeleton() {
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .padding(horizontal = 24.dp, vertical = 24.dp),
+            .padding(horizontal = Spacing.xxl, vertical = Spacing.xxl),
         verticalArrangement = Arrangement.spacedBy(24.dp),
     ) {
         listOf(0.8f, 0.6f, 0.9f, 0.5f, 0.75f, 0.55f, 0.85f).forEach { fraction ->
@@ -376,7 +378,7 @@ private fun LyricsSkeleton() {
                 modifier = Modifier
                     .fillMaxWidth(fraction)
                     .height(22.dp)
-                    .background(Color.White.copy(alpha = alpha), RoundedCornerShape(11.dp))
+                    .background(Color.White.copy(alpha = alpha), RoundedCornerShape(Radius.md))
             )
         }
     }
@@ -400,8 +402,8 @@ private fun LyricsControls(
         modifier = Modifier
             .fillMaxWidth()
             .navigationBarsPadding()
-            .padding(horizontal = 24.dp)
-            .padding(bottom = 16.dp),
+            .padding(horizontal = Spacing.xxl)
+            .padding(bottom = Spacing.lg),
     ) {
         LyricsProgressBar(positionMs = positionMs, durationMs = durationMs, onSeek = onSeek)
         Row(modifier = Modifier.fillMaxWidth()) {
@@ -420,7 +422,7 @@ private fun LyricsControls(
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(top = 8.dp),
+                .padding(top = Spacing.sm),
             horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically,
         ) {

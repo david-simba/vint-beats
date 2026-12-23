@@ -1,5 +1,7 @@
 package com.davidsimba.vintbeats.feature.library.ui.addtoplaylist
 
+import com.davidsimba.vintbeats.core.designsystem.theme.Spacing
+import com.davidsimba.vintbeats.core.designsystem.theme.Radius
 import com.davidsimba.vintbeats.core.designsystem.R as DsR
 
 import androidx.activity.compose.BackHandler
@@ -74,7 +76,7 @@ fun AddToPlaylistScreen(
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .padding(start = 4.dp, end = 8.dp, top = 4.dp, bottom = 4.dp),
+                        .padding(start = Spacing.xs, end = Spacing.sm, top = Spacing.xs, bottom = Spacing.xs),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     IconButton(onClick = onBack) {
@@ -137,13 +139,13 @@ private fun PlaylistPickerRow(
         modifier = Modifier
             .fillMaxWidth()
             .clickable(onClick = onToggle)
-            .padding(horizontal = 16.dp, vertical = 10.dp),
+            .padding(horizontal = Spacing.lg, vertical = Spacing.md),
         verticalAlignment = Alignment.CenterVertically
     ) {
         Box(
             modifier = Modifier
                 .size(48.dp)
-                .clip(RoundedCornerShape(10.dp))
+                .clip(RoundedCornerShape(Radius.md))
                 .background(VintageOrangeLight.copy(alpha = 0.15f)),
             contentAlignment = Alignment.Center
         ) {
@@ -152,7 +154,7 @@ private fun PlaylistPickerRow(
                     model = "file://${playlist.coverImagePath}",
                     contentDescription = null,
                     contentScale = ContentScale.Crop,
-                    modifier = Modifier.fillMaxSize().clip(RoundedCornerShape(10.dp))
+                    modifier = Modifier.fillMaxSize().clip(RoundedCornerShape(Radius.md))
                 )
             } else if (playlist.coverUrls.isNotEmpty()) {
                 CoverMosaic(covers = playlist.coverUrls, modifier = Modifier.fillMaxSize())

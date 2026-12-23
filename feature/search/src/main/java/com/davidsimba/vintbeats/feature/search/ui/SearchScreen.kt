@@ -1,5 +1,6 @@
 package com.davidsimba.vintbeats.feature.search.ui
 
+import com.davidsimba.vintbeats.core.designsystem.theme.Spacing
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
@@ -75,7 +76,7 @@ fun SearchScreen(
                     modifier = Modifier
                         .fillMaxWidth()
                         .background(Fondo)
-                        .padding(horizontal = 20.dp, vertical = 8.dp)
+                        .padding(horizontal = Spacing.xl, vertical = Spacing.sm)
                 ) {
                     SearchInput(
                         query = "",

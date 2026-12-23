@@ -1,5 +1,7 @@
 package com.davidsimba.vintbeats.feature.library.ui.components
 
+import com.davidsimba.vintbeats.core.designsystem.theme.Spacing
+import com.davidsimba.vintbeats.core.designsystem.theme.Radius
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
@@ -44,14 +46,14 @@ internal fun LibraryCardList(
     imageUrls: List<String> = emptyList(),
     imageShape: ImageShape = ImageShape.Square,
 ) {
-    val clipShape = if (imageShape == ImageShape.Circle) CircleShape else RoundedCornerShape(6.dp)
+    val clipShape = if (imageShape == ImageShape.Circle) CircleShape else RoundedCornerShape(Radius.sm)
 
     Row(
         modifier = modifier
             .fillMaxWidth()
             .height(64.dp)
             .clickable(role = Role.Button, onClick = onClick)
-            .padding(horizontal = 20.dp),
+            .padding(horizontal = Spacing.xl),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Box(

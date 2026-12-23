@@ -1,5 +1,7 @@
 package com.davidsimba.vintbeats.feature.player.ui.components
 
+import com.davidsimba.vintbeats.core.designsystem.theme.Spacing
+import com.davidsimba.vintbeats.core.designsystem.theme.Radius
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
@@ -95,7 +97,7 @@ fun PlayerQueueCard(
                 textAlign = TextAlign.Center,
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(vertical = 16.dp),
+                    .padding(vertical = Spacing.lg),
             )
         } else {
             val visible = if (expanded) localQueue else localQueue.take(CollapsedCount)
@@ -159,7 +161,7 @@ private fun QueueRow(
             contentScale = ContentScale.Crop,
             modifier = Modifier
                 .size(44.dp)
-                .clip(RoundedCornerShape(6.dp)),
+                .clip(RoundedCornerShape(Radius.sm)),
         )
         Spacer(Modifier.width(12.dp))
         Box(modifier = Modifier.weight(1f)) {
@@ -219,7 +221,7 @@ private fun SwipeToRemoveBox(
         Box(
             modifier = Modifier
                 .matchParentSize()
-                .clip(RoundedCornerShape(8.dp))
+                .clip(RoundedCornerShape(Radius.sm))
                 .background(VintageRedLight)
                 .graphicsLayer {
                     alpha = if (width <= 0f || offsetX.value >= 0f) 0f
@@ -232,7 +234,7 @@ private fun SwipeToRemoveBox(
                 contentDescription = null,
                 tint = Color.White,
                 modifier = Modifier
-                    .padding(end = 20.dp)
+                    .padding(end = Spacing.xl)
                     .size(22.dp)
                     .graphicsLayer {
                         alpha = if (width <= 0f) 0f else (-offsetX.value / width * 3f).coerceIn(0f, 1f)

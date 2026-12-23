@@ -1,5 +1,6 @@
 package com.davidsimba.vintbeats.feature.library.ui.favorites
 
+import com.davidsimba.vintbeats.core.designsystem.theme.Radius
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -95,7 +96,7 @@ fun FavoritesScreen(
                 Column(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .clip(RoundedCornerShape(topStart = 16.dp, topEnd = 16.dp))
+                        .clip(RoundedCornerShape(topStart = Radius.lg, topEnd = Radius.lg))
                 ) {
                     if (favorites.isEmpty()) {
                         Box(

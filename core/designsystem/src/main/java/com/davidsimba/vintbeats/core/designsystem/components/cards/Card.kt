@@ -1,5 +1,7 @@
 package com.davidsimba.vintbeats.core.designsystem.components.cards
 
+import com.davidsimba.vintbeats.core.designsystem.theme.Spacing
+import com.davidsimba.vintbeats.core.designsystem.theme.Radius
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Column
@@ -24,10 +26,10 @@ fun Card(
     Column(
         modifier = modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(16.dp))
-            .border(1.dp, VintageWhiteMid.copy(alpha = 0.08f), RoundedCornerShape(16.dp))
+            .clip(RoundedCornerShape(Radius.lg))
+            .border(1.dp, VintageWhiteMid.copy(alpha = 0.08f), RoundedCornerShape(Radius.lg))
             .background(backgroundColor)
-            .padding(start = 20.dp, top = 24.dp, end = 20.dp, bottom = 32.dp),
+            .padding(start = Spacing.xl, top = Spacing.xxl, end = Spacing.xl, bottom = Spacing.xxxl),
         content = content
     )
 }

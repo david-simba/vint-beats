@@ -1,5 +1,7 @@
 package com.davidsimba.vintbeats
 
+import com.davidsimba.vintbeats.core.designsystem.theme.Spacing
+import com.davidsimba.vintbeats.core.designsystem.theme.Radius
 import android.provider.Settings
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.RepeatMode
@@ -53,7 +55,7 @@ import com.davidsimba.vintbeats.core.designsystem.theme.TextoPrincipal
 import com.davidsimba.vintbeats.core.designsystem.theme.TextoSecundario
 import com.davidsimba.vintbeats.core.designsystem.theme.colorAcento
 
-private val SheetShape = RoundedCornerShape(28.dp)
+private val SheetShape = RoundedCornerShape(Radius.xxl)
 
 /** Colibrí DJ de 120dp que sube 6dp en 3 s y vuelve; quieto si el sistema pide reducir el movimiento. */
 @Composable
@@ -106,7 +108,7 @@ fun UpdateDialog(
         Box(
             modifier = Modifier
                 .navigationBarsPadding()
-                .padding(start = 12.dp, end = 12.dp, bottom = 12.dp)
+                .padding(start = Spacing.md, end = Spacing.md, bottom = Spacing.md)
                 .clip(SheetShape)
                 .background(Superficie)
                 .border(1.dp, TextoSecundario.copy(alpha = 0.2f), SheetShape)
@@ -125,12 +127,12 @@ fun UpdateDialog(
                 modifier = Modifier
                     .fillMaxWidth()
                     .verticalScroll(rememberScrollState())
-                    .padding(horizontal = 22.dp),
+                    .padding(horizontal = Spacing.xxl),
                 horizontalAlignment = Alignment.CenterHorizontally,
             ) {
                 Box(
                     Modifier
-                        .padding(top = 10.dp, bottom = 16.dp)
+                        .padding(top = Spacing.md, bottom = Spacing.lg)
                         .size(width = 36.dp, height = 4.dp)
                         .clip(CircleShape)
                         .background(TextoSecundario.copy(alpha = 0.4f)),
@@ -146,7 +148,7 @@ fun UpdateDialog(
                     modifier = Modifier
                         .clip(CircleShape)
                         .background(colorAcento.copy(alpha = 0.14f))
-                        .padding(horizontal = 12.dp, vertical = 5.dp),
+                        .padding(horizontal = Spacing.md, vertical = Spacing.xs),
                 )
                 Spacer(Modifier.height(12.dp))
                 Text(

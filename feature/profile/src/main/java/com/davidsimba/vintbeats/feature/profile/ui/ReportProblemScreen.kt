@@ -1,5 +1,7 @@
 package com.davidsimba.vintbeats.feature.profile.ui
 
+import com.davidsimba.vintbeats.core.designsystem.theme.Spacing
+import com.davidsimba.vintbeats.core.designsystem.theme.Radius
 import android.content.ActivityNotFoundException
 import android.content.Intent
 import android.net.Uri
@@ -121,7 +123,7 @@ fun ReportProblemScreen(onBack: () -> Unit) {
                         .background(if (selected) PageText else PageCard)
                         .border(1.dp, if (selected) PageText else PageLine, CircleShape)
                         .selectable(selected = selected, role = Role.RadioButton) { category = index }
-                        .padding(horizontal = 18.dp),
+                        .padding(horizontal = Spacing.xl),
                     contentAlignment = Alignment.Center,
                 ) {
                     Text(
@@ -146,10 +148,10 @@ fun ReportProblemScreen(onBack: () -> Unit) {
                     modifier = Modifier
                         .fillMaxWidth()
                         .heightIn(min = 160.dp)
-                        .clip(RoundedCornerShape(14.dp))
+                        .clip(RoundedCornerShape(Radius.lg))
                         .background(PageCard)
-                        .border(1.5.dp, if (text.isNotBlank()) PageText else Color.Transparent, RoundedCornerShape(14.dp))
-                        .padding(16.dp),
+                        .border(1.5.dp, if (text.isNotBlank()) PageText else Color.Transparent, RoundedCornerShape(Radius.lg))
+                        .padding(Spacing.lg),
                 ) {
                     if (text.isEmpty()) {
                         Text(text = stringResource(R.string.report_hint), color = PageDim, fontSize = 15.sp)

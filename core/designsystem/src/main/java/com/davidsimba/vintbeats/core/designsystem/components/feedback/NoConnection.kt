@@ -1,5 +1,6 @@
 package com.davidsimba.vintbeats.core.designsystem.components.feedback
 
+import com.davidsimba.vintbeats.core.designsystem.theme.Spacing
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -38,7 +39,7 @@ fun NoConnectionState(
     modifier: Modifier = Modifier,
 ) {
     Column(
-        modifier = modifier.fillMaxSize().padding(horizontal = 32.dp),
+        modifier = modifier.fillMaxSize().padding(horizontal = Spacing.xxxl),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center,
     ) {
@@ -65,12 +66,12 @@ fun NoConnectionState(
         )
         Box(
             modifier = Modifier
-                .padding(top = 20.dp)
+                .padding(top = Spacing.xl)
                 .height(44.dp)
                 .clip(CircleShape)
                 .background(Color(0xFFF4F4F5))
                 .clickable(role = Role.Button, onClick = onRetry)
-                .padding(horizontal = 24.dp),
+                .padding(horizontal = Spacing.xxl),
             contentAlignment = Alignment.Center,
         ) {
             Text(
