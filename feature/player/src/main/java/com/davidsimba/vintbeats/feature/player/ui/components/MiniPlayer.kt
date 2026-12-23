@@ -325,7 +325,7 @@ private fun LiveButton(live: MiniPlayerLive) {
             modifier = Modifier.size(40.dp).background(VintTheme.colors.accent, CircleShape),
             contentAlignment = Alignment.Center,
         ) {
-            Icon(painter = live.icon, contentDescription = null, tint = VintTheme.colors.onAccent, modifier = Modifier.size(22.dp))
+            Icon(painter = live.icon, contentDescription = null, tint = Color.White, modifier = Modifier.size(22.dp))
         }
     }
 }

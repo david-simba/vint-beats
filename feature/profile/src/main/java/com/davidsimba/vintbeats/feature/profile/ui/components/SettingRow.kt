@@ -299,7 +299,7 @@ private fun ProfileSwitch(checked: Boolean) {
         label = "switch_track",
     )
     val thumb by animateColorAsState(
-        if (checked) VintTheme.colors.onAccent else Secondary,
+        if (checked) Color.White else Secondary,
         tween(200),
         label = "switch_thumb",
     )

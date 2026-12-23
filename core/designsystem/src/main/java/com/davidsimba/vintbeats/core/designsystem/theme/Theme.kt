@@ -4,7 +4,6 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
-import androidx.compose.runtime.remember
 
 private val LightColorScheme = lightColorScheme()
 
@@ -16,7 +15,7 @@ fun VintBeatsTheme(
     CompositionLocalProvider(LocalVintStyle provides style) {
         MaterialTheme(
             colorScheme = LightColorScheme,
-            typography = remember(style.fontFamily) { vintTypography(style.fontFamily) },
+            typography = VintBeatsTypography,
             shapes = VintShapes,
             content = content
         )

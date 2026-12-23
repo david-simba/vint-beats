@@ -127,7 +127,4 @@
         <item quantity="one">%d play</item>
         <item quantity="other">%d plays</item>
     </plurals>
-    <string name="profile_style_section">Style</string>
-    <string name="profile_style_vint">Vint</string>
-    <string name="profile_style_futuro">Futuristic</string>
 </resources>

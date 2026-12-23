@@ -88,7 +88,7 @@ private fun QuickAccessTile(
                 Icon(
                     imageVector = Icons.Rounded.Favorite,
                     contentDescription = null,
-                    tint = VintTheme.colors.onAccent,
+                    tint = VintTheme.colors.ink,
                     modifier = Modifier.size(24.dp),
                 )
             }

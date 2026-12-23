@@ -17,9 +17,6 @@ import androidx.navigation.compose.rememberNavController
 import com.davidsimba.vintbeats.navigation.NavGraph
 import com.davidsimba.vintbeats.navigation.Screen
 import com.davidsimba.vintbeats.core.designsystem.theme.VintBeatsTheme
-import com.davidsimba.vintbeats.core.designsystem.theme.vintStyleById
-import androidx.compose.runtime.remember
-import kotlinx.coroutines.flow.first
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.davidsimba.vintbeats.core.common.Connectivity
@@ -39,7 +36,6 @@ class MainActivity : ComponentActivity() {
 
     @Inject lateinit var connectivity: Connectivity
     @Inject lateinit var appUpdates: AppUpdateRepository
-    @Inject lateinit var prefs: com.davidsimba.vintbeats.core.data.preferences.OnboardingPreferences
 
     companion object {
         const val EXTRA_OPEN_PLAYER = PlayerLaunch.EXTRA_OPEN_PLAYER
@@ -62,11 +58,7 @@ class MainActivity : ComponentActivity() {
         handleIntent(intent)
         enableEdgeToEdge()
         setContent {
-            // Se lee una vez antes de pintar para que no se vea un instante el estilo de siempre.
-            val styleId by prefs.styleId.collectAsStateWithLifecycle(
-                initialValue = remember { kotlinx.coroutines.runBlocking { prefs.styleId.first() } },
-            )
-            VintBeatsTheme(style = vintStyleById(styleId)) {
+            VintBeatsTheme {
                 val navController = rememberNavController()
                 val isOnline by connectivity.isOnline.collectAsStateWithLifecycle()
                 val updateState by appUpdates.state.collectAsStateWithLifecycle()
