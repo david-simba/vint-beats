@@ -58,8 +58,6 @@ interface PlayerLibrary {
 }
 
 interface PlayerSettings {
-    val showEqualizer: Flow<Boolean>
-    suspend fun setShowEqualizer(show: Boolean)
 
     /** false (por defecto): portada como cuadro sobre el player; true: portada a pantalla completa de fondo. */
     val coverAsBackground: Flow<Boolean>

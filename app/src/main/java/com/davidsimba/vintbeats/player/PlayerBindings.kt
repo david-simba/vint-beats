@@ -158,8 +158,6 @@ class AppPlayerLibrary @Inject constructor(
 class AppPlayerSettings @Inject constructor(
     private val prefs: OnboardingPreferences,
 ) : PlayerSettings {
-    override val showEqualizer: Flow<Boolean> = prefs.showEqualizer
-    override suspend fun setShowEqualizer(show: Boolean) = prefs.setShowEqualizer(show)
     override val coverAsBackground: Flow<Boolean> = prefs.coverAsBackground
     override suspend fun setCoverAsBackground(asBackground: Boolean) = prefs.setCoverAsBackground(asBackground)
 }

@@ -138,9 +138,6 @@ class PlaybackViewModel @OptIn(UnstableApi::class)
     private val _history = MutableStateFlow<List<Track>>(emptyList())
     val history: StateFlow<List<Track>> = _history.asStateFlow()
 
-    val equalizerEnabled: StateFlow<Boolean> = settings.showEqualizer
-        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), false)
-
     val coverAsBackground: StateFlow<Boolean> = settings.coverAsBackground
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), false)
 
@@ -270,6 +267,9 @@ class PlaybackViewModel @OptIn(UnstableApi::class)
     private var roomReceivedAt = 0L
     private var roomJob: Job? = null
     private var loadingId: String? = null
+
+    /** Canción que ya se reintentó tras un fallo, para no entrar en bucle. Se limpia cuando suena. */
+    private var retriedTrackId: String? = null
     /** Tras cargar o reanudar, volver a alinear en cuanto suene (cargar tarda unos segundos). */
     private var pendingAlign = false
 
@@ -543,6 +543,7 @@ class PlaybackViewModel @OptIn(UnstableApi::class)
                         alignWithRoom()
                     }
                     _playerState.value = PlayerState.Playing
+                    retriedTrackId = null
                     startProgressUpdates()
                     startEndFade()
                 } else {
@@ -583,18 +584,37 @@ class PlaybackViewModel @OptIn(UnstableApi::class)
 
             override fun onPlayerError(error: androidx.media3.common.PlaybackException) {
                 Log.e(TAG, "ExoPlayer error: ${error.errorCodeName} — ${error.message}")
-                controller.currentMediaItem?.mediaId?.let(streamResolver::invalidate)
+                val failedId = controller.currentMediaItem?.mediaId
+                failedId?.let(streamResolver::invalidate)
                 _playerState.value = PlayerState.Error(error.message ?: "Playback error")
                 progressJob?.cancel()
+                retryFailedTrack(failedId, controller.currentPosition)
             }
         })
+    }
+
+    /**
+     * Las URLs de YouTube a veces fallan la primera vez (caducadas o rechazadas) y a la segunda funcionan.
+     * Se descarta la URL guardada y se vuelve a intentar una vez, desde donde iba, antes de mostrar el error.
+     */
+    private fun retryFailedTrack(failedId: String?, positionMs: Long) {
+        val track = _currentTrack.value ?: return
+        if (failedId == null || failedId != track.id || retriedTrackId == failedId) return
+        if (!connectivity.isOnline.value) return
+        retriedTrackId = failedId
+        Log.w(TAG, "retrying $failedId once from ${positionMs}ms")
+        if (room != null) {
+            syncWithRoom()
+        } else {
+            startTrack(track, _queue.value, preserveHistory = true, startAtMs = positionMs)
+        }
     }
 
     fun playTrack(track: Track, newQueue: List<Track>? = null, preserveHistory: Boolean = false) {
         if (room != null) addToRoom(track) else startTrack(track, newQueue, preserveHistory)
     }
 
-    private fun startTrack(track: Track, newQueue: List<Track>?, preserveHistory: Boolean) {
+    private fun startTrack(track: Track, newQueue: List<Track>?, preserveHistory: Boolean, startAtMs: Long = 0L) {
         Log.d(TAG, "playTrack: ${track.id} '${track.title}'")
         if (_currentTrack.value?.id == track.id && mediaController?.isPlaying == true) {
             Log.d(TAG, "playTrack: skipped (already playing)")
@@ -613,7 +633,7 @@ class PlaybackViewModel @OptIn(UnstableApi::class)
         currentStreamUrl = null
         _syncedLyrics.value = emptyList()
         _isLoadingLyrics.value = true
-        _positionMs.value = 0L
+        _positionMs.value = startAtMs
         _durationMs.value = 0L
         when {
             newQueue == null -> {
@@ -680,9 +700,23 @@ class PlaybackViewModel @OptIn(UnstableApi::class)
                     return@launch
                 }
                 else -> {
-                    val streamUrl = runCatching { streamResolver.resolve(track.id) }.getOrElse {
-                        Log.e(TAG, "playTrack: resolve failed for ${track.id}", it)
-                        _playerState.value = PlayerState.Error(it.message ?: "Stream error")
+                    // Si la primera resolución falla se descarta lo guardado y se intenta una vez más.
+                    var failure: Throwable? = null
+                    var resolved: String? = null
+                    for (attempt in 1..2) {
+                        runCatching { streamResolver.resolve(track.id) }
+                            .onSuccess { resolved = it }
+                            .onFailure {
+                                failure = it
+                                Log.w(TAG, "playTrack: resolve attempt $attempt failed for ${track.id}", it)
+                                streamResolver.invalidate(track.id)
+                            }
+                        if (resolved != null || !connectivity.isOnline.value) break
+                        if (attempt == 1) delay(400)
+                    }
+                    val streamUrl = resolved ?: run {
+                        Log.e(TAG, "playTrack: resolve failed for ${track.id}", failure)
+                        _playerState.value = PlayerState.Error(failure?.message ?: "Stream error")
                         if (!connectivity.isOnline.value) SnackbarController.emit(SnackbarEvent.TrackUnavailableOffline)
                         return@launch
                     }
@@ -710,7 +744,7 @@ class PlaybackViewModel @OptIn(UnstableApi::class)
                     applyVolume()
                     return@withContext
                 }
-                controller.setMediaItem(mediaItem)
+                controller.setMediaItem(mediaItem, startAtMs)
                 controller.prepare()
                 if (fadeBetweenTracks) {
                     startFadeIn()
@@ -762,10 +796,6 @@ class PlaybackViewModel @OptIn(UnstableApi::class)
 
     fun toggleCoverStyle() {
         viewModelScope.launch { settings.setCoverAsBackground(!coverAsBackground.value) }
-    }
-
-    fun toggleEqualizer() {
-        viewModelScope.launch { settings.setShowEqualizer(!equalizerEnabled.value) }
     }
 
     fun toggleFavorite() {

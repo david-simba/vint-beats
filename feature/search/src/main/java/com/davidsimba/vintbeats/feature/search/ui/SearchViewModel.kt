@@ -57,7 +57,7 @@ class SearchViewModel @Inject constructor(
 
     init {
         _query
-            .debounce(400)
+            .debounce(700)
             .distinctUntilChanged()
             .filter { it.length >= 2 }
             .onEach { search(it) }

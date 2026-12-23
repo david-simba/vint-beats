@@ -41,7 +41,6 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.PlaylistAdd
 import androidx.compose.material.icons.rounded.Download
 import androidx.compose.material.icons.rounded.CropSquare
-import androidx.compose.material.icons.rounded.Equalizer
 import androidx.compose.material.icons.rounded.Image
 import androidx.compose.material.icons.rounded.FavoriteBorder
 import androidx.compose.material.icons.rounded.Group
@@ -87,7 +86,6 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.toArgb
 import androidx.core.graphics.ColorUtils
-import com.davidsimba.vintbeats.core.designsystem.components.layout.EqualizerBars
 import com.davidsimba.vintbeats.core.designsystem.components.background.rememberPaletteColor
 import com.davidsimba.vintbeats.core.designsystem.theme.VintageRedLight
 
@@ -120,7 +118,6 @@ fun PlayerScreen(
 
     var showOptionsSheet by remember { mutableStateOf(false) }
     var showLyricsScreen by remember { mutableStateOf(false) }
-    val showEqualizer by viewModel.equalizerEnabled.collectAsStateWithLifecycle()
     val coverAsBackground by viewModel.coverAsBackground.collectAsStateWithLifecycle()
 
     BackHandler(enabled = showLyricsScreen) { showLyricsScreen = false }
@@ -401,21 +398,6 @@ fun PlayerScreen(
                                 }
                             }
 
-                            AnimatedVisibility(
-                                visible = showEqualizer,
-                                enter = fadeIn(tween(300)),
-                                exit = fadeOut(tween(300))
-                            ) {
-                                Spacer(Modifier.height(12.dp))
-                                EqualizerBars(
-                                    isPlaying = isPlaying,
-                                    barCount = 16,
-                                    color = VintageRedLight.copy(alpha = 0.8f),
-                                    maxHeight = 18.dp,
-                                    modifier = Modifier.padding(horizontal = 24.dp)
-                                )
-                            }
-
                             PlayerControls(
                                 isPlaying = isPlaying,
                                 isLoading = isLoading,
@@ -612,19 +594,6 @@ fun PlayerScreen(
                         scope.launch { sheetState.hide() }.invokeOnCompletion {
                             showOptionsSheet = false
                             viewModel.toggleCoverStyle()
-                        }
-                    }
-                )
-                BottomSheetMenuItem(
-                    label = stringResource(
-                        if (showEqualizer) R.string.player_option_equalizer_hide
-                        else R.string.player_option_equalizer_show
-                    ),
-                    icon = Icons.Rounded.Equalizer,
-                    onClick = {
-                        scope.launch { sheetState.hide() }.invokeOnCompletion {
-                            showOptionsSheet = false
-                            viewModel.toggleEqualizer()
                         }
                     }
                 )

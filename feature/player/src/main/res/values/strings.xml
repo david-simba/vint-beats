@@ -2,8 +2,6 @@
 <resources>
     <string name="queue_up_next">Up next</string>
     <string name="queue_loading">Loading up next tracks…</string>
-    <string name="player_option_equalizer_hide">Hide equalizer</string>
-    <string name="player_option_equalizer_show">Show equalizer</string>
     <string name="playing_from_label">Playing from</string>
     <string name="widget_description">Vint</string>
     <string name="mini_player_like">Add to liked songs</string>

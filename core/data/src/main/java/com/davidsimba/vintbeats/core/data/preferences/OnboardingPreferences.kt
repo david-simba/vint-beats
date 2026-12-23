@@ -29,7 +29,6 @@ class OnboardingPreferences @Inject constructor(
     val avatarRobot: Flow<String> = dataStore.data.map { it[KEY_AVATAR_ROBOT] ?: "bip" }
     val photoVersion: Flow<Long> = dataStore.data.map { it[KEY_PHOTO_VERSION] ?: 0L }
     val autoDownloadFavorites: Flow<Boolean> = dataStore.data.map { it[KEY_AUTO_DOWNLOAD_FAVORITES] ?: false }
-    val showEqualizer: Flow<Boolean> = dataStore.data.map { it[KEY_SHOW_EQUALIZER] ?: false }
     val coverAsBackground: Flow<Boolean> = dataStore.data.map { it[KEY_COVER_AS_BACKGROUND] ?: false }
 
     suspend fun setComplete(complete: Boolean) {
@@ -56,10 +55,6 @@ class OnboardingPreferences @Inject constructor(
         dataStore.edit { it[KEY_AUTO_DOWNLOAD_FAVORITES] = enabled }
     }
 
-    suspend fun setShowEqualizer(enabled: Boolean) {
-        dataStore.edit { it[KEY_SHOW_EQUALIZER] = enabled }
-    }
-
     suspend fun setCoverAsBackground(enabled: Boolean) {
         dataStore.edit { it[KEY_COVER_AS_BACKGROUND] = enabled }
     }
@@ -71,7 +66,6 @@ class OnboardingPreferences @Inject constructor(
         private val KEY_AVATAR_ROBOT = stringPreferencesKey("avatar_robot")
         private val KEY_PHOTO_VERSION = longPreferencesKey("photo_version")
         private val KEY_AUTO_DOWNLOAD_FAVORITES = booleanPreferencesKey("auto_download_favorites")
-        private val KEY_SHOW_EQUALIZER = booleanPreferencesKey("show_equalizer")
         private val KEY_COVER_AS_BACKGROUND = booleanPreferencesKey("cover_as_background")
     }
 }

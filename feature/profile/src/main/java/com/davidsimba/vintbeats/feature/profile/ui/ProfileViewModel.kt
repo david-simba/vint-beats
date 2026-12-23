@@ -54,9 +54,6 @@ class ProfileViewModel @Inject constructor(
     val autoDownloadFavorites: StateFlow<Boolean> = prefs.autoDownloadFavorites
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), false)
 
-    val equalizerEnabled: StateFlow<Boolean> = prefs.showEqualizer
-        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), false)
-
     val coverAsBackground: StateFlow<Boolean> = prefs.coverAsBackground
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), false)
 
@@ -66,10 +63,6 @@ class ProfileViewModel @Inject constructor(
 
     fun setAutoDownloadFavorites(enabled: Boolean) {
         viewModelScope.launch { prefs.setAutoDownloadFavorites(enabled) }
-    }
-
-    fun setEqualizerEnabled(enabled: Boolean) {
-        viewModelScope.launch { prefs.setShowEqualizer(enabled) }
     }
 
     /**

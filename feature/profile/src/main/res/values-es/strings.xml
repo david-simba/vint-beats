@@ -14,8 +14,6 @@
     <string name="profile_auto_download_subtitle">Al darle Me gusta, la canción se descarga</string>
     <string name="profile_auto_download_title">Descargar favoritos</string>
     <string name="profile_edit_button">Editar perfil</string>
-    <string name="profile_equalizer_subtitle">En la pantalla del reproductor</string>
-    <string name="profile_equalizer_title">Mostrar ecualizador</string>
     <string name="profile_section_about">Acerca de</string>
     <string name="profile_section_settings">Ajustes</string>
     <string name="profile_support_creator">Apoya al creador</string>

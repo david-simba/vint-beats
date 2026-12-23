@@ -24,7 +24,6 @@ import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material.icons.rounded.Download
 import androidx.compose.material.icons.rounded.SystemUpdate
 import androidx.compose.material.icons.rounded.Image
-import androidx.compose.material.icons.rounded.Tune
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.Text
@@ -72,7 +71,6 @@ fun ProfileScreen(
     val photoVersion by viewModel.photoVersion.collectAsStateWithLifecycle()
     val avatarRobot by viewModel.avatarRobot.collectAsStateWithLifecycle()
     val autoDownload by viewModel.autoDownloadFavorites.collectAsStateWithLifecycle()
-    val equalizerEnabled by viewModel.equalizerEnabled.collectAsStateWithLifecycle()
     val coverAsBackground by viewModel.coverAsBackground.collectAsStateWithLifecycle()
     val update by viewModel.update.collectAsStateWithLifecycle()
     val uriHandler = LocalUriHandler.current
@@ -187,14 +185,6 @@ fun ProfileScreen(
                 subtitle = stringResource(R.string.profile_auto_download_subtitle),
                 checked = autoDownload,
                 onCheckedChange = viewModel::setAutoDownloadFavorites,
-            )
-            ProfileRowDivider()
-            ProfileToggleRow(
-                icon = Icons.Rounded.Tune,
-                title = stringResource(R.string.profile_equalizer_title),
-                subtitle = stringResource(R.string.profile_equalizer_subtitle),
-                checked = equalizerEnabled,
-                onCheckedChange = viewModel::setEqualizerEnabled,
             )
             ProfileRowDivider()
             ProfileToggleRow(
