@@ -6,6 +6,7 @@ import androidx.compose.runtime.ReadOnlyComposable
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.font.FontFamily
 
 /** Colores con significado. Las pantallas piden `VintTheme.colors.accent`, nunca un valor concreto. */
 @Immutable
@@ -36,12 +37,13 @@ data class VintColors(
     val pageGradient: Brush get() = Brush.verticalGradient(listOf(gradientTop, gradientBottom))
 }
 
-/** Un estilo completo de la app. Hoy solo lleva colores; después, letra y formas. */
+/** Un estilo completo de la app: colores y letra. Las formas del reproductor vendrán después. */
 @Immutable
-data class VintStyle(val id: String, val colors: VintColors)
+data class VintStyle(val id: String, val colors: VintColors, val fontFamily: FontFamily)
 
 val VintStyleVint = VintStyle(
     id = "vint",
+    fontFamily = SoraFontFamily,
     colors = VintColors(
         page = Color(0xFF0E0E10),
         surface = Color(0xFF1C1C1F),
@@ -62,6 +64,7 @@ val VintStyleVint = VintStyle(
 /** Frío y tecnológico, como el estilo Futurista de la web: azul noche con acento cian. */
 val VintStyleFuturo = VintStyle(
     id = "futuro",
+    fontFamily = ExoFontFamily,
     colors = VintColors(
         page = Color(0xFF05080F),
         surface = Color(0xFF0B1424),
