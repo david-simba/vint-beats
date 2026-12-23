@@ -39,7 +39,11 @@ class DownloadWorker @AssistedInject constructor(
         durationText = inputData.getString(KEY_DURATION).orEmpty(),
         artistId = inputData.getString(KEY_ARTIST_ID),
     )
-    private val notificationId = track.id.hashCode()
+    /** Mismo número para todas: la notificación se actualiza en su sitio en vez de aparecer una por canción. */
+    private val notificationId = DOWNLOAD_NOTIFICATION_ID
+    private val silent = inputData.getBoolean(KEY_SILENT, false)
+    private val position = inputData.getInt(KEY_POSITION, 1)
+    private val total = inputData.getInt(KEY_TOTAL, 1)
 
     override suspend fun getForegroundInfo(): ForegroundInfo = foregroundInfo(progress = null)
 
@@ -49,21 +53,20 @@ class DownloadWorker @AssistedInject constructor(
         val succeeded = coroutineScope {
             val manager = appContext.getSystemService(NotificationManager::class.java)
             val updates = launch {
-                progressStore.progress.map { it[track.id] }.distinctUntilChanged().collect { value ->
-                    manager.notify(notificationId, buildNotification(value))
+                // Cada 5 %: actualizar la notificación en cada punto sobrecarga el sistema.
+                progressStore.progress.map { it[track.id]?.let { v -> (v * 20).toInt() } }.distinctUntilChanged().collect { step ->
+                    manager.notify(notificationId, buildNotification(step?.let { it / 20f }))
                 }
             }
             try {
                 // Sin streamUrl: se pide uno nuevo en cada intento, porque el anterior pudo caducar.
-                downloader.download(track, resume = true)
+                downloader.download(track, resume = true, silent = silent)
             } finally {
                 updates.cancel()
             }
         }
-        if (!succeeded) {
-            notifyFailure()
-            return Result.failure()
-        }
+        // Un fallo se avisa y queda en la lista, pero no corta la cola: las demás canciones siguen.
+        if (!succeeded) notifyFailure()
         return Result.success()
     }
 
@@ -101,6 +104,11 @@ class DownloadWorker @AssistedInject constructor(
         }
     }
 
+    private fun notificationText(): String {
+        val base = appContext.getString(R.string.download_notification_text, track.artist)
+        return if (total > 1) appContext.getString(R.string.download_notification_position, position, total) + " · " + base else base
+    }
+
     private fun buildNotification(progress: Float?): Notification {
         val manager = appContext.getSystemService(NotificationManager::class.java)
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O && manager.getNotificationChannel(CHANNEL_ID) == null) {
@@ -111,7 +119,7 @@ class DownloadWorker @AssistedInject constructor(
         val builder = NotificationCompat.Builder(appContext, CHANNEL_ID)
             .setSmallIcon(android.R.drawable.stat_sys_download)
             .setContentTitle(track.title)
-            .setContentText(appContext.getString(R.string.download_notification_text, track.artist))
+            .setContentText(notificationText())
             .setContentIntent(openDownloadsIntent())
             .setOngoing(true)
             .setOnlyAlertOnce(true)
@@ -128,8 +136,12 @@ class DownloadWorker @AssistedInject constructor(
         const val KEY_IMAGE = "image"
         const val KEY_DURATION = "duration"
         const val KEY_ARTIST_ID = "artist_id"
+        const val KEY_SILENT = "silent"
+        const val KEY_POSITION = "position"
+        const val KEY_TOTAL = "total"
         /** Extra del intent que pide a la app abrir la página de descargas. */
         const val EXTRA_OPEN_DOWNLOADS = "open_downloads"
+        private const val DOWNLOAD_NOTIFICATION_ID = 7001
         private const val CHANNEL_ID = "downloads"
         private const val ERROR_CHANNEL_ID = "download_errors"
     }

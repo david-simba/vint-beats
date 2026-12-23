@@ -84,7 +84,7 @@ class YouTubeStreamService @Inject constructor(
                         bytesCopied += bytes
                         if (onProgress != null && contentLength > 0) {
                             val progress = bytesCopied.toFloat() / contentLength.toFloat()
-                            if (progress - lastReported >= 0.01f) {
+                            if (progress - lastReported >= 0.05f) {
                                 onProgress(progress)
                                 lastReported = progress
                             }

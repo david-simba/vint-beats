@@ -1,5 +1,6 @@
 package com.davidsimba.vintbeats.core.designsystem.components.collection
 
+import androidx.compose.foundation.layout.Arrangement
 import com.davidsimba.vintbeats.core.designsystem.theme.TextSize
 import com.davidsimba.vintbeats.core.designsystem.theme.VintTheme
 import com.davidsimba.vintbeats.core.designsystem.theme.Spacing
@@ -190,37 +191,52 @@ private fun DownloadAllButton(state: DownloadAllState, onClick: () -> Unit) {
             DownloadAllState.Done -> R.string.action_downloaded_all
         }
     )
-    Box(
-        contentAlignment = Alignment.Center,
-        modifier = Modifier
-            .size(52.dp)
-            .border(1.5.dp, VintTheme.colors.ink.copy(alpha = 0.4f), CircleShape)
-            .semantics { contentDescription = description }
-    ) {
-        when (state) {
-            DownloadAllState.Idle -> IconButton(onClick = onClick, modifier = Modifier.size(52.dp)) {
-                Icon(Icons.Rounded.Download, contentDescription = null, tint = VintTheme.colors.ink, modifier = Modifier.size(26.dp))
+    val ink = VintTheme.colors.ink
+    val border = ink.copy(alpha = 0.4f)
+    when (state) {
+        // Mientras baja: una píldora con el aro y "3/12", así se ve cuánto falta.
+        is DownloadAllState.InProgress -> Row(
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(Spacing.sm),
+            modifier = Modifier
+                .height(52.dp)
+                .border(1.5.dp, border, CircleShape)
+                .padding(horizontal = Spacing.lg)
+                .semantics { contentDescription = description }
+        ) {
+            val total = state.total.coerceAtLeast(1)
+            if (state.done > 0) {
+                CircularProgressIndicator(
+                    progress = { state.done.toFloat() / total },
+                    color = ink,
+                    trackColor = ink.copy(alpha = 0.2f),
+                    strokeWidth = 2.5.dp,
+                    modifier = Modifier.size(20.dp),
+                )
+            } else {
+                CircularProgressIndicator(color = ink, strokeWidth = 2.5.dp, modifier = Modifier.size(20.dp))
             }
-            is DownloadAllState.InProgress -> {
-                // Aro con lo ya descargado; mientras no haya ninguna, gira.
-                if (state.done > 0) {
-                    CircularProgressIndicator(
-                        progress = { state.done.toFloat() / state.total.coerceAtLeast(1) },
-                        color = VintTheme.colors.ink,
-                        trackColor = VintTheme.colors.ink.copy(alpha = 0.2f),
-                        strokeWidth = 2.5.dp,
-                        modifier = Modifier.size(26.dp),
-                    )
-                } else {
-                    CircularProgressIndicator(color = VintTheme.colors.ink, strokeWidth = 2.5.dp, modifier = Modifier.size(26.dp))
+            Text(
+                text = "${state.done}/${state.total}",
+                color = ink,
+                fontSize = TextSize.md,
+                fontWeight = FontWeight.SemiBold,
+            )
+        }
+        else -> Box(
+            contentAlignment = Alignment.Center,
+            modifier = Modifier
+                .size(52.dp)
+                .border(1.5.dp, border, CircleShape)
+                .semantics { contentDescription = description }
+        ) {
+            if (state == DownloadAllState.Done) {
+                Icon(Icons.Rounded.DownloadDone, contentDescription = null, tint = ink, modifier = Modifier.size(26.dp))
+            } else {
+                IconButton(onClick = onClick, modifier = Modifier.size(52.dp)) {
+                    Icon(Icons.Rounded.Download, contentDescription = null, tint = ink, modifier = Modifier.size(26.dp))
                 }
             }
-            DownloadAllState.Done -> Icon(
-                Icons.Rounded.DownloadDone,
-                contentDescription = null,
-                tint = VintTheme.colors.ink,
-                modifier = Modifier.size(26.dp),
-            )
         }
     }
 }

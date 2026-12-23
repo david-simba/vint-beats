@@ -6,6 +6,7 @@ import com.davidsimba.vintbeats.core.model.Track
 import com.davidsimba.vintbeats.core.data.library.TrackRepository
 import com.davidsimba.vintbeats.core.data.stream.YouTubeStreamService
 import dagger.hilt.android.qualifiers.ApplicationContext
+import java.io.File
 import javax.inject.Inject
 import javax.inject.Singleton
 import com.davidsimba.vintbeats.core.common.SnackbarController
@@ -24,11 +25,14 @@ class TrackDownloader @Inject constructor(
     @ApplicationContext private val context: Context,
 ) {
     /** [streamUrl] opcional: si ya se resolvió, se reutiliza. Devuelve false si la descarga falló. */
-    suspend fun download(track: Track, streamUrl: String? = null, resume: Boolean = false): Boolean {
-        if (!resume && repository.getTrackByVideoId(track.id)?.isDownloading == true) return true
+    suspend fun download(track: Track, streamUrl: String? = null, resume: Boolean = false, silent: Boolean = false): Boolean {
+        val saved = repository.getTrackByVideoId(track.id)
+        if (!resume && saved?.isDownloading == true) return true
+        // Ya está en el teléfono (p. ej. repetida en la cola): no se baja otra vez.
+        if (saved?.audioFilePath?.let { File(it).length() > 0 } == true) return true
         try {
             repository.startDownload(track)
-            SnackbarController.emit(SnackbarEvent.DownloadStarted)
+            if (!silent) SnackbarController.emit(SnackbarEvent.DownloadStarted)
             val url = streamUrl ?: streamService.getAudioStreamUrl(track.id)
             val audioFilePath = streamService.downloadAudio(
                 videoId = track.id,
@@ -38,13 +42,13 @@ class TrackDownloader @Inject constructor(
             )
             progressStore.remove(track.id)
             repository.finishDownload(track.id, audioFilePath)
-            if (audioFilePath == null) SnackbarController.emit(SnackbarEvent.DownloadError)
+            if (audioFilePath == null && !silent) SnackbarController.emit(SnackbarEvent.DownloadError)
             return audioFilePath != null
         } catch (e: Exception) {
             Log.e("TrackDownloader", "[${track.id}] download failed: ${e::class.simpleName}: ${e.message}", e)
             progressStore.remove(track.id)
             repository.finishDownload(track.id, null)
-            SnackbarController.emit(SnackbarEvent.DownloadError)
+            if (!silent) SnackbarController.emit(SnackbarEvent.DownloadError)
             return false
         }
     }

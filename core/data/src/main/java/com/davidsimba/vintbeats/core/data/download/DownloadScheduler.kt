@@ -21,9 +21,25 @@ import javax.inject.Singleton
 class DownloadScheduler @Inject constructor(
     @ApplicationContext private val context: Context,
 ) {
-    /** Una sola descarga por canción: si ya está en cola o en curso, no hace nada. */
-    fun enqueue(track: Track) {
-        val request = OneTimeWorkRequestBuilder<DownloadWorker>()
+    /** Pone una canción al final de la cola de descargas. */
+    fun enqueue(track: Track) = enqueueAll(listOf(track), silent = false)
+
+    /**
+     * Pone varias canciones al final de la cola (un álbum o una playlist). Se bajan de una en una, en orden:
+     * una cadena de trabajos única, así solo hay una descarga activa, una notificación y el reproductor no compite.
+     * Si una canción ya está en el teléfono, su turno termina al instante.
+     */
+    fun enqueueAll(tracks: List<Track>, silent: Boolean = tracks.size > 1) {
+        if (tracks.isEmpty()) return
+        val requests = tracks.mapIndexed { index, track -> request(track, silent, index + 1, tracks.size) }
+        var chain = WorkManager.getInstance(context)
+            .beginUniqueWork(QUEUE_NAME, ExistingWorkPolicy.APPEND_OR_REPLACE, requests.first())
+        requests.drop(1).forEach { chain = chain.then(it) }
+        chain.enqueue()
+    }
+
+    private fun request(track: Track, silent: Boolean, position: Int, total: Int) =
+        OneTimeWorkRequestBuilder<DownloadWorker>()
             .setInputData(
                 workDataOf(
                     DownloadWorker.KEY_ID to track.id,
@@ -32,6 +48,9 @@ class DownloadScheduler @Inject constructor(
                     DownloadWorker.KEY_IMAGE to track.albumImageUrl,
                     DownloadWorker.KEY_DURATION to track.durationText,
                     DownloadWorker.KEY_ARTIST_ID to track.artistId,
+                    DownloadWorker.KEY_SILENT to silent,
+                    DownloadWorker.KEY_POSITION to position,
+                    DownloadWorker.KEY_TOTAL to total,
                 ),
             )
             .addTag(TAG)
@@ -39,12 +58,6 @@ class DownloadScheduler @Inject constructor(
             .setConstraints(Constraints.Builder().setRequiredNetworkType(NetworkType.CONNECTED).build())
             .setExpedited(OutOfQuotaPolicy.RUN_AS_NON_EXPEDITED_WORK_REQUEST)
             .build()
-        WorkManager.getInstance(context)
-            .enqueueUniqueWork("download_${track.id}", ExistingWorkPolicy.KEEP, request)
-    }
-
-    /** Encola varias canciones de una vez (un álbum o una playlist). Las que ya estaban en cola se respetan. */
-    fun enqueueAll(tracks: List<Track>) = tracks.forEach(::enqueue)
 
     /** Canciones con una descarga en cola o en curso (aún sin conexión, o ya bajando). */
     val activeTrackIds: Flow<Set<String>> = WorkManager.getInstance(context)
@@ -57,6 +70,7 @@ class DownloadScheduler @Inject constructor(
         .distinctUntilChanged()
 
     private companion object {
+        const val QUEUE_NAME = "download_queue"
         const val TAG = "vint_download"
         const val TRACK_TAG_PREFIX = "track:"
     }
