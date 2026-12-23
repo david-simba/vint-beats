@@ -1,5 +1,8 @@
 package com.davidsimba.vintbeats.core.data.download
 
+import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.Flow
 import android.content.Context
 import androidx.work.Constraints
 import androidx.work.ExistingWorkPolicy
@@ -31,10 +34,30 @@ class DownloadScheduler @Inject constructor(
                     DownloadWorker.KEY_ARTIST_ID to track.artistId,
                 ),
             )
+            .addTag(TAG)
+            .addTag(TRACK_TAG_PREFIX + track.id)
             .setConstraints(Constraints.Builder().setRequiredNetworkType(NetworkType.CONNECTED).build())
             .setExpedited(OutOfQuotaPolicy.RUN_AS_NON_EXPEDITED_WORK_REQUEST)
             .build()
         WorkManager.getInstance(context)
             .enqueueUniqueWork("download_${track.id}", ExistingWorkPolicy.KEEP, request)
+    }
+
+    /** Encola varias canciones de una vez (un álbum o una playlist). Las que ya estaban en cola se respetan. */
+    fun enqueueAll(tracks: List<Track>) = tracks.forEach(::enqueue)
+
+    /** Canciones con una descarga en cola o en curso (aún sin conexión, o ya bajando). */
+    val activeTrackIds: Flow<Set<String>> = WorkManager.getInstance(context)
+        .getWorkInfosByTagFlow(TAG)
+        .map { infos ->
+            infos.filter { !it.state.isFinished }
+                .flatMap { info -> info.tags.filter { it.startsWith(TRACK_TAG_PREFIX) }.map { it.removePrefix(TRACK_TAG_PREFIX) } }
+                .toSet()
+        }
+        .distinctUntilChanged()
+
+    private companion object {
+        const val TAG = "vint_download"
+        const val TRACK_TAG_PREFIX = "track:"
     }
 }

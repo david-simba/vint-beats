@@ -1,5 +1,6 @@
 package com.davidsimba.vintbeats.feature.album.ui
 
+import com.davidsimba.vintbeats.core.ui.downloadAllState
 import com.davidsimba.vintbeats.core.designsystem.components.feedback.LocalIsOnline
 import com.davidsimba.vintbeats.core.designsystem.components.feedback.NoConnectionState
 import androidx.compose.runtime.LaunchedEffect
@@ -71,6 +72,7 @@ fun AlbumScreen(
     val favoriteTrackIds by trackActionsViewModel.favoriteTrackIds.collectAsStateWithLifecycle()
     val downloadedTrackIds by trackActionsViewModel.downloadedTrackIds.collectAsStateWithLifecycle()
     val downloadingTrackIds by trackActionsViewModel.downloadingTrackIds.collectAsStateWithLifecycle()
+    val queuedTrackIds by trackActionsViewModel.queuedTrackIds.collectAsStateWithLifecycle()
     val lazyListState = rememberLazyListState()
 
     val appBarAlpha = rememberScrollAppBarAlpha(lazyListState)
@@ -123,7 +125,11 @@ fun AlbumScreen(
                                     viewModel.notifyPlayed()
                                     onPlayAlbum(state.album.tracks)
                                 }
-                            } else null
+                            } else null,
+                            onDownloadAll = if (state.album.tracks.isNotEmpty()) {
+                                { trackActionsViewModel.downloadAll(state.album.tracks) }
+                            } else null,
+                            downloadState = downloadAllState(trackIds, downloadedTrackIds, downloadingTrackIds + queuedTrackIds)
                         )
                     }
                     item {

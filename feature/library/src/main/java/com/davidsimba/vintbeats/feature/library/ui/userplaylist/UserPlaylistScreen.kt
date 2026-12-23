@@ -1,5 +1,6 @@
 package com.davidsimba.vintbeats.feature.library.ui.userplaylist
 
+import com.davidsimba.vintbeats.core.ui.downloadAllState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -82,6 +83,7 @@ fun UserPlaylistScreen(
     val isDeleted by viewModel.isDeleted.collectAsStateWithLifecycle()
     val downloadedTrackIds by trackActionsViewModel.downloadedTrackIds.collectAsStateWithLifecycle()
     val downloadingTrackIds by trackActionsViewModel.downloadingTrackIds.collectAsStateWithLifecycle()
+    val queuedTrackIds by trackActionsViewModel.queuedTrackIds.collectAsStateWithLifecycle()
     val lazyListState = rememberLazyListState()
     val appBarAlpha = rememberScrollAppBarAlpha(lazyListState)
 
@@ -121,6 +123,10 @@ fun UserPlaylistScreen(
                             onPlayAll(playlist!!.tracks)
                         }
                     } else null,
+                    onDownloadAll = if (playlist?.tracks?.isNotEmpty() == true) {
+                        { trackActionsViewModel.downloadAll(playlist!!.tracks.map { it.toTrack() }) }
+                    } else null,
+                    downloadState = downloadAllState(playlist?.tracks?.map { it.trackId }.orEmpty(), downloadedTrackIds, downloadingTrackIds + queuedTrackIds),
                 )
             }
             item {

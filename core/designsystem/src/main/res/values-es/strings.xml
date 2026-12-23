@@ -37,4 +37,7 @@
     <string name="offline_play_downloads">Reproducir descargas</string>
     <string name="offline_play_recent">Reproducir escuchadas hace poco</string>
     <string name="offline_badge">SIN CONEXIÓN</string>
+    <string name="action_download_all">Descargar todo</string>
+    <string name="action_downloading_all">Descargando…</string>
+    <string name="action_downloaded_all">Descargado</string>
 </resources>

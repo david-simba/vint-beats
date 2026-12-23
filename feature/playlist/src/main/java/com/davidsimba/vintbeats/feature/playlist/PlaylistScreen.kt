@@ -1,5 +1,6 @@
 package com.davidsimba.vintbeats.feature.playlist
 
+import com.davidsimba.vintbeats.core.ui.downloadAllState
 import com.davidsimba.vintbeats.core.designsystem.components.feedback.LocalIsOnline
 import com.davidsimba.vintbeats.core.designsystem.components.feedback.NoConnectionState
 import androidx.compose.runtime.LaunchedEffect
@@ -65,6 +66,7 @@ fun PlaylistScreen(
     val favoriteTrackIds by trackActionsViewModel.favoriteTrackIds.collectAsStateWithLifecycle()
     val downloadedTrackIds by trackActionsViewModel.downloadedTrackIds.collectAsStateWithLifecycle()
     val downloadingTrackIds by trackActionsViewModel.downloadingTrackIds.collectAsStateWithLifecycle()
+    val queuedTrackIds by trackActionsViewModel.queuedTrackIds.collectAsStateWithLifecycle()
     val lazyListState = rememberLazyListState()
 
     var selectedTrack by remember { mutableStateOf<Track?>(null) }
@@ -113,7 +115,11 @@ fun PlaylistScreen(
                                     playbackState.notifyPlaying(detail.title)
                                     onPlayAll(detail.tracks)
                                 }
-                            } else null
+                            } else null,
+                            onDownloadAll = if (detail.tracks.isNotEmpty()) {
+                                { trackActionsViewModel.downloadAll(detail.tracks) }
+                            } else null,
+                            downloadState = downloadAllState(detail.tracks.map { it.id }, downloadedTrackIds, downloadingTrackIds + queuedTrackIds)
                         )
                     }
                     item {

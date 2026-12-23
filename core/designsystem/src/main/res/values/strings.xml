@@ -37,4 +37,7 @@
     <string name="offline_play_downloads">Play downloads</string>
     <string name="offline_play_recent">Play recently listened</string>
     <string name="offline_badge">NO CONNECTION</string>
+    <string name="action_download_all">Download all</string>
+    <string name="action_downloading_all">Downloading…</string>
+    <string name="action_downloaded_all">Downloaded</string>
 </resources>

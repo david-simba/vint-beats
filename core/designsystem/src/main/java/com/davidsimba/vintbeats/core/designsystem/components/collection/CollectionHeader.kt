@@ -1,5 +1,10 @@
 package com.davidsimba.vintbeats.core.designsystem.components.collection
 
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material.icons.rounded.DownloadDone
+import androidx.compose.material.icons.rounded.Download
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Box
@@ -39,6 +44,13 @@ import com.davidsimba.vintbeats.core.designsystem.R
 import com.davidsimba.vintbeats.core.designsystem.theme.VintageBgDark
 import com.davidsimba.vintbeats.core.designsystem.theme.VintageWhite
 
+/** Estado del botón "Descargar todo" de un álbum o playlist. */
+sealed interface DownloadAllState {
+    data object Idle : DownloadAllState
+    data class InProgress(val done: Int, val total: Int) : DownloadAllState
+    data object Done : DownloadAllState
+}
+
 @Composable
 fun CollectionHeader(
     modifier: Modifier = Modifier,
@@ -52,6 +64,9 @@ fun CollectionHeader(
     imageAlignment: Alignment = Alignment.Center,
     isPlaying: Boolean = false,
     onPlayAll: (() -> Unit)? = null,
+    /** Si no es null aparece el botón de descargar todo, a la izquierda del de reproducir. */
+    onDownloadAll: (() -> Unit)? = null,
+    downloadState: DownloadAllState = DownloadAllState.Idle,
 ) {
     Box(
         modifier = modifier
@@ -135,6 +150,11 @@ fun CollectionHeader(
                 }
             }
 
+            if (onDownloadAll != null) {
+                Spacer(Modifier.width(12.dp))
+                DownloadAllButton(state = downloadState, onClick = onDownloadAll)
+            }
+
             if (onPlayAll != null) {
                 Spacer(Modifier.width(12.dp))
                 Box(
@@ -156,6 +176,50 @@ fun CollectionHeader(
                     }
                 }
             }
+        }
+    }
+}
+
+@Composable
+private fun DownloadAllButton(state: DownloadAllState, onClick: () -> Unit) {
+    val description = stringResource(
+        when (state) {
+            DownloadAllState.Idle -> R.string.action_download_all
+            is DownloadAllState.InProgress -> R.string.action_downloading_all
+            DownloadAllState.Done -> R.string.action_downloaded_all
+        }
+    )
+    Box(
+        contentAlignment = Alignment.Center,
+        modifier = Modifier
+            .size(52.dp)
+            .border(1.5.dp, VintageWhite.copy(alpha = 0.4f), CircleShape)
+            .semantics { contentDescription = description }
+    ) {
+        when (state) {
+            DownloadAllState.Idle -> IconButton(onClick = onClick, modifier = Modifier.size(52.dp)) {
+                Icon(Icons.Rounded.Download, contentDescription = null, tint = VintageWhite, modifier = Modifier.size(26.dp))
+            }
+            is DownloadAllState.InProgress -> {
+                // Aro con lo ya descargado; mientras no haya ninguna, gira.
+                if (state.done > 0) {
+                    CircularProgressIndicator(
+                        progress = { state.done.toFloat() / state.total.coerceAtLeast(1) },
+                        color = VintageWhite,
+                        trackColor = VintageWhite.copy(alpha = 0.2f),
+                        strokeWidth = 2.5.dp,
+                        modifier = Modifier.size(26.dp),
+                    )
+                } else {
+                    CircularProgressIndicator(color = VintageWhite, strokeWidth = 2.5.dp, modifier = Modifier.size(26.dp))
+                }
+            }
+            DownloadAllState.Done -> Icon(
+                Icons.Rounded.DownloadDone,
+                contentDescription = null,
+                tint = VintageWhite,
+                modifier = Modifier.size(26.dp),
+            )
         }
     }
 }
