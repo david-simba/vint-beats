@@ -77,11 +77,9 @@ class AppStreamResolver @Inject constructor(
         return request.await()
     }
 
+    /** Solo resuelve con el extractor: el backend se usa de respaldo y no debe descargar audio que nadie escucha. */
     override suspend fun prefetch(trackId: String) {
-        coroutineScope {
-            launch { backendService.warmStream(trackId) }
-            launch { runCatching { resolve(trackId) } }
-        }
+        runCatching { resolve(trackId) }
     }
 
     override fun invalidate(trackId: String) {

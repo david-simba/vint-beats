@@ -79,13 +79,6 @@ class BackendService @Inject constructor(
 
     fun streamProxyUrl(videoId: String): String = "$baseUrl/stream/$videoId"
 
-    suspend fun warmStream(videoId: String) = withContext(Dispatchers.IO) {
-        try {
-            val request = Request.Builder().url("$baseUrl/stream/$videoId/warm").build()
-            client.newCall(request).execute().close()
-        } catch (_: Exception) { }
-    }
-
     suspend fun searchSongs(query: String, limit: Int = 10): List<Track> =
         getList("/search/songs?q=${query.encode()}&limit=$limit", "results")
 
