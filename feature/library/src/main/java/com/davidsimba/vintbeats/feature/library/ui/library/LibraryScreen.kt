@@ -1,5 +1,6 @@
 package com.davidsimba.vintbeats.feature.library.ui.library
 
+import com.davidsimba.vintbeats.core.model.SavedMix
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -63,6 +64,7 @@ fun LibraryScreen(
     onPlaylistClick: (Int) -> Unit = {},
     onCreatePlaylistClick: () -> Unit = {},
     onAlbumClick: (String) -> Unit = {},
+    onSavedMixClick: (SavedMix) -> Unit = {},
     onArtistClick: (String) -> Unit = {},
     viewModel: LibraryViewModel = hiltViewModel(),
 ) {
@@ -71,6 +73,7 @@ fun LibraryScreen(
     val playlists by viewModel.playlists.collectAsStateWithLifecycle()
     val savedAlbums by viewModel.savedAlbums.collectAsStateWithLifecycle()
     val savedArtists by viewModel.savedArtists.collectAsStateWithLifecycle()
+    val savedMixes by viewModel.savedMixes.collectAsStateWithLifecycle()
     val isGrid by viewModel.isGridView.collectAsStateWithLifecycle()
     val filter by viewModel.filter.collectAsStateWithLifecycle()
 
@@ -86,6 +89,17 @@ fun LibraryScreen(
             onClick = { onPlaylistClick(playlist.id) },
             imageUrl = playlist.coverImagePath?.let { "file://$it" },
             imageUrls = playlist.coverUrls,
+        )
+    }
+    val mixItems = savedMixes.map { mix ->
+        LibraryItem(
+            icon = Icons.Rounded.LibraryMusic,
+            title = mix.title,
+            subtitle = mix.artistName?.let { stringResource(R.string.library_subtitle_mix, it) }
+                ?: stringResource(R.string.library_subtitle_mix_plain),
+            onClick = { onSavedMixClick(mix) },
+            imageUrl = mix.thumbnailUrl,
+            imageShape = ImageShape.Square,
         )
     }
     val albumItems = savedAlbums.map { album ->
@@ -109,10 +123,10 @@ fun LibraryScreen(
         )
     }
     val visibleItems = when (filter) {
-        LibraryFilter.Playlists -> playlistItems
+        LibraryFilter.Playlists -> playlistItems + mixItems
         LibraryFilter.Albums -> albumItems
         LibraryFilter.Artists -> artistItems
-        null -> playlistItems + albumItems + artistItems
+        null -> playlistItems + mixItems + albumItems + artistItems
     }
 
     val likedTitle = stringResource(R.string.library_liked_title)

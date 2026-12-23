@@ -40,4 +40,6 @@
     <string name="action_download_all">Descargar todo</string>
     <string name="action_downloading_all">Descargando…</string>
     <string name="action_downloaded_all">Descargado</string>
+    <string name="action_save_to_library">Guardar en la biblioteca</string>
+    <string name="action_remove_from_library">Quitar de la biblioteca</string>
 </resources>

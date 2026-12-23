@@ -96,4 +96,6 @@
     <string name="import_preview_songs">Songs</string>
     <string name="import_preview_more">and %1$d more</string>
     <string name="import_not_found_row">We couldn\'t find it</string>
+    <string name="library_subtitle_mix">Playlist · %s</string>
+    <string name="library_subtitle_mix_plain">Playlist</string>
 </resources>

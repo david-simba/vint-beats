@@ -1,5 +1,7 @@
 package com.davidsimba.vintbeats.feature.library.ui.library
 
+import com.davidsimba.vintbeats.core.model.SavedMix
+import com.davidsimba.vintbeats.core.data.library.SavedMixRepository
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.davidsimba.vintbeats.feature.library.data.LibraryPreferences
@@ -26,6 +28,7 @@ class LibraryViewModel @Inject constructor(
     playlistRepository: PlaylistRepository,
     savedAlbumRepository: SavedAlbumRepository,
     savedArtistRepository: SavedArtistRepository,
+    savedMixRepository: SavedMixRepository,
     private val preferences: LibraryPreferences,
 ) : ViewModel() {
 
@@ -41,6 +44,9 @@ class LibraryViewModel @Inject constructor(
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), emptyList())
 
     val savedAlbums: StateFlow<List<SavedAlbum>> = savedAlbumRepository.getSavedAlbums()
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), emptyList())
+
+    val savedMixes: StateFlow<List<SavedMix>> = savedMixRepository.getSavedMixes()
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), emptyList())
 
     val savedArtists: StateFlow<List<SavedArtist>> = savedArtistRepository.getSavedArtists()

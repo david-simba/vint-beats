@@ -1,5 +1,10 @@
 package com.davidsimba.vintbeats.feature.playlist
 
+import com.davidsimba.vintbeats.core.designsystem.theme.VintageRedLight
+import com.davidsimba.vintbeats.core.designsystem.components.collection.FloatingCircleButton
+import androidx.compose.ui.graphics.Color
+import androidx.compose.material.icons.rounded.FavoriteBorder
+import androidx.compose.material.icons.rounded.Favorite
 import com.davidsimba.vintbeats.core.ui.downloadAllState
 import com.davidsimba.vintbeats.core.designsystem.components.feedback.LocalIsOnline
 import com.davidsimba.vintbeats.core.designsystem.components.feedback.NoConnectionState
@@ -66,6 +71,7 @@ fun PlaylistScreen(
     val favoriteTrackIds by trackActionsViewModel.favoriteTrackIds.collectAsStateWithLifecycle()
     val downloadedTrackIds by trackActionsViewModel.downloadedTrackIds.collectAsStateWithLifecycle()
     val downloadingTrackIds by trackActionsViewModel.downloadingTrackIds.collectAsStateWithLifecycle()
+    val isSaved by viewModel.isSaved.collectAsStateWithLifecycle()
     val queuedTrackIds by trackActionsViewModel.queuedTrackIds.collectAsStateWithLifecycle()
     val lazyListState = rememberLazyListState()
 
@@ -167,6 +173,21 @@ fun PlaylistScreen(
             onBack = onBack,
             modifier = Modifier.align(Alignment.TopStart).zIndex(1f)
         )
+        if (uiState is PlaylistUiState.Success) {
+            FloatingCircleButton(
+                onClick = viewModel::toggleSave,
+                modifier = Modifier.align(Alignment.TopEnd).zIndex(1f)
+            ) {
+                Icon(
+                    imageVector = if (isSaved) Icons.Rounded.Favorite else Icons.Rounded.FavoriteBorder,
+                    contentDescription = stringResource(
+                        if (isSaved) DsR.string.action_remove_from_library else DsR.string.action_save_to_library
+                    ),
+                    tint = if (isSaved) VintageRedLight else Color.White,
+                    modifier = Modifier.size(22.dp),
+                )
+            }
+        }
     }
 
     selectedTrack?.let { track ->

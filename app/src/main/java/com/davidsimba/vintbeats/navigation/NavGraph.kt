@@ -552,6 +552,9 @@ fun NavGraph(
                         onPlaylistClick = { id -> navController.navigate(Screen.UserPlaylist.route(id)) },
                         onCreatePlaylistClick = { navController.navigate(Screen.CreatePlaylist.route) },
                         onAlbumClick = { id -> navController.navigate(Screen.Album.route(id)) },
+                        onSavedMixClick = { mix ->
+                            navController.navigate(Screen.Playlist.route(mix.playlistId, mix.thumbnailUrl, mix.artistId, mix.artistName))
+                        },
                         onArtistClick = { id -> navController.navigate(Screen.Artist.route(id)) },
                     )
                 }

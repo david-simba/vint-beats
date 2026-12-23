@@ -4,6 +4,7 @@ import android.content.Context
 import androidx.room.Room
 import com.davidsimba.vintbeats.core.database.dao.PlaylistDao
 import com.davidsimba.vintbeats.core.database.dao.ListeningStatsDao
+import com.davidsimba.vintbeats.core.database.dao.SavedMixDao
 import com.davidsimba.vintbeats.core.database.dao.RecentCollectionDao
 import com.davidsimba.vintbeats.core.database.dao.SavedAlbumDao
 import com.davidsimba.vintbeats.core.database.dao.SavedArtistDao
@@ -25,7 +26,7 @@ object DatabaseModule {
     @Singleton
     fun provideDatabase(@ApplicationContext context: Context): VintBeatsDatabase =
         Room.databaseBuilder(context, VintBeatsDatabase::class.java, "vintbeats.db")
-            .addMigrations(MIGRATION_1_2, MIGRATION_2_3)
+            .addMigrations(MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4)
             .fallbackToDestructiveMigration()
             .build()
 
@@ -46,6 +47,9 @@ object DatabaseModule {
 
     @Provides
     fun provideRecentlyPlayedAlbumDao(db: VintBeatsDatabase): RecentlyPlayedAlbumDao = db.recentlyPlayedAlbumDao()
+
+    @Provides
+    fun provideSavedMixDao(db: VintBeatsDatabase): SavedMixDao = db.savedMixDao()
 
     @Provides
     fun provideListeningStatsDao(db: VintBeatsDatabase): ListeningStatsDao = db.listeningStatsDao()

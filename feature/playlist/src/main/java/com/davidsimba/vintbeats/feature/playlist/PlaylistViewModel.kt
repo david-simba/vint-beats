@@ -1,5 +1,8 @@
 package com.davidsimba.vintbeats.feature.playlist
 
+import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.flow.SharingStarted
+import com.davidsimba.vintbeats.core.data.library.SavedMixRepository
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
@@ -14,7 +17,8 @@ import javax.inject.Inject
 @HiltViewModel
 class PlaylistViewModel @Inject constructor(
     savedStateHandle: SavedStateHandle,
-    private val backendService: BackendService
+    private val backendService: BackendService,
+    private val savedMixes: SavedMixRepository,
 ) : ViewModel() {
 
     private val playlistId: String = checkNotNull(savedStateHandle["playlistId"])
@@ -25,8 +29,23 @@ class PlaylistViewModel @Inject constructor(
     private val _uiState = MutableStateFlow<PlaylistUiState>(PlaylistUiState.Loading)
     val uiState: StateFlow<PlaylistUiState> = _uiState.asStateFlow()
 
+    val isSaved: StateFlow<Boolean> = savedMixes.isSaved(playlistId)
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), false)
+
     init {
         load()
+    }
+
+    /** Guarda o quita el acceso en la biblioteca; lo guardado se vuelve a pedir al abrirlo, así se mantiene al día. */
+    fun toggleSave() {
+        val state = _uiState.value as? PlaylistUiState.Success ?: return
+        viewModelScope.launch {
+            if (isSaved.value) {
+                savedMixes.unsave(playlistId)
+            } else {
+                savedMixes.save(playlistId, state.detail.title, state.detail.thumbnailUrl, artistId, artistName)
+            }
+        }
     }
 
     fun load() {

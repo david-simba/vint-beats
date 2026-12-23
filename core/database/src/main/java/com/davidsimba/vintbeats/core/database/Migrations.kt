@@ -41,3 +41,19 @@ val MIGRATION_2_3 = object : Migration(2, 3) {
         )
     }
 }
+
+/** Añade los accesos a playlists y "Lo mejor de" guardados en la biblioteca. */
+val MIGRATION_3_4 = object : Migration(3, 4) {
+    override fun migrate(db: SupportSQLiteDatabase) {
+        db.execSQL(
+            "CREATE TABLE IF NOT EXISTS `saved_mixes` (" +
+                "`playlistId` TEXT NOT NULL, " +
+                "`title` TEXT NOT NULL, " +
+                "`thumbnailUrl` TEXT, " +
+                "`artistId` TEXT, " +
+                "`artistName` TEXT, " +
+                "`savedAt` INTEGER NOT NULL, " +
+                "PRIMARY KEY(`playlistId`))"
+        )
+    }
+}

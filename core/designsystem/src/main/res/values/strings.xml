@@ -40,4 +40,6 @@
     <string name="action_download_all">Download all</string>
     <string name="action_downloading_all">Downloading…</string>
     <string name="action_downloaded_all">Downloaded</string>
+    <string name="action_save_to_library">Save to library</string>
+    <string name="action_remove_from_library">Remove from library</string>
 </resources>

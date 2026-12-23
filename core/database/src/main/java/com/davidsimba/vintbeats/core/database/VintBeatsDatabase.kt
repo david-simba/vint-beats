@@ -18,6 +18,8 @@ import com.davidsimba.vintbeats.core.database.entity.PlaylistTrackCrossRef
 import com.davidsimba.vintbeats.core.database.entity.SavedTrackEntity
 import com.davidsimba.vintbeats.core.database.dao.TrackDao
 import com.davidsimba.vintbeats.core.database.dao.ListeningStatsDao
+import com.davidsimba.vintbeats.core.database.dao.SavedMixDao
+import com.davidsimba.vintbeats.core.database.entity.SavedMixEntity
 import com.davidsimba.vintbeats.core.database.entity.ListeningStatEntity
 
 @Database(
@@ -31,8 +33,9 @@ import com.davidsimba.vintbeats.core.database.entity.ListeningStatEntity
         RecentlyPlayedAlbumEntity::class,
         RecentCollectionEntity::class,
         ListeningStatEntity::class,
+        SavedMixEntity::class,
     ],
-    version = 3,
+    version = 4,
     exportSchema = false
 )
 abstract class VintBeatsDatabase : RoomDatabase() {
@@ -44,4 +47,5 @@ abstract class VintBeatsDatabase : RoomDatabase() {
     abstract fun recentlyPlayedAlbumDao(): RecentlyPlayedAlbumDao
     abstract fun recentCollectionDao(): RecentCollectionDao
     abstract fun listeningStatsDao(): ListeningStatsDao
+    abstract fun savedMixDao(): SavedMixDao
 }
