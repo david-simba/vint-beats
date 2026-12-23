@@ -60,6 +60,8 @@ import com.davidsimba.vintbeats.feature.profile.R
 import com.davidsimba.vintbeats.core.designsystem.components.avatar.Avatar
 import com.davidsimba.vintbeats.core.designsystem.components.avatar.AvatarRobot
 import com.davidsimba.vintbeats.feature.profile.ui.components.ProfileCard
+import com.davidsimba.vintbeats.feature.profile.ui.components.StylePicker
+import com.davidsimba.vintbeats.core.designsystem.theme.VintStyles
 import com.davidsimba.vintbeats.feature.profile.ui.components.ProfileEditPill
 import com.davidsimba.vintbeats.feature.profile.ui.components.ProfileIconNavRow
 import com.davidsimba.vintbeats.feature.profile.ui.components.ProfileRowDivider
@@ -87,6 +89,7 @@ fun ProfileScreen(
     val autoDownload by viewModel.autoDownloadFavorites.collectAsStateWithLifecycle()
     val coverAsBackground by viewModel.coverAsBackground.collectAsStateWithLifecycle()
     val analytics by viewModel.analyticsEnabled.collectAsStateWithLifecycle()
+    val styleId by viewModel.styleId.collectAsStateWithLifecycle()
     val update by viewModel.update.collectAsStateWithLifecycle()
     val uriHandler = LocalUriHandler.current
     val context = LocalContext.current
@@ -206,6 +209,25 @@ fun ProfileScreen(
                 subtitle = stringResource(R.string.profile_analytics_subtitle),
                 checked = analytics,
                 onCheckedChange = viewModel::setAnalyticsEnabled,
+            )
+        }
+
+        Spacer(Modifier.height(24.dp))
+
+        ProfileSectionTitle(stringResource(R.string.profile_style_section))
+        ProfileCard {
+            StylePicker(
+                styles = VintStyles,
+                selectedId = styleId,
+                nameOf = { style ->
+                    stringResource(
+                        when (style.id) {
+                            "futuro" -> R.string.profile_style_futuro
+                            else -> R.string.profile_style_vint
+                        },
+                    )
+                },
+                onSelect = { viewModel.setStyle(it.id) },
             )
         }
 

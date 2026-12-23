@@ -54,6 +54,13 @@ class ProfileViewModel @Inject constructor(
     val autoDownloadFavorites: StateFlow<Boolean> = prefs.autoDownloadFavorites
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), false)
 
+    val styleId: StateFlow<String> = prefs.styleId
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), "vint")
+
+    fun setStyle(id: String) {
+        viewModelScope.launch { prefs.setStyleId(id) }
+    }
+
     val analyticsEnabled: StateFlow<Boolean> = prefs.analyticsEnabled
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), false)
 

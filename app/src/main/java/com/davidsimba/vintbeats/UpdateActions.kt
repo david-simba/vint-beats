@@ -130,7 +130,7 @@ private fun PrimaryButton(text: String, onClick: () -> Unit) {
             .padding(horizontal = Spacing.lg, vertical = Spacing.md),
         contentAlignment = Alignment.Center,
     ) {
-        Text(text, color = VintTheme.colors.ink, fontSize = 16.sp, fontWeight = FontWeight.Bold)
+        Text(text, color = VintTheme.colors.onAccent, fontSize = 16.sp, fontWeight = FontWeight.Bold)
     }
 }
 

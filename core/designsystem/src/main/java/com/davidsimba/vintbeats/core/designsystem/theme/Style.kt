@@ -59,6 +59,31 @@ val VintStyleVint = VintStyle(
     ),
 )
 
+/** Frío y tecnológico, como el estilo Futurista de la web: azul noche con acento cian. */
+val VintStyleFuturo = VintStyle(
+    id = "futuro",
+    colors = VintColors(
+        page = Color(0xFF05080F),
+        surface = Color(0xFF0B1424),
+        raised = Color(0xFF12203A),
+        outline = Color(0xFF1E3A5F),
+        ink = Color(0xFFE6F7FF),
+        muted = Color(0xFF7F9BB8),
+        mutedDeep = Color(0xFF566F8A),
+        accent = Color(0xFF22D3EE),
+        accentLight = Color(0xFF67E8F9),
+        accentDeep = Color(0xFF0E7490),
+        onAccent = Color(0xFF02131A),
+        gradientTop = Color(0xFF0A1530),
+        gradientBottom = Color(0xFF05080F),
+    ),
+)
+
+/** Estilos que se pueden elegir en Perfil; el primero es el de siempre. */
+val VintStyles = listOf(VintStyleVint, VintStyleFuturo)
+
+fun vintStyleById(id: String?): VintStyle = VintStyles.firstOrNull { it.id == id } ?: VintStyleVint
+
 val LocalVintStyle = staticCompositionLocalOf { VintStyleVint }
 
 object VintTheme {
