@@ -1,5 +1,7 @@
 package com.davidsimba.vintbeats.feature.library.ui.importer
 
+import androidx.compose.runtime.ReadOnlyComposable
+import com.davidsimba.vintbeats.core.designsystem.theme.VintTheme
 import com.davidsimba.vintbeats.core.designsystem.theme.Spacing
 import com.davidsimba.vintbeats.core.designsystem.theme.Radius
 import androidx.activity.compose.BackHandler
@@ -40,7 +42,6 @@ import com.davidsimba.vintbeats.core.designsystem.components.image.CoverMosaic
 import androidx.compose.foundation.background
 import androidx.compose.ui.draw.shadow
 import androidx.compose.material.icons.rounded.Check
-import com.davidsimba.vintbeats.core.designsystem.theme.colorAcento
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.pluralStringResource
 import coil.compose.AsyncImage
@@ -122,10 +123,14 @@ private val ImportSource.webUrl: String
         ImportSource.YouTubeMusic -> "https://music.youtube.com"
     }
 
-private val Primary = Color(0xFFF4F4F5)
-private val Secondary = Color(0xFFA1A1AA)
-private val CardColor = Color(0xFF1C1C1F)
-private val IconCircle = Color(0xFF27272A)
+private val Primary: Color
+    @Composable @ReadOnlyComposable get() = VintTheme.colors.ink
+private val Secondary: Color
+    @Composable @ReadOnlyComposable get() = VintTheme.colors.muted
+private val CardColor: Color
+    @Composable @ReadOnlyComposable get() = VintTheme.colors.surface
+private val IconCircle: Color
+    @Composable @ReadOnlyComposable get() = VintTheme.colors.raised
 
 /** Importar una playlist de Spotify o YouTube Music. Una sola pantalla con pasos internos. */
 @Composable
@@ -168,7 +173,7 @@ fun ImportPlaylistScreen(
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .background(Color(0xFF0E0E10))
+            .background(VintTheme.colors.page)
             .statusBarsPadding(),
     ) {
         Row(
@@ -318,17 +323,20 @@ private fun SourceOption(source: ImportSource, onClick: () -> Unit) {
         Icon(
             imageVector = Icons.Rounded.ChevronRight,
             contentDescription = null,
-            tint = Color(0xFF71717A),
+            tint = VintTheme.colors.mutedDeep,
             modifier = Modifier.size(20.dp),
         )
     }
 }
 
 private val LabelColor = Color(0xFFD4D4D8)
-private val Hint = Color(0xFF71717A)
+private val Hint: Color
+    @Composable @ReadOnlyComposable get() = VintTheme.colors.mutedDeep
 private val ErrorColor = Color(0xFFE5484D)
-private val OnAccent = Color(0xFF0E0E10)
-private val Background = Color(0xFF0E0E10)
+private val OnAccent: Color
+    @Composable @ReadOnlyComposable get() = VintTheme.colors.page
+private val Background: Color
+    @Composable @ReadOnlyComposable get() = VintTheme.colors.page
 
 @Composable
 private fun LinkStep(
@@ -452,7 +460,7 @@ private fun LinkField(
                 modifier = Modifier
                     .height(40.dp)
                     .clip(CircleShape)
-                    .background(Color(0xFF2A2A2E))
+                    .background(VintTheme.colors.raised)
                     .clickable(role = Role.Button) {
                         clipboard.getText()?.text?.trim()?.takeIf { it.isNotEmpty() }?.let(onLinkChange)
                     }
@@ -486,7 +494,7 @@ private fun OpenSourceButton(text: String, onClick: () -> Unit) {
             .fillMaxWidth()
             .height(48.dp)
             .clip(CircleShape)
-            .border(BorderStroke(1.dp, Color(0xFF3F3F46)), CircleShape)
+            .border(BorderStroke(1.dp, VintTheme.colors.outline), CircleShape)
             .clickable(role = Role.Button, onClick = onClick)
             .padding(horizontal = Spacing.xl),
         horizontalArrangement = Arrangement.Center,
@@ -747,7 +755,7 @@ private fun ImportingStep(
                     .fillMaxWidth(fraction)
                     .height(6.dp)
                     .clip(CircleShape)
-                    .background(colorAcento),
+                    .background(VintTheme.colors.accent),
             )
         }
         Text(

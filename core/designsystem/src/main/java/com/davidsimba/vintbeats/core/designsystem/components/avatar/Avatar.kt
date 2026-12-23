@@ -1,5 +1,6 @@
 package com.davidsimba.vintbeats.core.designsystem.components.avatar
 
+import com.davidsimba.vintbeats.core.designsystem.theme.VintTheme
 import com.davidsimba.vintbeats.core.designsystem.theme.Spacing
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -28,7 +29,6 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import coil.compose.AsyncImage
 import coil.request.ImageRequest
-import com.davidsimba.vintbeats.core.designsystem.theme.VintageGrayDeep
 import java.io.File
 
 /**
@@ -69,7 +69,7 @@ fun Avatar(
             modifier = Modifier
                 .matchParentSize()
                 .clip(CircleShape)
-                .background(if (photoPath != null) VintageGrayDeep else robot.background),
+                .background(if (photoPath != null) VintTheme.colors.mutedDeep else robot.background),
             contentAlignment = Alignment.Center,
         ) {
             if (photoPath != null) {
@@ -97,16 +97,16 @@ fun Avatar(
                 modifier = Modifier
                     .size(38.dp)
                     .align(Alignment.BottomEnd)
-                    .background(Color(0xFF0E0E10), CircleShape)
+                    .background(VintTheme.colors.page, CircleShape)
                     .padding(Spacing.xs)
                     .clip(CircleShape)
-                    .background(Color(0xFFF4F4F5)),
+                    .background(VintTheme.colors.ink),
                 contentAlignment = Alignment.Center,
             ) {
                 Icon(
                     imageVector = Icons.Outlined.CameraAlt,
                     contentDescription = null,
-                    tint = Color(0xFF0E0E10),
+                    tint = VintTheme.colors.page,
                     modifier = Modifier.size(18.dp),
                 )
             }

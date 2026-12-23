@@ -1,5 +1,6 @@
 package com.davidsimba.vintbeats.feature.player.ui.components
 
+import com.davidsimba.vintbeats.core.designsystem.theme.VintTheme
 import com.davidsimba.vintbeats.core.designsystem.theme.Spacing
 import com.davidsimba.vintbeats.core.designsystem.theme.Radius
 import androidx.compose.animation.core.Animatable
@@ -71,11 +72,8 @@ import com.davidsimba.vintbeats.core.model.Track
 import com.davidsimba.vintbeats.feature.player.ui.PlayerState
 import com.davidsimba.vintbeats.core.designsystem.components.track.TrackInfo
 import com.davidsimba.vintbeats.core.designsystem.components.background.rememberPaletteColor
-import com.davidsimba.vintbeats.core.designsystem.theme.VintageGrayDeep
-import com.davidsimba.vintbeats.core.designsystem.theme.VintageRedLight
 import com.davidsimba.vintbeats.core.designsystem.theme.colorAcento
 import com.davidsimba.vintbeats.feature.player.R
-import com.davidsimba.vintbeats.core.designsystem.theme.VintageWhite
 import kotlinx.coroutines.launch
 import kotlin.math.roundToInt
 
@@ -183,7 +181,7 @@ fun MiniPlayer(
                     modifier = Modifier
                         .size(46.dp)
                         .clip(RoundedCornerShape(Radius.sm))
-                        .background(VintageGrayDeep)
+                        .background(VintTheme.colors.mutedDeep)
                 ) {
                     AsyncImage(
                         model = thumbnailUrl,
@@ -213,7 +211,7 @@ fun MiniPlayer(
                             artist = live.subtitle,
                             artistSize = 12.sp,
                             artistWeight = FontWeight.Bold,
-                            artistColor = lerp(colorAcento, Color.White, 0.6f),
+                            artistColor = lerp(VintTheme.colors.accent, Color.White, 0.6f),
                             modifier = Modifier.fillMaxWidth()
                         )
                     } else {
@@ -259,7 +257,7 @@ fun MiniPlayer(
                             contentDescription = stringResource(
                                 if (isFavorite) R.string.mini_player_unlike else R.string.mini_player_like
                             ),
-                            tint = if (isFavorite) colorAcento else VintageWhite,
+                            tint = if (isFavorite) VintTheme.colors.accent else VintTheme.colors.ink,
                             modifier = Modifier.size(24.dp)
                         )
                     }
@@ -273,7 +271,7 @@ fun MiniPlayer(
                             contentDescription = stringResource(
                                 if (isPlaying) R.string.mini_player_pause else R.string.mini_player_play
                             ),
-                            tint = VintageWhite,
+                            tint = VintTheme.colors.ink,
                             modifier = Modifier.size(28.dp)
                         )
                     }
@@ -287,7 +285,7 @@ fun MiniPlayer(
                         Icon(
                             imageVector = Icons.Rounded.SkipNext,
                             contentDescription = stringResource(R.string.mini_player_next),
-                            tint = VintageWhite,
+                            tint = VintTheme.colors.ink,
                             modifier = Modifier.size(24.dp)
                         )
                     }
@@ -324,7 +322,7 @@ private fun LiveButton(live: MiniPlayerLive) {
         contentAlignment = Alignment.Center,
     ) {
         Box(
-            modifier = Modifier.size(40.dp).background(colorAcento, CircleShape),
+            modifier = Modifier.size(40.dp).background(VintTheme.colors.accent, CircleShape),
             contentAlignment = Alignment.Center,
         ) {
             Icon(painter = live.icon, contentDescription = null, tint = Color.White, modifier = Modifier.size(22.dp))
@@ -338,6 +336,8 @@ private fun MiniPlayerProgressBar(
     progress: Float,
     modifier: Modifier = Modifier,
 ) {
+    val inkColor = VintTheme.colors.ink
+    val progressColor = VintTheme.colors.accentLight
     if (isLoading) {
         val shimmerTransition = rememberInfiniteTransition(label = "mini_shimmer")
         val shimmerOffset by shimmerTransition.animateFloat(
@@ -354,7 +354,7 @@ private fun MiniPlayerProgressBar(
             val trackH = 4.dp.toPx()
             val cy = size.height / 2f
             drawRect(
-                color = VintageWhite.copy(alpha = 0.15f),
+                color = inkColor.copy(alpha = 0.15f),
                 topLeft = Offset(0f, cy - trackH / 2),
                 size = Size(w, trackH)
             )
@@ -365,7 +365,7 @@ private fun MiniPlayerProgressBar(
             val drawWidth = drawEnd - drawStart
             if (drawWidth > 0f) {
                 drawRect(
-                    color = VintageWhite.copy(alpha = 0.45f),
+                    color = inkColor.copy(alpha = 0.45f),
                     topLeft = Offset(drawStart, cy - trackH / 2),
                     size = Size(drawWidth, trackH)
                 )
@@ -377,13 +377,13 @@ private fun MiniPlayerProgressBar(
             val trackH = 4.dp.toPx()
             val cy = size.height / 2f
             drawRect(
-                color = VintageWhite.copy(alpha = 0.15f),
+                color = inkColor.copy(alpha = 0.15f),
                 topLeft = Offset(0f, cy - trackH / 2),
                 size = Size(w, trackH)
             )
             if (progress > 0f) {
                 drawRect(
-                    color = VintageRedLight,
+                    color = progressColor,
                     topLeft = Offset(0f, cy - trackH / 2),
                     size = Size(w * progress, trackH)
                 )

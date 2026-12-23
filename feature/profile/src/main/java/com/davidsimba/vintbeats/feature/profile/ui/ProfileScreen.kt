@@ -1,5 +1,6 @@
 package com.davidsimba.vintbeats.feature.profile.ui
 
+import com.davidsimba.vintbeats.core.designsystem.theme.VintTheme
 import com.davidsimba.vintbeats.core.designsystem.theme.Spacing
 import com.davidsimba.vintbeats.core.designsystem.theme.Radius
 import androidx.compose.ui.text.withStyle
@@ -98,7 +99,7 @@ fun ProfileScreen(
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .background(Color(0xFF0E0E10))
+            .background(VintTheme.colors.page)
             .statusBarsPadding()
             .verticalScroll(rememberScrollState())
             .padding(horizontal = Spacing.xl)
@@ -112,13 +113,13 @@ fun ProfileScreen(
                 Icon(
                     imageVector = Icons.AutoMirrored.Rounded.ArrowBack,
                     contentDescription = stringResource(R.string.profile_back),
-                    tint = Color(0xFFF4F4F5),
+                    tint = VintTheme.colors.ink,
                     modifier = Modifier.size(24.dp),
                 )
             }
             Text(
                 text = stringResource(R.string.profile_title),
-                color = Color(0xFFF4F4F5),
+                color = VintTheme.colors.ink,
                 fontSize = 28.sp,
                 fontWeight = FontWeight.ExtraBold,
             )
@@ -137,7 +138,7 @@ fun ProfileScreen(
             Column(modifier = Modifier.weight(1f)) {
                 Text(
                     text = name,
-                    color = Color(0xFFF4F4F5),
+                    color = VintTheme.colors.ink,
                     fontSize = 22.sp,
                     fontWeight = FontWeight.ExtraBold,
                     maxLines = 1,
@@ -282,7 +283,7 @@ fun ProfileScreen(
         Text(
             text = buildAnnotatedString {
                 append(stringResource(R.string.profile_by_studio_prefix))
-                withStyle(SpanStyle(color = Color(0xFFF4F4F5), fontWeight = FontWeight.Bold)) {
+                withStyle(SpanStyle(color = VintTheme.colors.ink, fontWeight = FontWeight.Bold)) {
                     append(stringResource(R.string.profile_by_studio_name))
                 }
                 append(stringResource(R.string.profile_by_studio_suffix))

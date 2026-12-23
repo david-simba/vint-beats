@@ -1,5 +1,6 @@
 package com.davidsimba.vintbeats.feature.player.ui.components
 
+import com.davidsimba.vintbeats.core.designsystem.theme.VintTheme
 import com.davidsimba.vintbeats.core.designsystem.theme.Spacing
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -55,7 +56,7 @@ fun PlayerControls(
     onToggleRepeat: () -> Unit = {},
     onToggleShuffle: () -> Unit = {},
 ) {
-    val inactive = Color(0xFFA1A1AA)
+    val inactive = VintTheme.colors.muted
     Column(modifier = modifier.fillMaxWidth()) {
         LyricsProgressBar(
             positionMs = if (isLoading) 0L else positionMs,

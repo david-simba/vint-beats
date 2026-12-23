@@ -1,5 +1,6 @@
 package com.davidsimba.vintbeats.feature.player.ui.components
 
+import com.davidsimba.vintbeats.core.designsystem.theme.VintTheme
 import com.davidsimba.vintbeats.core.designsystem.theme.Spacing
 import com.davidsimba.vintbeats.core.designsystem.theme.Radius
 import androidx.compose.ui.draw.clip
@@ -46,8 +47,6 @@ import com.davidsimba.vintbeats.core.model.LyricLine
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import com.davidsimba.vintbeats.feature.player.R
-import com.davidsimba.vintbeats.core.designsystem.theme.VintageBgBase
-import com.davidsimba.vintbeats.core.designsystem.theme.VintageWhite
 
 @Composable
 fun PlayerLyricsCard(
@@ -55,7 +54,7 @@ fun PlayerLyricsCard(
     lines: List<LyricLine>,
     isLoading: Boolean = false,
     currentIndex: Int,
-    cardBgColor: Color = VintageBgBase,
+    cardBgColor: Color = VintTheme.colors.raised,
     onExpand: () -> Unit = {}
 ) {
     val listState = rememberLazyListState()
@@ -202,7 +201,7 @@ private fun LyricsSkeleton() {
                     .fillMaxWidth(fraction)
                     .height(12.dp)
                     .background(
-                        color = VintageWhite.copy(alpha = alpha),
+                        color = VintTheme.colors.ink.copy(alpha = alpha),
                         shape = RoundedCornerShape(Radius.sm)
                     )
             )

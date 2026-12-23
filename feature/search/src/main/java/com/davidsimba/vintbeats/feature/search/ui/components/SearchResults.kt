@@ -1,5 +1,6 @@
 package com.davidsimba.vintbeats.feature.search.ui.components
 
+import com.davidsimba.vintbeats.core.designsystem.theme.VintTheme
 import com.davidsimba.vintbeats.core.designsystem.theme.Spacing
 import com.davidsimba.vintbeats.core.designsystem.theme.Radius
 import androidx.compose.foundation.background
@@ -30,16 +31,13 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import coil.compose.AsyncImage
-import com.davidsimba.vintbeats.core.designsystem.theme.Superficie
-import com.davidsimba.vintbeats.core.designsystem.theme.TextoPrincipal
-import com.davidsimba.vintbeats.core.designsystem.theme.TextoSecundario
 import com.davidsimba.vintbeats.feature.search.R
 
 @Composable
 fun SearchSectionTitle(text: String, modifier: Modifier = Modifier) {
     Text(
         text = text,
-        color = TextoPrincipal,
+        color = VintTheme.colors.ink,
         fontSize = 18.sp,
         fontWeight = FontWeight.ExtraBold,
         modifier = modifier
@@ -75,13 +73,13 @@ fun SearchResultRow(
             modifier = Modifier
                 .size(52.dp)
                 .clip(if (circular) CircleShape else RoundedCornerShape(Radius.sm))
-                .background(Superficie),
+                .background(VintTheme.colors.surface),
         )
         Spacer(Modifier.width(12.dp))
         Column(modifier = Modifier.weight(1f)) {
             Text(
                 text = title,
-                color = TextoPrincipal,
+                color = VintTheme.colors.ink,
                 fontSize = 15.sp,
                 fontWeight = FontWeight.Bold,
                 maxLines = 1,
@@ -89,7 +87,7 @@ fun SearchResultRow(
             )
             Text(
                 text = subtitle,
-                color = TextoSecundario,
+                color = VintTheme.colors.muted,
                 fontSize = 13.sp,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
@@ -108,7 +106,7 @@ fun SearchNoResults(query: String, modifier: Modifier = Modifier) {
     ) {
         Text(
             text = stringResource(R.string.search_no_results, query),
-            color = TextoPrincipal,
+            color = VintTheme.colors.ink,
             fontSize = 16.sp,
             fontWeight = FontWeight.Bold,
             textAlign = TextAlign.Center,
@@ -116,7 +114,7 @@ fun SearchNoResults(query: String, modifier: Modifier = Modifier) {
         Spacer(Modifier.height(8.dp))
         Text(
             text = stringResource(R.string.search_no_results_hint),
-            color = TextoSecundario,
+            color = VintTheme.colors.muted,
             fontSize = 14.sp,
             textAlign = TextAlign.Center,
         )

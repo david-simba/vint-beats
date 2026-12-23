@@ -1,5 +1,7 @@
 package com.davidsimba.vintbeats.feature.profile.ui.components
 
+import androidx.compose.runtime.ReadOnlyComposable
+import com.davidsimba.vintbeats.core.designsystem.theme.VintTheme
 import com.davidsimba.vintbeats.core.designsystem.theme.Spacing
 import com.davidsimba.vintbeats.core.designsystem.theme.Radius
 import androidx.compose.animation.animateColorAsState
@@ -42,13 +44,15 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.davidsimba.vintbeats.core.designsystem.theme.VintRed
-import com.davidsimba.vintbeats.core.designsystem.theme.colorAcento
 
-private val CardColor = Color(0xFF1C1C1F)
-private val Secondary = Color(0xFFA1A1AA)
-private val Tertiary = Color(0xFF71717A)
-private val Primary = Color(0xFFF4F4F5)
+private val CardColor: Color
+    @Composable @ReadOnlyComposable get() = VintTheme.colors.surface
+private val Secondary: Color
+    @Composable @ReadOnlyComposable get() = VintTheme.colors.muted
+private val Tertiary: Color
+    @Composable @ReadOnlyComposable get() = VintTheme.colors.mutedDeep
+private val Primary: Color
+    @Composable @ReadOnlyComposable get() = VintTheme.colors.ink
 
 /** Título de sección en mayúsculas ("AJUSTES", "ACERCA DE"). */
 @Composable
@@ -77,7 +81,7 @@ fun ProfileCard(modifier: Modifier = Modifier, content: @Composable ColumnScope.
 
 @Composable
 fun ProfileRowDivider() {
-    Box(Modifier.fillMaxWidth().height(1.dp).background(Color(0xFF27272A)))
+    Box(Modifier.fillMaxWidth().height(1.dp).background(VintTheme.colors.raised))
 }
 
 /** Botón "Editar perfil": pastilla de 32dp con borde y área táctil de 44dp. */
@@ -93,7 +97,7 @@ fun ProfileEditPill(text: String, onClick: () -> Unit) {
             modifier = Modifier
                 .height(32.dp)
                 .clip(CircleShape)
-                .border(BorderStroke(1.dp, Color(0xFF3F3F46)), CircleShape)
+                .border(BorderStroke(1.dp, VintTheme.colors.outline), CircleShape)
                 .padding(horizontal = Spacing.lg),
             verticalAlignment = Alignment.CenterVertically,
         ) {
@@ -125,13 +129,13 @@ fun ProfileSupportCard(title: String, subtitle: String, onClick: () -> Unit) {
             modifier = Modifier
                 .size(40.dp)
                 .clip(CircleShape)
-                .background(colorAcento.copy(alpha = 0.16f)),
+                .background(VintTheme.colors.accent.copy(alpha = 0.16f)),
             contentAlignment = Alignment.Center,
         ) {
             Icon(
                 imageVector = Icons.Rounded.Favorite,
                 contentDescription = null,
-                tint = colorAcento,
+                tint = VintTheme.colors.accent,
                 modifier = Modifier.size(20.dp),
             )
         }
@@ -169,7 +173,7 @@ fun ProfileToggleRow(
             modifier = Modifier
                 .size(36.dp)
                 .clip(RoundedCornerShape(Radius.md))
-                .background(Color(0xFF27272A)),
+                .background(VintTheme.colors.raised),
             contentAlignment = Alignment.Center,
         ) {
             Icon(
@@ -208,7 +212,7 @@ fun ProfileIconNavRow(
             modifier = Modifier
                 .size(36.dp)
                 .clip(RoundedCornerShape(Radius.md))
-                .background(Color(0xFF27272A)),
+                .background(VintTheme.colors.raised),
             contentAlignment = Alignment.Center,
         ) {
             Icon(
@@ -252,7 +256,7 @@ fun ProfileIconNavRow(
             modifier = Modifier
                 .size(36.dp)
                 .clip(RoundedCornerShape(Radius.md))
-                .background(Color(0xFF27272A)),
+                .background(VintTheme.colors.raised),
             contentAlignment = Alignment.Center,
         ) {
             Icon(imageVector = icon, contentDescription = null, tint = Primary, modifier = Modifier.size(18.dp))
@@ -266,13 +270,13 @@ fun ProfileIconNavRow(
             Row(
                 modifier = Modifier
                     .clip(CircleShape)
-                    .background(VintRed.copy(alpha = 0.16f))
+                    .background(VintTheme.colors.accent.copy(alpha = 0.16f))
                     .padding(horizontal = Spacing.md, vertical = Spacing.xs),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                Box(Modifier.size(7.dp).clip(CircleShape).background(VintRed))
+                Box(Modifier.size(7.dp).clip(CircleShape).background(VintTheme.colors.accent))
                 Spacer(Modifier.width(6.dp))
-                Text(text = badge, color = VintRed, fontSize = 12.sp, fontWeight = FontWeight.Bold)
+                Text(text = badge, color = VintTheme.colors.accent, fontSize = 12.sp, fontWeight = FontWeight.Bold)
             }
             Spacer(Modifier.width(8.dp))
         }
@@ -289,7 +293,7 @@ fun ProfileIconNavRow(
 @Composable
 private fun ProfileSwitch(checked: Boolean) {
     val track by animateColorAsState(
-        if (checked) VintRed else Color(0xFF3F3F46),
+        if (checked) VintTheme.colors.accent else VintTheme.colors.outline,
         tween(200),
         label = "switch_track",
     )

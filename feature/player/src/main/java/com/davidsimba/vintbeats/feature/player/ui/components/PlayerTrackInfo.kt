@@ -1,5 +1,6 @@
 package com.davidsimba.vintbeats.feature.player.ui.components
 
+import com.davidsimba.vintbeats.core.designsystem.theme.VintTheme
 import com.davidsimba.vintbeats.core.designsystem.theme.Spacing
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -35,8 +36,6 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.davidsimba.vintbeats.core.designsystem.components.inputs.ClickableText
-import com.davidsimba.vintbeats.core.designsystem.theme.VintageRedLight
-import com.davidsimba.vintbeats.core.designsystem.theme.VintageWhite
 import com.davidsimba.vintbeats.feature.player.R
 
 @Composable
@@ -59,7 +58,7 @@ fun PlayerTrackInfo(
         Column(modifier = Modifier.weight(1f)) {
             Text(
                 text = title,
-                color = VintageWhite,
+                color = VintTheme.colors.ink,
                 fontSize = 20.sp,
                 fontWeight = FontWeight.Bold,
                 maxLines = 1,
@@ -69,7 +68,7 @@ fun PlayerTrackInfo(
             ClickableText(
                 text = artist,
                 onClick = onArtistClick,
-                color = VintageWhite.copy(alpha = if (onArtistClick != null) 1f else 0.7f),
+                color = VintTheme.colors.ink.copy(alpha = if (onArtistClick != null) 1f else 0.7f),
                 fontSize = 14.sp,
             )
             Spacer(Modifier.height(12.dp))
@@ -95,7 +94,7 @@ fun PlayerTrackInfo(
                 contentDescription = stringResource(
                     if (isFavorite) R.string.lyrics_unlike else R.string.lyrics_like
                 ),
-                tint = if (isFavorite) VintageRedLight else VintageWhite,
+                tint = if (isFavorite) VintTheme.colors.accentLight else VintTheme.colors.ink,
                 modifier = Modifier.size(28.dp)
             )
         }

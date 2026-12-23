@@ -1,5 +1,6 @@
 package com.davidsimba.vintbeats.feature.artist.ui.components
 
+import com.davidsimba.vintbeats.core.designsystem.theme.VintTheme
 import com.davidsimba.vintbeats.core.designsystem.theme.Spacing
 import com.davidsimba.vintbeats.core.designsystem.theme.Radius
 import androidx.compose.foundation.background
@@ -37,9 +38,6 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import coil.compose.AsyncImage
-import com.davidsimba.vintbeats.core.designsystem.theme.Fondo
-import com.davidsimba.vintbeats.core.designsystem.theme.Superficie
-import com.davidsimba.vintbeats.core.designsystem.theme.TextoSecundario
 import com.davidsimba.vintbeats.core.model.Album
 import com.davidsimba.vintbeats.feature.artist.R
 
@@ -120,7 +118,7 @@ fun ArtistDiscographySection(
         if (visible.isEmpty() && !showSinglesSkeleton) {
             Text(
                 text = stringResource(R.string.artist_no_singles),
-                color = TextoSecundario,
+                color = VintTheme.colors.muted,
                 fontSize = 14.sp,
                 modifier = Modifier.padding(start = 20.dp, end = 20.dp, top = 16.dp),
             )
@@ -155,15 +153,15 @@ internal fun FilterPill(text: String, selected: Boolean, onClick: () -> Unit) {
                 .height(36.dp)
                 .clip(shape)
                 .then(
-                    if (selected) Modifier.background(Color(0xFFF4F4F5))
-                    else Modifier.border(1.dp, Color(0xFF3F3F46), shape)
+                    if (selected) Modifier.background(VintTheme.colors.ink)
+                    else Modifier.border(1.dp, VintTheme.colors.outline, shape)
                 )
                 .padding(horizontal = Spacing.lg),
             contentAlignment = Alignment.Center,
         ) {
             Text(
                 text = text,
-                color = if (selected) Fondo else Color.White,
+                color = if (selected) VintTheme.colors.page else Color.White,
                 fontSize = 13.sp,
                 fontWeight = FontWeight.Bold,
             )
@@ -190,7 +188,7 @@ internal fun DiscographyCard(album: Album, onClick: () -> Unit, modifier: Modifi
                 .fillMaxWidth()
                 .aspectRatio(1f)
                 .clip(RoundedCornerShape(Radius.sm))
-                .background(Superficie)
+                .background(VintTheme.colors.surface)
         ) {
             AsyncImage(
                 model = album.thumbnailUrl,
@@ -210,7 +208,7 @@ internal fun DiscographyCard(album: Album, onClick: () -> Unit, modifier: Modifi
         )
         Text(
             text = subtitle,
-            color = TextoSecundario,
+            color = VintTheme.colors.muted,
             fontSize = 12.sp,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,

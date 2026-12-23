@@ -1,5 +1,6 @@
 package com.davidsimba.vintbeats.core.designsystem.components.collection
 
+import com.davidsimba.vintbeats.core.designsystem.theme.VintTheme
 import com.davidsimba.vintbeats.core.designsystem.theme.Spacing
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
@@ -29,8 +30,6 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.foundation.background
 import com.davidsimba.vintbeats.core.designsystem.R
-import com.davidsimba.vintbeats.core.designsystem.theme.VintageBgDark
-import com.davidsimba.vintbeats.core.designsystem.theme.VintageWhite
 
 @Composable
 fun rememberScrollAppBarAlpha(lazyListState: LazyListState): Float {
@@ -59,7 +58,7 @@ fun CollectionAppBar(
     Box(
         modifier = modifier
             .fillMaxWidth()
-            .background(VintageBgDark.copy(alpha = alpha))
+            .background(VintTheme.colors.page.copy(alpha = alpha))
             .statusBarsPadding()
     ) {
         Row(
@@ -73,13 +72,13 @@ fun CollectionAppBar(
                 Icon(
                     imageVector = Icons.AutoMirrored.Rounded.ArrowBack,
                     contentDescription = stringResource(R.string.action_back),
-                    tint = VintageWhite,
+                    tint = VintTheme.colors.ink,
                     modifier = Modifier.size(20.dp)
                 )
             }
             Text(
                 text = title,
-                color = VintageWhite,
+                color = VintTheme.colors.ink,
                 fontSize = 18.sp,
                 fontWeight = FontWeight.SemiBold,
                 maxLines = 1,
@@ -94,7 +93,7 @@ fun CollectionAppBar(
             modifier = Modifier
                 .align(Alignment.BottomCenter)
                 .alpha(alpha),
-            color = VintageWhite.copy(alpha = 0.12f)
+            color = VintTheme.colors.ink.copy(alpha = 0.12f)
         )
     }
 }

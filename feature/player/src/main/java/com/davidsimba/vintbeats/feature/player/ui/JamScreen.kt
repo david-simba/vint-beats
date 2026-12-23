@@ -1,5 +1,7 @@
 package com.davidsimba.vintbeats.feature.player.ui
 
+import androidx.compose.runtime.ReadOnlyComposable
+import com.davidsimba.vintbeats.core.designsystem.theme.VintTheme
 import com.davidsimba.vintbeats.core.designsystem.theme.Spacing
 import com.davidsimba.vintbeats.core.designsystem.theme.Radius
 import android.content.Intent
@@ -74,17 +76,21 @@ import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import coil.compose.AsyncImage
 import com.davidsimba.vintbeats.core.designsystem.components.background.rememberLightPaletteColor
-import com.davidsimba.vintbeats.core.designsystem.theme.colorAcento
 import com.davidsimba.vintbeats.core.model.Track
 import com.davidsimba.vintbeats.feature.player.R
 import com.davidsimba.vintbeats.feature.player.ui.components.TrackProgress
 import kotlinx.coroutines.launch
 
-private val ScreenColor = Color(0xFF0E0E10)
-private val CardColor = Color(0xFF1C1C1F)
-private val Line = Color(0xFF27272A)
-private val Secondary = Color(0xFFA1A1AA)
-private val Tertiary = Color(0xFF71717A)
+private val ScreenColor: Color
+    @Composable @ReadOnlyComposable get() = VintTheme.colors.page
+private val CardColor: Color
+    @Composable @ReadOnlyComposable get() = VintTheme.colors.surface
+private val Line: Color
+    @Composable @ReadOnlyComposable get() = VintTheme.colors.raised
+private val Secondary: Color
+    @Composable @ReadOnlyComposable get() = VintTheme.colors.muted
+private val Tertiary: Color
+    @Composable @ReadOnlyComposable get() = VintTheme.colors.mutedDeep
 private val Soft = Color.White.copy(alpha = 0.08f)
 
 /** Pestaña "Juntos": sin sala, crear o entrar con un código; dentro, lo que suena y la cola compartida. */
@@ -216,7 +222,7 @@ private fun JamRoom(
     val shareText = stringResource(R.string.jam_share_text, viewModel.jamLink(room.id))
     val members = room.members.coerceAtLeast(1)
     // Como en el DJ, el fondo se tiñe con el color claro de la portada.
-    val tint = rememberLightPaletteColor(track?.albumImageUrl, colorAcento)
+    val tint = rememberLightPaletteColor(track?.albumImageUrl, VintTheme.colors.accent)
     val tintAlpha by animateFloatAsState(if (track != null) 0.4f else 0f, tween(600), label = "jam_bg_tint")
 
     Column(
@@ -290,7 +296,7 @@ private fun LiveBadge(connected: Boolean) {
         modifier = Modifier.height(28.dp).clip(CircleShape).background(Soft).padding(horizontal = Spacing.md),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Box(Modifier.size(7.dp).clip(CircleShape).background(if (connected) colorAcento else Tertiary))
+        Box(Modifier.size(7.dp).clip(CircleShape).background(if (connected) VintTheme.colors.accent else Tertiary))
         Spacer(Modifier.width(7.dp))
         Text(stringResource(R.string.jam_live), color = Color.White, fontSize = 11.sp, fontWeight = FontWeight.ExtraBold, letterSpacing = 1.sp)
     }

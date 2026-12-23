@@ -1,5 +1,6 @@
 package com.davidsimba.vintbeats.feature.library.ui.addsongs
 
+import com.davidsimba.vintbeats.core.designsystem.theme.VintTheme
 import com.davidsimba.vintbeats.core.designsystem.theme.Spacing
 import com.davidsimba.vintbeats.core.designsystem.R as DsR
 
@@ -27,7 +28,6 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.davidsimba.vintbeats.core.designsystem.components.inputs.SearchField
 import com.davidsimba.vintbeats.core.designsystem.components.inputs.Checkbox
 import com.davidsimba.vintbeats.core.designsystem.components.track.TrackCard
-import com.davidsimba.vintbeats.core.designsystem.theme.VintageGray
 
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
@@ -67,7 +67,7 @@ fun AddSongsScreen(
                         modifier = Modifier.fillParentMaxSize(),
                         contentAlignment = Alignment.Center
                     ) {
-                        CircularProgressIndicator(color = VintageGray)
+                        CircularProgressIndicator(color = VintTheme.colors.muted)
                     }
                 }
             } else {

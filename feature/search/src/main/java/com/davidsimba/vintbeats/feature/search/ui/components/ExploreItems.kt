@@ -1,5 +1,6 @@
 package com.davidsimba.vintbeats.feature.search.ui.components
 
+import com.davidsimba.vintbeats.core.designsystem.theme.VintTheme
 import com.davidsimba.vintbeats.core.designsystem.theme.Spacing
 import com.davidsimba.vintbeats.core.designsystem.theme.Radius
 import androidx.compose.foundation.background
@@ -34,9 +35,6 @@ import com.davidsimba.vintbeats.core.model.PlaylistSummary
 import com.davidsimba.vintbeats.feature.search.ui.CategorySheetState
 import androidx.compose.material3.CircularProgressIndicator
 import com.davidsimba.vintbeats.core.designsystem.components.track.TrackInfo
-import com.davidsimba.vintbeats.core.designsystem.theme.VintageBgDark
-import com.davidsimba.vintbeats.core.designsystem.theme.VintageGray
-import com.davidsimba.vintbeats.core.designsystem.theme.VintageWhite
 import com.davidsimba.vintbeats.feature.search.R
 
 fun LazyListScope.exploreGrid(
@@ -101,7 +99,7 @@ fun CategorySheetContent(
                 modifier = Modifier.fillMaxWidth().height(200.dp),
                 contentAlignment = Alignment.Center
             ) {
-                CircularProgressIndicator(color = VintageGray)
+                CircularProgressIndicator(color = VintTheme.colors.muted)
             }
         }
         is CategorySheetState.Error -> {
@@ -109,7 +107,7 @@ fun CategorySheetContent(
                 modifier = Modifier.fillMaxWidth().height(200.dp),
                 contentAlignment = Alignment.Center
             ) {
-                Text(stringResource(R.string.explore_playlists_error), color = VintageGray, fontSize = 14.sp)
+                Text(stringResource(R.string.explore_playlists_error), color = VintTheme.colors.muted, fontSize = 14.sp)
             }
         }
         is CategorySheetState.Success -> {
@@ -118,7 +116,7 @@ fun CategorySheetContent(
                 item {
                     Text(
                         text = result.title,
-                        color = VintageWhite,
+                        color = VintTheme.colors.ink,
                         fontSize = 18.sp,
                         fontWeight = FontWeight.Bold,
                         modifier = Modifier.padding(horizontal = 20.dp, vertical = 12.dp)
@@ -149,7 +147,7 @@ fun PlaylistRow(playlist: PlaylistSummary, onClick: () -> Unit) {
             modifier = Modifier
                 .size(56.dp)
                 .clip(RoundedCornerShape(Radius.sm))
-                .background(VintageBgDark)
+                .background(VintTheme.colors.page)
         )
         Spacer(Modifier.width(14.dp))
         TrackInfo(

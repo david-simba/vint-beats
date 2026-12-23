@@ -1,5 +1,7 @@
 package com.davidsimba.vintbeats.feature.player.ui.components
 
+import androidx.compose.runtime.ReadOnlyComposable
+import com.davidsimba.vintbeats.core.designsystem.theme.VintTheme
 import com.davidsimba.vintbeats.core.designsystem.theme.Spacing
 import com.davidsimba.vintbeats.core.designsystem.theme.Radius
 import androidx.compose.animation.core.Animatable
@@ -51,7 +53,6 @@ import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import coil.compose.AsyncImage
-import com.davidsimba.vintbeats.core.designsystem.theme.VintageRedLight
 import com.davidsimba.vintbeats.core.model.Track
 import com.davidsimba.vintbeats.feature.player.R
 import kotlinx.coroutines.launch
@@ -59,7 +60,8 @@ import sh.calvin.reorderable.ReorderableColumn
 import kotlin.math.roundToInt
 
 private const val CollapsedCount = 4
-private val Secondary = Color(0xFFA1A1AA)
+private val Secondary: Color
+    @Composable @ReadOnlyComposable get() = VintTheme.colors.muted
 
 /**
  * Tarjeta "A continuación": las 4 siguientes canciones de la cola. "Ver cola completa" la despliega
@@ -194,7 +196,7 @@ private fun QueueRow(
                 Icon(
                     imageVector = Icons.Rounded.DragHandle,
                     contentDescription = null,
-                    tint = Color(0xFF71717A),
+                    tint = VintTheme.colors.mutedDeep,
                     modifier = Modifier.size(24.dp),
                 )
             }
@@ -222,7 +224,7 @@ private fun SwipeToRemoveBox(
             modifier = Modifier
                 .matchParentSize()
                 .clip(RoundedCornerShape(Radius.sm))
-                .background(VintageRedLight)
+                .background(VintTheme.colors.accentLight)
                 .graphicsLayer {
                     alpha = if (width <= 0f || offsetX.value >= 0f) 0f
                     else (0.3f + (-offsetX.value / width).coerceIn(0f, 1f) * 0.6f).coerceAtMost(0.9f)

@@ -1,5 +1,6 @@
 package com.davidsimba.vintbeats.core.designsystem.components.feedback
 
+import com.davidsimba.vintbeats.core.designsystem.theme.VintTheme
 import com.davidsimba.vintbeats.core.designsystem.theme.Radius
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.AlertDialog as MaterialAlertDialog
@@ -10,11 +11,6 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.davidsimba.vintbeats.core.designsystem.theme.VintageBgBase
-import com.davidsimba.vintbeats.core.designsystem.theme.VintageGrayMid
-import com.davidsimba.vintbeats.core.designsystem.theme.VintageRedLight
-import com.davidsimba.vintbeats.core.designsystem.theme.VintageWhite
-import com.davidsimba.vintbeats.core.designsystem.theme.VintageWhiteWarm
 
 @Composable
 fun AlertDialog(
@@ -24,23 +20,23 @@ fun AlertDialog(
     dismissLabel: String,
     onConfirm: () -> Unit,
     onDismiss: () -> Unit,
-    confirmColor: Color = VintageRedLight,
+    confirmColor: Color = VintTheme.colors.accentLight,
 ) {
     MaterialAlertDialog(
         onDismissRequest = onDismiss,
-        containerColor = VintageBgBase,
+        containerColor = VintTheme.colors.raised,
         shape = RoundedCornerShape(Radius.lg),
         title = {
             Text(
                 text = title,
-                color = VintageWhiteWarm,
+                color = VintTheme.colors.ink,
                 fontSize = 17.sp,
                 fontWeight = FontWeight.SemiBold,
             )
         },
         text = message?.let {
             {
-                Text(text = it, color = VintageGrayMid, fontSize = 14.sp)
+                Text(text = it, color = VintTheme.colors.muted, fontSize = 14.sp)
             }
         },
         confirmButton = {
@@ -50,7 +46,7 @@ fun AlertDialog(
         },
         dismissButton = {
             TextButton(onClick = onDismiss) {
-                Text(text = dismissLabel, color = VintageWhite.copy(alpha = 0.5f))
+                Text(text = dismissLabel, color = VintTheme.colors.ink.copy(alpha = 0.5f))
             }
         },
     )

@@ -1,5 +1,6 @@
 package com.davidsimba.vintbeats.feature.artist.ui
 
+import com.davidsimba.vintbeats.core.designsystem.theme.VintTheme
 import com.davidsimba.vintbeats.core.designsystem.theme.Spacing
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -37,8 +38,6 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.davidsimba.vintbeats.core.designsystem.components.feedback.LocalIsOnline
 import com.davidsimba.vintbeats.core.designsystem.components.feedback.NoConnectionState
-import com.davidsimba.vintbeats.core.designsystem.theme.Fondo
-import com.davidsimba.vintbeats.core.designsystem.theme.TextoSecundario
 import com.davidsimba.vintbeats.core.model.Album
 import com.davidsimba.vintbeats.feature.artist.R
 import com.davidsimba.vintbeats.feature.artist.ui.components.DiscographyCard
@@ -70,7 +69,7 @@ fun ArtistDiscographyScreen(
         if (isOnline && uiState is DiscographyUiState.Error) viewModel.load()
     }
 
-    Box(modifier = Modifier.fillMaxSize().background(Fondo).statusBarsPadding()) {
+    Box(modifier = Modifier.fillMaxSize().background(VintTheme.colors.page).statusBarsPadding()) {
         Row(
             modifier = Modifier.padding(horizontal = 4.dp, vertical = 4.dp),
             verticalAlignment = Alignment.CenterVertically,
@@ -120,7 +119,7 @@ fun ArtistDiscographyScreen(
                             item(span = { GridItemSpan(maxLineSpan) }) {
                                 Text(
                                     text = stringResource(R.string.artist_discography_empty),
-                                    color = TextoSecundario,
+                                    color = VintTheme.colors.muted,
                                     fontSize = 14.sp,
                                     modifier = Modifier.padding(top = 8.dp),
                                 )

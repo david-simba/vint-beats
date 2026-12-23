@@ -1,5 +1,6 @@
 package com.davidsimba.vintbeats.core.designsystem.components.cards
 
+import com.davidsimba.vintbeats.core.designsystem.theme.VintTheme
 import com.davidsimba.vintbeats.core.designsystem.theme.Spacing
 import com.davidsimba.vintbeats.core.designsystem.theme.Radius
 import androidx.compose.foundation.Image
@@ -16,6 +17,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -32,22 +34,25 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import coil.compose.AsyncImage
 import com.davidsimba.vintbeats.core.designsystem.R
-import com.davidsimba.vintbeats.core.designsystem.theme.VintageBgDark
 import com.davidsimba.vintbeats.core.designsystem.theme.VintageBlue
 import com.davidsimba.vintbeats.core.designsystem.theme.VintageBlueDeep
 import com.davidsimba.vintbeats.core.designsystem.theme.VintageGreen
 import com.davidsimba.vintbeats.core.designsystem.theme.VintageGreenDeep
 import com.davidsimba.vintbeats.core.designsystem.theme.VintageOrange
 import com.davidsimba.vintbeats.core.designsystem.theme.VintageOrangeDeep
-import com.davidsimba.vintbeats.core.designsystem.theme.VintageRed
-import com.davidsimba.vintbeats.core.designsystem.theme.VintageRedDeep
-import com.davidsimba.vintbeats.core.designsystem.theme.VintageWhite
 import kotlin.math.absoluteValue
 
-private val accentColors = listOf(VintageRed, VintageOrange, VintageGreen, VintageBlue)
-private val accentDeepColors = listOf(VintageRedDeep, VintageOrangeDeep, VintageGreenDeep, VintageBlueDeep)
-internal fun playlistAccentFor(id: String) = accentColors[id.hashCode().absoluteValue % accentColors.size]
-internal fun playlistAccentDeepFor(id: String) = accentDeepColors[id.hashCode().absoluteValue % accentDeepColors.size]
+@Composable
+internal fun playlistAccentFor(id: String): Color {
+    val colors = listOf(VintTheme.colors.accent, VintageOrange, VintageGreen, VintageBlue)
+    return colors[id.hashCode().absoluteValue % colors.size]
+}
+
+@Composable
+internal fun playlistAccentDeepFor(id: String): Color {
+    val colors = listOf(VintTheme.colors.accentDeep, VintageOrangeDeep, VintageGreenDeep, VintageBlueDeep)
+    return colors[id.hashCode().absoluteValue % colors.size]
+}
 
 @Composable
 fun PlaylistCard(
@@ -93,13 +98,13 @@ fun PlaylistCard(
                 modifier = Modifier
                     .fillMaxWidth()
                     .weight(1f)
-                    .background(VintageWhite)
+                    .background(VintTheme.colors.ink)
             )
         }
 
         Text(
             text = stringResource(R.string.mix_this_is),
-            color = VintageWhite,
+            color = VintTheme.colors.ink,
             fontSize = 12.sp,
             fontWeight = FontWeight.SemiBold,
             textAlign = TextAlign.Center,
@@ -111,7 +116,7 @@ fun PlaylistCard(
         Image(
             painter = painterResource(R.drawable.ic_vint_logo),
             contentDescription = null,
-            colorFilter = ColorFilter.tint(VintageWhite, BlendMode.SrcIn),
+            colorFilter = ColorFilter.tint(VintTheme.colors.ink, BlendMode.SrcIn),
             modifier = Modifier
                 .size(32.dp)
                 .align(Alignment.TopStart)
@@ -130,7 +135,7 @@ fun PlaylistCard(
 
         Text(
             text = name,
-            color = VintageBgDark,
+            color = VintTheme.colors.page,
             fontSize = 14.sp,
             fontWeight = FontWeight.ExtraBold,
             maxLines = 1,

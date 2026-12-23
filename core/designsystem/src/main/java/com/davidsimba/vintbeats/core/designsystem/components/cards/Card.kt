@@ -1,5 +1,6 @@
 package com.davidsimba.vintbeats.core.designsystem.components.cards
 
+import com.davidsimba.vintbeats.core.designsystem.theme.VintTheme
 import com.davidsimba.vintbeats.core.designsystem.theme.Spacing
 import com.davidsimba.vintbeats.core.designsystem.theme.Radius
 import androidx.compose.foundation.background
@@ -14,13 +15,12 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
-import com.davidsimba.vintbeats.core.designsystem.theme.VintageBgBase
 import com.davidsimba.vintbeats.core.designsystem.theme.VintageWhiteMid
 
 @Composable
 fun Card(
     modifier: Modifier = Modifier,
-    backgroundColor: Color = VintageBgBase,
+    backgroundColor: Color = VintTheme.colors.raised,
     content: @Composable ColumnScope.() -> Unit
 ) {
     Column(

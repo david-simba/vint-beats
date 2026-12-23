@@ -1,12 +1,10 @@
 package com.davidsimba.vintbeats.core.designsystem.components.inputs
 
+import com.davidsimba.vintbeats.core.designsystem.theme.VintTheme
 import androidx.compose.material3.Checkbox as MaterialCheckbox
 import androidx.compose.material3.CheckboxDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import com.davidsimba.vintbeats.core.designsystem.theme.VintageGrayMid
-import com.davidsimba.vintbeats.core.designsystem.theme.VintageRedLight
-import com.davidsimba.vintbeats.core.designsystem.theme.VintageWhite
 
 @Composable
 fun Checkbox(
@@ -19,9 +17,9 @@ fun Checkbox(
         onCheckedChange = onCheckedChange,
         modifier = modifier,
         colors = CheckboxDefaults.colors(
-            checkedColor = VintageRedLight,
-            uncheckedColor = VintageGrayMid,
-            checkmarkColor = VintageWhite
+            checkedColor = VintTheme.colors.accentLight,
+            uncheckedColor = VintTheme.colors.muted,
+            checkmarkColor = VintTheme.colors.ink
         )
     )
 }

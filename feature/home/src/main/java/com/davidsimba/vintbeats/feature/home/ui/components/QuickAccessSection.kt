@@ -1,5 +1,6 @@
 package com.davidsimba.vintbeats.feature.home.ui.components
 
+import com.davidsimba.vintbeats.core.designsystem.theme.VintTheme
 import com.davidsimba.vintbeats.core.designsystem.theme.Spacing
 import com.davidsimba.vintbeats.core.designsystem.theme.Radius
 import androidx.compose.foundation.background
@@ -29,9 +30,6 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import coil.compose.AsyncImage
-import com.davidsimba.vintbeats.core.designsystem.theme.Superficie
-import com.davidsimba.vintbeats.core.designsystem.theme.TextoPrincipal
-import com.davidsimba.vintbeats.core.designsystem.theme.colorAcento
 import com.davidsimba.vintbeats.feature.home.R
 import com.davidsimba.vintbeats.feature.home.domain.QuickAccessItem
 
@@ -77,19 +75,19 @@ private fun QuickAccessTile(
         modifier = modifier
             .height(48.dp)
             .clip(RoundedCornerShape(Radius.sm))
-            .background(Superficie)
+            .background(VintTheme.colors.surface)
             .clickable(onClick = onClick),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         if (item is QuickAccessItem.Favorites) {
             Box(
-                modifier = Modifier.size(48.dp).background(colorAcento),
+                modifier = Modifier.size(48.dp).background(VintTheme.colors.accent),
                 contentAlignment = Alignment.Center,
             ) {
                 Icon(
                     imageVector = Icons.Rounded.Favorite,
                     contentDescription = null,
-                    tint = TextoPrincipal,
+                    tint = VintTheme.colors.ink,
                     modifier = Modifier.size(24.dp),
                 )
             }
@@ -98,12 +96,12 @@ private fun QuickAccessTile(
                 model = item.thumbnailUrl,
                 contentDescription = null,
                 contentScale = ContentScale.Crop,
-                modifier = Modifier.size(48.dp).background(Superficie),
+                modifier = Modifier.size(48.dp).background(VintTheme.colors.surface),
             )
         }
         Text(
             text = title,
-            color = TextoPrincipal,
+            color = VintTheme.colors.ink,
             fontSize = 13.sp,
             fontWeight = FontWeight.Bold,
             maxLines = 2,

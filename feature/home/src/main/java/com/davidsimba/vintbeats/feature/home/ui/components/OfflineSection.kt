@@ -1,5 +1,7 @@
 package com.davidsimba.vintbeats.feature.home.ui.components
 
+import androidx.compose.runtime.ReadOnlyComposable
+import com.davidsimba.vintbeats.core.designsystem.theme.VintTheme
 import com.davidsimba.vintbeats.core.designsystem.theme.Spacing
 import com.davidsimba.vintbeats.core.designsystem.theme.Radius
 import androidx.compose.animation.AnimatedVisibility
@@ -39,12 +41,14 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import coil.compose.AsyncImage
 import com.davidsimba.vintbeats.core.designsystem.R as DsR
-import com.davidsimba.vintbeats.core.designsystem.theme.TextoPrincipal
 import com.davidsimba.vintbeats.core.model.Track
 
-private val CardColor = Color(0xFF1C1C1F)
-private val DividerColor = Color(0xFF27272A)
-private val Muted = Color(0xFFA1A1AA)
+private val CardColor: Color
+    @Composable @ReadOnlyComposable get() = VintTheme.colors.surface
+private val DividerColor: Color
+    @Composable @ReadOnlyComposable get() = VintTheme.colors.raised
+private val Muted: Color
+    @Composable @ReadOnlyComposable get() = VintTheme.colors.muted
 
 /** "Disponible sin conexión": una tarjeta con dos filas, las descargas y las escuchadas hace poco. */
 @Composable
@@ -62,7 +66,7 @@ fun OfflineSection(
     Column(modifier = modifier.padding(top = 16.dp, bottom = 32.dp)) {
         Text(
             text = stringResource(DsR.string.offline_section_title),
-            color = TextoPrincipal,
+            color = VintTheme.colors.ink,
             fontSize = 20.sp,
             fontWeight = FontWeight.ExtraBold,
             modifier = Modifier.padding(horizontal = 20.dp),
@@ -112,7 +116,7 @@ private fun OfflineBadge() {
             modifier = Modifier
                 .height(24.dp)
                 .clip(CircleShape)
-                .background(Color(0xFF2A2A2E))
+                .background(VintTheme.colors.raised)
                 .padding(horizontal = Spacing.md),
             verticalAlignment = Alignment.CenterVertically,
         ) {
@@ -149,7 +153,7 @@ private fun OfflineRow(
         Column(modifier = Modifier.weight(1f).padding(horizontal = Spacing.lg)) {
             Text(
                 text = title,
-                color = TextoPrincipal,
+                color = VintTheme.colors.ink,
                 fontSize = 15.sp,
                 fontWeight = FontWeight.ExtraBold,
                 maxLines = 1,
@@ -167,10 +171,10 @@ private fun OfflineRow(
             contentAlignment = Alignment.Center,
         ) {
             Box(
-                modifier = Modifier.size(40.dp).background(Color(0xFFF4F4F5), CircleShape),
+                modifier = Modifier.size(40.dp).background(VintTheme.colors.ink, CircleShape),
                 contentAlignment = Alignment.Center,
             ) {
-                Icon(Icons.Rounded.PlayArrow, contentDescription = null, tint = Color(0xFF0E0E10), modifier = Modifier.size(24.dp))
+                Icon(Icons.Rounded.PlayArrow, contentDescription = null, tint = VintTheme.colors.page, modifier = Modifier.size(24.dp))
             }
         }
     }

@@ -1,5 +1,7 @@
 package com.davidsimba.vintbeats.dj
 
+import androidx.compose.runtime.ReadOnlyComposable
+import com.davidsimba.vintbeats.core.designsystem.theme.VintTheme
 import com.davidsimba.vintbeats.core.designsystem.theme.Spacing
 import com.davidsimba.vintbeats.core.designsystem.theme.Radius
 import androidx.compose.animation.AnimatedVisibility
@@ -84,16 +86,16 @@ import coil.compose.AsyncImage
 import com.davidsimba.vintbeats.R
 import com.davidsimba.vintbeats.core.designsystem.components.background.rememberLightPaletteColor
 import com.davidsimba.vintbeats.core.designsystem.components.inputs.TextField
-import com.davidsimba.vintbeats.core.designsystem.theme.Fondo
-import com.davidsimba.vintbeats.core.designsystem.theme.Superficie
-import com.davidsimba.vintbeats.core.designsystem.theme.colorAcento
 import com.davidsimba.vintbeats.feature.player.ui.PlaybackViewModel
 import com.davidsimba.vintbeats.feature.player.ui.PlayerState
 import com.davidsimba.vintbeats.feature.player.ui.components.TrackProgress
 
-private val White = Color(0xFFF4F4F5)
-private val Dark = Color(0xFF0E0E10)
-private val Muted = Color(0xFFA1A1AA)
+private val White: Color
+    @Composable @ReadOnlyComposable get() = VintTheme.colors.ink
+private val Dark: Color
+    @Composable @ReadOnlyComposable get() = VintTheme.colors.page
+private val Muted: Color
+    @Composable @ReadOnlyComposable get() = VintTheme.colors.muted
 private val Soft = Color(0xFFD4D4D8)
 
 @Composable
@@ -115,13 +117,13 @@ fun DjScreen(
     val startSession = { djViewModel.start(playbackViewModel) }
 
     // En vivo, el fondo se tiñe con el color claro de la portada actual (degradado suave hacia el fondo oscuro).
-    val tint = rememberLightPaletteColor(if (live) currentTrack?.albumImageUrl else null, colorAcento)
+    val tint = rememberLightPaletteColor(if (live) currentTrack?.albumImageUrl else null, VintTheme.colors.accent)
     val tintAlpha by animateFloatAsState(if (live) 0.4f else 0f, tween(600), label = "dj_bg_tint")
 
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .background(Fondo)
+            .background(VintTheme.colors.page)
             .background(
                 Brush.verticalGradient(
                     0f to tint.copy(alpha = tintAlpha),
@@ -249,7 +251,7 @@ fun DjScreen(
                             model = track.albumImageUrl,
                             contentDescription = null,
                             contentScale = ContentScale.Crop,
-                            modifier = Modifier.size(48.dp).clip(RoundedCornerShape(Radius.sm)).background(Superficie),
+                            modifier = Modifier.size(48.dp).clip(RoundedCornerShape(Radius.sm)).background(VintTheme.colors.surface),
                         )
                         Column(modifier = Modifier.weight(1f).padding(horizontal = Spacing.md)) {
                             Text(
@@ -342,7 +344,7 @@ private fun LiveBadge() {
             .padding(horizontal = Spacing.md),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Box(Modifier.size(7.dp).clip(CircleShape).background(colorAcento))
+        Box(Modifier.size(7.dp).clip(CircleShape).background(VintTheme.colors.accent))
         Spacer(Modifier.width(7.dp))
         Text(
             text = stringResource(R.string.dj_live_badge),
@@ -432,7 +434,7 @@ private fun AskSheet(onDismiss: () -> Unit, onSend: (String) -> Unit) {
     ModalBottomSheet(
         onDismissRequest = onDismiss,
         sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true),
-        containerColor = Superficie,
+        containerColor = VintTheme.colors.surface,
     ) {
         Column(
             modifier = Modifier
@@ -447,7 +449,7 @@ private fun AskSheet(onDismiss: () -> Unit, onSend: (String) -> Unit) {
                 onValueChange = { prompt = it.take(200) },
                 label = stringResource(R.string.dj_prompt_label),
                 placeholder = stringResource(R.string.dj_prompt_placeholder),
-                borderColor = if (canSend) White else Color(0xFF27272A),
+                borderColor = if (canSend) White else VintTheme.colors.raised,
                 keyboardOptions = KeyboardOptions(
                     capitalization = KeyboardCapitalization.Sentences,
                     imeAction = ImeAction.Send,
@@ -467,7 +469,7 @@ private fun AskSheet(onDismiss: () -> Unit, onSend: (String) -> Unit) {
                         modifier = Modifier
                             .heightIn(min = 44.dp)
                             .clip(RoundedCornerShape(Radius.xl))
-                            .border(1.dp, Color(0xFF3F3F46), RoundedCornerShape(Radius.xl))
+                            .border(1.dp, VintTheme.colors.outline, RoundedCornerShape(Radius.xl))
                             .clickable(role = Role.Button) { prompt = text }
                             .padding(horizontal = Spacing.lg),
                         contentAlignment = Alignment.Center,
@@ -482,13 +484,13 @@ private fun AskSheet(onDismiss: () -> Unit, onSend: (String) -> Unit) {
                     .fillMaxWidth()
                     .height(52.dp)
                     .clip(CircleShape)
-                    .background(if (canSend) White else Color(0xFF27272A))
+                    .background(if (canSend) White else VintTheme.colors.raised)
                     .clickable(enabled = canSend, role = Role.Button) { onSend(prompt) },
                 contentAlignment = Alignment.Center,
             ) {
                 Text(
                     text = stringResource(R.string.dj_send),
-                    color = if (canSend) Dark else Color(0xFF71717A),
+                    color = if (canSend) Dark else VintTheme.colors.mutedDeep,
                     fontSize = 15.sp,
                     fontWeight = FontWeight.ExtraBold,
                 )

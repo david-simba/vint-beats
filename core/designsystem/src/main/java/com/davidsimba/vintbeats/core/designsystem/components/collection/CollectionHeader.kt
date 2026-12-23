@@ -1,5 +1,6 @@
 package com.davidsimba.vintbeats.core.designsystem.components.collection
 
+import com.davidsimba.vintbeats.core.designsystem.theme.VintTheme
 import com.davidsimba.vintbeats.core.designsystem.theme.Spacing
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.contentDescription
@@ -42,8 +43,6 @@ import androidx.compose.ui.unit.sp
 import coil.compose.AsyncImage
 import com.davidsimba.vintbeats.core.designsystem.components.image.CoverMosaic
 import com.davidsimba.vintbeats.core.designsystem.R
-import com.davidsimba.vintbeats.core.designsystem.theme.VintageBgDark
-import com.davidsimba.vintbeats.core.designsystem.theme.VintageWhite
 
 /** Estado del botón "Descargar todo" de un álbum o playlist. */
 sealed interface DownloadAllState {
@@ -60,7 +59,7 @@ fun CollectionHeader(
     imageUrl: String?,
     imageUrls: List<String> = emptyList(),
     placeholderIcon: ImageVector,
-    iconTint: Color = VintageWhite,
+    iconTint: Color = VintTheme.colors.ink,
     containerHeight: Dp = 420.dp,
     imageAlignment: Alignment = Alignment.Center,
     isPlaying: Boolean = false,
@@ -93,7 +92,7 @@ fun CollectionHeader(
                         Brush.radialGradient(
                             colors = listOf(
                                 iconTint.copy(alpha = 0.12f),
-                                VintageBgDark
+                                VintTheme.colors.page
                             ),
                             radius = 800f
                         )
@@ -117,7 +116,7 @@ fun CollectionHeader(
                         colorStops = arrayOf(
                             0.0f to Color.Black.copy(alpha = 0.0f),
                             0.45f to Color.Black.copy(alpha = 0.1f),
-                            1.0f to VintageBgDark
+                            1.0f to VintTheme.colors.page
                         )
                     )
                 )
@@ -133,7 +132,7 @@ fun CollectionHeader(
             Column(modifier = Modifier.weight(1f)) {
                 Text(
                     text = title,
-                    color = VintageWhite,
+                    color = VintTheme.colors.ink,
                     fontSize = 28.sp,
                     fontWeight = FontWeight.Black,
                     maxLines = 2,
@@ -143,7 +142,7 @@ fun CollectionHeader(
                     Spacer(Modifier.height(4.dp))
                     Text(
                         text = subtitle,
-                        color = VintageWhite.copy(alpha = 0.7f),
+                        color = VintTheme.colors.ink.copy(alpha = 0.7f),
                         fontSize = 14.sp,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis
@@ -162,7 +161,7 @@ fun CollectionHeader(
                     contentAlignment = Alignment.Center,
                     modifier = Modifier
                         .size(52.dp)
-                        .border(1.5.dp, VintageWhite.copy(alpha = 0.4f), CircleShape)
+                        .border(1.5.dp, VintTheme.colors.ink.copy(alpha = 0.4f), CircleShape)
                 ) {
                     IconButton(
                         onClick = onPlayAll,
@@ -171,7 +170,7 @@ fun CollectionHeader(
                         Icon(
                             imageVector = if (isPlaying) Icons.Rounded.Pause else Icons.Rounded.PlayArrow,
                             contentDescription = stringResource(R.string.action_play_all),
-                            tint = VintageWhite,
+                            tint = VintTheme.colors.ink,
                             modifier = Modifier.size(30.dp)
                         )
                     }
@@ -194,31 +193,31 @@ private fun DownloadAllButton(state: DownloadAllState, onClick: () -> Unit) {
         contentAlignment = Alignment.Center,
         modifier = Modifier
             .size(52.dp)
-            .border(1.5.dp, VintageWhite.copy(alpha = 0.4f), CircleShape)
+            .border(1.5.dp, VintTheme.colors.ink.copy(alpha = 0.4f), CircleShape)
             .semantics { contentDescription = description }
     ) {
         when (state) {
             DownloadAllState.Idle -> IconButton(onClick = onClick, modifier = Modifier.size(52.dp)) {
-                Icon(Icons.Rounded.Download, contentDescription = null, tint = VintageWhite, modifier = Modifier.size(26.dp))
+                Icon(Icons.Rounded.Download, contentDescription = null, tint = VintTheme.colors.ink, modifier = Modifier.size(26.dp))
             }
             is DownloadAllState.InProgress -> {
                 // Aro con lo ya descargado; mientras no haya ninguna, gira.
                 if (state.done > 0) {
                     CircularProgressIndicator(
                         progress = { state.done.toFloat() / state.total.coerceAtLeast(1) },
-                        color = VintageWhite,
-                        trackColor = VintageWhite.copy(alpha = 0.2f),
+                        color = VintTheme.colors.ink,
+                        trackColor = VintTheme.colors.ink.copy(alpha = 0.2f),
                         strokeWidth = 2.5.dp,
                         modifier = Modifier.size(26.dp),
                     )
                 } else {
-                    CircularProgressIndicator(color = VintageWhite, strokeWidth = 2.5.dp, modifier = Modifier.size(26.dp))
+                    CircularProgressIndicator(color = VintTheme.colors.ink, strokeWidth = 2.5.dp, modifier = Modifier.size(26.dp))
                 }
             }
             DownloadAllState.Done -> Icon(
                 Icons.Rounded.DownloadDone,
                 contentDescription = null,
-                tint = VintageWhite,
+                tint = VintTheme.colors.ink,
                 modifier = Modifier.size(26.dp),
             )
         }

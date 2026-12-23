@@ -1,5 +1,6 @@
 package com.davidsimba.vintbeats.core.designsystem.components.background
 
+import com.davidsimba.vintbeats.core.designsystem.theme.VintTheme
 import android.graphics.drawable.BitmapDrawable
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.tween
@@ -17,14 +18,13 @@ import androidx.palette.graphics.Palette
 import coil.imageLoader
 import coil.request.ImageRequest
 import coil.request.SuccessResult
-import com.davidsimba.vintbeats.core.designsystem.theme.VintageBgDark
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
 @Composable
 fun rememberPaletteColor(thumbnailUrl: String?): Color {
     val context = LocalContext.current
-    val raw by produceState(VintageBgDark, thumbnailUrl) {
+    val raw by produceState(VintTheme.colors.page, thumbnailUrl) {
         val url = thumbnailUrl ?: return@produceState
         val request = ImageRequest.Builder(context)
             .data(url)
@@ -85,7 +85,8 @@ fun Background(
 ) {
     val context = LocalContext.current
 
-    val colors by produceState(listOf(VintageBgDark, VintageBgDark), thumbnailUrl, artColorsOnly) {
+    val page = VintTheme.colors.page
+    val colors by produceState(listOf(page, page), thumbnailUrl, artColorsOnly) {
         val url = thumbnailUrl ?: return@produceState
         val request = ImageRequest.Builder(context)
             .data(url)
@@ -98,9 +99,9 @@ fun Background(
 
         if (artColorsOnly) {
             val c1 = (palette.darkVibrantSwatch ?: palette.darkMutedSwatch
-                ?: palette.dominantSwatch)?.rgb?.let { Color(it) } ?: VintageBgDark
+                ?: palette.dominantSwatch)?.rgb?.let { Color(it) } ?: page
             val c2 = (palette.darkMutedSwatch ?: palette.darkVibrantSwatch
-                ?: palette.dominantSwatch)?.rgb?.let { Color(it) } ?: VintageBgDark
+                ?: palette.dominantSwatch)?.rgb?.let { Color(it) } ?: page
             value = listOf(c1, c2)
         } else {
             val swatch = palette.darkVibrantSwatch ?: palette.darkMutedSwatch
@@ -110,7 +111,7 @@ fun Background(
             ColorUtils.colorToHSL(rgb, hsl)
             hsl[1] = hsl[1].coerceAtMost(0.45f)
             hsl[2] = 0.25f
-            value = listOf(Color(ColorUtils.HSLToColor(hsl)), VintageBgDark)
+            value = listOf(Color(ColorUtils.HSLToColor(hsl)), page)
         }
     }
 

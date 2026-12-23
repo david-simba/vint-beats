@@ -1,5 +1,6 @@
 package com.davidsimba.vintbeats.feature.library.ui.createplaylist
 
+import com.davidsimba.vintbeats.core.designsystem.theme.VintTheme
 import com.davidsimba.vintbeats.core.designsystem.theme.Spacing
 import com.davidsimba.vintbeats.core.designsystem.theme.Radius
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -118,12 +119,12 @@ fun CreatePlaylistScreen(
     val hasCover = viewModel.coverImagePath != null
     val nameLabel = stringResource(R.string.playlist_name_label)
     val coverDescription = stringResource(R.string.playlist_cover_description)
-    val dashColor = Color(0xFF3F3F46)
+    val dashColor = VintTheme.colors.outline
 
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .background(Color(0xFF0E0E10))
+            .background(VintTheme.colors.page)
             .statusBarsPadding()
             .imePadding(),
     ) {
@@ -137,14 +138,14 @@ fun CreatePlaylistScreen(
                 Icon(
                     imageVector = Icons.Rounded.Close,
                     contentDescription = stringResource(R.string.playlist_cancel),
-                    tint = Color(0xFFF4F4F5),
+                    tint = VintTheme.colors.ink,
                     modifier = Modifier.size(24.dp),
                 )
             }
             Spacer(Modifier.width(4.dp))
             Text(
                 text = stringResource(if (viewModel.isEditMode) R.string.edit_playlist_title else R.string.create_playlist_title),
-                color = Color(0xFFF4F4F5),
+                color = VintTheme.colors.ink,
                 fontSize = 20.sp,
                 fontWeight = FontWeight.ExtraBold,
             )
@@ -165,7 +166,7 @@ fun CreatePlaylistScreen(
                 modifier = Modifier
                     .size(200.dp)
                     .clip(RoundedCornerShape(Radius.lg))
-                    .background(Color(0xFF16161A))
+                    .background(VintTheme.colors.surface)
                     .then(
                         if (hasCover) Modifier else Modifier.drawBehind {
                             drawRoundRect(
@@ -208,7 +209,7 @@ fun CreatePlaylistScreen(
                 } else {
                     Column(horizontalAlignment = Alignment.CenterHorizontally) {
                         Box(
-                            modifier = Modifier.size(52.dp).clip(CircleShape).background(Color(0xFF27272A)),
+                            modifier = Modifier.size(52.dp).clip(CircleShape).background(VintTheme.colors.raised),
                             contentAlignment = Alignment.Center,
                         ) {
                             Icon(
@@ -227,7 +228,7 @@ fun CreatePlaylistScreen(
                         )
                         Text(
                             text = stringResource(R.string.playlist_cover_optional),
-                            color = Color(0xFFA1A1AA),
+                            color = VintTheme.colors.muted,
                             fontSize = 12.sp,
                         )
                     }
@@ -249,7 +250,7 @@ fun CreatePlaylistScreen(
                     onValueChange = { viewModel.onNameChange(it.take(NAME_MAX_LENGTH)) },
                     singleLine = true,
                     textStyle = TextStyle(
-                        color = Color(0xFFF4F4F5),
+                        color = VintTheme.colors.ink,
                         fontSize = 16.sp,
                         fontWeight = FontWeight.SemiBold,
                     ),
@@ -265,10 +266,10 @@ fun CreatePlaylistScreen(
                                 .fillMaxWidth()
                                 .height(52.dp)
                                 .clip(RoundedCornerShape(Radius.md))
-                                .background(Color(0xFF1C1C1F))
+                                .background(VintTheme.colors.surface)
                                 .border(
                                     1.5.dp,
-                                    if (name.isEmpty()) Color(0xFF27272A) else Color(0xFFF4F4F5),
+                                    if (name.isEmpty()) VintTheme.colors.raised else VintTheme.colors.ink,
                                     RoundedCornerShape(Radius.md),
                                 )
                                 .padding(horizontal = Spacing.lg),
@@ -277,7 +278,7 @@ fun CreatePlaylistScreen(
                             if (name.isEmpty()) {
                                 Text(
                                     text = stringResource(R.string.playlist_name_hint),
-                                    color = Color(0xFF71717A),
+                                    color = VintTheme.colors.mutedDeep,
                                     fontSize = 16.sp,
                                     fontWeight = FontWeight.SemiBold,
                                 )
@@ -292,7 +293,7 @@ fun CreatePlaylistScreen(
                 )
                 Text(
                     text = "${name.length}/$NAME_MAX_LENGTH",
-                    color = Color(0xFF71717A),
+                    color = VintTheme.colors.mutedDeep,
                     fontSize = 12.sp,
                     textAlign = TextAlign.End,
                     modifier = Modifier.fillMaxWidth().padding(top = Spacing.sm),
@@ -302,12 +303,12 @@ fun CreatePlaylistScreen(
             Spacer(Modifier.height(28.dp))
 
             val buttonColor by animateColorAsState(
-                if (canSave) Color(0xFFF4F4F5) else Color(0xFF27272A),
+                if (canSave) VintTheme.colors.ink else VintTheme.colors.raised,
                 tween(200),
                 label = "create_button",
             )
             val buttonText by animateColorAsState(
-                if (canSave) Color(0xFF0E0E10) else Color(0xFFA1A1AA),
+                if (canSave) VintTheme.colors.page else VintTheme.colors.muted,
                 tween(200),
                 label = "create_button_text",
             )
@@ -330,7 +331,7 @@ fun CreatePlaylistScreen(
             if (!viewModel.isEditMode) {
                 Text(
                     text = stringResource(R.string.playlist_add_songs_later),
-                    color = Color(0xFF71717A),
+                    color = VintTheme.colors.mutedDeep,
                     fontSize = 12.sp,
                     textAlign = TextAlign.Center,
                     modifier = Modifier.padding(top = 12.dp),

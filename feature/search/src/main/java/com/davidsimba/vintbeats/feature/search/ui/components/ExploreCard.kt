@@ -1,5 +1,6 @@
 package com.davidsimba.vintbeats.feature.search.ui.components
 
+import com.davidsimba.vintbeats.core.designsystem.theme.VintTheme
 import com.davidsimba.vintbeats.core.designsystem.theme.Spacing
 import com.davidsimba.vintbeats.core.designsystem.theme.Radius
 import androidx.compose.foundation.background
@@ -26,7 +27,6 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.davidsimba.vintbeats.core.designsystem.theme.Superficie
 import com.davidsimba.vintbeats.feature.search.R
 
 @Composable
@@ -75,6 +75,6 @@ fun ExploreCardSkeleton(modifier: Modifier = Modifier) {
         modifier = modifier
             .height(96.dp)
             .clip(RoundedCornerShape(Radius.md))
-            .background(Superficie)
+            .background(VintTheme.colors.surface)
     )
 }

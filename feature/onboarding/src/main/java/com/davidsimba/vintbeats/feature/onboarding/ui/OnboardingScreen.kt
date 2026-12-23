@@ -1,5 +1,7 @@
 package com.davidsimba.vintbeats.feature.onboarding.ui
 
+import androidx.compose.runtime.ReadOnlyComposable
+import com.davidsimba.vintbeats.core.designsystem.theme.VintTheme
 import com.davidsimba.vintbeats.core.designsystem.theme.Spacing
 import com.davidsimba.vintbeats.core.designsystem.theme.Radius
 import android.provider.Settings
@@ -92,18 +94,24 @@ import com.davidsimba.vintbeats.core.designsystem.components.avatar.AvatarRobot
 import com.davidsimba.vintbeats.core.designsystem.components.avatar.AvatarRobotOption
 import com.davidsimba.vintbeats.core.designsystem.components.avatar.selectionRing
 import com.davidsimba.vintbeats.core.designsystem.components.inputs.TextField
-import com.davidsimba.vintbeats.core.designsystem.theme.colorAcento
 import com.davidsimba.vintbeats.core.model.Artist
 import com.davidsimba.vintbeats.feature.onboarding.R
 
-internal val ScreenBg = Color(0xFF0E0E10)
-internal val White = Color(0xFFF4F4F5)
-internal val Dark = Color(0xFF0E0E10)
-internal val Muted = Color(0xFFA1A1AA)
+internal val ScreenBg: Color
+    @Composable @ReadOnlyComposable get() = VintTheme.colors.page
+internal val White: Color
+    @Composable @ReadOnlyComposable get() = VintTheme.colors.ink
+internal val Dark: Color
+    @Composable @ReadOnlyComposable get() = VintTheme.colors.page
+internal val Muted: Color
+    @Composable @ReadOnlyComposable get() = VintTheme.colors.muted
 internal val Soft = Color(0xFFD4D4D8)
-internal val Dim = Color(0xFF71717A)
-internal val Track = Color(0xFF27272A)
-internal val Field = Color(0xFF1C1C1F)
+internal val Dim: Color
+    @Composable @ReadOnlyComposable get() = VintTheme.colors.mutedDeep
+internal val Track: Color
+    @Composable @ReadOnlyComposable get() = VintTheme.colors.raised
+internal val Field: Color
+    @Composable @ReadOnlyComposable get() = VintTheme.colors.surface
 private const val MIN_ARTISTS = 3
 
 /** Bienvenida, Artistas, Para ti, Importar y Apoya y comparte. */
@@ -176,7 +184,7 @@ internal fun ProgressBar(filled: Int, modifier: Modifier = Modifier) {
                     .weight(1f)
                     .height(4.dp)
                     .clip(CircleShape)
-                    .background(if (index < filled) colorAcento else Track)
+                    .background(if (index < filled) VintTheme.colors.accent else Track)
             )
         }
     }
@@ -346,7 +354,7 @@ private fun UploadOption(photoPath: String?, selected: Boolean, onClick: () -> U
             .size(60.dp)
             .selectionRing(selected)
             .clip(CircleShape)
-            .background(Color(0xFF16161A))
+            .background(VintTheme.colors.surface)
             .drawBehind {
                 if (!(selected && photoPath != null)) {
                     drawCircle(
@@ -477,6 +485,7 @@ private fun ArtistsStep(viewModel: OnboardingViewModel) {
 /** Tres círculos con los últimos artistas elegidos y el contador a la derecha. */
 @Composable
 private fun SelectionRow(selected: List<Artist>, onRemove: (Artist) -> Unit) {
+    val outlineColor = VintTheme.colors.outline
     val visible = selected.takeLast(MIN_ARTISTS)
     Row(
         modifier = Modifier.fillMaxWidth().padding(top = Spacing.xl),
@@ -491,7 +500,7 @@ private fun SelectionRow(selected: List<Artist>, onRemove: (Artist) -> Unit) {
                             .matchParentSize()
                             .drawBehind {
                                 drawCircle(
-                                    color = Color(0xFF3F3F46),
+                                    color = outlineColor,
                                     radius = size.minDimension / 2 - 0.75.dp.toPx(),
                                     style = Stroke(
                                         width = 1.5.dp.toPx(),
@@ -522,7 +531,7 @@ private fun SelectionRow(selected: List<Artist>, onRemove: (Artist) -> Unit) {
                         contentAlignment = Alignment.Center,
                     ) {
                         Box(
-                            modifier = Modifier.size(20.dp).background(Color(0xFF3F3F46), CircleShape),
+                            modifier = Modifier.size(20.dp).background(VintTheme.colors.outline, CircleShape),
                             contentAlignment = Alignment.Center,
                         ) {
                             Icon(Icons.Rounded.Close, null, tint = White, modifier = Modifier.size(12.dp))
@@ -539,7 +548,7 @@ private fun SelectionRow(selected: List<Artist>, onRemove: (Artist) -> Unit) {
             } else {
                 stringResource(R.string.onboarding_count_of, selected.size, MIN_ARTISTS)
             },
-            color = if (enough) colorAcento else Muted,
+            color = if (enough) VintTheme.colors.accent else Muted,
             fontSize = 13.sp,
             fontWeight = FontWeight.Bold,
         )
@@ -655,7 +664,7 @@ private fun ArtistRow(artist: Artist, isSelected: Boolean, onClick: () -> Unit) 
             modifier = Modifier
                 .size(32.dp)
                 .then(
-                    if (isSelected) Modifier.background(colorAcento, CircleShape)
+                    if (isSelected) Modifier.background(VintTheme.colors.accent, CircleShape)
                     else Modifier.border(1.5.dp, Color(0xFF52525B), CircleShape)
                 ),
             contentAlignment = Alignment.Center,

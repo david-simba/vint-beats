@@ -1,5 +1,6 @@
 package com.davidsimba.vintbeats.core.designsystem.components.track
 
+import com.davidsimba.vintbeats.core.designsystem.theme.VintTheme
 import com.davidsimba.vintbeats.core.designsystem.theme.Spacing
 import com.davidsimba.vintbeats.core.designsystem.theme.Radius
 import androidx.compose.foundation.background
@@ -23,8 +24,6 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import coil.compose.AsyncImage
 import com.davidsimba.vintbeats.core.designsystem.components.layout.EqualizerBars
-import com.davidsimba.vintbeats.core.designsystem.theme.VintageGrayDeep
-import com.davidsimba.vintbeats.core.designsystem.theme.VintageWhite
 
 @Composable
 fun TrackCard(
@@ -53,7 +52,7 @@ fun TrackCard(
             modifier = Modifier
                 .size(imageSize)
                 .clip(RoundedCornerShape(Radius.sm))
-                .background(VintageGrayDeep)
+                .background(VintTheme.colors.mutedDeep)
         ) {
             AsyncImage(
                 model = thumbnailUrl,
@@ -72,14 +71,14 @@ fun TrackCard(
                         CircularProgressIndicator(
                             progress = { downloadProgress },
                             modifier = Modifier.size(imageSize * 0.45f),
-                            color = VintageWhite,
-                            trackColor = VintageWhite.copy(alpha = 0.25f),
+                            color = VintTheme.colors.ink,
+                            trackColor = VintTheme.colors.ink.copy(alpha = 0.25f),
                             strokeWidth = 2.dp
                         )
                     } else {
                         CircularProgressIndicator(
                             modifier = Modifier.size(imageSize * 0.45f),
-                            color = VintageWhite,
+                            color = VintTheme.colors.ink,
                             strokeWidth = 2.dp
                         )
                     }
@@ -95,7 +94,7 @@ fun TrackCard(
                         isPlaying = true,
                         barCount = 3,
                         maxHeight = (imageSize.value * 0.25f).dp,
-                        color = VintageWhite.copy(0.75f),
+                        color = VintTheme.colors.ink.copy(0.75f),
                         modifier = Modifier
                             .align(Alignment.BottomEnd)
                             .padding(end = Spacing.xs)

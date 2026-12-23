@@ -1,5 +1,6 @@
 package com.davidsimba.vintbeats.feature.home.ui.components
 
+import com.davidsimba.vintbeats.core.designsystem.theme.VintTheme
 import com.davidsimba.vintbeats.core.designsystem.theme.Spacing
 import com.davidsimba.vintbeats.core.designsystem.R as DsR
 
@@ -19,7 +20,6 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.davidsimba.vintbeats.feature.home.domain.ArtistRadioItem
 import com.davidsimba.vintbeats.core.designsystem.components.cards.RadioCard
-import com.davidsimba.vintbeats.core.designsystem.theme.TextoPrincipal
 import com.davidsimba.vintbeats.feature.home.R
 
 @Composable
@@ -30,7 +30,7 @@ fun ArtistRadioSection(
     Column(modifier = Modifier.padding(bottom = 28.dp)) {
         Text(
             text = stringResource(DsR.string.home_radio),
-            color = TextoPrincipal,
+            color = VintTheme.colors.ink,
             fontSize = 20.sp,
             fontWeight = FontWeight.ExtraBold,
             modifier = Modifier.padding(start = 20.dp, end = 20.dp, bottom = 12.dp)

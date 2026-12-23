@@ -1,13 +1,12 @@
 package com.davidsimba.vintbeats.feature.home.ui.components
 
+import com.davidsimba.vintbeats.core.designsystem.theme.VintTheme
 import com.davidsimba.vintbeats.core.designsystem.theme.Spacing
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
-import com.davidsimba.vintbeats.core.designsystem.theme.Fondo
-import com.davidsimba.vintbeats.core.designsystem.theme.colorAcento
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -69,9 +68,9 @@ fun HomeHeader(
                     modifier = Modifier
                         .align(Alignment.TopEnd)
                         .size(12.dp)
-                        .background(Fondo, CircleShape)
+                        .background(VintTheme.colors.page, CircleShape)
                         .padding(2.dp)
-                        .background(colorAcento, CircleShape),
+                        .background(VintTheme.colors.accent, CircleShape),
                 )
             }
         }
@@ -79,14 +78,14 @@ fun HomeHeader(
         Column(modifier = Modifier.weight(1f)) {
             Text(
                 text = stringResource(greetingRes),
-                color = Color(0xFFA1A1AA),
+                color = VintTheme.colors.muted,
                 fontSize = 13.sp,
                 fontWeight = FontWeight.Medium,
             )
             if (userName.isNotBlank()) {
                 Text(
                     text = userName,
-                    color = Color(0xFFF4F4F5),
+                    color = VintTheme.colors.ink,
                     fontSize = 22.sp,
                     fontWeight = FontWeight.ExtraBold,
                     maxLines = 1,

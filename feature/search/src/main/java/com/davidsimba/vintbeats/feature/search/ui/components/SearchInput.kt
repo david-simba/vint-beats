@@ -1,5 +1,7 @@
 package com.davidsimba.vintbeats.feature.search.ui.components
 
+import androidx.compose.runtime.ReadOnlyComposable
+import com.davidsimba.vintbeats.core.designsystem.theme.VintTheme
 import com.davidsimba.vintbeats.core.designsystem.theme.Spacing
 import com.davidsimba.vintbeats.core.designsystem.theme.Radius
 import androidx.compose.foundation.background
@@ -35,10 +37,10 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.davidsimba.vintbeats.core.designsystem.theme.Fondo
 import com.davidsimba.vintbeats.feature.search.R
 
-private val PlaceholderColor = Color(0xFF71717A) // contraste >= 4.5:1 sobre blanco
+private val PlaceholderColor: Color
+    @Composable @ReadOnlyComposable get() = VintTheme.colors.mutedDeep // contraste >= 4.5:1 sobre blanco
 
 /**
  * Campo de búsqueda de la pantalla Buscar: 48dp de alto, radio 10dp, blanco.
@@ -55,7 +57,7 @@ fun SearchInput(
         Icon(
             imageVector = Icons.Outlined.Search,
             contentDescription = null,
-            tint = Fondo,
+            tint = VintTheme.colors.page,
             modifier = Modifier.size(20.dp),
         )
     },
@@ -95,8 +97,8 @@ fun SearchInput(
                 value = query,
                 onValueChange = onQueryChange,
                 singleLine = true,
-                textStyle = TextStyle(color = Fondo, fontSize = 16.sp),
-                cursorBrush = SolidColor(Fondo),
+                textStyle = TextStyle(color = VintTheme.colors.page, fontSize = 16.sp),
+                cursorBrush = SolidColor(VintTheme.colors.page),
                 modifier = Modifier
                     .weight(1f)
                     .focusRequester(focusRequester),

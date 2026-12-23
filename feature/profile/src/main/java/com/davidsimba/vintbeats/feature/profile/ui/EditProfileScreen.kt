@@ -1,5 +1,6 @@
 package com.davidsimba.vintbeats.feature.profile.ui
 
+import com.davidsimba.vintbeats.core.designsystem.theme.VintTheme
 import com.davidsimba.vintbeats.core.designsystem.theme.Spacing
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.PickVisualMediaRequest
@@ -129,7 +130,7 @@ fun EditProfileScreen(
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .background(Color(0xFF0E0E10))
+            .background(VintTheme.colors.page)
             .statusBarsPadding()
             .imePadding(),
     ) {
@@ -143,24 +144,24 @@ fun EditProfileScreen(
                 Icon(
                     imageVector = Icons.Rounded.Close,
                     contentDescription = stringResource(R.string.edit_profile_cancel),
-                    tint = Color(0xFFF4F4F5),
+                    tint = VintTheme.colors.ink,
                     modifier = Modifier.size(24.dp),
                 )
             }
             Text(
                 text = stringResource(R.string.edit_profile_title),
-                color = Color(0xFFF4F4F5),
+                color = VintTheme.colors.ink,
                 fontSize = 20.sp,
                 fontWeight = FontWeight.ExtraBold,
                 modifier = Modifier.weight(1f).padding(start = Spacing.xs),
             )
             val pillColor by animateColorAsState(
-                if (canSave) Color(0xFFF4F4F5) else Color(0xFF27272A),
+                if (canSave) VintTheme.colors.ink else VintTheme.colors.raised,
                 tween(200),
                 label = "save_pill",
             )
             val pillText by animateColorAsState(
-                if (canSave) Color(0xFF0E0E10) else Color(0xFF71717A),
+                if (canSave) VintTheme.colors.page else VintTheme.colors.mutedDeep,
                 tween(200),
                 label = "save_pill_text",
             )
@@ -243,8 +244,8 @@ fun EditProfileScreen(
             Column(modifier = Modifier.fillMaxWidth().padding(horizontal = Spacing.xl)) {
                 val borderColor = when {
                     !nameValid -> Color(0xFFE5484D)
-                    nameChanged -> Color(0xFFF4F4F5)
-                    else -> Color(0xFF27272A)
+                    nameChanged -> VintTheme.colors.ink
+                    else -> VintTheme.colors.raised
                 }
                 TextField(
                     value = editName,
@@ -266,12 +267,12 @@ fun EditProfileScreen(
                         text = stringResource(
                             if (nameValid) R.string.edit_profile_name_help else R.string.edit_profile_name_help_empty
                         ),
-                        color = Color(0xFF71717A),
+                        color = VintTheme.colors.mutedDeep,
                         fontSize = 12.sp,
                     )
                     Text(
                         text = "${editName.length}/$NAME_MAX_LENGTH",
-                        color = Color(0xFF71717A),
+                        color = VintTheme.colors.mutedDeep,
                         fontSize = 12.sp,
                     )
                 }

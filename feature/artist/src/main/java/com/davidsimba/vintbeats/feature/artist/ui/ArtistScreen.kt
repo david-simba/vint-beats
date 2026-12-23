@@ -1,5 +1,6 @@
 package com.davidsimba.vintbeats.feature.artist.ui
 
+import com.davidsimba.vintbeats.core.designsystem.theme.VintTheme
 import com.davidsimba.vintbeats.core.designsystem.theme.Spacing
 import com.davidsimba.vintbeats.core.designsystem.components.feedback.LocalIsOnline
 import com.davidsimba.vintbeats.core.designsystem.components.feedback.NoConnectionState
@@ -36,8 +37,6 @@ import com.davidsimba.vintbeats.core.common.QueueController
 import com.davidsimba.vintbeats.core.ui.TrackActionsViewModel
 import com.davidsimba.vintbeats.core.designsystem.components.track.TrackOptionsBottomSheet
 import com.davidsimba.vintbeats.core.common.toHighRes
-import com.davidsimba.vintbeats.core.designsystem.theme.Fondo
-import com.davidsimba.vintbeats.core.designsystem.theme.VintageWhite
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -68,7 +67,7 @@ fun ArtistScreen(
         if (isOnline && uiState is ArtistUiState.Error) viewModel.loadArtist()
     }
 
-    Box(modifier = Modifier.fillMaxSize().background(Fondo)) {
+    Box(modifier = Modifier.fillMaxSize().background(VintTheme.colors.page)) {
         when (val state = uiState) {
             is ArtistUiState.Loading -> {
                 ArtistScreenSkeleton(onBack = onBack, modifier = Modifier.fillMaxSize())
@@ -80,14 +79,14 @@ fun ArtistScreen(
                 } else {
                     Text(
                         text = state.message,
-                        color = VintageWhite,
+                        color = VintTheme.colors.ink,
                         modifier = Modifier.align(Alignment.Center).padding(Spacing.xxl)
                     )
                 }
             }
 
             is ArtistUiState.Success -> {
-                LazyColumn(state = lazyListState, modifier = Modifier.fillMaxSize().background(Fondo)) {
+                LazyColumn(state = lazyListState, modifier = Modifier.fillMaxSize().background(VintTheme.colors.page)) {
                     item {
                         ArtistHeader(
                             name = state.artist.name,

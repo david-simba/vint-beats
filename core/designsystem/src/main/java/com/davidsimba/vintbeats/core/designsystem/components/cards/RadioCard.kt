@@ -1,5 +1,6 @@
 package com.davidsimba.vintbeats.core.designsystem.components.cards
 
+import com.davidsimba.vintbeats.core.designsystem.theme.VintTheme
 import com.davidsimba.vintbeats.core.designsystem.theme.Spacing
 import com.davidsimba.vintbeats.core.designsystem.theme.Radius
 import androidx.compose.foundation.Image
@@ -33,7 +34,6 @@ import androidx.compose.ui.unit.sp
 import androidx.compose.ui.zIndex
 import coil.compose.AsyncImage
 import com.davidsimba.vintbeats.core.designsystem.R
-import com.davidsimba.vintbeats.core.designsystem.theme.VintageWhite
 
 @Composable
 fun RadioCard(
@@ -66,12 +66,12 @@ fun RadioCard(
             Image(
                 painter = painterResource(R.drawable.ic_vint_logo),
                 contentDescription = null,
-                colorFilter = ColorFilter.tint(VintageWhite, BlendMode.SrcIn),
+                colorFilter = ColorFilter.tint(VintTheme.colors.ink, BlendMode.SrcIn),
                 modifier = Modifier.size(32.dp)
             )
             Text(
                 text = stringResource(R.string.home_radio),
-                color = VintageWhite,
+                color = VintTheme.colors.ink,
                 fontSize = 12.sp,
                 fontWeight = FontWeight.ExtraBold,
             )
@@ -110,7 +110,7 @@ fun RadioCard(
 
         Text(
             text = artistName,
-            color = VintageWhite,
+            color = VintTheme.colors.ink,
             fontSize = 14.sp,
             fontWeight = FontWeight.ExtraBold,
             maxLines = 1,

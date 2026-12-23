@@ -1,5 +1,6 @@
 package com.davidsimba.vintbeats.feature.library.ui.favorites
 
+import com.davidsimba.vintbeats.core.designsystem.theme.VintTheme
 import com.davidsimba.vintbeats.core.designsystem.theme.Radius
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
@@ -46,9 +47,6 @@ import com.davidsimba.vintbeats.core.designsystem.components.collection.Collecti
 import com.davidsimba.vintbeats.core.designsystem.components.track.TrackOptionsBottomSheet
 import com.davidsimba.vintbeats.core.designsystem.components.track.TrackCard
 import com.davidsimba.vintbeats.core.designsystem.components.collection.rememberScrollAppBarAlpha
-import com.davidsimba.vintbeats.core.designsystem.theme.VintageGrayMid
-import com.davidsimba.vintbeats.core.designsystem.theme.VintageRedLight
-import com.davidsimba.vintbeats.core.designsystem.theme.vintageBgGradient
 import com.davidsimba.vintbeats.feature.library.R
 import com.davidsimba.vintbeats.core.designsystem.R as DsR
 
@@ -77,7 +75,7 @@ fun FavoritesScreen(
     Box(modifier = Modifier.fillMaxSize()) {
         LazyColumn(
             state = lazyListState,
-            modifier = Modifier.fillMaxSize().background(vintageBgGradient)
+            modifier = Modifier.fillMaxSize().background(VintTheme.colors.pageGradient)
         ) {
             item {
                 CollectionHeader(
@@ -85,7 +83,7 @@ fun FavoritesScreen(
                     subtitle = subtitle,
                     imageUrl = null,
                     placeholderIcon = Icons.Rounded.Favorite,
-                    iconTint = VintageRedLight,
+                    iconTint = VintTheme.colors.accentLight,
                     isPlaying = playbackState.isPlayingFrom(favorites.map { it.trackId }),
                     onPlayAll = if (favorites.isNotEmpty()) {
                         { onPlayAll(favorites) }
@@ -105,7 +103,7 @@ fun FavoritesScreen(
                         ) {
                             Text(
                                 text = stringResource(R.string.favorites_empty),
-                                color = VintageGrayMid,
+                                color = VintTheme.colors.muted,
                                 fontSize = 14.sp
                             )
                         }
@@ -127,7 +125,7 @@ fun FavoritesScreen(
                                         Icon(
                                             imageVector = Icons.Rounded.MoreVert,
                                             contentDescription = null,
-                                            tint = VintageGrayMid,
+                                            tint = VintTheme.colors.muted,
                                             modifier = Modifier.size(20.dp)
                                         )
                                     }

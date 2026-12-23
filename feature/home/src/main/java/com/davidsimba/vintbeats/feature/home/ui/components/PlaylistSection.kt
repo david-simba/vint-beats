@@ -1,5 +1,6 @@
 package com.davidsimba.vintbeats.feature.home.ui.components
 
+import com.davidsimba.vintbeats.core.designsystem.theme.VintTheme
 import com.davidsimba.vintbeats.core.designsystem.theme.Spacing
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -16,7 +17,6 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.davidsimba.vintbeats.core.model.HomeSectionPlaylists
 import com.davidsimba.vintbeats.core.designsystem.components.cards.PlaylistCard
-import com.davidsimba.vintbeats.core.designsystem.theme.TextoPrincipal
 import com.davidsimba.vintbeats.feature.home.R
 
 /** Las secciones del feed llegan del backend con su título en español; aquí se localizan las conocidas. */
@@ -37,7 +37,7 @@ fun PlaylistSection(
     Column(modifier = Modifier.padding(bottom = 32.dp)) {
         Text(
             text = sectionTitle(section.title),
-            color = TextoPrincipal,
+            color = VintTheme.colors.ink,
             fontSize = 20.sp,
             fontWeight = FontWeight.ExtraBold,
             modifier = Modifier.padding(start = 20.dp, end = 20.dp, bottom = 12.dp)

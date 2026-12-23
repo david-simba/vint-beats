@@ -1,5 +1,6 @@
 package com.davidsimba.vintbeats.feature.library.ui.downloads
 
+import com.davidsimba.vintbeats.core.designsystem.theme.VintTheme
 import com.davidsimba.vintbeats.core.designsystem.theme.Radius
 import com.davidsimba.vintbeats.core.designsystem.R as DsR
 
@@ -54,8 +55,6 @@ import com.davidsimba.vintbeats.core.designsystem.components.collection.Collecti
 import com.davidsimba.vintbeats.core.designsystem.components.collection.CollectionHeader
 import com.davidsimba.vintbeats.core.designsystem.components.track.TrackCard
 import com.davidsimba.vintbeats.core.designsystem.components.collection.rememberScrollAppBarAlpha
-import com.davidsimba.vintbeats.core.designsystem.theme.VintageGrayMid
-import com.davidsimba.vintbeats.core.designsystem.theme.vintageBgGradient
 import com.davidsimba.vintbeats.feature.library.R
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -83,7 +82,7 @@ fun DownloadsScreen(
     Box(modifier = Modifier.fillMaxSize()) {
         LazyColumn(
             state = lazyListState,
-            modifier = Modifier.fillMaxSize().background(vintageBgGradient)
+            modifier = Modifier.fillMaxSize().background(VintTheme.colors.pageGradient)
         ) {
             item {
                 CollectionHeader(
@@ -110,7 +109,7 @@ fun DownloadsScreen(
                         ) {
                             Text(
                                 text = stringResource(R.string.downloads_empty),
-                                color = VintageGrayMid,
+                                color = VintTheme.colors.muted,
                                 fontSize = 14.sp
                             )
                         }
@@ -134,7 +133,7 @@ fun DownloadsScreen(
                                         Icon(
                                             imageVector = Icons.Rounded.MoreVert,
                                             contentDescription = null,
-                                            tint = VintageGrayMid,
+                                            tint = VintTheme.colors.muted,
                                             modifier = Modifier.size(20.dp)
                                         )
                                     }

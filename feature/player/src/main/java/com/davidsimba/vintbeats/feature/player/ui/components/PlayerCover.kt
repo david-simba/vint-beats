@@ -1,5 +1,6 @@
 package com.davidsimba.vintbeats.feature.player.ui.components
 
+import com.davidsimba.vintbeats.core.designsystem.theme.VintTheme
 import com.davidsimba.vintbeats.core.designsystem.theme.Radius
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
@@ -15,7 +16,6 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import coil.compose.AsyncImage
-import com.davidsimba.vintbeats.core.designsystem.theme.Superficie
 import kotlin.math.roundToInt
 
 /**
@@ -37,7 +37,7 @@ fun PlayerCover(
         modifier = modifier
             .then(if (elevated) Modifier.shadow(16.dp, shape) else Modifier)
             .clip(shape)
-            .background(Superficie)
+            .background(VintTheme.colors.surface)
     ) {
         AsyncImage(
             model = previousImageUrl,

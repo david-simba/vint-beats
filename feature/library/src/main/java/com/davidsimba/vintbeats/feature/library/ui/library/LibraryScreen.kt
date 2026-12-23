@@ -1,5 +1,6 @@
 package com.davidsimba.vintbeats.feature.library.ui.library
 
+import com.davidsimba.vintbeats.core.designsystem.theme.VintTheme
 import com.davidsimba.vintbeats.core.designsystem.theme.Spacing
 import com.davidsimba.vintbeats.core.model.SavedMix
 import androidx.compose.foundation.background
@@ -191,7 +192,7 @@ fun LibraryScreen(
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .background(Color(0xFF0E0E10))
+            .background(VintTheme.colors.page)
             .statusBarsPadding(),
     ) {
         Row(

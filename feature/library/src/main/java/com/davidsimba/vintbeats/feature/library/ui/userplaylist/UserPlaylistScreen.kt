@@ -1,5 +1,6 @@
 package com.davidsimba.vintbeats.feature.library.ui.userplaylist
 
+import com.davidsimba.vintbeats.core.designsystem.theme.VintTheme
 import com.davidsimba.vintbeats.core.designsystem.theme.Radius
 import com.davidsimba.vintbeats.core.ui.downloadAllState
 import androidx.compose.foundation.background
@@ -56,13 +57,7 @@ import com.davidsimba.vintbeats.core.designsystem.components.buttons.ActionButto
 import com.davidsimba.vintbeats.core.designsystem.components.feedback.AlertDialog
 import com.davidsimba.vintbeats.core.designsystem.components.track.TrackCard
 import com.davidsimba.vintbeats.core.designsystem.components.collection.rememberScrollAppBarAlpha
-import com.davidsimba.vintbeats.core.designsystem.theme.VintageBgDark
-import com.davidsimba.vintbeats.core.designsystem.theme.VintageGrayDeep
-import com.davidsimba.vintbeats.core.designsystem.theme.vintageBgGradient
-import com.davidsimba.vintbeats.core.designsystem.theme.VintageGrayMid
 import com.davidsimba.vintbeats.core.designsystem.theme.VintageOrangeLight
-import com.davidsimba.vintbeats.core.designsystem.theme.VintageRedLight
-import com.davidsimba.vintbeats.core.designsystem.theme.VintageWhite
 import com.davidsimba.vintbeats.core.designsystem.R as DsR
 import com.davidsimba.vintbeats.feature.library.R
 
@@ -106,7 +101,7 @@ fun UserPlaylistScreen(
     Box(modifier = Modifier.fillMaxSize()) {
         LazyColumn(
             state = lazyListState,
-            modifier = Modifier.fillMaxSize().background(vintageBgGradient),
+            modifier = Modifier.fillMaxSize().background(VintTheme.colors.pageGradient),
         ) {
             item {
                 val coverUri = playlist?.coverImagePath?.let { "file://$it" }
@@ -135,7 +130,7 @@ fun UserPlaylistScreen(
                     modifier = Modifier
                         .fillMaxWidth()
                         .clip(RoundedCornerShape(topStart = Radius.lg, topEnd = Radius.lg))
-                        .background(VintageBgDark),
+                        .background(VintTheme.colors.page),
                 ) {
                     if (playlist?.tracks.isNullOrEmpty()) {
                         Column(
@@ -146,7 +141,7 @@ fun UserPlaylistScreen(
                             Icon(
                                 imageVector = Icons.Rounded.MusicNote,
                                 contentDescription = null,
-                                tint = VintageGrayDeep,
+                                tint = VintTheme.colors.mutedDeep,
                                 modifier = Modifier.size(48.dp),
                             )
                             ActionButton(
@@ -192,7 +187,7 @@ fun UserPlaylistScreen(
                                         Icon(
                                             imageVector = Icons.Rounded.MoreVert,
                                             contentDescription = null,
-                                            tint = VintageGrayMid,
+                                            tint = VintTheme.colors.muted,
                                             modifier = Modifier.size(20.dp)
                                         )
                                     }
@@ -215,7 +210,7 @@ fun UserPlaylistScreen(
                     Icon(
                         imageVector = Icons.Rounded.MoreVert,
                         contentDescription = null,
-                        tint = VintageWhite,
+                        tint = VintTheme.colors.ink,
                         modifier = Modifier.size(22.dp)
                     )
                 }
@@ -279,7 +274,7 @@ fun UserPlaylistScreen(
             message = stringResource(R.string.alert_delete_playlist_message),
             confirmLabel = stringResource(R.string.action_delete),
             dismissLabel = stringResource(R.string.action_cancel),
-            confirmColor = VintageRedLight,
+            confirmColor = VintTheme.colors.accentLight,
             onConfirm = {
                 showDeleteAlert = false
                 viewModel.deletePlaylist()

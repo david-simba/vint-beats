@@ -1,5 +1,6 @@
 package com.davidsimba.vintbeats.feature.profile.ui
 
+import com.davidsimba.vintbeats.core.designsystem.theme.VintTheme
 import com.davidsimba.vintbeats.core.designsystem.theme.Spacing
 import com.davidsimba.vintbeats.core.designsystem.theme.Radius
 import android.content.Intent
@@ -39,7 +40,6 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.davidsimba.vintbeats.core.designsystem.theme.colorAcento
 import com.davidsimba.vintbeats.feature.profile.R
 import com.davidsimba.vintbeats.feature.profile.ui.components.PageCard
 import com.davidsimba.vintbeats.feature.profile.ui.components.PageDim
@@ -126,14 +126,14 @@ fun ShareAppScreen(onBack: () -> Unit) {
                 Icon(
                     imageVector = if (copied) Icons.Rounded.Check else Icons.Rounded.ContentCopy,
                     contentDescription = copyDescription,
-                    tint = if (copied) colorAcento else PageMuted,
+                    tint = if (copied) VintTheme.colors.accent else PageMuted,
                     modifier = Modifier.size(20.dp),
                 )
             }
         }
         Text(
             text = if (copied) stringResource(R.string.share_copied) else "",
-            color = colorAcento,
+            color = VintTheme.colors.accent,
             fontSize = 12.sp,
             fontWeight = FontWeight.Bold,
             modifier = Modifier.padding(start = 4.dp, top = 6.dp).height(16.dp),

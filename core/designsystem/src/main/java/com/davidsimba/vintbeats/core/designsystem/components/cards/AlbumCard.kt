@@ -1,5 +1,6 @@
 package com.davidsimba.vintbeats.core.designsystem.components.cards
 
+import com.davidsimba.vintbeats.core.designsystem.theme.VintTheme
 import com.davidsimba.vintbeats.core.designsystem.theme.Radius
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -21,9 +22,6 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import coil.compose.AsyncImage
 import com.davidsimba.vintbeats.core.model.Album
-import com.davidsimba.vintbeats.core.designsystem.theme.VintageGrayDeep
-import com.davidsimba.vintbeats.core.designsystem.theme.VintageGrayMid
-import com.davidsimba.vintbeats.core.designsystem.theme.VintageWhite
 
 @Composable
 fun AlbumCard(album: Album, onClick: () -> Unit) {
@@ -36,7 +34,7 @@ fun AlbumCard(album: Album, onClick: () -> Unit) {
             modifier = Modifier
                 .size(180.dp)
                 .clip(RoundedCornerShape(Radius.sm))
-                .background(VintageGrayDeep)
+                .background(VintTheme.colors.mutedDeep)
         ) {
             AsyncImage(
                 model = album.thumbnailUrl,
@@ -50,7 +48,7 @@ fun AlbumCard(album: Album, onClick: () -> Unit) {
 
         Text(
             text = album.title,
-            color = VintageWhite,
+            color = VintTheme.colors.ink,
             fontSize = 13.sp,
             fontWeight = FontWeight.SemiBold,
             maxLines = 1,
@@ -60,7 +58,7 @@ fun AlbumCard(album: Album, onClick: () -> Unit) {
         album.year?.takeIf { it.isNotBlank() }?.let { year ->
             Text(
                 text = year,
-                color = VintageGrayMid,
+                color = VintTheme.colors.muted,
                 fontSize = 12.sp
             )
         }

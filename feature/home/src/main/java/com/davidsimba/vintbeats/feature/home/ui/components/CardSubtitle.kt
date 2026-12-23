@@ -1,5 +1,6 @@
 package com.davidsimba.vintbeats.feature.home.ui.components
 
+import com.davidsimba.vintbeats.core.designsystem.theme.VintTheme
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.width
@@ -9,14 +10,13 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.davidsimba.vintbeats.core.designsystem.theme.TextoSecundario
 
 @Composable
 fun CardSubtitle(text: String) {
     Spacer(Modifier.height(12.dp))
     Text(
         text = text,
-        color = TextoSecundario,
+        color = VintTheme.colors.muted,
         fontSize = 12.sp,
         maxLines = 2,
         overflow = TextOverflow.Ellipsis,

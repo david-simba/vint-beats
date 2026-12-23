@@ -1,5 +1,6 @@
 package com.davidsimba.vintbeats.feature.artist.ui.components
 
+import com.davidsimba.vintbeats.core.designsystem.theme.VintTheme
 import com.davidsimba.vintbeats.core.designsystem.theme.Spacing
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -35,9 +36,6 @@ import androidx.compose.ui.unit.sp
 import coil.compose.AsyncImage
 import com.davidsimba.vintbeats.core.designsystem.components.collection.FloatingBackButton
 import com.davidsimba.vintbeats.core.designsystem.components.collection.FloatingCircleButton
-import com.davidsimba.vintbeats.core.designsystem.theme.Fondo
-import com.davidsimba.vintbeats.core.designsystem.theme.Superficie
-import com.davidsimba.vintbeats.core.designsystem.theme.colorAcento
 import com.davidsimba.vintbeats.feature.artist.R
 
 private val HeaderHeight = 380.dp
@@ -58,7 +56,7 @@ fun ArtistHeader(
         modifier = modifier
             .fillMaxWidth()
             .height(HeaderHeight)
-            .background(Superficie)
+            .background(VintTheme.colors.surface)
     ) {
         AsyncImage(
             model = imageUrl,
@@ -72,7 +70,7 @@ fun ArtistHeader(
                 .align(Alignment.BottomCenter)
                 .fillMaxWidth()
                 .height(HeaderFade)
-                .background(Brush.verticalGradient(listOf(Color.Transparent, Fondo)))
+                .background(Brush.verticalGradient(listOf(Color.Transparent, VintTheme.colors.page)))
         )
         FloatingBackButton(onBack = onBack, modifier = Modifier.align(Alignment.TopStart))
         ArtistFollowButton(
@@ -94,7 +92,7 @@ fun ArtistHeader(
             Icon(
                 imageVector = Icons.Rounded.PlayArrow,
                 contentDescription = stringResource(R.string.artist_play, name),
-                tint = Fondo,
+                tint = VintTheme.colors.page,
                 modifier = Modifier.size(32.dp),
             )
         }
@@ -134,7 +132,7 @@ fun ArtistFollowButton(
         Icon(
             imageVector = if (isFollowing) Icons.Rounded.Favorite else Icons.Rounded.FavoriteBorder,
             contentDescription = stringResource(if (isFollowing) R.string.artist_unfollow else R.string.artist_follow),
-            tint = if (isFollowing) colorAcento else Color.White,
+            tint = if (isFollowing) VintTheme.colors.accent else Color.White,
             modifier = Modifier.size(24.dp),
         )
     }

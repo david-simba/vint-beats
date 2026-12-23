@@ -1,5 +1,7 @@
 package com.davidsimba.vintbeats.feature.library.ui.components
 
+import androidx.compose.runtime.ReadOnlyComposable
+import com.davidsimba.vintbeats.core.designsystem.theme.VintTheme
 import com.davidsimba.vintbeats.core.designsystem.theme.Spacing
 import com.davidsimba.vintbeats.core.designsystem.theme.Radius
 import androidx.compose.foundation.background
@@ -102,6 +104,9 @@ internal fun LibraryCardList(
     }
 }
 
-internal val LibraryCardColor = Color(0xFF1C1C1F)
-internal val LibraryPrimary = Color(0xFFF4F4F5)
-internal val LibrarySecondary = Color(0xFFA1A1AA)
+internal val LibraryCardColor: Color
+    @Composable @ReadOnlyComposable get() = VintTheme.colors.surface
+internal val LibraryPrimary: Color
+    @Composable @ReadOnlyComposable get() = VintTheme.colors.ink
+internal val LibrarySecondary: Color
+    @Composable @ReadOnlyComposable get() = VintTheme.colors.muted

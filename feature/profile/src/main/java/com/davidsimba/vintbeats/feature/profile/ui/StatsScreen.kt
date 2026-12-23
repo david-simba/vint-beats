@@ -1,5 +1,6 @@
 package com.davidsimba.vintbeats.feature.profile.ui
 
+import com.davidsimba.vintbeats.core.designsystem.theme.VintTheme
 import com.davidsimba.vintbeats.core.designsystem.theme.Spacing
 import com.davidsimba.vintbeats.core.designsystem.theme.Radius
 import androidx.compose.foundation.background
@@ -42,7 +43,6 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import coil.compose.AsyncImage
 import com.davidsimba.vintbeats.core.data.stats.ArtistStat
 import com.davidsimba.vintbeats.core.data.stats.TrackStat
-import com.davidsimba.vintbeats.core.designsystem.theme.colorAcento
 import com.davidsimba.vintbeats.feature.profile.R
 import com.davidsimba.vintbeats.feature.profile.ui.components.PageBg
 import com.davidsimba.vintbeats.feature.profile.ui.components.PageCard
@@ -101,7 +101,7 @@ fun StatsScreen(onBack: () -> Unit, viewModel: StatsViewModel = hiltViewModel())
 
         Text(
             text = stringResource(R.string.stats_clear),
-            color = colorAcento,
+            color = VintTheme.colors.accent,
             fontSize = 14.sp,
             fontWeight = FontWeight.Bold,
             textAlign = TextAlign.Center,
@@ -128,7 +128,7 @@ fun StatsScreen(onBack: () -> Unit, viewModel: StatsViewModel = hiltViewModel())
             text = { Text(stringResource(R.string.stats_clear_body)) },
             confirmButton = {
                 TextButton(onClick = { confirmClear = false; viewModel.clear() }) {
-                    Text(stringResource(R.string.stats_clear_confirm), color = colorAcento)
+                    Text(stringResource(R.string.stats_clear_confirm), color = VintTheme.colors.accent)
                 }
             },
             dismissButton = {

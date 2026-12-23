@@ -1,5 +1,6 @@
 package com.davidsimba.vintbeats.navigation.navbar
 
+import com.davidsimba.vintbeats.core.designsystem.theme.VintTheme
 import com.davidsimba.vintbeats.core.designsystem.theme.Spacing
 import com.davidsimba.vintbeats.core.designsystem.theme.Radius
 import androidx.annotation.DrawableRes
@@ -39,9 +40,6 @@ import androidx.navigation.NavController
 import androidx.navigation.compose.currentBackStackEntryAsState
 import com.davidsimba.vintbeats.R
 import com.davidsimba.vintbeats.navigation.Screen
-import com.davidsimba.vintbeats.core.designsystem.theme.Fondo
-import com.davidsimba.vintbeats.core.designsystem.theme.TextoSecundario
-import com.davidsimba.vintbeats.core.designsystem.theme.colorAcentoBarra
 import com.davidsimba.vintbeats.core.designsystem.R as DsR
 
 /** Cada pestaña tiene un icono de contorno y otro relleno para cuando está seleccionada. */
@@ -70,7 +68,7 @@ fun BottomNavBar(navController: NavController, djLive: Boolean = false) {
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .background(Fondo)
+            .background(VintTheme.colors.page)
             .padding(top = Spacing.md)
             .navigationBarsPadding(),
         horizontalArrangement = Arrangement.SpaceEvenly,
@@ -78,7 +76,7 @@ fun BottomNavBar(navController: NavController, djLive: Boolean = false) {
     ) {
         bottomNavItems.forEach { item ->
             val selected = currentRoute == item.screen.route
-            val tint = if (selected) colorAcentoBarra else TextoSecundario
+            val tint = if (selected) VintTheme.colors.ink else VintTheme.colors.muted
             val label = stringResource(item.label)
             val onAir = djLive && item.screen == Screen.Dj
             val onAirDescription = if (onAir) stringResource(R.string.nav_dj_live) else null

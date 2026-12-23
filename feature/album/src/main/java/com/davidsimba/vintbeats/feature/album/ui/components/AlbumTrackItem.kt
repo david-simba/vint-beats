@@ -1,5 +1,6 @@
 package com.davidsimba.vintbeats.feature.album.ui.components
 
+import com.davidsimba.vintbeats.core.designsystem.theme.VintTheme
 import com.davidsimba.vintbeats.core.designsystem.theme.Spacing
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -21,7 +22,6 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.davidsimba.vintbeats.core.model.Track
 import com.davidsimba.vintbeats.core.designsystem.components.track.TrackInfo
-import com.davidsimba.vintbeats.core.designsystem.theme.VintageGrayMid
 
 @Composable
 fun AlbumTrackItem(
@@ -40,7 +40,7 @@ fun AlbumTrackItem(
     ) {
         Text(
             text = index.toString(),
-            color = VintageGrayMid,
+            color = VintTheme.colors.muted,
             fontSize = 13.sp,
             textAlign = TextAlign.Center,
             modifier = Modifier.width(20.dp)
@@ -59,7 +59,7 @@ fun AlbumTrackItem(
             Icon(
                 imageVector = Icons.Rounded.MoreVert,
                 contentDescription = null,
-                tint = VintageGrayMid,
+                tint = VintTheme.colors.muted,
                 modifier = Modifier.size(20.dp)
             )
         }

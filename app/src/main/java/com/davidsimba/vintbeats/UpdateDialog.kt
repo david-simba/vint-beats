@@ -1,5 +1,6 @@
 package com.davidsimba.vintbeats
 
+import com.davidsimba.vintbeats.core.designsystem.theme.VintTheme
 import com.davidsimba.vintbeats.core.designsystem.theme.Spacing
 import com.davidsimba.vintbeats.core.designsystem.theme.Radius
 import android.provider.Settings
@@ -50,10 +51,6 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.davidsimba.vintbeats.core.data.update.DownloadState
 import com.davidsimba.vintbeats.core.data.update.UpdateState
-import com.davidsimba.vintbeats.core.designsystem.theme.Superficie
-import com.davidsimba.vintbeats.core.designsystem.theme.TextoPrincipal
-import com.davidsimba.vintbeats.core.designsystem.theme.TextoSecundario
-import com.davidsimba.vintbeats.core.designsystem.theme.colorAcento
 
 private val SheetShape = RoundedCornerShape(Radius.xxl)
 
@@ -91,6 +88,7 @@ fun UpdateDialog(
     onDownload: () -> Unit,
     onDismiss: () -> Unit,
 ) {
+    val glowColor = VintTheme.colors.accent.copy(alpha = 0.28f)
     val uriHandler = LocalUriHandler.current
     val sheetState = rememberModalBottomSheetState(
         skipPartiallyExpanded = true,
@@ -110,13 +108,13 @@ fun UpdateDialog(
                 .navigationBarsPadding()
                 .padding(start = Spacing.md, end = Spacing.md, bottom = Spacing.md)
                 .clip(SheetShape)
-                .background(Superficie)
-                .border(1.dp, TextoSecundario.copy(alpha = 0.2f), SheetShape)
+                .background(VintTheme.colors.surface)
+                .border(1.dp, VintTheme.colors.muted.copy(alpha = 0.2f), SheetShape)
                 .drawBehind {
                     // Brillo radial suave del acento detrás de la parte superior.
                     drawRect(
                         Brush.radialGradient(
-                            colors = listOf(colorAcento.copy(alpha = 0.28f), Color.Transparent),
+                            colors = listOf(glowColor, Color.Transparent),
                             center = Offset(size.width / 2f, 0f),
                             radius = size.width * 0.7f,
                         ),
@@ -135,25 +133,25 @@ fun UpdateDialog(
                         .padding(top = Spacing.md, bottom = Spacing.lg)
                         .size(width = 36.dp, height = 4.dp)
                         .clip(CircleShape)
-                        .background(TextoSecundario.copy(alpha = 0.4f)),
+                        .background(VintTheme.colors.muted.copy(alpha = 0.4f)),
                 )
                 FloatingHummingbird()
                 Spacer(Modifier.height(12.dp))
                 Text(
                     text = stringResource(R.string.update_dialog_label, update.version),
-                    color = colorAcento,
+                    color = VintTheme.colors.accent,
                     fontSize = 11.sp,
                     fontWeight = FontWeight.ExtraBold,
                     letterSpacing = 1.sp,
                     modifier = Modifier
                         .clip(CircleShape)
-                        .background(colorAcento.copy(alpha = 0.14f))
+                        .background(VintTheme.colors.accent.copy(alpha = 0.14f))
                         .padding(horizontal = Spacing.md, vertical = Spacing.xs),
                 )
                 Spacer(Modifier.height(12.dp))
                 Text(
                     text = stringResource(R.string.update_dialog_title),
-                    color = TextoPrincipal,
+                    color = VintTheme.colors.ink,
                     fontSize = 24.sp,
                     fontWeight = FontWeight.ExtraBold,
                     textAlign = TextAlign.Center,
@@ -161,7 +159,7 @@ fun UpdateDialog(
                 Spacer(Modifier.height(8.dp))
                 Text(
                     text = stringResource(R.string.update_dialog_body),
-                    color = TextoSecundario,
+                    color = VintTheme.colors.muted,
                     fontSize = 14.sp,
                     textAlign = TextAlign.Center,
                 )

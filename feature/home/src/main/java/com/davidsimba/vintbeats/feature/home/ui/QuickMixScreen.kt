@@ -1,5 +1,6 @@
 package com.davidsimba.vintbeats.feature.home.ui
 
+import com.davidsimba.vintbeats.core.designsystem.theme.VintTheme
 import com.davidsimba.vintbeats.core.designsystem.theme.Spacing
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -30,8 +31,6 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.davidsimba.vintbeats.core.designsystem.theme.Fondo
-import com.davidsimba.vintbeats.core.designsystem.theme.TextoPrincipal
 import com.davidsimba.vintbeats.core.model.Track
 import com.davidsimba.vintbeats.feature.home.R
 import com.davidsimba.vintbeats.feature.home.ui.components.HomeTrackOptionsSheet
@@ -54,7 +53,7 @@ fun QuickMixScreen(
         contentPadding = PaddingValues(bottom = 100.dp),
         modifier = Modifier
             .fillMaxSize()
-            .background(Fondo)
+            .background(VintTheme.colors.page)
             .statusBarsPadding(),
     ) {
         item {
@@ -69,12 +68,12 @@ fun QuickMixScreen(
                     Icon(
                         imageVector = Icons.AutoMirrored.Rounded.ArrowBack,
                         contentDescription = stringResource(R.string.home_volver),
-                        tint = TextoPrincipal,
+                        tint = VintTheme.colors.ink,
                     )
                 }
                 Text(
                     text = stringResource(R.string.home_seleccion_rapida),
-                    color = TextoPrincipal,
+                    color = VintTheme.colors.ink,
                     fontSize = 20.sp,
                     fontWeight = FontWeight.ExtraBold,
                 )

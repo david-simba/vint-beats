@@ -1,5 +1,6 @@
 package com.davidsimba.vintbeats.feature.library.ui.components
 
+import com.davidsimba.vintbeats.core.designsystem.theme.VintTheme
 import com.davidsimba.vintbeats.core.designsystem.theme.Spacing
 import com.davidsimba.vintbeats.core.designsystem.theme.Radius
 import androidx.compose.foundation.BorderStroke
@@ -39,8 +40,6 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.davidsimba.vintbeats.core.designsystem.theme.VintRed
-import com.davidsimba.vintbeats.core.designsystem.theme.colorAcento
 
 /** Pastilla de filtro de 36dp con área táctil de 44dp. */
 @Composable
@@ -57,14 +56,14 @@ internal fun LibraryFilterPill(label: String, selected: Boolean, onClick: () -> 
                 .clip(CircleShape)
                 .then(
                     if (selected) Modifier.background(LibraryPrimary)
-                    else Modifier.border(BorderStroke(1.dp, Color(0xFF3F3F46)), CircleShape)
+                    else Modifier.border(BorderStroke(1.dp, VintTheme.colors.outline), CircleShape)
                 )
                 .padding(horizontal = Spacing.lg),
             contentAlignment = Alignment.Center,
         ) {
             Text(
                 text = label,
-                color = if (selected) Color(0xFF0E0E10) else LibraryPrimary,
+                color = if (selected) VintTheme.colors.page else LibraryPrimary,
                 fontSize = 13.sp,
                 fontWeight = FontWeight.Bold,
             )
@@ -87,16 +86,16 @@ internal fun LibraryPinnedCards(
         PinnedCard(
             title = likedTitle,
             subtitle = likedSubtitle,
-            iconBg = colorAcento.copy(alpha = 0.16f),
+            iconBg = VintTheme.colors.accent.copy(alpha = 0.16f),
             onClick = onLikedClick,
             modifier = Modifier.weight(1f),
         ) {
-            Icon(Icons.Rounded.Favorite, contentDescription = null, tint = colorAcento, modifier = Modifier.size(24.dp))
+            Icon(Icons.Rounded.Favorite, contentDescription = null, tint = VintTheme.colors.accent, modifier = Modifier.size(24.dp))
         }
         PinnedCard(
             title = downloadsTitle,
             subtitle = downloadsSubtitle,
-            iconBg = Color(0xFF2A2A2E),
+            iconBg = VintTheme.colors.raised,
             onClick = onDownloadsClick,
             modifier = Modifier.weight(1f),
         ) {
@@ -150,7 +149,7 @@ internal fun LibraryEmptyState(
     actionLabel: String? = null,
     onAction: () -> Unit = {},
 ) {
-    val dashColor = Color(0xFF3F3F46)
+    val dashColor = VintTheme.colors.outline
     Column(
         modifier = modifier
             .fillMaxWidth()
@@ -203,14 +202,14 @@ internal fun LibraryEmptyState(
                 modifier = Modifier
                     .height(44.dp)
                     .clip(CircleShape)
-                    .background(VintRed)
+                    .background(VintTheme.colors.accent)
                     .clickable(role = Role.Button, onClick = onAction)
                     .padding(horizontal = Spacing.xxl),
                 contentAlignment = Alignment.Center,
             ) {
                 Text(
                     text = actionLabel,
-                    color = Color(0xFF0E0E10),
+                    color = VintTheme.colors.page,
                     fontSize = 14.sp,
                     fontWeight = FontWeight.ExtraBold,
                 )

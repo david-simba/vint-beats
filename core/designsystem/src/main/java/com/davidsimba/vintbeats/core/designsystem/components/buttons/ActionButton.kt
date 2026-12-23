@@ -1,5 +1,6 @@
 package com.davidsimba.vintbeats.core.designsystem.components.buttons
 
+import com.davidsimba.vintbeats.core.designsystem.theme.VintTheme
 import com.davidsimba.vintbeats.core.designsystem.theme.Radius
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
@@ -16,7 +17,6 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.davidsimba.vintbeats.core.designsystem.theme.VintageWhite
 
 @Composable
 fun ActionButton(
@@ -28,7 +28,7 @@ fun ActionButton(
     Surface(
         onClick = onClick,
         shape = RoundedCornerShape(Radius.xl),
-        color = VintageWhite.copy(alpha = 0.08f),
+        color = VintTheme.colors.ink.copy(alpha = 0.08f),
         modifier = modifier,
     ) {
         Row(
@@ -39,12 +39,12 @@ fun ActionButton(
             Icon(
                 imageVector = icon,
                 contentDescription = null,
-                tint = VintageWhite,
+                tint = VintTheme.colors.ink,
                 modifier = Modifier.size(16.dp),
             )
             Text(
                 text = label,
-                color = VintageWhite,
+                color = VintTheme.colors.ink,
                 fontSize = 13.sp,
                 fontWeight = FontWeight.Medium,
             )

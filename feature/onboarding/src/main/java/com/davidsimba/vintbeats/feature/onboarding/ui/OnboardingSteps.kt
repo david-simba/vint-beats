@@ -1,5 +1,6 @@
 package com.davidsimba.vintbeats.feature.onboarding.ui
 
+import com.davidsimba.vintbeats.core.designsystem.theme.VintTheme
 import com.davidsimba.vintbeats.core.designsystem.theme.Spacing
 import com.davidsimba.vintbeats.core.designsystem.theme.Radius
 import android.content.Intent
@@ -74,7 +75,6 @@ import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.davidsimba.vintbeats.core.designsystem.theme.colorAcento
 import com.davidsimba.vintbeats.feature.onboarding.R
 import com.davidsimba.vintbeats.core.designsystem.R as DsR
 
@@ -158,8 +158,8 @@ private fun StepTitle(title: String, body: String) {
 @Composable
 fun ForYouStep(artistNames: List<String>, onBack: () -> Unit, onNext: () -> Unit) {
     val tiles = listOf(
-        colorAcento.copy(alpha = 0.55f),
-        colorAcento.copy(alpha = 0.30f),
+        VintTheme.colors.accent.copy(alpha = 0.55f),
+        VintTheme.colors.accent.copy(alpha = 0.30f),
         Dim,
         Track,
     )
@@ -204,7 +204,7 @@ fun ForYouStep(artistNames: List<String>, onBack: () -> Unit, onNext: () -> Unit
             Icon(
                 imageVector = Icons.Rounded.Schedule,
                 contentDescription = null,
-                tint = colorAcento,
+                tint = VintTheme.colors.accent,
                 modifier = Modifier.size(22.dp),
             )
             Spacer(Modifier.width(12.dp))
@@ -233,14 +233,14 @@ private fun RefreshPill() {
     Row(
         modifier = Modifier
             .clip(CircleShape)
-            .background(colorAcento.copy(alpha = 0.15f))
+            .background(VintTheme.colors.accent.copy(alpha = 0.15f))
             .padding(horizontal = Spacing.md, vertical = Spacing.sm),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Icon(
             imageVector = Icons.Rounded.Refresh,
             contentDescription = null,
-            tint = colorAcento,
+            tint = VintTheme.colors.accent,
             modifier = Modifier
                 .size(14.dp)
                 .graphicsLayer { rotationZ = if (reduceMotion) 0f else angle },
@@ -248,7 +248,7 @@ private fun RefreshPill() {
         Spacer(Modifier.width(6.dp))
         Text(
             text = stringResource(R.string.onboarding_foryou_pill),
-            color = colorAcento,
+            color = VintTheme.colors.accent,
             fontSize = 12.sp,
             fontWeight = FontWeight.Bold,
         )
@@ -272,7 +272,7 @@ private fun ForYouRow(tile: Color, artist: String) {
         }
         Text(
             text = stringResource(R.string.onboarding_foryou_new),
-            color = colorAcento,
+            color = VintTheme.colors.accent,
             fontSize = 10.sp,
             fontWeight = FontWeight.ExtraBold,
         )
@@ -357,7 +357,7 @@ private fun ProfilePreviewCard() {
                 .fillMaxWidth()
                 .height(56.dp)
                 .clip(RoundedCornerShape(Radius.lg))
-                .border(1.5.dp, colorAcento, RoundedCornerShape(Radius.lg))
+                .border(1.5.dp, VintTheme.colors.accent, RoundedCornerShape(Radius.lg))
                 .padding(horizontal = Spacing.md, vertical = Spacing.md),
             verticalAlignment = Alignment.CenterVertically,
         ) {
@@ -516,7 +516,7 @@ private fun FloatingHummingbird() {
             modifier = Modifier
                 .requiredSize(200.dp)
                 .background(
-                    Brush.radialGradient(listOf(colorAcento.copy(alpha = 0.22f), Color.Transparent)),
+                    Brush.radialGradient(listOf(VintTheme.colors.accent.copy(alpha = 0.22f), Color.Transparent)),
                     CircleShape,
                 ),
         )
@@ -546,10 +546,10 @@ private fun ActionRow(icon: ImageVector, title: String, subtitle: String, onClic
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Box(
-            modifier = Modifier.size(44.dp).clip(CircleShape).background(colorAcento.copy(alpha = 0.15f)),
+            modifier = Modifier.size(44.dp).clip(CircleShape).background(VintTheme.colors.accent.copy(alpha = 0.15f)),
             contentAlignment = Alignment.Center,
         ) {
-            Icon(imageVector = icon, contentDescription = null, tint = colorAcento, modifier = Modifier.size(22.dp))
+            Icon(imageVector = icon, contentDescription = null, tint = VintTheme.colors.accent, modifier = Modifier.size(22.dp))
         }
         Column(modifier = Modifier.weight(1f).padding(horizontal = Spacing.md)) {
             Text(

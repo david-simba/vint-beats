@@ -1,5 +1,6 @@
 package com.davidsimba.vintbeats.feature.artist.ui.components
 
+import com.davidsimba.vintbeats.core.designsystem.theme.VintTheme
 import com.davidsimba.vintbeats.core.designsystem.theme.Spacing
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -18,7 +19,6 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.davidsimba.vintbeats.core.designsystem.components.cards.PlaylistCard
 import com.davidsimba.vintbeats.core.designsystem.components.cards.RadioCard
-import com.davidsimba.vintbeats.core.designsystem.theme.TextoSecundario
 import com.davidsimba.vintbeats.core.model.Artist
 import com.davidsimba.vintbeats.core.model.ArtistMix
 import com.davidsimba.vintbeats.core.model.ArtistRadio
@@ -61,7 +61,7 @@ fun ArtistListenSection(
                         )
                         Text(
                             text = stringResource(R.string.artist_playlist_by, artist.name),
-                            color = TextoSecundario,
+                            color = VintTheme.colors.muted,
                             fontSize = 12.sp,
                             maxLines = 2,
                             overflow = TextOverflow.Ellipsis,
@@ -94,7 +94,7 @@ fun ArtistListenSection(
                         if (subtitle != null) {
                             Text(
                                 text = subtitle,
-                                color = TextoSecundario,
+                                color = VintTheme.colors.muted,
                                 fontSize = 12.sp,
                                 maxLines = 2,
                                 overflow = TextOverflow.Ellipsis,

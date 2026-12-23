@@ -1,5 +1,6 @@
 package com.davidsimba.vintbeats.core.designsystem.components.feedback
 
+import com.davidsimba.vintbeats.core.designsystem.theme.VintTheme
 import com.davidsimba.vintbeats.core.designsystem.theme.Spacing
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.ColumnScope
@@ -22,8 +23,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.davidsimba.vintbeats.core.designsystem.theme.VintageBgDark
-import com.davidsimba.vintbeats.core.designsystem.theme.VintageWhite
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -35,7 +34,7 @@ fun BottomSheet(
     ModalBottomSheet(
         onDismissRequest = onDismiss,
         sheetState = sheetState,
-        containerColor = VintageBgDark
+        containerColor = VintTheme.colors.page
     ) {
         content()
         Spacer(Modifier.navigationBarsPadding())
@@ -60,10 +59,10 @@ fun BottomSheetMenuItem(
         Icon(
             imageVector = icon,
             contentDescription = null,
-            tint = VintageWhite.copy(alpha = alpha),
+            tint = VintTheme.colors.ink.copy(alpha = alpha),
             modifier = Modifier.size(22.dp)
         )
         Spacer(Modifier.width(16.dp))
-        Text(text = label, fontSize = 16.sp, color = VintageWhite.copy(alpha = alpha))
+        Text(text = label, fontSize = 16.sp, color = VintTheme.colors.ink.copy(alpha = alpha))
     }
 }

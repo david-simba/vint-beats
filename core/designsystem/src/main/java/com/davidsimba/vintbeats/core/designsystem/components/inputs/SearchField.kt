@@ -1,5 +1,6 @@
 package com.davidsimba.vintbeats.core.designsystem.components.inputs
 
+import com.davidsimba.vintbeats.core.designsystem.theme.VintTheme
 import com.davidsimba.vintbeats.core.designsystem.theme.Spacing
 import com.davidsimba.vintbeats.core.designsystem.theme.Radius
 import androidx.compose.foundation.background
@@ -26,9 +27,6 @@ import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
-import com.davidsimba.vintbeats.core.designsystem.theme.VintageBgDark
-import com.davidsimba.vintbeats.core.designsystem.theme.VintageGray
-import com.davidsimba.vintbeats.core.designsystem.theme.VintageWhite
 
 @Composable
 fun SearchField(
@@ -39,7 +37,7 @@ fun SearchField(
     autoFocus: Boolean = false,
     onClick: (() -> Unit)? = null,
     leadingIcon: @Composable () -> Unit = {
-        Icon(Icons.Rounded.Search, contentDescription = null, tint = VintageBgDark)
+        Icon(Icons.Rounded.Search, contentDescription = null, tint = VintTheme.colors.page)
     },
 ) {
     val focusRequester = remember { FocusRequester() }
@@ -51,24 +49,24 @@ fun SearchField(
     Box(
         modifier = modifier
             .fillMaxWidth()
-            .background(VintageBgDark)
+            .background(VintTheme.colors.page)
             .padding(horizontal = Spacing.lg, vertical = Spacing.md)
     ) {
         TextField(
             value = query,
             onValueChange = onQueryChange,
-            placeholder = { Text(stringResource(R.string.search_placeholder), color = VintageGray) },
+            placeholder = { Text(stringResource(R.string.search_placeholder), color = VintTheme.colors.muted) },
             leadingIcon = leadingIcon,
             singleLine = true,
             shape = RoundedCornerShape(Radius.md),
             colors = TextFieldDefaults.colors(
-                focusedContainerColor = VintageWhite,
-                unfocusedContainerColor = VintageWhite,
-                focusedTextColor = VintageBgDark,
-                unfocusedTextColor = VintageBgDark,
+                focusedContainerColor = VintTheme.colors.ink,
+                unfocusedContainerColor = VintTheme.colors.ink,
+                focusedTextColor = VintTheme.colors.page,
+                unfocusedTextColor = VintTheme.colors.page,
                 focusedIndicatorColor = Color.Transparent,
                 unfocusedIndicatorColor = Color.Transparent,
-                cursorColor = VintageBgDark,
+                cursorColor = VintTheme.colors.page,
             ),
             modifier = Modifier
                 .fillMaxWidth()

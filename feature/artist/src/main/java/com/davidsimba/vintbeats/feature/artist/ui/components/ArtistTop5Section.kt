@@ -1,5 +1,6 @@
 package com.davidsimba.vintbeats.feature.artist.ui.components
 
+import com.davidsimba.vintbeats.core.designsystem.theme.VintTheme
 import com.davidsimba.vintbeats.core.designsystem.theme.Spacing
 import com.davidsimba.vintbeats.core.designsystem.theme.Radius
 import androidx.compose.foundation.ExperimentalFoundationApi
@@ -42,9 +43,6 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import coil.compose.AsyncImage
-import com.davidsimba.vintbeats.core.designsystem.theme.Superficie
-import com.davidsimba.vintbeats.core.designsystem.theme.TextoPrincipal
-import com.davidsimba.vintbeats.core.designsystem.theme.TextoSecundario
 import com.davidsimba.vintbeats.core.model.Track
 import com.davidsimba.vintbeats.feature.artist.R
 
@@ -133,7 +131,7 @@ private fun Top5Row(
                     style = TextStyle(
                         fontSize = numberSize,
                         fontWeight = FontWeight.ExtraBold,
-                        color = TextoSecundario.copy(alpha = 0.6f),
+                        color = VintTheme.colors.muted.copy(alpha = 0.6f),
                         drawStyle = Stroke(width = strokePx),
                         platformStyle = PlatformTextStyle(includeFontPadding = false),
                         lineHeightStyle = LineHeightStyle(
@@ -154,13 +152,13 @@ private fun Top5Row(
                 modifier = Modifier
                     .size(CoverSize)
                     .clip(RoundedCornerShape(Radius.sm))
-                    .background(Superficie),
+                    .background(VintTheme.colors.surface),
             )
             Spacer(Modifier.width(12.dp))
             Column(modifier = Modifier.weight(1f)) {
                 Text(
                     text = track.title,
-                    color = TextoPrincipal,
+                    color = VintTheme.colors.ink,
                     fontSize = 15.sp,
                     fontWeight = FontWeight.Bold,
                     maxLines = 1,
@@ -168,7 +166,7 @@ private fun Top5Row(
                 )
                 Text(
                     text = track.artist,
-                    color = TextoSecundario,
+                    color = VintTheme.colors.muted,
                     fontSize = 13.sp,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
@@ -179,7 +177,7 @@ private fun Top5Row(
             Icon(
                 imageVector = Icons.Outlined.MoreVert,
                 contentDescription = longClickLabel,
-                tint = TextoSecundario,
+                tint = VintTheme.colors.muted,
             )
         }
         Spacer(Modifier.width(8.dp))

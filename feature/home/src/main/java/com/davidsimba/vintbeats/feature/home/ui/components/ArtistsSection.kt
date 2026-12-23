@@ -1,5 +1,6 @@
 package com.davidsimba.vintbeats.feature.home.ui.components
 
+import com.davidsimba.vintbeats.core.designsystem.theme.VintTheme
 import com.davidsimba.vintbeats.core.designsystem.theme.Spacing
 import com.davidsimba.vintbeats.core.designsystem.theme.Radius
 import androidx.compose.foundation.background
@@ -30,8 +31,6 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import coil.compose.AsyncImage
-import com.davidsimba.vintbeats.core.designsystem.theme.Superficie
-import com.davidsimba.vintbeats.core.designsystem.theme.TextoPrincipal
 import com.davidsimba.vintbeats.core.model.PlaylistItem
 import com.davidsimba.vintbeats.feature.home.R
 
@@ -46,7 +45,7 @@ fun ArtistsSection(
     Column(modifier = modifier.padding(bottom = 32.dp)) {
         Text(
             text = stringResource(R.string.home_tus_artistas),
-            color = TextoPrincipal,
+            color = VintTheme.colors.ink,
             fontSize = 20.sp,
             fontWeight = FontWeight.ExtraBold,
             modifier = Modifier.padding(start = 20.dp, end = 20.dp, bottom = 12.dp),
@@ -76,11 +75,11 @@ fun ArtistsSection(
                         modifier = Modifier
                             .size(AVATAR_SIZE)
                             .clip(CircleShape)
-                            .background(Superficie),
+                            .background(VintTheme.colors.surface),
                     )
                     Text(
                         text = name,
-                        color = TextoPrincipal,
+                        color = VintTheme.colors.ink,
                         fontSize = 13.sp,
                         fontWeight = FontWeight.SemiBold,
                         textAlign = TextAlign.Center,

@@ -1,5 +1,6 @@
 package com.davidsimba.vintbeats.core.designsystem.components.feedback
 
+import com.davidsimba.vintbeats.core.designsystem.theme.VintTheme
 import com.davidsimba.vintbeats.core.designsystem.theme.Spacing
 import com.davidsimba.vintbeats.core.designsystem.theme.Radius
 import androidx.compose.animation.AnimatedVisibility
@@ -25,8 +26,6 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.davidsimba.vintbeats.core.designsystem.theme.VintageBgDark
-import com.davidsimba.vintbeats.core.designsystem.theme.VintageWhite
 
 enum class SnackbarPosition { TOP, BOTTOM }
 
@@ -59,7 +58,7 @@ fun Snackbar(
                 .then(if (position == SnackbarPosition.TOP) Modifier.statusBarsPadding() else Modifier.navigationBarsPadding())
                 .padding(horizontal = Spacing.lg, vertical = Spacing.md)
                 .background(
-                    color = VintageBgDark.copy(alpha = 0.95f),
+                    color = VintTheme.colors.page.copy(alpha = 0.95f),
                     shape = RoundedCornerShape(Radius.md)
                 )
                 .padding(horizontal = Spacing.lg, vertical = Spacing.md),
@@ -68,13 +67,13 @@ fun Snackbar(
             Icon(
                 imageVector = icon,
                 contentDescription = null,
-                tint = VintageWhite,
+                tint = VintTheme.colors.ink,
                 modifier = Modifier.size(18.dp)
             )
             Spacer(Modifier.width(10.dp))
             Text(
                 text = message,
-                color = VintageWhite,
+                color = VintTheme.colors.ink,
                 fontSize = 14.sp,
                 fontWeight = FontWeight.Medium
             )

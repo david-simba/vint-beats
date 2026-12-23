@@ -1,5 +1,6 @@
 package com.davidsimba.vintbeats.feature.search.ui
 
+import com.davidsimba.vintbeats.core.designsystem.theme.VintTheme
 import com.davidsimba.vintbeats.core.designsystem.theme.Spacing
 import com.davidsimba.vintbeats.core.designsystem.theme.Radius
 import com.davidsimba.vintbeats.core.designsystem.components.feedback.LocalIsOnline
@@ -55,13 +56,7 @@ import com.davidsimba.vintbeats.feature.search.ui.components.SearchInput
 import com.davidsimba.vintbeats.feature.search.ui.components.SearchNoResults
 import com.davidsimba.vintbeats.feature.search.ui.components.SearchResultRow
 import com.davidsimba.vintbeats.feature.search.ui.components.SearchSectionTitle
-import com.davidsimba.vintbeats.core.designsystem.theme.Fondo
-import com.davidsimba.vintbeats.core.designsystem.theme.TextoPrincipal
-import com.davidsimba.vintbeats.core.designsystem.theme.TextoSecundario
 import com.davidsimba.vintbeats.core.designsystem.components.track.TrackInfo
-import com.davidsimba.vintbeats.core.designsystem.theme.VintageBgDark
-import com.davidsimba.vintbeats.core.designsystem.theme.VintageGrayMid
-import com.davidsimba.vintbeats.core.designsystem.theme.VintageRedLight
 import com.davidsimba.vintbeats.feature.search.R
 
 @OptIn(ExperimentalFoundationApi::class)
@@ -88,7 +83,7 @@ fun SearchActiveScreen(
 
     val subtitleArtist = stringResource(R.string.search_subtitle_artist)
 
-    Box(modifier = Modifier.fillMaxSize().background(Fondo).statusBarsPadding()) {
+    Box(modifier = Modifier.fillMaxSize().background(VintTheme.colors.page).statusBarsPadding()) {
         LazyColumn(contentPadding = PaddingValues(bottom = 120.dp)) {
             stickyHeader {
                 SearchInput(
@@ -96,14 +91,14 @@ fun SearchActiveScreen(
                     onQueryChange = viewModel::onQueryChange,
                     autoFocus = true,
                     modifier = Modifier
-                        .background(Fondo)
+                        .background(VintTheme.colors.page)
                         .padding(horizontal = Spacing.xl, vertical = Spacing.md),
                     leading = {
                         IconButton(onClick = onBack, modifier = Modifier.size(44.dp)) {
                             Icon(
                                 imageVector = Icons.AutoMirrored.Rounded.ArrowBack,
                                 contentDescription = stringResource(DsR.string.action_back),
-                                tint = Fondo,
+                                tint = VintTheme.colors.page,
                                 modifier = Modifier.size(20.dp)
                             )
                         }
@@ -121,7 +116,7 @@ fun SearchActiveScreen(
                     ) {
                         Text(
                             text = stringResource(R.string.search_recent_title),
-                            color = TextoPrincipal,
+                            color = VintTheme.colors.ink,
                             fontSize = 18.sp,
                             fontWeight = FontWeight.ExtraBold,
                             modifier = Modifier.weight(1f)
@@ -129,7 +124,7 @@ fun SearchActiveScreen(
                         TextButton(onClick = viewModel::clearHistory) {
                             Text(
                                 text = stringResource(R.string.search_clear_history),
-                                color = VintageRedLight,
+                                color = VintTheme.colors.accentLight,
                                 fontSize = 13.sp,
                             )
                         }
@@ -271,7 +266,7 @@ fun SearchActiveScreen(
 
         when (val state = uiState) {
             is SearchUiState.Loading -> CircularProgressIndicator(
-                color = TextoSecundario,
+                color = VintTheme.colors.muted,
                 modifier = Modifier.align(Alignment.Center)
             )
             is SearchUiState.Error -> if (!isOnline) {
@@ -279,7 +274,7 @@ fun SearchActiveScreen(
             } else {
                 Text(
                     text = state.message,
-                    color = TextoPrincipal,
+                    color = VintTheme.colors.ink,
                     fontSize = 14.sp,
                     modifier = Modifier.align(Alignment.Center)
                 )
@@ -311,7 +306,7 @@ private fun RecentSearchRow(
             modifier = Modifier
                 .size(44.dp)
                 .clip(thumbnailShape)
-                .background(VintageBgDark)
+                .background(VintTheme.colors.page)
         )
         Spacer(Modifier.width(14.dp))
         TrackInfo(
@@ -325,7 +320,7 @@ private fun RecentSearchRow(
             Icon(
                 imageVector = Icons.Rounded.Close,
                 contentDescription = null,
-                tint = VintageGrayMid,
+                tint = VintTheme.colors.muted,
                 modifier = Modifier.size(18.dp)
             )
         }

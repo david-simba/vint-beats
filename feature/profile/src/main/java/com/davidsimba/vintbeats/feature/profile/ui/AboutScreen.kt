@@ -1,5 +1,6 @@
 package com.davidsimba.vintbeats.feature.profile.ui
 
+import com.davidsimba.vintbeats.core.designsystem.theme.VintTheme
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -27,7 +28,6 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.davidsimba.vintbeats.core.designsystem.theme.colorAcento
 import com.davidsimba.vintbeats.feature.profile.R
 import com.davidsimba.vintbeats.feature.profile.ui.components.PageDim
 import com.davidsimba.vintbeats.feature.profile.ui.components.PageMuted
@@ -105,7 +105,7 @@ internal fun LogoHero(size: androidx.compose.ui.unit.Dp) {
             modifier = Modifier
                 .requiredSize(size + 80.dp)
                 .background(
-                    Brush.radialGradient(listOf(colorAcento.copy(alpha = 0.20f), Color.Transparent)),
+                    Brush.radialGradient(listOf(VintTheme.colors.accent.copy(alpha = 0.20f), Color.Transparent)),
                     CircleShape,
                 ),
         )

@@ -1,5 +1,6 @@
 package com.davidsimba.vintbeats.feature.library.ui.addtoplaylist
 
+import com.davidsimba.vintbeats.core.designsystem.theme.VintTheme
 import com.davidsimba.vintbeats.core.designsystem.theme.Spacing
 import com.davidsimba.vintbeats.core.designsystem.theme.Radius
 import com.davidsimba.vintbeats.core.designsystem.R as DsR
@@ -41,13 +42,9 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import coil.compose.AsyncImage
 import com.davidsimba.vintbeats.core.data.library.Playlist
 import com.davidsimba.vintbeats.core.designsystem.components.image.CoverMosaic
-import com.davidsimba.vintbeats.core.designsystem.theme.VintageBgDark
-import com.davidsimba.vintbeats.core.designsystem.theme.VintageGrayMid
 import com.davidsimba.vintbeats.core.designsystem.theme.VintageOrangeLight
 import com.davidsimba.vintbeats.core.designsystem.components.inputs.Checkbox
 import com.davidsimba.vintbeats.core.designsystem.components.buttons.PrimaryButton
-import com.davidsimba.vintbeats.core.designsystem.theme.VintageWhite
-import com.davidsimba.vintbeats.core.designsystem.theme.VintageWhiteWarm
 import com.davidsimba.vintbeats.feature.library.R
 
 @Composable
@@ -68,7 +65,7 @@ fun AddToPlaylistScreen(
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .background(VintageBgDark)
+            .background(VintTheme.colors.page)
             .statusBarsPadding()
     ) {
         LazyColumn(modifier = Modifier.fillMaxSize()) {
@@ -83,12 +80,12 @@ fun AddToPlaylistScreen(
                         Icon(
                             imageVector = Icons.AutoMirrored.Rounded.ArrowBack,
                             contentDescription = stringResource(DsR.string.action_back),
-                            tint = VintageWhite
+                            tint = VintTheme.colors.ink
                         )
                     }
                     Text(
                         text = stringResource(DsR.string.action_add_to_playlist),
-                        color = VintageWhiteWarm,
+                        color = VintTheme.colors.ink,
                         fontSize = 18.sp,
                         fontWeight = FontWeight.SemiBold,
                         modifier = Modifier.weight(1f)
@@ -111,7 +108,7 @@ fun AddToPlaylistScreen(
                     ) {
                         Text(
                             text = stringResource(R.string.add_to_playlist_empty),
-                            color = VintageGrayMid,
+                            color = VintTheme.colors.muted,
                             fontSize = 14.sp
                         )
                     }
@@ -172,7 +169,7 @@ private fun PlaylistPickerRow(
 
         Text(
             text = playlist.name,
-            color = VintageWhiteWarm,
+            color = VintTheme.colors.ink,
             fontSize = 15.sp,
             fontWeight = FontWeight.Medium,
             modifier = Modifier.weight(1f)

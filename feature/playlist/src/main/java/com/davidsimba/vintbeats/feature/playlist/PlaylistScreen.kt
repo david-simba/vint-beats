@@ -1,8 +1,8 @@
 package com.davidsimba.vintbeats.feature.playlist
 
+import com.davidsimba.vintbeats.core.designsystem.theme.VintTheme
 import com.davidsimba.vintbeats.core.designsystem.theme.Spacing
 import com.davidsimba.vintbeats.core.designsystem.theme.Radius
-import com.davidsimba.vintbeats.core.designsystem.theme.VintageRedLight
 import com.davidsimba.vintbeats.core.designsystem.components.collection.FloatingCircleButton
 import androidx.compose.ui.graphics.Color
 import androidx.compose.material.icons.rounded.FavoriteBorder
@@ -53,9 +53,6 @@ import com.davidsimba.vintbeats.core.designsystem.components.collection.Floating
 import com.davidsimba.vintbeats.core.designsystem.components.collection.CollectionHeader
 import com.davidsimba.vintbeats.core.designsystem.components.track.TrackOptionsBottomSheet
 import com.davidsimba.vintbeats.core.designsystem.components.track.TrackCard
-import com.davidsimba.vintbeats.core.designsystem.theme.VintageBgDark
-import com.davidsimba.vintbeats.core.designsystem.theme.vintageBgGradient
-import com.davidsimba.vintbeats.core.designsystem.theme.VintageGrayMid
 import com.davidsimba.vintbeats.core.designsystem.R as DsR
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -96,7 +93,7 @@ fun PlaylistScreen(
                 } else {
                     Text(
                         text = state.message,
-                        color = VintageGrayMid,
+                        color = VintTheme.colors.muted,
                         fontSize = 14.sp,
                         modifier = Modifier.align(Alignment.Center).padding(Spacing.xxl)
                     )
@@ -109,7 +106,7 @@ fun PlaylistScreen(
 
                 LazyColumn(
                     state = lazyListState,
-                    modifier = Modifier.fillMaxSize().background(vintageBgGradient)
+                    modifier = Modifier.fillMaxSize().background(VintTheme.colors.pageGradient)
                 ) {
                     item {
                         CollectionHeader(
@@ -135,7 +132,7 @@ fun PlaylistScreen(
                             modifier = Modifier
                                 .fillMaxWidth()
                                 .clip(RoundedCornerShape(topStart = Radius.lg, topEnd = Radius.lg))
-                                .background(VintageBgDark)
+                                .background(VintTheme.colors.page)
                         ) {
                             Spacer(Modifier.height(6.dp))
                             detail.tracks.forEachIndexed { index, track ->
@@ -157,7 +154,7 @@ fun PlaylistScreen(
                                             Icon(
                                                 imageVector = Icons.Rounded.MoreVert,
                                                 contentDescription = null,
-                                                tint = VintageGrayMid,
+                                                tint = VintTheme.colors.muted,
                                                 modifier = Modifier.size(20.dp)
                                             )
                                         }
@@ -185,7 +182,7 @@ fun PlaylistScreen(
                     contentDescription = stringResource(
                         if (isSaved) DsR.string.action_remove_from_library else DsR.string.action_save_to_library
                     ),
-                    tint = if (isSaved) VintageRedLight else Color.White,
+                    tint = if (isSaved) VintTheme.colors.accentLight else Color.White,
                     modifier = Modifier.size(22.dp),
                 )
             }

@@ -1,5 +1,6 @@
 package com.davidsimba.vintbeats.feature.library.ui.editplaylist
 
+import com.davidsimba.vintbeats.core.designsystem.theme.VintTheme
 import com.davidsimba.vintbeats.core.designsystem.theme.Spacing
 import com.davidsimba.vintbeats.core.designsystem.theme.Radius
 import com.davidsimba.vintbeats.core.designsystem.R as DsR
@@ -46,12 +47,6 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import coil.compose.AsyncImage
 import com.davidsimba.vintbeats.core.model.SavedTrack
 import com.davidsimba.vintbeats.core.model.subtitle
-import com.davidsimba.vintbeats.core.designsystem.theme.VintageGrayDeep
-import com.davidsimba.vintbeats.core.designsystem.theme.vintageBgGradient
-import com.davidsimba.vintbeats.core.designsystem.theme.VintageGrayMid
-import com.davidsimba.vintbeats.core.designsystem.theme.VintageRedLight
-import com.davidsimba.vintbeats.core.designsystem.theme.VintageWhite
-import com.davidsimba.vintbeats.core.designsystem.theme.VintageWhiteWarm
 import sh.calvin.reorderable.ReorderableColumn
 import com.davidsimba.vintbeats.feature.library.R
 
@@ -69,7 +64,7 @@ fun EditPlaylistScreen(
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .background(vintageBgGradient)
+            .background(VintTheme.colors.pageGradient)
             .statusBarsPadding()
     ) {
         Row(
@@ -82,13 +77,13 @@ fun EditPlaylistScreen(
                 Icon(
                     imageVector = Icons.AutoMirrored.Rounded.ArrowBack,
                     contentDescription = stringResource(DsR.string.action_back),
-                    tint = VintageWhite,
+                    tint = VintTheme.colors.ink,
                     modifier = Modifier.size(20.dp)
                 )
             }
             Text(
                 text = stringResource(R.string.edit_playlist_title),
-                color = VintageWhite,
+                color = VintTheme.colors.ink,
                 fontSize = 20.sp,
                 fontWeight = FontWeight.Bold
             )
@@ -130,7 +125,7 @@ private fun EditTrackRow(
         Icon(
             imageVector = Icons.Default.DragIndicator,
             contentDescription = null,
-            tint = VintageGrayDeep,
+            tint = VintTheme.colors.mutedDeep,
             modifier = dragHandle.size(22.dp)
         )
 
@@ -140,7 +135,7 @@ private fun EditTrackRow(
             modifier = Modifier
                 .size(44.dp)
                 .clip(RoundedCornerShape(Radius.sm))
-                .background(VintageGrayDeep)
+                .background(VintTheme.colors.mutedDeep)
         ) {
             AsyncImage(
                 model = track.trackThumbnailUrl,
@@ -155,14 +150,14 @@ private fun EditTrackRow(
         Column(modifier = Modifier.weight(1f)) {
             Text(
                 text = track.trackTitle,
-                color = VintageWhiteWarm,
+                color = VintTheme.colors.ink,
                 fontSize = 14.sp,
                 fontWeight = FontWeight.Medium,
                 maxLines = 1
             )
             Text(
                 text = track.subtitle(),
-                color = VintageGrayMid,
+                color = VintTheme.colors.muted,
                 fontSize = 12.sp,
                 maxLines = 1
             )
@@ -175,7 +170,7 @@ private fun EditTrackRow(
             Icon(
                 imageVector = Icons.Rounded.Remove,
                 contentDescription = null,
-                tint = VintageRedLight,
+                tint = VintTheme.colors.accentLight,
                 modifier = Modifier.size(18.dp)
             )
         }

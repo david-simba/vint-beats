@@ -1,5 +1,6 @@
 package com.davidsimba.vintbeats.feature.home.ui.components
 
+import com.davidsimba.vintbeats.core.designsystem.theme.VintTheme
 import com.davidsimba.vintbeats.core.designsystem.theme.Spacing
 import com.davidsimba.vintbeats.core.designsystem.theme.Radius
 import androidx.compose.foundation.background
@@ -30,9 +31,6 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import coil.compose.AsyncImage
-import com.davidsimba.vintbeats.core.designsystem.theme.Superficie
-import com.davidsimba.vintbeats.core.designsystem.theme.TextoPrincipal
-import com.davidsimba.vintbeats.core.designsystem.theme.TextoSecundario
 import com.davidsimba.vintbeats.core.model.Track
 import com.davidsimba.vintbeats.feature.home.R
 
@@ -58,7 +56,7 @@ fun QuickMixSection(
         ) {
             Text(
                 text = stringResource(R.string.home_seleccion_rapida),
-                color = TextoPrincipal,
+                color = VintTheme.colors.ink,
                 fontSize = 20.sp,
                 fontWeight = FontWeight.ExtraBold,
             )
@@ -72,7 +70,7 @@ fun QuickMixSection(
                 ) {
                     Text(
                         text = stringResource(R.string.home_ver_todo),
-                        color = TextoSecundario,
+                        color = VintTheme.colors.muted,
                         fontSize = 14.sp,
                         fontWeight = FontWeight.SemiBold,
                     )
@@ -111,12 +109,12 @@ internal fun ParaTiRow(
             modifier = Modifier
                 .size(52.dp)
                 .clip(RoundedCornerShape(Radius.sm))
-                .background(Superficie),
+                .background(VintTheme.colors.surface),
         )
         Column(modifier = Modifier.weight(1f)) {
             Text(
                 text = track.title,
-                color = TextoPrincipal,
+                color = VintTheme.colors.ink,
                 fontSize = 15.sp,
                 fontWeight = FontWeight.Bold,
                 maxLines = 1,
@@ -124,7 +122,7 @@ internal fun ParaTiRow(
             )
             Text(
                 text = track.artist,
-                color = TextoSecundario,
+                color = VintTheme.colors.muted,
                 fontSize = 13.sp,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
@@ -134,7 +132,7 @@ internal fun ParaTiRow(
             Icon(
                 imageVector = Icons.Outlined.MoreVert,
                 contentDescription = stringResource(R.string.home_mas_opciones),
-                tint = TextoSecundario,
+                tint = VintTheme.colors.muted,
             )
         }
     }

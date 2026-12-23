@@ -1,5 +1,6 @@
 package com.davidsimba.vintbeats
 
+import com.davidsimba.vintbeats.core.designsystem.theme.VintTheme
 import com.davidsimba.vintbeats.core.designsystem.theme.Spacing
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -32,9 +33,6 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import com.davidsimba.vintbeats.core.data.update.DownloadState
-import com.davidsimba.vintbeats.core.designsystem.theme.TextoPrincipal
-import com.davidsimba.vintbeats.core.designsystem.theme.TextoSecundario
-import com.davidsimba.vintbeats.core.designsystem.theme.colorAcento
 
 /** Parte baja de la hoja: botones, progreso, instalar o error según [download]. */
 @Composable
@@ -79,7 +77,7 @@ private fun DownloadProgress(download: DownloadState.Downloading) {
     val fraction = if (download.total > 0) download.bytes.toFloat() / download.total else 0f
     Column(Modifier.fillMaxWidth()) {
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-            Text(stringResource(R.string.update_downloading), color = TextoSecundario, fontSize = 13.sp)
+            Text(stringResource(R.string.update_downloading), color = VintTheme.colors.muted, fontSize = 13.sp)
             val mb = download.bytes / 1_048_576f
             Text(
                 text = if (download.total > 0) {
@@ -90,7 +88,7 @@ private fun DownloadProgress(download: DownloadState.Downloading) {
                 } else {
                     stringResource(R.string.update_progress_unknown, mb)
                 },
-                color = TextoSecundario,
+                color = VintTheme.colors.muted,
                 fontSize = 13.sp,
             )
         }
@@ -100,9 +98,9 @@ private fun DownloadProgress(download: DownloadState.Downloading) {
                 .fillMaxWidth()
                 .height(6.dp)
                 .clip(CircleShape)
-                .background(TextoSecundario.copy(alpha = 0.2f)),
+                .background(VintTheme.colors.muted.copy(alpha = 0.2f)),
         ) {
-            Box(Modifier.fillMaxWidth(fraction).fillMaxHeight().clip(CircleShape).background(colorAcento))
+            Box(Modifier.fillMaxWidth(fraction).fillMaxHeight().clip(CircleShape).background(VintTheme.colors.accent))
         }
         Spacer(Modifier.height(10.dp))
         Hint(stringResource(R.string.update_keep_listening))
@@ -113,7 +111,7 @@ private fun DownloadProgress(download: DownloadState.Downloading) {
 private fun Hint(text: String) {
     Text(
         text = text,
-        color = TextoSecundario.copy(alpha = 0.8f),
+        color = VintTheme.colors.muted.copy(alpha = 0.8f),
         fontSize = 12.sp,
         textAlign = TextAlign.Center,
         modifier = Modifier.fillMaxWidth().padding(bottom = Spacing.md),
@@ -127,12 +125,12 @@ private fun PrimaryButton(text: String, onClick: () -> Unit) {
             .fillMaxWidth()
             .heightIn(min = 54.dp)
             .clip(CircleShape)
-            .background(colorAcento)
+            .background(VintTheme.colors.accent)
             .clickable(role = Role.Button, onClick = onClick)
             .padding(horizontal = Spacing.lg, vertical = Spacing.md),
         contentAlignment = Alignment.Center,
     ) {
-        Text(text, color = TextoPrincipal, fontSize = 16.sp, fontWeight = FontWeight.Bold)
+        Text(text, color = VintTheme.colors.ink, fontSize = 16.sp, fontWeight = FontWeight.Bold)
     }
 }
 
@@ -146,6 +144,6 @@ private fun SecondaryButton(text: String, onClick: () -> Unit) {
             .clickable(role = Role.Button, onClick = onClick),
         contentAlignment = Alignment.Center,
     ) {
-        Text(text, color = TextoSecundario, fontSize = 15.sp, fontWeight = FontWeight.Medium)
+        Text(text, color = VintTheme.colors.muted, fontSize = 15.sp, fontWeight = FontWeight.Medium)
     }
 }

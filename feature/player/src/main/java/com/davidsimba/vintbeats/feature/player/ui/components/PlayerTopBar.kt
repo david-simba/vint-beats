@@ -1,5 +1,6 @@
 package com.davidsimba.vintbeats.feature.player.ui.components
 
+import com.davidsimba.vintbeats.core.designsystem.theme.VintTheme
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -18,7 +19,6 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.sp
 import com.davidsimba.vintbeats.feature.player.R
 import com.davidsimba.vintbeats.core.designsystem.components.inputs.ClickableText
-import com.davidsimba.vintbeats.core.designsystem.theme.VintageWhite
 
 @Composable
 fun PlayerTopBar(
@@ -35,7 +35,7 @@ fun PlayerTopBar(
             Icon(
                 imageVector = Icons.AutoMirrored.Rounded.ArrowBack,
                 contentDescription = "Back",
-                tint = VintageWhite
+                tint = VintTheme.colors.ink
             )
         }
 
@@ -46,14 +46,14 @@ fun PlayerTopBar(
             ) {
                 Text(
                     text = stringResource(R.string.playing_from_label),
-                    color = VintageWhite.copy(alpha = 0.6f),
+                    color = VintTheme.colors.ink.copy(alpha = 0.6f),
                     fontSize = 11.sp,
                     fontWeight = FontWeight.Normal,
                 )
                 ClickableText(
                     text = playingFromName,
                     onClick = onPlayingFromClick,
-                    color = VintageWhite,
+                    color = VintTheme.colors.ink,
                     fontSize = 13.sp,
                     fontWeight = FontWeight.SemiBold,
                 )
@@ -66,7 +66,7 @@ fun PlayerTopBar(
             Icon(
                 imageVector = Icons.Rounded.MoreVert,
                 contentDescription = "More options",
-                tint = VintageWhite
+                tint = VintTheme.colors.ink
             )
         }
     }

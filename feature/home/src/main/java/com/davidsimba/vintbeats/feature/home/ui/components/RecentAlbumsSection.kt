@@ -1,5 +1,6 @@
 package com.davidsimba.vintbeats.feature.home.ui.components
 
+import com.davidsimba.vintbeats.core.designsystem.theme.VintTheme
 import com.davidsimba.vintbeats.core.designsystem.theme.Spacing
 import com.davidsimba.vintbeats.core.designsystem.theme.Radius
 import androidx.compose.foundation.background
@@ -26,10 +27,6 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import coil.compose.AsyncImage
 import com.davidsimba.vintbeats.core.model.RecentAlbum
-import com.davidsimba.vintbeats.core.designsystem.theme.VintageGrayDeep
-import com.davidsimba.vintbeats.core.designsystem.theme.VintageGrayMid
-import com.davidsimba.vintbeats.core.designsystem.theme.TextoPrincipal
-import com.davidsimba.vintbeats.core.designsystem.theme.VintageWhiteWarm
 import com.davidsimba.vintbeats.feature.home.R
 
 @Composable
@@ -40,7 +37,7 @@ fun RecentAlbumsSection(
     Column(modifier = Modifier.padding(bottom = 28.dp)) {
         Text(
             text = stringResource(R.string.home_albumes_recientes),
-            color = TextoPrincipal,
+            color = VintTheme.colors.ink,
             fontSize = 20.sp,
             fontWeight = FontWeight.ExtraBold,
             modifier = Modifier.padding(start = 20.dp, end = 20.dp, bottom = 12.dp)
@@ -59,13 +56,13 @@ fun RecentAlbumsSection(
                             .width(180.dp)
                             .height(180.dp)
                             .clip(RoundedCornerShape(Radius.sm))
-                            .background(VintageGrayDeep)
+                            .background(VintTheme.colors.mutedDeep)
                             .clickable { onAlbumClick(album) }
                     )
                     Spacer(Modifier.height(6.dp))
                     Text(
                         text = album.title,
-                        color = VintageWhiteWarm,
+                        color = VintTheme.colors.ink,
                         fontSize = 13.sp,
                         fontWeight = FontWeight.Medium,
                         maxLines = 1,
@@ -74,7 +71,7 @@ fun RecentAlbumsSection(
                     )
                     Text(
                         text = album.artist,
-                        color = VintageGrayMid,
+                        color = VintTheme.colors.muted,
                         fontSize = 12.sp,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,

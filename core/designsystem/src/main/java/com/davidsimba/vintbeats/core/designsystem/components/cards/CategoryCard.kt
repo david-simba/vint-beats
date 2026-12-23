@@ -1,5 +1,6 @@
 package com.davidsimba.vintbeats.core.designsystem.components.cards
 
+import com.davidsimba.vintbeats.core.designsystem.theme.VintTheme
 import com.davidsimba.vintbeats.core.designsystem.theme.Spacing
 import com.davidsimba.vintbeats.core.designsystem.theme.Radius
 import androidx.compose.animation.core.LinearEasing
@@ -25,9 +26,6 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.davidsimba.vintbeats.core.designsystem.theme.VintageBgBase
-import com.davidsimba.vintbeats.core.designsystem.theme.VintageGrayDeep
-import com.davidsimba.vintbeats.core.designsystem.theme.VintageWhite
 
 @Composable
 fun CategoryCard(
@@ -40,14 +38,14 @@ fun CategoryCard(
         modifier = modifier
             .aspectRatio(1.6f)
             .clip(RoundedCornerShape(Radius.md))
-            .background(Brush.verticalGradient(listOf(color, VintageBgBase)))
+            .background(Brush.verticalGradient(listOf(color, VintTheme.colors.raised)))
             .clickable(onClick = onClick)
             .padding(horizontal = Spacing.lg, vertical = Spacing.md),
         contentAlignment = Alignment.CenterStart
     ) {
         Text(
             text = title,
-            color = VintageWhite,
+            color = VintTheme.colors.ink,
             fontSize = 14.sp,
             fontWeight = FontWeight.Bold,
             lineHeight = 18.sp
@@ -71,6 +69,6 @@ fun CategoryCardSkeleton(modifier: Modifier = Modifier) {
         modifier = modifier
             .aspectRatio(1.6f)
             .clip(RoundedCornerShape(Radius.md))
-            .background(VintageGrayDeep.copy(alpha = alpha))
+            .background(VintTheme.colors.mutedDeep.copy(alpha = alpha))
     )
 }

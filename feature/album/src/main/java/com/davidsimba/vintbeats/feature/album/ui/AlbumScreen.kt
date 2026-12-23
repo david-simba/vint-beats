@@ -1,5 +1,6 @@
 package com.davidsimba.vintbeats.feature.album.ui
 
+import com.davidsimba.vintbeats.core.designsystem.theme.VintTheme
 import com.davidsimba.vintbeats.core.designsystem.theme.Spacing
 import com.davidsimba.vintbeats.core.designsystem.theme.Radius
 import com.davidsimba.vintbeats.core.ui.downloadAllState
@@ -51,11 +52,6 @@ import com.davidsimba.vintbeats.core.designsystem.components.collection.Collecti
 import com.davidsimba.vintbeats.core.designsystem.components.collection.CollectionHeader
 import com.davidsimba.vintbeats.core.designsystem.components.track.TrackOptionsBottomSheet
 import com.davidsimba.vintbeats.core.designsystem.components.collection.rememberScrollAppBarAlpha
-import com.davidsimba.vintbeats.core.designsystem.theme.VintageBgDark
-import com.davidsimba.vintbeats.core.designsystem.theme.VintageGray
-import com.davidsimba.vintbeats.core.designsystem.theme.VintageGrayMid
-import com.davidsimba.vintbeats.core.designsystem.theme.VintageRedLight
-import com.davidsimba.vintbeats.core.designsystem.theme.VintageWhite
 import com.davidsimba.vintbeats.feature.album.R
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -92,7 +88,7 @@ fun AlbumScreen(
             is AlbumUiState.Loading -> {
                 CircularProgressIndicator(
                     modifier = Modifier.align(Alignment.Center),
-                    color = VintageGray
+                    color = VintTheme.colors.muted
                 )
             }
 
@@ -102,7 +98,7 @@ fun AlbumScreen(
                 } else {
                     Text(
                         text = state.message,
-                        color = VintageWhite,
+                        color = VintTheme.colors.ink,
                         modifier = Modifier.align(Alignment.Center).padding(Spacing.xxl)
                     )
                 }
@@ -110,7 +106,7 @@ fun AlbumScreen(
 
             is AlbumUiState.Success -> {
                 val trackIds = state.album.tracks.map { it.id }
-                LazyColumn(state = lazyListState, modifier = Modifier.fillMaxSize().background(VintageBgDark)) {
+                LazyColumn(state = lazyListState, modifier = Modifier.fillMaxSize().background(VintTheme.colors.page)) {
                     item {
                         CollectionHeader(
                             title = state.album.title,
@@ -139,7 +135,7 @@ fun AlbumScreen(
                             modifier = Modifier
                                 .fillMaxWidth()
                                 .clip(RoundedCornerShape(topStart = Radius.lg, topEnd = Radius.lg))
-                                .background(VintageBgDark)
+                                .background(VintTheme.colors.page)
                         ) {
                             if (state.album.tracks.isNotEmpty()) {
                                 Spacer(Modifier.height(6.dp))
@@ -158,7 +154,7 @@ fun AlbumScreen(
                             } else {
                                 Text(
                                     text = stringResource(R.string.album_no_tracks),
-                                    color = VintageGrayMid,
+                                    color = VintTheme.colors.muted,
                                     fontSize = 14.sp,
                                     modifier = Modifier.padding(16.dp)
                                 )
@@ -181,7 +177,7 @@ fun AlbumScreen(
                         Icon(
                             imageVector = if (isSaved) Icons.Rounded.Favorite else Icons.Rounded.FavoriteBorder,
                             contentDescription = null,
-                            tint = if (isSaved) VintageRedLight else VintageWhite,
+                            tint = if (isSaved) VintTheme.colors.accentLight else VintTheme.colors.ink,
                             modifier = Modifier.size(22.dp)
                         )
                     }

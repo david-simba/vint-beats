@@ -1,5 +1,6 @@
 package com.davidsimba.vintbeats.feature.library.ui.offline
 
+import com.davidsimba.vintbeats.core.designsystem.theme.VintTheme
 import com.davidsimba.vintbeats.core.designsystem.theme.Spacing
 import com.davidsimba.vintbeats.core.designsystem.theme.Radius
 import androidx.compose.foundation.background
@@ -34,8 +35,6 @@ import com.davidsimba.vintbeats.core.designsystem.components.collection.Collecti
 import com.davidsimba.vintbeats.core.designsystem.components.collection.CollectionHeader
 import com.davidsimba.vintbeats.core.designsystem.components.collection.rememberScrollAppBarAlpha
 import com.davidsimba.vintbeats.core.designsystem.components.track.TrackCard
-import com.davidsimba.vintbeats.core.designsystem.theme.VintageGrayMid
-import com.davidsimba.vintbeats.core.designsystem.theme.vintageBgGradient
 import com.davidsimba.vintbeats.core.model.Track
 import com.davidsimba.vintbeats.core.ui.CollectionPlaybackState
 
@@ -56,7 +55,7 @@ fun OfflineScreen(
     Box(modifier = Modifier.fillMaxSize()) {
         LazyColumn(
             state = lazyListState,
-            modifier = Modifier.fillMaxSize().background(vintageBgGradient),
+            modifier = Modifier.fillMaxSize().background(VintTheme.colors.pageGradient),
         ) {
             item {
                 CollectionHeader(
@@ -85,7 +84,7 @@ fun OfflineScreen(
                         ) {
                             Text(
                                 text = stringResource(DsR.string.offline_recent_empty),
-                                color = VintageGrayMid,
+                                color = VintTheme.colors.muted,
                                 fontSize = 14.sp,
                                 textAlign = TextAlign.Center,
                             )

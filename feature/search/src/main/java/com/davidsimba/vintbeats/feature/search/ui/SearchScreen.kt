@@ -1,5 +1,6 @@
 package com.davidsimba.vintbeats.feature.search.ui
 
+import com.davidsimba.vintbeats.core.designsystem.theme.VintTheme
 import com.davidsimba.vintbeats.core.designsystem.theme.Spacing
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
@@ -27,9 +28,6 @@ import com.davidsimba.vintbeats.core.model.PlaylistSummary
 import com.davidsimba.vintbeats.feature.search.ui.components.CategorySheetContent
 import com.davidsimba.vintbeats.feature.search.ui.components.SearchInput
 import com.davidsimba.vintbeats.feature.search.ui.components.exploreGrid
-import com.davidsimba.vintbeats.core.designsystem.theme.Fondo
-import com.davidsimba.vintbeats.core.designsystem.theme.TextoPrincipal
-import com.davidsimba.vintbeats.core.designsystem.theme.VintageBgDark
 import com.davidsimba.vintbeats.feature.search.R
 
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalFoundationApi::class)
@@ -47,7 +45,7 @@ fun SearchScreen(
         ModalBottomSheet(
             onDismissRequest = viewModel::closeCategory,
             sheetState = sheetState,
-            containerColor = VintageBgDark
+            containerColor = VintTheme.colors.page
         ) {
             CategorySheetContent(
                 state = categorySheet,
@@ -59,13 +57,13 @@ fun SearchScreen(
         }
     }
 
-    Box(modifier = Modifier.fillMaxSize().background(Fondo).statusBarsPadding()) {
+    Box(modifier = Modifier.fillMaxSize().background(VintTheme.colors.page).statusBarsPadding()) {
         // Padding inferior amplio para que el mini player y la barra no tapen la última fila.
         LazyColumn(contentPadding = PaddingValues(bottom = 120.dp)) {
             item {
                 Text(
                     text = stringResource(R.string.search_title),
-                    color = TextoPrincipal,
+                    color = VintTheme.colors.ink,
                     fontSize = 28.sp,
                     fontWeight = FontWeight.ExtraBold,
                     modifier = Modifier.padding(start = 20.dp, end = 20.dp, top = 16.dp, bottom = 16.dp)
@@ -75,7 +73,7 @@ fun SearchScreen(
                 Box(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .background(Fondo)
+                        .background(VintTheme.colors.page)
                         .padding(horizontal = Spacing.xl, vertical = Spacing.sm)
                 ) {
                     SearchInput(

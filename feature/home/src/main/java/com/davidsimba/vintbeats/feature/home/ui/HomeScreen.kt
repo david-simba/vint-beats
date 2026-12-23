@@ -1,5 +1,6 @@
 package com.davidsimba.vintbeats.feature.home.ui
 
+import com.davidsimba.vintbeats.core.designsystem.theme.VintTheme
 import com.davidsimba.vintbeats.core.designsystem.theme.Spacing
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
@@ -41,8 +42,6 @@ import com.davidsimba.vintbeats.feature.home.ui.components.QuickMixSkeleton
 import com.davidsimba.vintbeats.feature.home.ui.components.RecentAlbumsSection
 import com.davidsimba.vintbeats.feature.home.ui.components.QuickAccessSection
 import com.davidsimba.vintbeats.core.ui.TrackActionsViewModel
-import com.davidsimba.vintbeats.core.designsystem.theme.Fondo
-import com.davidsimba.vintbeats.core.designsystem.theme.VintageGrayMid
 import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.first
 import com.davidsimba.vintbeats.feature.home.R
@@ -100,7 +99,7 @@ fun HomeScreen(
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .background(Fondo)
+            .background(VintTheme.colors.page)
             .statusBarsPadding()
     ) {
         when (val state = uiState) {
@@ -127,7 +126,7 @@ fun HomeScreen(
             is HomeUiState.Empty -> {
                 Text(
                     text = stringResource(R.string.home_empty),
-                    color = VintageGrayMid,
+                    color = VintTheme.colors.muted,
                     fontSize = 14.sp,
                     modifier = Modifier
                         .align(Alignment.Center)

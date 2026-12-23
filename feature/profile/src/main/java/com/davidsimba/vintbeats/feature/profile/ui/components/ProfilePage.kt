@@ -1,5 +1,7 @@
 package com.davidsimba.vintbeats.feature.profile.ui.components
 
+import androidx.compose.runtime.ReadOnlyComposable
+import com.davidsimba.vintbeats.core.designsystem.theme.VintTheme
 import com.davidsimba.vintbeats.core.designsystem.theme.Spacing
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -36,12 +38,18 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.davidsimba.vintbeats.feature.profile.R
 
-internal val PageBg = Color(0xFF0E0E10)
-internal val PageCard = Color(0xFF1C1C1F)
-internal val PageText = Color(0xFFF4F4F5)
-internal val PageMuted = Color(0xFFA1A1AA)
-internal val PageDim = Color(0xFF71717A)
-internal val PageLine = Color(0xFF27272A)
+internal val PageBg: Color
+    @Composable @ReadOnlyComposable get() = VintTheme.colors.page
+internal val PageCard: Color
+    @Composable @ReadOnlyComposable get() = VintTheme.colors.surface
+internal val PageText: Color
+    @Composable @ReadOnlyComposable get() = VintTheme.colors.ink
+internal val PageMuted: Color
+    @Composable @ReadOnlyComposable get() = VintTheme.colors.muted
+internal val PageDim: Color
+    @Composable @ReadOnlyComposable get() = VintTheme.colors.mutedDeep
+internal val PageLine: Color
+    @Composable @ReadOnlyComposable get() = VintTheme.colors.raised
 
 /** Enlace de descarga de Vint y correo de contacto, compartidos por las páginas de Acerca de. */
 internal const val VINT_LINK = "https://vint-music.vercel.app/app"

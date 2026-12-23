@@ -1,5 +1,6 @@
 package com.davidsimba.vintbeats.core.designsystem.components.inputs
 
+import com.davidsimba.vintbeats.core.designsystem.theme.VintTheme
 import com.davidsimba.vintbeats.core.designsystem.theme.Spacing
 import com.davidsimba.vintbeats.core.designsystem.theme.Radius
 import androidx.compose.foundation.background
@@ -51,7 +52,7 @@ fun TextField(
             value = value,
             onValueChange = onValueChange,
             singleLine = true,
-            textStyle = TextStyle(color = Color(0xFFF4F4F5), fontSize = textSize, fontWeight = FontWeight.SemiBold),
+            textStyle = TextStyle(color = VintTheme.colors.ink, fontSize = textSize, fontWeight = FontWeight.SemiBold),
             cursorBrush = SolidColor(Color.White),
             keyboardOptions = keyboardOptions,
             keyboardActions = keyboardActions,
@@ -61,7 +62,7 @@ fun TextField(
                         .fillMaxWidth()
                         .height(fieldHeight)
                         .clip(RoundedCornerShape(Radius.md))
-                        .background(Color(0xFF1C1C1F))
+                        .background(VintTheme.colors.surface)
                         .border(1.5.dp, borderColor, RoundedCornerShape(Radius.md))
                         .padding(horizontal = Spacing.lg),
                     contentAlignment = Alignment.CenterStart,
@@ -69,7 +70,7 @@ fun TextField(
                     if (value.isEmpty()) {
                         Text(
                             text = placeholder,
-                            color = Color(0xFF71717A),
+                            color = VintTheme.colors.mutedDeep,
                             fontSize = textSize,
                             fontWeight = FontWeight.SemiBold,
                         )

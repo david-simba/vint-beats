@@ -1,5 +1,6 @@
 package com.davidsimba.vintbeats.core.designsystem.components.buttons
 
+import com.davidsimba.vintbeats.core.designsystem.theme.VintTheme
 import com.davidsimba.vintbeats.core.designsystem.theme.Radius
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Button
@@ -10,8 +11,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.davidsimba.vintbeats.core.designsystem.theme.VintageRedLight
-import com.davidsimba.vintbeats.core.designsystem.theme.VintageWhite
 
 @Composable
 fun PrimaryButton(
@@ -25,10 +24,10 @@ fun PrimaryButton(
         enabled = enabled,
         shape = RoundedCornerShape(Radius.xl),
         colors = ButtonDefaults.buttonColors(
-            containerColor = VintageRedLight,
-            contentColor = VintageWhite,
-            disabledContainerColor = VintageRedLight.copy(alpha = 0.3f),
-            disabledContentColor = VintageWhite.copy(alpha = 0.4f)
+            containerColor = VintTheme.colors.accentLight,
+            contentColor = VintTheme.colors.ink,
+            disabledContainerColor = VintTheme.colors.accentLight.copy(alpha = 0.3f),
+            disabledContentColor = VintTheme.colors.ink.copy(alpha = 0.4f)
         ),
         modifier = modifier
     ) {

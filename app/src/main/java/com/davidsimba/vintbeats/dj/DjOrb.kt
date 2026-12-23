@@ -1,5 +1,6 @@
 package com.davidsimba.vintbeats.dj
 
+import com.davidsimba.vintbeats.core.designsystem.theme.VintTheme
 import android.provider.Settings
 import androidx.compose.ui.graphics.TransformOrigin
 import androidx.compose.animation.core.EaseInOutSine
@@ -39,7 +40,6 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import com.davidsimba.vintbeats.core.designsystem.R as DsR
-import com.davidsimba.vintbeats.core.designsystem.theme.colorAcento
 
 private val OrbSize = 250.dp
 private val IdleImageWidth = 250.dp
@@ -59,7 +59,7 @@ fun DjOrb(
     live: Boolean,
     busy: Boolean,
     /** Color del halo en reposo. Al aire el halo es rojo. */
-    haloTint: Color = colorAcento,
+    haloTint: Color = VintTheme.colors.accent,
     contentDescription: String,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,

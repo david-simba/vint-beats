@@ -1,5 +1,7 @@
 package com.davidsimba.vintbeats.feature.player.ui.components
 
+import androidx.compose.runtime.ReadOnlyComposable
+import com.davidsimba.vintbeats.core.designsystem.theme.VintTheme
 import com.davidsimba.vintbeats.core.designsystem.theme.Spacing
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.foundation.background
@@ -36,8 +38,10 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import kotlin.math.roundToInt
 
-private val White = Color(0xFFF4F4F5)
-private val Muted = Color(0xFFA1A1AA)
+private val White: Color
+    @Composable @ReadOnlyComposable get() = VintTheme.colors.ink
+private val Muted: Color
+    @Composable @ReadOnlyComposable get() = VintTheme.colors.muted
 
 /**
  * Línea de tiempo de la canción: el tiempo transcurrido al inicio de la barra y la duración al final.

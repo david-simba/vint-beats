@@ -1,5 +1,6 @@
 package com.davidsimba.vintbeats.core.designsystem.components.layout
 
+import com.davidsimba.vintbeats.core.designsystem.theme.VintTheme
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -7,13 +8,12 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.davidsimba.vintbeats.core.designsystem.theme.VintageWhite
 
 @Composable
 fun Header(title: String, modifier: Modifier = Modifier) {
     Text(
         text = title,
-        color = VintageWhite,
+        color = VintTheme.colors.ink,
         fontSize = 28.sp,
         fontWeight = FontWeight.Black,
         modifier = modifier.padding(horizontal = 16.dp, vertical = 14.dp)

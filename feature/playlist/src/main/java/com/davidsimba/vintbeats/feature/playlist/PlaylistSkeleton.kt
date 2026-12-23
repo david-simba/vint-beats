@@ -1,5 +1,6 @@
 package com.davidsimba.vintbeats.feature.playlist
 
+import com.davidsimba.vintbeats.core.designsystem.theme.VintTheme
 import com.davidsimba.vintbeats.core.designsystem.theme.Spacing
 import com.davidsimba.vintbeats.core.designsystem.theme.Radius
 import androidx.compose.foundation.background
@@ -26,8 +27,6 @@ import androidx.compose.ui.unit.dp
 import com.davidsimba.vintbeats.core.designsystem.components.feedback.SkeletonBlock
 import com.davidsimba.vintbeats.core.designsystem.components.feedback.TrackRowSkeleton
 import com.davidsimba.vintbeats.core.designsystem.components.feedback.shimmerBrush
-import com.davidsimba.vintbeats.core.designsystem.theme.VintageBgDark
-import com.davidsimba.vintbeats.core.designsystem.theme.vintageBgGradient
 
 /** Estado de carga de Playlist: portada con título y play, y la lista de canciones. */
 @Composable
@@ -35,7 +34,7 @@ fun PlaylistSkeleton(modifier: Modifier = Modifier) {
     val brush = shimmerBrush()
     LazyColumn(
         userScrollEnabled = false,
-        modifier = modifier.fillMaxSize().background(vintageBgGradient),
+        modifier = modifier.fillMaxSize().background(VintTheme.colors.pageGradient),
     ) {
         item {
             Box(Modifier.fillMaxWidth().height(420.dp).background(brush)) {
@@ -43,7 +42,7 @@ fun PlaylistSkeleton(modifier: Modifier = Modifier) {
                 Box(
                     Modifier
                         .matchParentSize()
-                        .background(Brush.verticalGradient(0.45f to Color.Transparent, 1f to VintageBgDark))
+                        .background(Brush.verticalGradient(0.45f to Color.Transparent, 1f to VintTheme.colors.page))
                 )
                 Row(
                     modifier = Modifier.align(Alignment.BottomStart).fillMaxWidth().padding(Spacing.xl),
@@ -64,7 +63,7 @@ fun PlaylistSkeleton(modifier: Modifier = Modifier) {
                 Modifier
                     .fillMaxWidth()
                     .clip(RoundedCornerShape(topStart = Radius.lg, topEnd = Radius.lg))
-                    .background(VintageBgDark)
+                    .background(VintTheme.colors.page)
             ) {
                 Spacer(Modifier.height(6.dp))
                 repeat(8) { TrackRowSkeleton(brush) }
