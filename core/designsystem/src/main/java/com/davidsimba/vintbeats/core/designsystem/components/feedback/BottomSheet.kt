@@ -63,7 +63,7 @@ fun BottomSheetMenuItem(
             tint = VintTheme.colors.ink.copy(alpha = alpha),
             modifier = Modifier.size(22.dp)
         )
-        Spacer(Modifier.width(16.dp))
+        Spacer(Modifier.width(Spacing.lg))
         Text(text = label, fontSize = TextSize.lg, color = VintTheme.colors.ink.copy(alpha = alpha))
     }
 }

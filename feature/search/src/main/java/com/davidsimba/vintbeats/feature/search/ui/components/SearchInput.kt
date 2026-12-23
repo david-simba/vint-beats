@@ -90,7 +90,7 @@ fun SearchInput(
         verticalAlignment = Alignment.CenterVertically,
     ) {
         leading()
-        Spacer(Modifier.width(10.dp))
+        Spacer(Modifier.width(Spacing.md))
         if (onClick != null) {
             Text(text = hint, color = PlaceholderColor, fontSize = TextSize.lg, maxLines = 1)
         } else {

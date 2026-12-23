@@ -175,7 +175,7 @@ fun MiniPlayer(
                     .clickable(onClick = onTap)
                     .padding(horizontal = Spacing.lg, vertical = Spacing.md),
                 verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(14.dp)
+                horizontalArrangement = Arrangement.spacedBy(Spacing.lg)
             ) {
                 Box(
                     modifier = Modifier

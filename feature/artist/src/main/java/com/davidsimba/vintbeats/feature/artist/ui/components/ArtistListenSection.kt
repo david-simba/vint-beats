@@ -44,11 +44,11 @@ fun ArtistListenSection(
             color = Color.White,
             fontSize = TextSize.xl,
             fontWeight = FontWeight.ExtraBold,
-            modifier = Modifier.padding(start = 20.dp, end = 20.dp, bottom = 12.dp),
+            modifier = Modifier.padding(start = Spacing.xl, end = Spacing.xl, bottom = Spacing.md),
         )
         LazyRow(
             contentPadding = PaddingValues(start = Spacing.xl, end = Spacing.xl),
-            horizontalArrangement = Arrangement.spacedBy(12.dp),
+            horizontalArrangement = Arrangement.spacedBy(Spacing.md),
         ) {
             if (mixLoading) item { ListenCardSkeleton() }
             if (mix != null) {
@@ -66,7 +66,7 @@ fun ArtistListenSection(
                             fontSize = TextSize.sm,
                             maxLines = 2,
                             overflow = TextOverflow.Ellipsis,
-                            modifier = Modifier.padding(top = 8.dp),
+                            modifier = Modifier.padding(top = Spacing.sm),
                         )
                     }
                 }
@@ -99,7 +99,7 @@ fun ArtistListenSection(
                                 fontSize = TextSize.sm,
                                 maxLines = 2,
                                 overflow = TextOverflow.Ellipsis,
-                                modifier = Modifier.padding(top = 8.dp),
+                                modifier = Modifier.padding(top = Spacing.sm),
                             )
                         }
                     }

@@ -1,5 +1,6 @@
 package com.davidsimba.vintbeats.core.designsystem.components.layout
 
+import com.davidsimba.vintbeats.core.designsystem.theme.Spacing
 import com.davidsimba.vintbeats.core.designsystem.theme.TextSize
 import com.davidsimba.vintbeats.core.designsystem.theme.VintTheme
 import androidx.compose.foundation.layout.padding
@@ -17,6 +18,6 @@ fun SectionLabel(title: String, modifier: Modifier = Modifier) {
         color = VintTheme.colors.ink,
         fontSize = TextSize.lg,
         fontWeight = FontWeight.Bold,
-        modifier = modifier.padding(horizontal = 16.dp, vertical = 14.dp)
+        modifier = modifier.padding(horizontal = Spacing.lg, vertical = Spacing.lg)
     )
 }

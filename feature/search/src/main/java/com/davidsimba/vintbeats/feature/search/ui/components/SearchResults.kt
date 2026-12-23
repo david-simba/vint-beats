@@ -76,7 +76,7 @@ fun SearchResultRow(
                 .clip(if (circular) CircleShape else RoundedCornerShape(Radius.sm))
                 .background(VintTheme.colors.surface),
         )
-        Spacer(Modifier.width(12.dp))
+        Spacer(Modifier.width(Spacing.md))
         Column(modifier = Modifier.weight(1f)) {
             Text(
                 text = title,
@@ -112,7 +112,7 @@ fun SearchNoResults(query: String, modifier: Modifier = Modifier) {
             fontWeight = FontWeight.Bold,
             textAlign = TextAlign.Center,
         )
-        Spacer(Modifier.height(8.dp))
+        Spacer(Modifier.height(Spacing.sm))
         Text(
             text = stringResource(R.string.search_no_results_hint),
             color = VintTheme.colors.muted,

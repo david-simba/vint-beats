@@ -70,7 +70,7 @@ fun ProfilePage(
             .statusBarsPadding(),
     ) {
         Row(
-            modifier = Modifier.padding(start = 8.dp, end = 20.dp, top = 4.dp),
+            modifier = Modifier.padding(start = Spacing.sm, end = Spacing.xl, top = Spacing.xs),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             IconButton(onClick = onBack, modifier = Modifier.size(44.dp)) {
@@ -88,7 +88,7 @@ fun ProfilePage(
                 fontWeight = FontWeight.ExtraBold,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
-                modifier = Modifier.padding(start = 4.dp),
+                modifier = Modifier.padding(start = Spacing.xs),
             )
         }
         Column(
@@ -117,7 +117,7 @@ fun LegalPage(
             color = PageDim,
             fontSize = TextSize.sm,
             fontWeight = FontWeight.Bold,
-            modifier = Modifier.padding(bottom = 20.dp),
+            modifier = Modifier.padding(bottom = Spacing.xl),
         )
         sections.forEach { (sectionTitle, body) ->
             Text(
@@ -126,14 +126,14 @@ fun LegalPage(
                 fontSize = TextSize.lg,
                 fontWeight = FontWeight.ExtraBold,
             )
-            Spacer(Modifier.height(6.dp))
+            Spacer(Modifier.height(Spacing.sm))
             Text(
                 text = body,
                 color = PageMuted,
                 fontSize = TextSize.md,
                 lineHeight = 21.sp,
             )
-            Spacer(Modifier.height(22.dp))
+            Spacer(Modifier.height(Spacing.xxl))
         }
     }
 }

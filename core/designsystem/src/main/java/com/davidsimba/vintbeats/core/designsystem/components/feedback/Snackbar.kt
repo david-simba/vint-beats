@@ -71,7 +71,7 @@ fun Snackbar(
                 tint = VintTheme.colors.ink,
                 modifier = Modifier.size(18.dp)
             )
-            Spacer(Modifier.width(10.dp))
+            Spacer(Modifier.width(Spacing.md))
             Text(
                 text = message,
                 color = VintTheme.colors.ink,

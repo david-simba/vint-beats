@@ -86,7 +86,7 @@ fun ShareAppScreen(onBack: () -> Unit) {
             modifier = Modifier.fillMaxWidth().padding(top = Spacing.sm, start = Spacing.sm, end = Spacing.sm),
         )
 
-        Spacer(Modifier.height(28.dp))
+        Spacer(Modifier.height(Spacing.xxxl))
 
         Text(
             text = stringResource(R.string.share_link_label).uppercase(),
@@ -94,7 +94,7 @@ fun ShareAppScreen(onBack: () -> Unit) {
             fontSize = TextSize.sm,
             fontWeight = FontWeight.ExtraBold,
             letterSpacing = 1.sp,
-            modifier = Modifier.padding(start = 4.dp, bottom = 8.dp),
+            modifier = Modifier.padding(start = Spacing.xs, bottom = Spacing.sm),
         )
         Row(
             modifier = Modifier
@@ -137,10 +137,10 @@ fun ShareAppScreen(onBack: () -> Unit) {
             color = VintTheme.colors.accent,
             fontSize = TextSize.sm,
             fontWeight = FontWeight.Bold,
-            modifier = Modifier.padding(start = 4.dp, top = 6.dp).height(16.dp),
+            modifier = Modifier.padding(start = Spacing.xs, top = Spacing.sm).height(16.dp),
         )
 
-        Spacer(Modifier.height(20.dp))
+        Spacer(Modifier.height(Spacing.xl))
 
         ProfilePrimaryButton(
             text = stringResource(R.string.share_button),

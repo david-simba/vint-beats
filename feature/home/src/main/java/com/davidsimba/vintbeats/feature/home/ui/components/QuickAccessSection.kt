@@ -48,10 +48,10 @@ fun QuickAccessSection(
             .fillMaxWidth()
             .padding(horizontal = Spacing.xl)
             .padding(top = Spacing.sm, bottom = Spacing.lg),
-        verticalArrangement = Arrangement.spacedBy(8.dp),
+        verticalArrangement = Arrangement.spacedBy(Spacing.sm),
     ) {
         items.take(MAX_ITEMS).chunked(2).forEach { row ->
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            Row(horizontalArrangement = Arrangement.spacedBy(Spacing.sm)) {
                 row.forEach { item ->
                     QuickAccessTile(
                         item = item,
@@ -107,7 +107,7 @@ private fun QuickAccessTile(
             fontWeight = FontWeight.Bold,
             maxLines = 2,
             overflow = TextOverflow.Ellipsis,
-            modifier = Modifier.padding(horizontal = 10.dp),
+            modifier = Modifier.padding(horizontal = Spacing.md),
         )
     }
 }

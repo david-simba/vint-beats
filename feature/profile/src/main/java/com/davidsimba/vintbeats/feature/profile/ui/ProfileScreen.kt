@@ -110,7 +110,7 @@ fun ProfileScreen(
             .padding(bottom = 120.dp),
     ) {
         Row(
-            modifier = Modifier.padding(top = 4.dp).offset(x = (-12).dp),
+            modifier = Modifier.padding(top = Spacing.xs).offset(x = (-12).dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             IconButton(onClick = onBack, modifier = Modifier.size(44.dp)) {
@@ -129,7 +129,7 @@ fun ProfileScreen(
             )
         }
 
-        Spacer(Modifier.height(24.dp))
+        Spacer(Modifier.height(Spacing.xxl))
 
         Row(verticalAlignment = Alignment.CenterVertically) {
             Avatar(
@@ -138,7 +138,7 @@ fun ProfileScreen(
                 size = 72.dp,
                 robot = AvatarRobot.fromId(avatarRobot),
             )
-            Spacer(Modifier.width(16.dp))
+            Spacer(Modifier.width(Spacing.lg))
             Column(modifier = Modifier.weight(1f)) {
                 Text(
                     text = name,
@@ -155,7 +155,7 @@ fun ProfileScreen(
             }
         }
 
-        Spacer(Modifier.height(24.dp))
+        Spacer(Modifier.height(Spacing.xxl))
 
         ProfileSupportCard(
             title = stringResource(R.string.profile_support_creator),
@@ -163,7 +163,7 @@ fun ProfileScreen(
             onClick = { uriHandler.openUri("https://ko-fi.com/davidsimbaec") },
         )
 
-        Spacer(Modifier.height(24.dp))
+        Spacer(Modifier.height(Spacing.xxl))
 
         ProfileSectionTitle(stringResource(R.string.profile_section_music))
         ProfileCard {
@@ -184,7 +184,7 @@ fun ProfileScreen(
             }
         }
 
-        Spacer(Modifier.height(24.dp))
+        Spacer(Modifier.height(Spacing.xxl))
 
         ProfileSectionTitle(stringResource(R.string.profile_section_settings))
         ProfileCard {
@@ -213,7 +213,7 @@ fun ProfileScreen(
             )
         }
 
-        Spacer(Modifier.height(24.dp))
+        Spacer(Modifier.height(Spacing.xxl))
 
         ProfileSectionTitle(stringResource(R.string.profile_style_section))
         ProfileCard {
@@ -232,7 +232,7 @@ fun ProfileScreen(
             )
         }
 
-        Spacer(Modifier.height(24.dp))
+        Spacer(Modifier.height(Spacing.xxl))
 
         ProfileSectionTitle(stringResource(R.string.about_section_support))
         ProfileCard {
@@ -270,7 +270,7 @@ fun ProfileScreen(
             )
         }
 
-        Spacer(Modifier.height(24.dp))
+        Spacer(Modifier.height(Spacing.xxl))
 
         ProfileSectionTitle(stringResource(R.string.profile_section_about))
         ProfileCard {

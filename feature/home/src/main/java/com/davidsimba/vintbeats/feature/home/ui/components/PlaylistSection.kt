@@ -35,18 +35,18 @@ fun PlaylistSection(
     section: HomeSectionPlaylists,
     onPlaylistSelected: (id: String, thumbnailUrl: String?, artistId: String?, artistName: String?) -> Unit,
 ) {
-    Column(modifier = Modifier.padding(bottom = 32.dp)) {
+    Column(modifier = Modifier.padding(bottom = Spacing.xxxl)) {
         Text(
             text = sectionTitle(section.title),
             color = VintTheme.colors.ink,
             fontSize = TextSize.xl,
             fontWeight = FontWeight.ExtraBold,
-            modifier = Modifier.padding(start = 20.dp, end = 20.dp, bottom = 12.dp)
+            modifier = Modifier.padding(start = Spacing.xl, end = Spacing.xl, bottom = Spacing.md)
         )
         // Sin padding a la derecha: el carrusel llega hasta el borde de la pantalla.
         LazyRow(
             contentPadding = PaddingValues(start = Spacing.xl),
-            horizontalArrangement = Arrangement.spacedBy(12.dp)
+            horizontalArrangement = Arrangement.spacedBy(Spacing.md)
         ) {
             items(section.playlists, key = { it.id }) { playlist ->
                 val showStripe = !section.title.lowercase().contains("descubre")

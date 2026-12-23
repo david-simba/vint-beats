@@ -1,5 +1,6 @@
 package com.davidsimba.vintbeats.core.designsystem.components.layout
 
+import com.davidsimba.vintbeats.core.designsystem.theme.Spacing
 import com.davidsimba.vintbeats.core.designsystem.theme.Radius
 import androidx.compose.animation.core.InfiniteRepeatableSpec
 import androidx.compose.animation.core.RepeatMode
@@ -72,7 +73,7 @@ fun EqualizerBars(
         modifier = modifier
             .fillMaxWidth()
             .height(maxHeight),
-        horizontalArrangement = Arrangement.spacedBy(4.dp),
+        horizontalArrangement = Arrangement.spacedBy(Spacing.xs),
         verticalAlignment = Alignment.Bottom
     ) {
         fractions.forEach { fraction ->

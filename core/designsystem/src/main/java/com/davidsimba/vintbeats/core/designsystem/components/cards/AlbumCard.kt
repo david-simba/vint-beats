@@ -1,5 +1,6 @@
 package com.davidsimba.vintbeats.core.designsystem.components.cards
 
+import com.davidsimba.vintbeats.core.designsystem.theme.Spacing
 import com.davidsimba.vintbeats.core.designsystem.theme.TextSize
 import com.davidsimba.vintbeats.core.designsystem.theme.VintTheme
 import com.davidsimba.vintbeats.core.designsystem.theme.Radius
@@ -45,7 +46,7 @@ fun AlbumCard(album: Album, onClick: () -> Unit) {
             )
         }
 
-        Spacer(Modifier.height(8.dp))
+        Spacer(Modifier.height(Spacing.sm))
 
         Text(
             text = album.title,

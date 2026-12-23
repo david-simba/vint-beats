@@ -103,7 +103,7 @@ private fun DownloadProgress(download: DownloadState.Downloading) {
         ) {
             Box(Modifier.fillMaxWidth(fraction).fillMaxHeight().clip(CircleShape).background(VintTheme.colors.accent))
         }
-        Spacer(Modifier.height(10.dp))
+        Spacer(Modifier.height(Spacing.md))
         Hint(stringResource(R.string.update_keep_listening))
     }
 }

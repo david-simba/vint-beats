@@ -100,7 +100,7 @@ fun ArtistDiscographySection(
         }
         LazyRow(
             contentPadding = PaddingValues(horizontal = Spacing.xl),
-            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            horizontalArrangement = Arrangement.spacedBy(Spacing.sm),
         ) {
             items(available) { filter ->
                 FilterPill(
@@ -121,13 +121,13 @@ fun ArtistDiscographySection(
                 text = stringResource(R.string.artist_no_singles),
                 color = VintTheme.colors.muted,
                 fontSize = TextSize.md,
-                modifier = Modifier.padding(start = 20.dp, end = 20.dp, top = 16.dp),
+                modifier = Modifier.padding(start = Spacing.xl, end = Spacing.xl, top = Spacing.lg),
             )
         }
         LazyRow(
-            modifier = Modifier.padding(top = 12.dp),
+            modifier = Modifier.padding(top = Spacing.md),
             contentPadding = PaddingValues(horizontal = Spacing.xl),
-            horizontalArrangement = Arrangement.spacedBy(12.dp),
+            horizontalArrangement = Arrangement.spacedBy(Spacing.md),
         ) {
             if (showSinglesSkeleton) {
                 items(3) { ListenCardSkeleton(size = 150.dp) }
@@ -205,7 +205,7 @@ internal fun DiscographyCard(album: Album, onClick: () -> Unit, modifier: Modifi
             fontWeight = FontWeight.Bold,
             maxLines = 2,
             overflow = TextOverflow.Ellipsis,
-            modifier = Modifier.padding(top = 8.dp),
+            modifier = Modifier.padding(top = Spacing.sm),
         )
         Text(
             text = subtitle,

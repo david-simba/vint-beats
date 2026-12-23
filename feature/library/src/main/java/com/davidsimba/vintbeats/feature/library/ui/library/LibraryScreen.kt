@@ -1,5 +1,6 @@
 package com.davidsimba.vintbeats.feature.library.ui.library
 
+import androidx.compose.runtime.ReadOnlyComposable
 import com.davidsimba.vintbeats.core.designsystem.theme.TextSize
 import com.davidsimba.vintbeats.core.designsystem.theme.VintTheme
 import com.davidsimba.vintbeats.core.designsystem.theme.Spacing
@@ -161,7 +162,7 @@ fun LibraryScreen(
                 tint = LibrarySecondary,
                 modifier = Modifier.size(16.dp),
             )
-            Spacer(Modifier.width(6.dp))
+            Spacer(Modifier.width(Spacing.sm))
             Text(
                 text = stringResource(R.string.library_recent),
                 color = LibrarySecondary,
@@ -221,11 +222,11 @@ fun LibraryScreen(
                     contentDescription = stringResource(
                         if (isGrid) R.string.library_view_list else R.string.library_view_grid
                     ),
-                    tint = Color(0xFFD4D4D8),
+                    tint = VintTheme.colors.soft,
                     modifier = Modifier.size(22.dp),
                 )
             }
-            Spacer(Modifier.width(4.dp))
+            Spacer(Modifier.width(Spacing.xs))
             Box(
                 modifier = Modifier
                     .size(44.dp)
@@ -247,7 +248,7 @@ fun LibraryScreen(
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(horizontal = Spacing.xl),
-            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            horizontalArrangement = Arrangement.spacedBy(Spacing.sm),
         ) {
             LibraryFilter.entries.forEach { item ->
                 LibraryFilterPill(
@@ -270,8 +271,8 @@ fun LibraryScreen(
                 columns = GridCells.Fixed(3),
                 modifier = Modifier.fillMaxSize(),
                 contentPadding = PaddingValues(start = Spacing.xl, end = Spacing.xl, top = Spacing.xl, bottom = bottomPadding),
-                horizontalArrangement = Arrangement.spacedBy(12.dp),
-                verticalArrangement = Arrangement.spacedBy(16.dp),
+                horizontalArrangement = Arrangement.spacedBy(Spacing.md),
+                verticalArrangement = Arrangement.spacedBy(Spacing.lg),
             ) {
                 item(span = { GridItemSpan(maxLineSpan) }) { pinned() }
                 if (visibleItems.isEmpty()) {
@@ -297,11 +298,11 @@ fun LibraryScreen(
                 modifier = Modifier.fillMaxSize(),
                 contentPadding = PaddingValues(top = Spacing.xl, bottom = bottomPadding),
             ) {
-                item { Box(Modifier.padding(horizontal = 20.dp)) { pinned() } }
+                item { Box(Modifier.padding(horizontal = Spacing.xl)) { pinned() } }
                 if (visibleItems.isEmpty()) {
-                    item { Box(Modifier.padding(horizontal = 20.dp, vertical = 20.dp)) { emptyState() } }
+                    item { Box(Modifier.padding(horizontal = Spacing.xl, vertical = Spacing.xl)) { emptyState() } }
                 } else {
-                    item { Box(Modifier.padding(start = 20.dp, end = 20.dp, top = 20.dp, bottom = 8.dp)) { recentLabel() } }
+                    item { Box(Modifier.padding(start = Spacing.xl, end = Spacing.xl, top = Spacing.xl, bottom = Spacing.sm)) { recentLabel() } }
                     items(visibleItems) { item ->
                         LibraryCardList(
                             icon = item.icon,

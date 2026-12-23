@@ -63,7 +63,7 @@ fun QuickMixScreen(
                     .fillMaxWidth()
                     .padding(start = Spacing.sm, end = Spacing.xl, bottom = Spacing.md),
                 verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(4.dp),
+                horizontalArrangement = Arrangement.spacedBy(Spacing.xs),
             ) {
                 IconButton(onClick = onBack, modifier = Modifier.size(44.dp)) {
                     Icon(

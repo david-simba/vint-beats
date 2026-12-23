@@ -1,5 +1,6 @@
 package com.davidsimba.vintbeats.feature.library.ui.favorites
 
+import com.davidsimba.vintbeats.core.designsystem.theme.Spacing
 import com.davidsimba.vintbeats.core.designsystem.theme.TextSize
 import com.davidsimba.vintbeats.core.designsystem.theme.VintTheme
 import com.davidsimba.vintbeats.core.designsystem.theme.Radius
@@ -109,7 +110,7 @@ fun FavoritesScreen(
                             )
                         }
                     } else {
-                        Spacer(Modifier.height(6.dp))
+                        Spacer(Modifier.height(Spacing.sm))
                         favorites.forEach { track ->
                             TrackCard(
                                 title = track.trackTitle,

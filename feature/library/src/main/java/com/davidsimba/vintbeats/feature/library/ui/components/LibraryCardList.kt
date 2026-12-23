@@ -84,7 +84,7 @@ internal fun LibraryCardList(
                 )
             }
         }
-        Spacer(Modifier.width(14.dp))
+        Spacer(Modifier.width(Spacing.lg))
         Column(modifier = Modifier.weight(1f)) {
             Text(
                 text = title,

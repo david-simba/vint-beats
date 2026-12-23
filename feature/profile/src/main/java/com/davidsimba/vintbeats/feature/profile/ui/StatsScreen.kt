@@ -75,7 +75,7 @@ fun StatsScreen(onBack: () -> Unit, viewModel: StatsViewModel = hiltViewModel())
             return@ProfilePage
         }
 
-        Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+        Row(horizontalArrangement = Arrangement.spacedBy(Spacing.md)) {
             SummaryCard(current.plays.toString(), stringResource(R.string.stats_plays), Modifier.weight(1f))
             SummaryCard(formatListened(current.listenedMs), stringResource(R.string.stats_time), Modifier.weight(1f))
             SummaryCard(current.artists.toString(), stringResource(R.string.stats_artists), Modifier.weight(1f))
@@ -157,7 +157,7 @@ private fun SectionTitle(text: String) {
         color = PageText,
         fontSize = TextSize.xl,
         fontWeight = FontWeight.ExtraBold,
-        modifier = Modifier.padding(top = 28.dp, bottom = 12.dp),
+        modifier = Modifier.padding(top = Spacing.xxxl, bottom = Spacing.md),
     )
 }
 
@@ -172,7 +172,7 @@ private fun ArtistRow(rank: Int, artist: ArtistStat, most: Int) {
         Column(modifier = Modifier.weight(1f).padding(start = Spacing.md)) {
             Text(artist.name, color = PageText, fontSize = TextSize.lg, fontWeight = FontWeight.Bold, maxLines = 1, overflow = TextOverflow.Ellipsis)
             Box(
-                modifier = Modifier.padding(top = 6.dp).fillMaxWidth().height(4.dp).clip(CircleShape).background(PageLine),
+                modifier = Modifier.padding(top = Spacing.sm).fillMaxWidth().height(4.dp).clip(CircleShape).background(PageLine),
             ) {
                 Box(
                     modifier = Modifier.fillMaxHeight().fillMaxWidth(artist.plays.toFloat() / most).clip(CircleShape).background(PageText),
@@ -183,7 +183,7 @@ private fun ArtistRow(rank: Int, artist: ArtistStat, most: Int) {
             text = pluralStringResource(R.plurals.stats_plays_count, artist.plays, artist.plays),
             color = PageMuted,
             fontSize = TextSize.md,
-            modifier = Modifier.padding(start = 12.dp),
+            modifier = Modifier.padding(start = Spacing.md),
         )
     }
 }
@@ -204,7 +204,7 @@ private fun TrackRow(rank: Int, track: TrackStat) {
             text = pluralStringResource(R.plurals.stats_plays_count, track.plays, track.plays),
             color = PageMuted,
             fontSize = TextSize.md,
-            modifier = Modifier.padding(start = 12.dp),
+            modifier = Modifier.padding(start = Spacing.md),
         )
     }
 }

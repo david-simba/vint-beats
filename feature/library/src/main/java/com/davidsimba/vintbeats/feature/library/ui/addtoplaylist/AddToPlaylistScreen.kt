@@ -166,7 +166,7 @@ private fun PlaylistPickerRow(
             }
         }
 
-        Spacer(Modifier.width(14.dp))
+        Spacer(Modifier.width(Spacing.lg))
 
         Text(
             text = playlist.name,

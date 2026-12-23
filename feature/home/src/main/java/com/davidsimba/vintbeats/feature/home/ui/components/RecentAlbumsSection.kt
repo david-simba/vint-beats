@@ -35,17 +35,17 @@ fun RecentAlbumsSection(
     albums: List<RecentAlbum>,
     onAlbumClick: (RecentAlbum) -> Unit,
 ) {
-    Column(modifier = Modifier.padding(bottom = 28.dp)) {
+    Column(modifier = Modifier.padding(bottom = Spacing.xxxl)) {
         Text(
             text = stringResource(R.string.home_albumes_recientes),
             color = VintTheme.colors.ink,
             fontSize = TextSize.xl,
             fontWeight = FontWeight.ExtraBold,
-            modifier = Modifier.padding(start = 20.dp, end = 20.dp, bottom = 12.dp)
+            modifier = Modifier.padding(start = Spacing.xl, end = Spacing.xl, bottom = Spacing.md)
         )
         LazyRow(
             contentPadding = PaddingValues(horizontal = Spacing.lg),
-            horizontalArrangement = Arrangement.spacedBy(12.dp)
+            horizontalArrangement = Arrangement.spacedBy(Spacing.md)
         ) {
             items(albums, key = { it.albumId }) { album ->
                 Column {
@@ -60,7 +60,7 @@ fun RecentAlbumsSection(
                             .background(VintTheme.colors.mutedDeep)
                             .clickable { onAlbumClick(album) }
                     )
-                    Spacer(Modifier.height(6.dp))
+                    Spacer(Modifier.height(Spacing.sm))
                     Text(
                         text = album.title,
                         color = VintTheme.colors.ink,

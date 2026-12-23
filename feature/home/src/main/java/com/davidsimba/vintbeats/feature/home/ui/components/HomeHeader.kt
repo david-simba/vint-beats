@@ -75,7 +75,7 @@ fun HomeHeader(
                 )
             }
         }
-        Spacer(Modifier.width(12.dp))
+        Spacer(Modifier.width(Spacing.md))
         Column(modifier = Modifier.weight(1f)) {
             Text(
                 text = stringResource(greetingRes),

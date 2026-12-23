@@ -139,7 +139,7 @@ fun AlbumScreen(
                                 .background(VintTheme.colors.page)
                         ) {
                             if (state.album.tracks.isNotEmpty()) {
-                                Spacer(Modifier.height(6.dp))
+                                Spacer(Modifier.height(Spacing.sm))
                                 state.album.tracks.forEachIndexed { index, track ->
                                     AlbumTrackItem(
                                         index = index + 1,
@@ -157,7 +157,7 @@ fun AlbumScreen(
                                     text = stringResource(R.string.album_no_tracks),
                                     color = VintTheme.colors.muted,
                                     fontSize = TextSize.md,
-                                    modifier = Modifier.padding(16.dp)
+                                    modifier = Modifier.padding(Spacing.lg)
                                 )
                             }
                             Spacer(Modifier.height(100.dp))

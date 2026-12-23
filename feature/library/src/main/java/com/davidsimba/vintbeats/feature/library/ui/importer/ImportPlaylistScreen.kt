@@ -178,7 +178,7 @@ fun ImportPlaylistScreen(
             .statusBarsPadding(),
     ) {
         Row(
-            modifier = Modifier.padding(start = 8.dp, end = 20.dp, top = 4.dp),
+            modifier = Modifier.padding(start = Spacing.sm, end = Spacing.xl, top = Spacing.xs),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             IconButton(onClick = goBack, modifier = Modifier.size(44.dp)) {
@@ -197,7 +197,7 @@ fun ImportPlaylistScreen(
                 color = Primary,
                 fontSize = TextSize.xl,
                 fontWeight = FontWeight.ExtraBold,
-                modifier = Modifier.padding(start = 4.dp),
+                modifier = Modifier.padding(start = Spacing.xs),
             )
         }
 
@@ -261,9 +261,9 @@ private fun SourceStep(onSelect: (ImportSource) -> Unit) {
             .fillMaxWidth()
             .padding(horizontal = Spacing.xl)
             .padding(top = Spacing.xl),
-        verticalArrangement = Arrangement.spacedBy(20.dp),
+        verticalArrangement = Arrangement.spacedBy(Spacing.xl),
     ) {
-        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        Column(verticalArrangement = Arrangement.spacedBy(Spacing.sm)) {
             Text(
                 text = stringResource(R.string.import_source_heading),
                 color = Primary,
@@ -276,7 +276,7 @@ private fun SourceStep(onSelect: (ImportSource) -> Unit) {
                 fontSize = TextSize.md,
             )
         }
-        Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        Column(verticalArrangement = Arrangement.spacedBy(Spacing.md)) {
             ImportSource.entries.forEach { option ->
                 SourceOption(source = option, onClick = { onSelect(option) })
             }
@@ -307,7 +307,7 @@ private fun SourceOption(source: ImportSource, onClick: () -> Unit) {
                 modifier = Modifier.size(22.dp),
             )
         }
-        Spacer(Modifier.width(14.dp))
+        Spacer(Modifier.width(Spacing.lg))
         Column(modifier = Modifier.weight(1f)) {
             Text(
                 text = stringResource(source.nameRes),
@@ -330,10 +330,12 @@ private fun SourceOption(source: ImportSource, onClick: () -> Unit) {
     }
 }
 
-private val LabelColor = Color(0xFFD4D4D8)
+private val LabelColor: Color
+    @Composable @ReadOnlyComposable get() = VintTheme.colors.soft
 private val Hint: Color
     @Composable @ReadOnlyComposable get() = VintTheme.colors.mutedDeep
-private val ErrorColor = Color(0xFFE5484D)
+private val ErrorColor: Color
+    @Composable @ReadOnlyComposable get() = VintTheme.colors.danger
 private val OnAccent: Color
     @Composable @ReadOnlyComposable get() = VintTheme.colors.page
 private val Background: Color
@@ -356,9 +358,9 @@ private fun LinkStep(
                 .verticalScroll(rememberScrollState())
                 .padding(horizontal = Spacing.xl)
                 .padding(top = Spacing.xl),
-            verticalArrangement = Arrangement.spacedBy(20.dp),
+            verticalArrangement = Arrangement.spacedBy(Spacing.xl),
         ) {
-            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Column(verticalArrangement = Arrangement.spacedBy(Spacing.sm)) {
                 Text(
                     text = stringResource(R.string.import_link_heading),
                     color = Primary,
@@ -371,7 +373,7 @@ private fun LinkStep(
                     fontSize = TextSize.md,
                 )
             }
-            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Column(verticalArrangement = Arrangement.spacedBy(Spacing.sm)) {
                 Text(
                     text = stringResource(R.string.import_link_label),
                     color = LabelColor,
@@ -502,7 +504,7 @@ private fun OpenSourceButton(text: String, onClick: () -> Unit) {
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Text(text = text, color = Primary, fontSize = TextSize.md, fontWeight = FontWeight.Bold)
-        Spacer(Modifier.width(8.dp))
+        Spacer(Modifier.width(Spacing.sm))
         Icon(
             imageVector = Icons.AutoMirrored.Rounded.OpenInNew,
             contentDescription = null,
@@ -563,7 +565,7 @@ private fun PreviewStep(
                 .verticalScroll(rememberScrollState())
                 .padding(horizontal = Spacing.xl)
                 .padding(top = Spacing.xl),
-            verticalArrangement = Arrangement.spacedBy(20.dp),
+            verticalArrangement = Arrangement.spacedBy(Spacing.xl),
         ) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 MosaicTile(
@@ -571,8 +573,8 @@ private fun PreviewStep(
                     size = 104.dp,
                     radius = 10.dp,
                 )
-                Spacer(Modifier.width(16.dp))
-                Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                Spacer(Modifier.width(Spacing.lg))
+                Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(Spacing.sm)) {
                     Text(
                         text = preview.title,
                         color = Primary,
@@ -604,7 +606,7 @@ private fun PreviewStep(
                     color = Secondary,
                     fontSize = TextSize.md,
                     fontWeight = FontWeight.Bold,
-                    modifier = Modifier.padding(bottom = 4.dp),
+                    modifier = Modifier.padding(bottom = Spacing.xs),
                 )
                 preview.tracks.take(PREVIEW_SONGS_LIMIT).forEach { track ->
                     SongRow(title = track.title, subtitle = track.artist, coverUrl = track.albumImageUrl)
@@ -614,7 +616,7 @@ private fun PreviewStep(
                         text = stringResource(R.string.import_preview_more, extra),
                         color = Hint,
                         fontSize = TextSize.md,
-                        modifier = Modifier.padding(top = 8.dp),
+                        modifier = Modifier.padding(top = Spacing.sm),
                     )
                 }
             }
@@ -692,7 +694,7 @@ private fun SongRow(
                 )
             }
         }
-        Spacer(Modifier.width(12.dp))
+        Spacer(Modifier.width(Spacing.md))
         Column(modifier = Modifier.weight(1f)) {
             Text(
                 text = title,
@@ -711,7 +713,7 @@ private fun SongRow(
             )
         }
         if (trailing != null) {
-            Spacer(Modifier.width(12.dp))
+            Spacer(Modifier.width(Spacing.md))
             trailing()
         }
     }
@@ -736,7 +738,7 @@ private fun ImportingStep(
             .fillMaxWidth()
             .padding(horizontal = Spacing.xl)
             .padding(top = Spacing.xl),
-        verticalArrangement = Arrangement.spacedBy(12.dp),
+        verticalArrangement = Arrangement.spacedBy(Spacing.md),
     ) {
         Text(
             text = stringResource(R.string.import_importing),
@@ -764,7 +766,7 @@ private fun ImportingStep(
             color = Secondary,
             fontSize = TextSize.md,
         )
-        Spacer(Modifier.height(4.dp))
+        Spacer(Modifier.height(Spacing.xs))
         // Las últimas 8 canciones procesadas, la más reciente arriba.
         items.takeLast(LIVE_ROWS_LIMIT).asReversed().forEach { status ->
             key(status.index) {
@@ -839,7 +841,7 @@ private fun ResultStep(
                 NothingFoundSummary()
             }
             if (result.notFound.isNotEmpty()) {
-                Spacer(Modifier.height(20.dp))
+                Spacer(Modifier.height(Spacing.xl))
                 MissingTracksCard(
                     tracks = result.notFound,
                     showAll = showAll,
@@ -899,14 +901,14 @@ private fun ImportedSummary(result: ImportResult, title: String, covers: List<St
             )
         }
     }
-    Spacer(Modifier.height(28.dp))
+    Spacer(Modifier.height(Spacing.xxxl))
     Text(
         text = stringResource(R.string.import_result_title),
         color = FoundIcon,
         fontSize = TextSize.md,
         fontWeight = FontWeight.Bold,
     )
-    Spacer(Modifier.height(6.dp))
+    Spacer(Modifier.height(Spacing.sm))
     Text(
         text = title,
         color = Primary,
@@ -916,7 +918,7 @@ private fun ImportedSummary(result: ImportResult, title: String, covers: List<St
         maxLines = 2,
         overflow = TextOverflow.Ellipsis,
     )
-    Spacer(Modifier.height(6.dp))
+    Spacer(Modifier.height(Spacing.sm))
     Text(
         text = stringResource(R.string.import_result_in_library, result.found, result.total),
         color = Secondary,
@@ -939,7 +941,7 @@ private fun NothingFoundSummary() {
             modifier = Modifier.size(32.dp),
         )
     }
-    Spacer(Modifier.height(20.dp))
+    Spacer(Modifier.height(Spacing.xl))
     Text(
         text = stringResource(R.string.import_result_none),
         color = Primary,
@@ -958,7 +960,7 @@ private fun MissingTracksCard(tracks: List<ImportTrack>, showAll: Boolean, onSho
             .clip(RoundedCornerShape(Radius.lg))
             .background(CardColor)
             .padding(horizontal = Spacing.lg, vertical = Spacing.md),
-        verticalArrangement = Arrangement.spacedBy(8.dp),
+        verticalArrangement = Arrangement.spacedBy(Spacing.sm),
     ) {
         Text(
             text = stringResource(R.string.import_result_missing, tracks.size),

@@ -37,7 +37,7 @@ fun AlbumTrackItem(
             .clickable(onClick = onClick)
             .padding(start = Spacing.lg, end = Spacing.xs, top = Spacing.md, bottom = Spacing.md),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(14.dp)
+        horizontalArrangement = Arrangement.spacedBy(Spacing.lg)
     ) {
         Text(
             text = index.toString(),

@@ -135,7 +135,7 @@ fun PlaylistScreen(
                                 .clip(RoundedCornerShape(topStart = Radius.lg, topEnd = Radius.lg))
                                 .background(VintTheme.colors.page)
                         ) {
-                            Spacer(Modifier.height(6.dp))
+                            Spacer(Modifier.height(Spacing.sm))
                             detail.tracks.forEachIndexed { index, track ->
                                 TrackCard(
                                     title = track.title,

@@ -67,7 +67,7 @@ fun SearchScreen(
                     color = VintTheme.colors.ink,
                     fontSize = TextSize.xxxl,
                     fontWeight = FontWeight.ExtraBold,
-                    modifier = Modifier.padding(start = 20.dp, end = 20.dp, top = 16.dp, bottom = 16.dp)
+                    modifier = Modifier.padding(start = Spacing.xl, end = Spacing.xl, top = Spacing.lg, bottom = Spacing.lg)
                 )
             }
             stickyHeader {

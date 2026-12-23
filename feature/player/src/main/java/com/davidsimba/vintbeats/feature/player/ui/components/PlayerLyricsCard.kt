@@ -108,7 +108,7 @@ fun PlayerLyricsCard(
                 }
             }
         }
-        Spacer(Modifier.height(4.dp))
+        Spacer(Modifier.height(Spacing.xs))
 
         if (isLoading) {
             LyricsSkeleton()
@@ -195,7 +195,7 @@ private fun LyricsSkeleton() {
         label = "skeleton_alpha"
     )
     val widths = remember { listOf(0.75f, 0.55f, 0.85f, 0.45f, 0.65f) }
-    Column(modifier = Modifier.fillMaxWidth().height(120.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
+    Column(modifier = Modifier.fillMaxWidth().height(120.dp), verticalArrangement = Arrangement.spacedBy(Spacing.lg)) {
         widths.forEach { fraction ->
             Box(
                 modifier = Modifier

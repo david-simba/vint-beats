@@ -1,5 +1,6 @@
 package com.davidsimba.vintbeats.feature.library.ui.downloads
 
+import com.davidsimba.vintbeats.core.designsystem.theme.Spacing
 import com.davidsimba.vintbeats.core.designsystem.theme.TextSize
 import com.davidsimba.vintbeats.core.designsystem.theme.VintTheme
 import com.davidsimba.vintbeats.core.designsystem.theme.Radius
@@ -115,7 +116,7 @@ fun DownloadsScreen(
                             )
                         }
                     } else {
-                        Spacer(Modifier.height(6.dp))
+                        Spacer(Modifier.height(Spacing.sm))
                         downloads.forEach { track ->
                             TrackCard(
                                 title = track.trackTitle,

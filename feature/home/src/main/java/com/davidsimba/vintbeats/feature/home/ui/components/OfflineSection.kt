@@ -64,13 +64,13 @@ fun OfflineSection(
 ) {
     // Sin descargas ni escuchadas no hay nada que ofrecer: la sección no aparece.
     if (downloaded.isEmpty() && cached.isEmpty()) return
-    Column(modifier = modifier.padding(top = 16.dp, bottom = 32.dp)) {
+    Column(modifier = modifier.padding(top = Spacing.lg, bottom = Spacing.xxxl)) {
         Text(
             text = stringResource(DsR.string.offline_section_title),
             color = VintTheme.colors.ink,
             fontSize = TextSize.xl,
             fontWeight = FontWeight.ExtraBold,
-            modifier = Modifier.padding(horizontal = 20.dp),
+            modifier = Modifier.padding(horizontal = Spacing.xl),
         )
         Column(
             modifier = Modifier
@@ -112,7 +112,7 @@ fun OfflineSection(
 /** Etiqueta "SIN CONEXIÓN" que aparece arriba de las filas mientras el teléfono no tiene internet. */
 @Composable
 private fun OfflineBadge() {
-    Box(modifier = Modifier.padding(top = 8.dp, bottom = 4.dp)) {
+    Box(modifier = Modifier.padding(top = Spacing.sm, bottom = Spacing.xs)) {
         Row(
             modifier = Modifier
                 .height(24.dp)
@@ -124,11 +124,11 @@ private fun OfflineBadge() {
             Box(Modifier.size(6.dp).background(Muted, CircleShape))
             Text(
                 text = stringResource(DsR.string.offline_badge),
-                color = Color(0xFFD4D4D8),
+                color = VintTheme.colors.soft,
                 fontSize = TextSize.xs,
                 fontWeight = FontWeight.ExtraBold,
                 letterSpacing = 0.4.sp,
-                modifier = Modifier.padding(start = 6.dp),
+                modifier = Modifier.padding(start = Spacing.sm),
             )
         }
     }

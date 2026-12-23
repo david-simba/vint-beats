@@ -1,5 +1,6 @@
 package com.davidsimba.vintbeats.feature.artist.ui.components
 
+import androidx.compose.runtime.ReadOnlyComposable
 import com.davidsimba.vintbeats.core.designsystem.theme.TextSize
 import com.davidsimba.vintbeats.core.designsystem.theme.VintTheme
 import com.davidsimba.vintbeats.core.designsystem.theme.Spacing
@@ -104,7 +105,7 @@ fun ArtistHeader(
         ) {
             Text(
                 text = stringResource(R.string.artist_label),
-                color = Color(0xFFD4D4D8),
+                color = VintTheme.colors.soft,
                 fontSize = TextSize.md,
                 fontWeight = FontWeight.SemiBold,
             )

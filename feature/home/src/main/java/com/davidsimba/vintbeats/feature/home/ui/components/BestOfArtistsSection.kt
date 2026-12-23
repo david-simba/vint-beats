@@ -27,18 +27,18 @@ fun BestOfArtistsSection(
     onPlaylistSelected: (id: String, thumbnailUrl: String?, artistId: String?, artistName: String?) -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    Column(modifier = modifier.padding(bottom = 32.dp)) {
+    Column(modifier = modifier.padding(bottom = Spacing.xxxl)) {
         Text(
             text = stringResource(R.string.home_lo_mejor_de_tus_artistas),
             color = VintTheme.colors.ink,
             fontSize = TextSize.xl,
             fontWeight = FontWeight.ExtraBold,
-            modifier = Modifier.padding(start = 20.dp, end = 20.dp, bottom = 12.dp),
+            modifier = Modifier.padding(start = Spacing.xl, end = Spacing.xl, bottom = Spacing.md),
         )
         // Sin padding a la derecha: el carrusel llega hasta el borde de la pantalla.
         LazyRow(
             contentPadding = PaddingValues(start = Spacing.xl),
-            horizontalArrangement = Arrangement.spacedBy(12.dp),
+            horizontalArrangement = Arrangement.spacedBy(Spacing.md),
         ) {
             items(artists, key = { it.id }) { artist ->
                 val name = artist.artistName ?: artist.title

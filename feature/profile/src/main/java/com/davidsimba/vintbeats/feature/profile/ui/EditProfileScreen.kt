@@ -1,5 +1,6 @@
 package com.davidsimba.vintbeats.feature.profile.ui
 
+import androidx.compose.runtime.ReadOnlyComposable
 import com.davidsimba.vintbeats.core.designsystem.theme.TextSize
 import com.davidsimba.vintbeats.core.designsystem.theme.VintTheme
 import com.davidsimba.vintbeats.core.designsystem.theme.Spacing
@@ -206,7 +207,7 @@ fun EditProfileScreen(
                 clickLabel = stringResource(R.string.edit_profile_change_photo_description),
                 onClick = pickPhoto,
             )
-            Spacer(Modifier.height(12.dp))
+            Spacer(Modifier.height(Spacing.md))
             Box(
                 modifier = Modifier
                     .height(44.dp)
@@ -216,19 +217,19 @@ fun EditProfileScreen(
             ) {
                 Text(
                     text = stringResource(R.string.edit_profile_change_photo),
-                    color = Color(0xFFD4D4D8),
+                    color = VintTheme.colors.soft,
                     fontSize = TextSize.md,
                     fontWeight = FontWeight.Bold,
                 )
             }
 
-            Spacer(Modifier.height(20.dp))
+            Spacer(Modifier.height(Spacing.xl))
             val groupDescription = stringResource(R.string.edit_profile_robots_group)
             Row(
                 modifier = Modifier
                     .selectableGroup()
                     .semantics { contentDescription = groupDescription },
-                horizontalArrangement = Arrangement.spacedBy(14.dp),
+                horizontalArrangement = Arrangement.spacedBy(Spacing.lg),
             ) {
                 AvatarRobot.entries.forEach { option ->
                     AvatarRobotOption(
@@ -240,11 +241,11 @@ fun EditProfileScreen(
                 }
             }
 
-            Spacer(Modifier.height(32.dp))
+            Spacer(Modifier.height(Spacing.xxxl))
 
             Column(modifier = Modifier.fillMaxWidth().padding(horizontal = Spacing.xl)) {
                 val borderColor = when {
-                    !nameValid -> Color(0xFFE5484D)
+                    !nameValid -> VintTheme.colors.danger
                     nameChanged -> VintTheme.colors.ink
                     else -> VintTheme.colors.raised
                 }

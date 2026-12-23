@@ -88,7 +88,7 @@ private const val GITHUB_URL = "https://github.com/david-simba/vint-beats"
 private fun StepHeader(filled: Int, onBack: () -> Unit) {
     Row(
         verticalAlignment = Alignment.CenterVertically,
-        modifier = Modifier.padding(start = 8.dp, end = 20.dp, top = 8.dp),
+        modifier = Modifier.padding(start = Spacing.sm, end = Spacing.xl, top = Spacing.sm),
     ) {
         IconButton(onClick = onBack, modifier = Modifier.size(44.dp)) {
             Icon(
@@ -176,7 +176,7 @@ fun ForYouStep(artistNames: List<String>, onBack: () -> Unit, onNext: () -> Unit
             title = stringResource(R.string.onboarding_foryou_title),
             body = stringResource(R.string.onboarding_foryou_body),
         )
-        Spacer(Modifier.height(24.dp))
+        Spacer(Modifier.height(Spacing.xxl))
         Column(
             modifier = Modifier
                 .fillMaxWidth()
@@ -184,7 +184,7 @@ fun ForYouStep(artistNames: List<String>, onBack: () -> Unit, onNext: () -> Unit
                 .background(Field)
                 .border(1.dp, Track, RoundedCornerShape(Radius.xl))
                 .padding(Spacing.lg),
-            verticalArrangement = Arrangement.spacedBy(14.dp),
+            verticalArrangement = Arrangement.spacedBy(Spacing.lg),
         ) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(
@@ -200,7 +200,7 @@ fun ForYouStep(artistNames: List<String>, onBack: () -> Unit, onNext: () -> Unit
                 ForYouRow(tile = tiles[index], artist = name)
             }
         }
-        Spacer(Modifier.height(20.dp))
+        Spacer(Modifier.height(Spacing.xl))
         Row(verticalAlignment = Alignment.Top) {
             Icon(
                 imageVector = Icons.Rounded.Schedule,
@@ -208,7 +208,7 @@ fun ForYouStep(artistNames: List<String>, onBack: () -> Unit, onNext: () -> Unit
                 tint = VintTheme.colors.accent,
                 modifier = Modifier.size(22.dp),
             )
-            Spacer(Modifier.width(12.dp))
+            Spacer(Modifier.width(Spacing.md))
             Text(
                 text = stringResource(R.string.onboarding_foryou_footer),
                 color = Muted,
@@ -217,7 +217,7 @@ fun ForYouStep(artistNames: List<String>, onBack: () -> Unit, onNext: () -> Unit
                 modifier = Modifier.weight(1f),
             )
         }
-        Spacer(Modifier.height(16.dp))
+        Spacer(Modifier.height(Spacing.lg))
     }
 }
 
@@ -246,7 +246,7 @@ private fun RefreshPill() {
                 .size(14.dp)
                 .graphicsLayer { rotationZ = if (reduceMotion) 0f else angle },
         )
-        Spacer(Modifier.width(6.dp))
+        Spacer(Modifier.width(Spacing.sm))
         Text(
             text = stringResource(R.string.onboarding_foryou_pill),
             color = VintTheme.colors.accent,
@@ -268,7 +268,7 @@ private fun ForYouRow(tile: Color, artist: String) {
                 fontSize = TextSize.sm,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
-                modifier = Modifier.padding(top = 6.dp),
+                modifier = Modifier.padding(top = Spacing.sm),
             )
         }
         Text(
@@ -293,10 +293,10 @@ fun ImportStep(onBack: () -> Unit, onNext: () -> Unit) {
             title = stringResource(R.string.onboarding_import_title),
             body = stringResource(R.string.onboarding_import_body),
         )
-        Spacer(Modifier.height(24.dp))
+        Spacer(Modifier.height(Spacing.xxl))
         ProfilePreviewCard()
-        Spacer(Modifier.height(16.dp))
-        Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+        Spacer(Modifier.height(Spacing.lg))
+        Row(horizontalArrangement = Arrangement.spacedBy(Spacing.md)) {
             SourceCard(
                 label = stringResource(R.string.onboarding_import_spotify),
                 painter = painterResource(R.drawable.ic_onboarding_import),
@@ -308,7 +308,7 @@ fun ImportStep(onBack: () -> Unit, onNext: () -> Unit) {
                 modifier = Modifier.weight(1f),
             )
         }
-        Spacer(Modifier.height(20.dp))
+        Spacer(Modifier.height(Spacing.xl))
         Row(verticalAlignment = Alignment.Top) {
             Icon(
                 imageVector = Icons.Rounded.Link,
@@ -316,7 +316,7 @@ fun ImportStep(onBack: () -> Unit, onNext: () -> Unit) {
                 tint = Muted,
                 modifier = Modifier.size(20.dp),
             )
-            Spacer(Modifier.width(12.dp))
+            Spacer(Modifier.width(Spacing.md))
             Text(
                 text = stringResource(R.string.onboarding_import_note),
                 color = Muted,
@@ -325,7 +325,7 @@ fun ImportStep(onBack: () -> Unit, onNext: () -> Unit) {
                 modifier = Modifier.weight(1f),
             )
         }
-        Spacer(Modifier.height(16.dp))
+        Spacer(Modifier.height(Spacing.lg))
     }
 }
 
@@ -342,7 +342,7 @@ private fun ProfilePreviewCard() {
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Box(Modifier.size(40.dp).clip(CircleShape).background(Track))
-            Spacer(Modifier.width(12.dp))
+            Spacer(Modifier.width(Spacing.md))
             Box(Modifier.fillMaxWidth(0.4f).height(12.dp).clip(CircleShape).background(Track))
         }
         Text(
@@ -351,7 +351,7 @@ private fun ProfilePreviewCard() {
             fontSize = TextSize.xs,
             fontWeight = FontWeight.Bold,
             letterSpacing = 1.sp,
-            modifier = Modifier.padding(top = 18.dp, bottom = 8.dp),
+            modifier = Modifier.padding(top = Spacing.xl, bottom = Spacing.sm),
         )
         Row(
             modifier = Modifier
@@ -422,7 +422,7 @@ private fun SourceCard(
             fontSize = TextSize.md,
             fontWeight = FontWeight.Bold,
             textAlign = TextAlign.Center,
-            modifier = Modifier.padding(top = 10.dp),
+            modifier = Modifier.padding(top = Spacing.md),
         )
     }
 }
@@ -467,8 +467,8 @@ fun SupportStep(
             textAlign = TextAlign.Center,
             modifier = Modifier.fillMaxWidth().padding(top = Spacing.sm),
         )
-        Spacer(Modifier.height(24.dp))
-        Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        Spacer(Modifier.height(Spacing.xxl))
+        Column(verticalArrangement = Arrangement.spacedBy(Spacing.md)) {
             ActionRow(
                 icon = Icons.Rounded.Share,
                 title = stringResource(R.string.onboarding_share_title),
@@ -494,7 +494,7 @@ fun SupportStep(
                 onClick = { uriHandler.openUri(GITHUB_URL) },
             )
         }
-        Spacer(Modifier.height(16.dp))
+        Spacer(Modifier.height(Spacing.lg))
     }
 }
 

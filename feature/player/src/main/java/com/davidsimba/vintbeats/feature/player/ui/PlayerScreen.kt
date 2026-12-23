@@ -421,7 +421,7 @@ fun PlayerScreen(
                                     .padding(horizontal = Spacing.xxl)
                             )
 
-                            Spacer(Modifier.height(32.dp))
+                            Spacer(Modifier.height(Spacing.xxxl))
                         }
                     }
                 }

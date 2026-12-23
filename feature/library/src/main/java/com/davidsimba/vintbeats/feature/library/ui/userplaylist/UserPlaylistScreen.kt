@@ -1,5 +1,6 @@
 package com.davidsimba.vintbeats.feature.library.ui.userplaylist
 
+import com.davidsimba.vintbeats.core.designsystem.theme.Spacing
 import com.davidsimba.vintbeats.core.designsystem.theme.VintTheme
 import com.davidsimba.vintbeats.core.designsystem.theme.Radius
 import com.davidsimba.vintbeats.core.ui.downloadAllState
@@ -136,7 +137,7 @@ fun UserPlaylistScreen(
                         Column(
                             modifier = Modifier.fillMaxWidth().padding(vertical = 64.dp),
                             horizontalAlignment = Alignment.CenterHorizontally,
-                            verticalArrangement = Arrangement.spacedBy(16.dp),
+                            verticalArrangement = Arrangement.spacedBy(Spacing.lg),
                         ) {
                             Icon(
                                 imageVector = Icons.Rounded.MusicNote,
@@ -151,10 +152,10 @@ fun UserPlaylistScreen(
                             )
                         }
                     } else {
-                        Spacer(Modifier.height(12.dp))
+                        Spacer(Modifier.height(Spacing.md))
                         Row(
-                            modifier = Modifier.padding(horizontal = 16.dp),
-                            horizontalArrangement = Arrangement.spacedBy(8.dp)
+                            modifier = Modifier.padding(horizontal = Spacing.lg),
+                            horizontalArrangement = Arrangement.spacedBy(Spacing.sm)
                         ) {
                             ActionButton(
                                 label = stringResource(R.string.action_add_songs),
@@ -167,7 +168,7 @@ fun UserPlaylistScreen(
                                 onClick = onEditClick,
                             )
                         }
-                        Spacer(Modifier.height(8.dp))
+                        Spacer(Modifier.height(Spacing.sm))
                         playlist!!.tracks.forEach { track ->
                             TrackCard(
                                 title = track.trackTitle,

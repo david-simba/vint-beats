@@ -72,8 +72,8 @@ fun PlayerTrackInfo(
                 color = VintTheme.colors.ink.copy(alpha = if (onArtistClick != null) 1f else 0.7f),
                 fontSize = TextSize.md,
             )
-            Spacer(Modifier.height(12.dp))
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            Spacer(Modifier.height(Spacing.md))
+            Row(horizontalArrangement = Arrangement.spacedBy(Spacing.sm)) {
                 SectionPill(
                     icon = Icons.AutoMirrored.Rounded.Notes,
                     text = stringResource(R.string.player_lyrics_title),
@@ -129,7 +129,7 @@ private fun SectionPill(
                 tint = Color.White,
                 modifier = Modifier.size(16.dp),
             )
-            Spacer(Modifier.width(8.dp))
+            Spacer(Modifier.width(Spacing.sm))
             Text(
                 text = text,
                 color = Color.White,

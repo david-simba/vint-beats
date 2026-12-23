@@ -28,7 +28,7 @@ import com.davidsimba.vintbeats.core.designsystem.components.feedback.shimmerBru
 fun QuickMixSkeleton() {
     val brush = shimmerBrush()
 
-    Column(modifier = Modifier.padding(bottom = 12.dp)) {
+    Column(modifier = Modifier.padding(bottom = Spacing.md)) {
         Box(
             modifier = Modifier
                 .padding(horizontal = Spacing.xl, vertical = Spacing.xs)
@@ -37,14 +37,14 @@ fun QuickMixSkeleton() {
                 .clip(RoundedCornerShape(Radius.sm))
                 .background(brush)
         )
-        Spacer(Modifier.height(14.dp))
+        Spacer(Modifier.height(Spacing.lg))
         repeat(4) {
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(horizontal = Spacing.xl, vertical = Spacing.md),
                 verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(14.dp)
+                horizontalArrangement = Arrangement.spacedBy(Spacing.lg)
             ) {
                 Box(
                     modifier = Modifier
@@ -54,7 +54,7 @@ fun QuickMixSkeleton() {
                 )
                 Column(
                     modifier = Modifier.weight(1f),
-                    verticalArrangement = Arrangement.spacedBy(6.dp)
+                    verticalArrangement = Arrangement.spacedBy(Spacing.sm)
                 ) {
                     Box(
                         modifier = Modifier
@@ -86,7 +86,7 @@ fun QuickMixSkeleton() {
 fun HomeSectionSkeleton() {
     val brush = shimmerBrush()
 
-    Column(modifier = Modifier.padding(bottom = 28.dp)) {
+    Column(modifier = Modifier.padding(bottom = Spacing.xxxl)) {
         Box(
             modifier = Modifier
                 .padding(horizontal = Spacing.xl, vertical = Spacing.xs)
@@ -95,10 +95,10 @@ fun HomeSectionSkeleton() {
                 .clip(RoundedCornerShape(Radius.sm))
                 .background(brush)
         )
-        Spacer(Modifier.height(10.dp))
+        Spacer(Modifier.height(Spacing.md))
         LazyRow(
             contentPadding = PaddingValues(horizontal = Spacing.xl),
-            horizontalArrangement = Arrangement.spacedBy(12.dp),
+            horizontalArrangement = Arrangement.spacedBy(Spacing.md),
             userScrollEnabled = false
         ) {
             items(3) {
@@ -153,7 +153,7 @@ fun HomeSectionSkeleton() {
                         )
                     }
                     // CardSubtitle placeholder
-                    Spacer(Modifier.height(12.dp))
+                    Spacer(Modifier.height(Spacing.md))
                     Box(
                         modifier = Modifier
                             .width(120.dp)
@@ -171,7 +171,7 @@ fun HomeSectionSkeleton() {
 fun ArtistRadioSkeleton() {
     val brush = shimmerBrush()
 
-    Column(modifier = Modifier.padding(bottom = 28.dp)) {
+    Column(modifier = Modifier.padding(bottom = Spacing.xxxl)) {
         Box(
             modifier = Modifier
                 .padding(horizontal = Spacing.xl, vertical = Spacing.xs)
@@ -180,10 +180,10 @@ fun ArtistRadioSkeleton() {
                 .clip(RoundedCornerShape(Radius.sm))
                 .background(brush)
         )
-        Spacer(Modifier.height(10.dp))
+        Spacer(Modifier.height(Spacing.md))
         LazyRow(
             contentPadding = PaddingValues(horizontal = Spacing.xl),
-            horizontalArrangement = Arrangement.spacedBy(12.dp),
+            horizontalArrangement = Arrangement.spacedBy(Spacing.md),
             userScrollEnabled = false
         ) {
             items(3) {
@@ -258,7 +258,7 @@ fun ArtistRadioSkeleton() {
                         )
                     }
                     // CardSubtitle placeholder
-                    Spacer(Modifier.height(12.dp))
+                    Spacer(Modifier.height(Spacing.md))
                     Box(
                         modifier = Modifier
                             .width(120.dp)

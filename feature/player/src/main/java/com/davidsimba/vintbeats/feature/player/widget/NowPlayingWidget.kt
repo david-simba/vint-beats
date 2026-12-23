@@ -137,7 +137,7 @@ class NowPlayingWidget : GlanceAppWidget() {
                 }
             }
 
-            Spacer(GlanceModifier.width(10.dp))
+            Spacer(GlanceModifier.width(Spacing.md))
 
             Column(
                 modifier = GlanceModifier.defaultWeight().fillMaxHeight(),
@@ -162,7 +162,7 @@ class NowPlayingWidget : GlanceAppWidget() {
                 )
             }
 
-            Spacer(GlanceModifier.width(4.dp))
+            Spacer(GlanceModifier.width(Spacing.xs))
 
             Row(verticalAlignment = Alignment.CenterVertically) {
                 ControlButton(R.drawable.ic_skip_previous, "Anterior", actionRunCallback<SkipPreviousCallback>())

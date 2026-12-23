@@ -25,6 +25,10 @@ data class VintColors(
     val muted: Color,
     /** Texto terciario, iconos apagados. */
     val mutedDeep: Color,
+    /** Texto secundario más claro: etiquetas y subtítulos que deben leerse bien. */
+    val soft: Color,
+    /** Errores y acciones destructivas. */
+    val danger: Color,
     val accent: Color,
     val accentLight: Color,
     val accentDeep: Color,
@@ -52,6 +56,8 @@ val VintStyleVint = VintStyle(
         ink = Color(0xFFF4F4F5),
         muted = Color(0xFFA1A1AA),
         mutedDeep = Color(0xFF71717A),
+        soft = Color(0xFFD4D4D8),
+        danger = Color(0xFFE5484D),
         accent = Color(0xFFCC4444),
         accentLight = Color(0xFFE87070),
         accentDeep = Color(0xFFAA2828),
@@ -73,6 +79,8 @@ val VintStyleFuturo = VintStyle(
         ink = Color(0xFFE6F7FF),
         muted = Color(0xFF7F9BB8),
         mutedDeep = Color(0xFF566F8A),
+        soft = Color(0xFFB7D3E8),
+        danger = Color(0xFFFF5C7A),
         accent = Color(0xFF22D3EE),
         accentLight = Color(0xFF67E8F9),
         accentDeep = Color(0xFF0E7490),

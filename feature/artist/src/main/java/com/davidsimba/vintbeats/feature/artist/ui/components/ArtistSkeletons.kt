@@ -44,18 +44,18 @@ fun ArtistScreenSkeleton(onBack: () -> Unit, modifier: Modifier = Modifier) {
         LazyColumn(userScrollEnabled = false) {
             item { Box(Modifier.fillMaxWidth().height(380.dp).background(brush)) }
             item {
-                Column(Modifier.padding(top = 28.dp)) {
-                    SkeletonBlock(brush, Modifier.padding(horizontal = 20.dp, vertical = 4.dp).width(130.dp).height(18.dp))
+                Column(Modifier.padding(top = Spacing.xxxl)) {
+                    SkeletonBlock(brush, Modifier.padding(horizontal = Spacing.xl, vertical = Spacing.xs).width(130.dp).height(18.dp))
                     repeat(4) { TrackRowSkeleton(brush) }
                 }
             }
             item {
-                Spacer(Modifier.height(30.dp))
-                SkeletonBlock(brush, Modifier.padding(horizontal = 20.dp, vertical = 4.dp).width(110.dp).height(18.dp))
-                Spacer(Modifier.height(10.dp))
+                Spacer(Modifier.height(Spacing.xxxl))
+                SkeletonBlock(brush, Modifier.padding(horizontal = Spacing.xl, vertical = Spacing.xs).width(110.dp).height(18.dp))
+                Spacer(Modifier.height(Spacing.md))
                 LazyRow(
                     contentPadding = PaddingValues(horizontal = Spacing.xl),
-                    horizontalArrangement = Arrangement.spacedBy(12.dp),
+                    horizontalArrangement = Arrangement.spacedBy(Spacing.md),
                     userScrollEnabled = false,
                 ) {
                     items(3) { ListenCardSkeleton(brush) }
@@ -71,7 +71,7 @@ fun ArtistScreenSkeleton(onBack: () -> Unit, modifier: Modifier = Modifier) {
 fun ListenCardSkeleton(brush: Brush = shimmerBrush(), size: Dp = 180.dp) {
     Column(Modifier.width(size)) {
         SkeletonBlock(brush, Modifier.size(size), RoundedCornerShape(Radius.sm))
-        Spacer(Modifier.height(10.dp))
+        Spacer(Modifier.height(Spacing.md))
         SkeletonBlock(brush, Modifier.width(120.dp).height(10.dp), RoundedCornerShape(Radius.xs))
     }
 }

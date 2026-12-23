@@ -28,17 +28,17 @@ fun ArtistRadioSection(
     radios: List<ArtistRadioItem>,
     onRadioSelected: (ArtistRadioItem) -> Unit,
 ) {
-    Column(modifier = Modifier.padding(bottom = 28.dp)) {
+    Column(modifier = Modifier.padding(bottom = Spacing.xxxl)) {
         Text(
             text = stringResource(DsR.string.home_radio),
             color = VintTheme.colors.ink,
             fontSize = TextSize.xl,
             fontWeight = FontWeight.ExtraBold,
-            modifier = Modifier.padding(start = 20.dp, end = 20.dp, bottom = 12.dp)
+            modifier = Modifier.padding(start = Spacing.xl, end = Spacing.xl, bottom = Spacing.md)
         )
         LazyRow(
             contentPadding = PaddingValues(horizontal = Spacing.lg),
-            horizontalArrangement = Arrangement.spacedBy(12.dp)
+            horizontalArrangement = Arrangement.spacedBy(Spacing.md)
         ) {
             items(radios, key = { it.artistId }) { radio ->
                 val artistLine = radio.tracks

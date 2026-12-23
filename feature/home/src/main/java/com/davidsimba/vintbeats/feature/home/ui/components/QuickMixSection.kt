@@ -47,7 +47,7 @@ fun QuickMixSection(
 ) {
     val visible = tracks.take(COLLAPSED_COUNT)
 
-    Column(modifier = modifier.padding(bottom = 32.dp)) {
+    Column(modifier = modifier.padding(bottom = Spacing.xxxl)) {
         Row(
             modifier = Modifier
                 .fillMaxWidth()
@@ -101,7 +101,7 @@ internal fun ParaTiRow(
             .clickable(onClick = onClick)
             .padding(start = Spacing.xl),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(12.dp),
+        horizontalArrangement = Arrangement.spacedBy(Spacing.md),
     ) {
         AsyncImage(
             model = track.albumImageUrl,

@@ -1,5 +1,6 @@
 package com.davidsimba.vintbeats.feature.library.ui.createplaylist
 
+import androidx.compose.runtime.ReadOnlyComposable
 import com.davidsimba.vintbeats.core.designsystem.theme.TextSize
 import com.davidsimba.vintbeats.core.designsystem.theme.VintTheme
 import com.davidsimba.vintbeats.core.designsystem.theme.Spacing
@@ -143,7 +144,7 @@ fun CreatePlaylistScreen(
                     modifier = Modifier.size(24.dp),
                 )
             }
-            Spacer(Modifier.width(4.dp))
+            Spacer(Modifier.width(Spacing.xs))
             Text(
                 text = stringResource(if (viewModel.isEditMode) R.string.edit_playlist_title else R.string.create_playlist_title),
                 color = VintTheme.colors.ink,
@@ -216,14 +217,14 @@ fun CreatePlaylistScreen(
                             Icon(
                                 imageVector = Icons.Rounded.AddPhotoAlternate,
                                 contentDescription = null,
-                                tint = Color(0xFFE4E4E7),
+                                tint = VintTheme.colors.soft,
                                 modifier = Modifier.size(24.dp),
                             )
                         }
-                        Spacer(Modifier.height(12.dp))
+                        Spacer(Modifier.height(Spacing.md))
                         Text(
                             text = stringResource(R.string.playlist_cover_add),
-                            color = Color(0xFFE4E4E7),
+                            color = VintTheme.colors.soft,
                             fontSize = TextSize.md,
                             fontWeight = FontWeight.Bold,
                         )
@@ -236,16 +237,16 @@ fun CreatePlaylistScreen(
                 }
             }
 
-            Spacer(Modifier.height(28.dp))
+            Spacer(Modifier.height(Spacing.xxxl))
 
             Column(modifier = Modifier.fillMaxWidth()) {
                 Text(
                     text = nameLabel,
-                    color = Color(0xFFD4D4D8),
+                    color = VintTheme.colors.soft,
                     fontSize = TextSize.md,
                     fontWeight = FontWeight.Bold,
                 )
-                Spacer(Modifier.height(8.dp))
+                Spacer(Modifier.height(Spacing.sm))
                 BasicTextField(
                     value = name,
                     onValueChange = { viewModel.onNameChange(it.take(NAME_MAX_LENGTH)) },
@@ -301,7 +302,7 @@ fun CreatePlaylistScreen(
                 )
             }
 
-            Spacer(Modifier.height(28.dp))
+            Spacer(Modifier.height(Spacing.xxxl))
 
             val buttonColor by animateColorAsState(
                 if (canSave) VintTheme.colors.ink else VintTheme.colors.raised,
@@ -335,7 +336,7 @@ fun CreatePlaylistScreen(
                     color = VintTheme.colors.mutedDeep,
                     fontSize = TextSize.sm,
                     textAlign = TextAlign.Center,
-                    modifier = Modifier.padding(top = 12.dp),
+                    modifier = Modifier.padding(top = Spacing.md),
                 )
             }
         }

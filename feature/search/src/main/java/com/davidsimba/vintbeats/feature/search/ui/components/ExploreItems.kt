@@ -45,7 +45,7 @@ fun LazyListScope.exploreGrid(
     item(key = "explorar_titulo") {
         SearchSectionTitle(
             text = stringResource(R.string.search_explore_title),
-            modifier = Modifier.padding(top = 12.dp),
+            modifier = Modifier.padding(top = Spacing.md),
         )
     }
     if (categories.isEmpty()) {
@@ -55,7 +55,7 @@ fun LazyListScope.exploreGrid(
                     .fillMaxWidth()
                     .padding(horizontal = Spacing.xl)
                     .padding(bottom = Spacing.sm),
-                horizontalArrangement = Arrangement.spacedBy(8.dp)
+                horizontalArrangement = Arrangement.spacedBy(Spacing.sm)
             ) {
                 ExploreCardSkeleton(modifier = Modifier.weight(1f))
                 ExploreCardSkeleton(modifier = Modifier.weight(1f))
@@ -71,7 +71,7 @@ fun LazyListScope.exploreGrid(
                 .fillMaxWidth()
                 .padding(horizontal = Spacing.xl)
                 .padding(bottom = Spacing.sm),
-            horizontalArrangement = Arrangement.spacedBy(8.dp)
+            horizontalArrangement = Arrangement.spacedBy(Spacing.sm)
         ) {
             row.forEach { category ->
                 val index = ordered.indexOf(category)
@@ -120,7 +120,7 @@ fun CategorySheetContent(
                         color = VintTheme.colors.ink,
                         fontSize = TextSize.xl,
                         fontWeight = FontWeight.Bold,
-                        modifier = Modifier.padding(horizontal = 20.dp, vertical = 12.dp)
+                        modifier = Modifier.padding(horizontal = Spacing.xl, vertical = Spacing.md)
                     )
                 }
                 items(result.playlists) { playlist ->
@@ -150,7 +150,7 @@ fun PlaylistRow(playlist: PlaylistSummary, onClick: () -> Unit) {
                 .clip(RoundedCornerShape(Radius.sm))
                 .background(VintTheme.colors.page)
         )
-        Spacer(Modifier.width(14.dp))
+        Spacer(Modifier.width(Spacing.lg))
         TrackInfo(
             title = playlist.title,
             artist = playlist.subtitle,

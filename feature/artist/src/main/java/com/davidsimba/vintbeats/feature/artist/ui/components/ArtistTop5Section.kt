@@ -77,7 +77,7 @@ fun ArtistTop5Section(
             fontWeight = FontWeight.ExtraBold,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
-            modifier = Modifier.padding(start = 20.dp, end = 20.dp, bottom = 8.dp),
+            modifier = Modifier.padding(start = Spacing.xl, end = Spacing.xl, bottom = Spacing.sm),
         )
         top.forEachIndexed { index, track ->
             Top5Row(
@@ -145,7 +145,7 @@ private fun Top5Row(
                     modifier = Modifier.wrapContentSize(unbounded = true).clearAndSetSemantics { },
                 )
             }
-            Spacer(Modifier.width(12.dp))
+            Spacer(Modifier.width(Spacing.md))
             AsyncImage(
                 model = track.albumImageUrl,
                 contentDescription = null,
@@ -155,7 +155,7 @@ private fun Top5Row(
                     .clip(RoundedCornerShape(Radius.sm))
                     .background(VintTheme.colors.surface),
             )
-            Spacer(Modifier.width(12.dp))
+            Spacer(Modifier.width(Spacing.md))
             Column(modifier = Modifier.weight(1f)) {
                 Text(
                     text = track.title,
@@ -181,6 +181,6 @@ private fun Top5Row(
                 tint = VintTheme.colors.muted,
             )
         }
-        Spacer(Modifier.width(8.dp))
+        Spacer(Modifier.width(Spacing.sm))
     }
 }

@@ -137,7 +137,7 @@ fun UpdateDialog(
                         .background(VintTheme.colors.muted.copy(alpha = 0.4f)),
                 )
                 FloatingHummingbird()
-                Spacer(Modifier.height(12.dp))
+                Spacer(Modifier.height(Spacing.md))
                 Text(
                     text = stringResource(R.string.update_dialog_label, update.version),
                     color = VintTheme.colors.accent,
@@ -149,7 +149,7 @@ fun UpdateDialog(
                         .background(VintTheme.colors.accent.copy(alpha = 0.14f))
                         .padding(horizontal = Spacing.md, vertical = Spacing.xs),
                 )
-                Spacer(Modifier.height(12.dp))
+                Spacer(Modifier.height(Spacing.md))
                 Text(
                     text = stringResource(R.string.update_dialog_title),
                     color = VintTheme.colors.ink,
@@ -157,14 +157,14 @@ fun UpdateDialog(
                     fontWeight = FontWeight.ExtraBold,
                     textAlign = TextAlign.Center,
                 )
-                Spacer(Modifier.height(8.dp))
+                Spacer(Modifier.height(Spacing.sm))
                 Text(
                     text = stringResource(R.string.update_dialog_body),
                     color = VintTheme.colors.muted,
                     fontSize = TextSize.md,
                     textAlign = TextAlign.Center,
                 )
-                Spacer(Modifier.height(22.dp))
+                Spacer(Modifier.height(Spacing.xxl))
                 UpdateActions(
                     download = download,
                     force = update.force,
@@ -179,7 +179,7 @@ fun UpdateDialog(
                     onOpenBrowser = { uriHandler.openUri(update.url) },
                     onLater = onDismiss,
                 )
-                Spacer(Modifier.height(12.dp))
+                Spacer(Modifier.height(Spacing.md))
             }
         }
     }

@@ -97,8 +97,8 @@ private val Dark: Color
     @Composable @ReadOnlyComposable get() = VintTheme.colors.page
 private val Muted: Color
     @Composable @ReadOnlyComposable get() = VintTheme.colors.muted
-private val Soft = Color(0xFFD4D4D8)
-
+private val Soft: Color
+    @Composable @ReadOnlyComposable get() = VintTheme.colors.soft
 @Composable
 fun DjScreen(
     djViewModel: DjViewModel,
@@ -152,7 +152,7 @@ fun DjScreen(
                 )
                 if (live) LiveBadge()
             }
-            Spacer(Modifier.height(20.dp))
+            Spacer(Modifier.height(Spacing.xl))
             DjOrb(
                 live = live,
                 busy = loading || state.changing,
@@ -171,21 +171,21 @@ fun DjScreen(
                     modifier = Modifier.padding(top = 34.dp),
                 )
             }
-            Spacer(Modifier.height(if (live) 20.dp else 40.dp))
+            Spacer(Modifier.height(if (live) Spacing.xl else 40.dp))
             when {
                 loading -> Subtitle(stringResource(R.string.dj_preparing))
                 state.changing -> Subtitle(stringResource(R.string.dj_changing))
                 live -> key(state.caption) { Subtitle("“${state.caption}”") }
                 else -> IdleText(userName = userName, error = state.error)
             }
-            Spacer(Modifier.height(24.dp))
+            Spacer(Modifier.height(Spacing.xxl))
             if (!live) {
                 Column(
                     modifier = Modifier
                         .fillMaxWidth()
                         .padding(horizontal = Spacing.xl)
                         .padding(top = Spacing.xxxl, bottom = 120.dp),
-                    verticalArrangement = Arrangement.spacedBy(12.dp),
+                    verticalArrangement = Arrangement.spacedBy(Spacing.md),
                 ) {
                 Row(
                     modifier = Modifier
@@ -198,7 +198,7 @@ fun DjScreen(
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     Icon(Icons.Rounded.PlayArrow, null, tint = Dark, modifier = Modifier.size(24.dp))
-                    Spacer(Modifier.width(8.dp))
+                    Spacer(Modifier.width(Spacing.sm))
                     Text(
                         text = stringResource(R.string.dj_start_session),
                         color = Dark,
@@ -216,7 +216,7 @@ fun DjScreen(
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     Icon(Icons.Outlined.ChatBubbleOutline, null, tint = Soft, modifier = Modifier.size(16.dp))
-                    Spacer(Modifier.width(8.dp))
+                    Spacer(Modifier.width(Spacing.sm))
                     Text(
                         text = stringResource(R.string.dj_ask_link),
                         color = Soft,
@@ -233,7 +233,7 @@ fun DjScreen(
                 .fillMaxWidth()
                 .padding(horizontal = Spacing.xl)
                 .padding(bottom = Spacing.xxl),
-            verticalArrangement = Arrangement.spacedBy(12.dp),
+            verticalArrangement = Arrangement.spacedBy(Spacing.md),
         ) {
             run {
                 currentTrack?.let { track ->
@@ -312,7 +312,7 @@ fun DjScreen(
                     )
                     }
                 }
-                Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                Row(horizontalArrangement = Arrangement.spacedBy(Spacing.md)) {
                     PillButton(Icons.Outlined.ChatBubbleOutline, stringResource(R.string.dj_ask_button), Modifier.weight(1f)) {
                         showAsk = true
                     }
@@ -346,7 +346,7 @@ private fun LiveBadge() {
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Box(Modifier.size(7.dp).clip(CircleShape).background(VintTheme.colors.accent))
-        Spacer(Modifier.width(7.dp))
+        Spacer(Modifier.width(Spacing.sm))
         Text(
             text = stringResource(R.string.dj_live_badge),
             color = White,
@@ -360,7 +360,7 @@ private fun LiveBadge() {
 @Composable
 private fun IdleText(userName: String, error: DjError?) {
     Column(
-        modifier = Modifier.padding(horizontal = 32.dp),
+        modifier = Modifier.padding(horizontal = Spacing.xxxl),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         Text(
@@ -383,7 +383,7 @@ private fun IdleText(userName: String, error: DjError?) {
             fontSize = TextSize.md,
             lineHeight = 20.sp,
             textAlign = TextAlign.Center,
-            modifier = Modifier.padding(top = 10.dp),
+            modifier = Modifier.padding(top = Spacing.md),
         )
     }
 }
@@ -405,7 +405,7 @@ private fun Subtitle(text: String) {
             lineHeight = 25.sp,
             fontWeight = FontWeight.ExtraBold,
             textAlign = TextAlign.Center,
-            modifier = Modifier.padding(horizontal = 28.dp),
+            modifier = Modifier.padding(horizontal = Spacing.xxxl),
         )
     }
 }
@@ -422,7 +422,7 @@ private fun PillButton(icon: ImageVector, text: String, modifier: Modifier, onCl
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Icon(icon, null, tint = White, modifier = Modifier.size(18.dp))
-        Spacer(Modifier.width(8.dp))
+        Spacer(Modifier.width(Spacing.sm))
         Text(text = text, color = White, fontSize = TextSize.md, fontWeight = FontWeight.Bold)
     }
 }
@@ -457,8 +457,8 @@ private fun AskSheet(onDismiss: () -> Unit, onSend: (String) -> Unit) {
                 ),
                 keyboardActions = KeyboardActions(onSend = { if (canSend) onSend(prompt) }),
             )
-            Spacer(Modifier.height(16.dp))
-            FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Spacer(Modifier.height(Spacing.lg))
+            FlowRow(horizontalArrangement = Arrangement.spacedBy(Spacing.sm), verticalArrangement = Arrangement.spacedBy(Spacing.sm)) {
                 listOf(
                     R.string.dj_suggestion_1,
                     R.string.dj_suggestion_2,
@@ -479,7 +479,7 @@ private fun AskSheet(onDismiss: () -> Unit, onSend: (String) -> Unit) {
                     }
                 }
             }
-            Spacer(Modifier.height(20.dp))
+            Spacer(Modifier.height(Spacing.xl))
             Box(
                 modifier = Modifier
                     .fillMaxWidth()

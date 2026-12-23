@@ -130,7 +130,7 @@ private fun EditTrackRow(
             modifier = dragHandle.size(22.dp)
         )
 
-        Spacer(Modifier.width(10.dp))
+        Spacer(Modifier.width(Spacing.md))
 
         Box(
             modifier = Modifier
@@ -146,7 +146,7 @@ private fun EditTrackRow(
             )
         }
 
-        Spacer(Modifier.width(12.dp))
+        Spacer(Modifier.width(Spacing.md))
 
         Column(modifier = Modifier.weight(1f)) {
             Text(

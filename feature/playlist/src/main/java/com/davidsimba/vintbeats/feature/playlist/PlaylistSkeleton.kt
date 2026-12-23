@@ -50,10 +50,10 @@ fun PlaylistSkeleton(modifier: Modifier = Modifier) {
                 ) {
                     Column(Modifier.weight(1f)) {
                         SkeletonBlock(brush, Modifier.fillMaxWidth(0.7f).height(28.dp))
-                        Spacer(Modifier.height(8.dp))
+                        Spacer(Modifier.height(Spacing.sm))
                         SkeletonBlock(brush, Modifier.width(90.dp).height(14.dp), RoundedCornerShape(Radius.xs))
                     }
-                    Spacer(Modifier.width(12.dp))
+                    Spacer(Modifier.width(Spacing.md))
                     SkeletonBlock(brush, Modifier.size(52.dp), CircleShape)
                 }
             }
@@ -65,7 +65,7 @@ fun PlaylistSkeleton(modifier: Modifier = Modifier) {
                     .clip(RoundedCornerShape(topStart = Radius.lg, topEnd = Radius.lg))
                     .background(VintTheme.colors.page)
             ) {
-                Spacer(Modifier.height(6.dp))
+                Spacer(Modifier.height(Spacing.sm))
                 repeat(8) { TrackRowSkeleton(brush) }
             }
         }

@@ -90,7 +90,7 @@ fun PlayerQueueCard(
             fontSize = TextSize.lg,
             fontWeight = FontWeight.ExtraBold,
         )
-        Spacer(Modifier.height(8.dp))
+        Spacer(Modifier.height(Spacing.sm))
 
         if (localQueue.isEmpty()) {
             Text(
@@ -166,7 +166,7 @@ private fun QueueRow(
                 .size(44.dp)
                 .clip(RoundedCornerShape(Radius.sm)),
         )
-        Spacer(Modifier.width(12.dp))
+        Spacer(Modifier.width(Spacing.md))
         Box(modifier = Modifier.weight(1f)) {
             androidx.compose.foundation.layout.Column {
                 Text(

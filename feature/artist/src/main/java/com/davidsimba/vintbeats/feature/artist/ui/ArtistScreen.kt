@@ -108,7 +108,7 @@ fun ArtistScreen(
                                 tracks = state.topTracks,
                                 onTrackClick = onTrackSelected,
                                 onTrackMenuClick = { selectedTrack = it },
-                                modifier = Modifier.padding(top = 28.dp),
+                                modifier = Modifier.padding(top = Spacing.xxxl),
                             )
                         }
                     }
@@ -120,7 +120,7 @@ fun ArtistScreen(
                                 singlesLoading = state.singlesLoading,
                                 onAlbumClick = onAlbumSelected,
                                 onSeeAll = { tab -> onSeeAllDiscography(state.artist.id, tab) },
-                                modifier = Modifier.padding(top = 30.dp),
+                                modifier = Modifier.padding(top = Spacing.xxxl),
                             )
                         }
                     }
@@ -147,7 +147,7 @@ fun ArtistScreen(
                                         if (tracks.isNotEmpty()) onPlayMixTrack(tracks.first(), tracks.drop(1))
                                     }
                                 },
-                                modifier = Modifier.padding(top = 30.dp),
+                                modifier = Modifier.padding(top = Spacing.xxxl),
                             )
                         }
                     }

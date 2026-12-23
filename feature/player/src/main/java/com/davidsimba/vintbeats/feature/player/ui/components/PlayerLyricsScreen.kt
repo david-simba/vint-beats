@@ -275,7 +275,7 @@ private fun LyricsList(
     Box(modifier = Modifier.fillMaxSize()) {
         LazyColumn(
             state = listState,
-            verticalArrangement = Arrangement.spacedBy(18.dp),
+            verticalArrangement = Arrangement.spacedBy(Spacing.xl),
             contentPadding = PaddingValues(top = Spacing.lg, bottom = 120.dp),
             modifier = Modifier
                 .fillMaxSize()
@@ -372,7 +372,7 @@ private fun LyricsSkeleton() {
         modifier = Modifier
             .fillMaxSize()
             .padding(horizontal = Spacing.xxl, vertical = Spacing.xxl),
-        verticalArrangement = Arrangement.spacedBy(24.dp),
+        verticalArrangement = Arrangement.spacedBy(Spacing.xxl),
     ) {
         listOf(0.8f, 0.6f, 0.9f, 0.5f, 0.75f, 0.55f, 0.85f).forEach { fraction ->
             Box(

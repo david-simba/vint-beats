@@ -1,5 +1,6 @@
 package com.davidsimba.vintbeats.feature.library.ui.components
 
+import androidx.compose.runtime.ReadOnlyComposable
 import com.davidsimba.vintbeats.core.designsystem.theme.TextSize
 import com.davidsimba.vintbeats.core.designsystem.theme.VintTheme
 import com.davidsimba.vintbeats.core.designsystem.theme.Spacing
@@ -83,7 +84,7 @@ internal fun LibraryPinnedCards(
     onDownloadsClick: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    Row(modifier = modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+    Row(modifier = modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(Spacing.md)) {
         PinnedCard(
             title = likedTitle,
             subtitle = likedSubtitle,
@@ -103,7 +104,7 @@ internal fun LibraryPinnedCards(
             Icon(
                 Icons.Outlined.FileDownload,
                 contentDescription = null,
-                tint = Color(0xFFE4E4E7),
+                tint = VintTheme.colors.soft,
                 modifier = Modifier.size(22.dp),
             )
         }
@@ -125,7 +126,7 @@ private fun PinnedCard(
             .background(LibraryCardColor)
             .clickable(role = Role.Button, onClick = onClick)
             .padding(Spacing.md),
-        verticalArrangement = Arrangement.spacedBy(12.dp),
+        verticalArrangement = Arrangement.spacedBy(Spacing.md),
     ) {
         Box(
             modifier = Modifier
@@ -181,7 +182,7 @@ internal fun LibraryEmptyState(
                 modifier = Modifier.size(28.dp),
             )
         }
-        Spacer(Modifier.height(16.dp))
+        Spacer(Modifier.height(Spacing.lg))
         Text(
             text = title,
             color = LibraryPrimary,
@@ -189,7 +190,7 @@ internal fun LibraryEmptyState(
             fontWeight = FontWeight.ExtraBold,
             textAlign = TextAlign.Center,
         )
-        Spacer(Modifier.height(6.dp))
+        Spacer(Modifier.height(Spacing.sm))
         Text(
             text = message,
             color = LibrarySecondary,
@@ -198,7 +199,7 @@ internal fun LibraryEmptyState(
             modifier = Modifier.widthIn(max = 260.dp),
         )
         if (actionLabel != null) {
-            Spacer(Modifier.height(20.dp))
+            Spacer(Modifier.height(Spacing.xl))
             Box(
                 modifier = Modifier
                     .height(44.dp)

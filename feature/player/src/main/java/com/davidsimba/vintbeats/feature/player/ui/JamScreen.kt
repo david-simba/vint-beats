@@ -147,7 +147,7 @@ private fun JamLobby(viewModel: PlaybackViewModel) {
             fontSize = TextSize.lg,
             lineHeight = 22.sp,
             textAlign = TextAlign.Center,
-            modifier = Modifier.padding(top = 20.dp, bottom = 32.dp, start = 24.dp, end = 24.dp),
+            modifier = Modifier.padding(top = Spacing.xl, bottom = Spacing.xxxl, start = Spacing.xxl, end = Spacing.xxl),
         )
 
         Row(
@@ -164,14 +164,14 @@ private fun JamLobby(viewModel: PlaybackViewModel) {
                 CircularProgressIndicator(color = ScreenColor, strokeWidth = 2.dp, modifier = Modifier.size(20.dp))
             } else {
                 Icon(Icons.Rounded.Add, contentDescription = null, tint = ScreenColor)
-                Spacer(Modifier.width(8.dp))
+                Spacer(Modifier.width(Spacing.sm))
                 Text(stringResource(R.string.jam_create), color = ScreenColor, fontSize = TextSize.lg, fontWeight = FontWeight.ExtraBold)
             }
         }
 
-        Row(modifier = Modifier.padding(vertical = 24.dp), verticalAlignment = Alignment.CenterVertically) {
+        Row(modifier = Modifier.padding(vertical = Spacing.xxl), verticalAlignment = Alignment.CenterVertically) {
             Box(Modifier.weight(1f).height(1.dp).background(Line))
-            Text(stringResource(R.string.jam_or), color = Tertiary, fontSize = TextSize.md, modifier = Modifier.padding(horizontal = 14.dp))
+            Text(stringResource(R.string.jam_or), color = Tertiary, fontSize = TextSize.md, modifier = Modifier.padding(horizontal = Spacing.lg))
             Box(Modifier.weight(1f).height(1.dp).background(Line))
         }
 
@@ -186,7 +186,7 @@ private fun JamLobby(viewModel: PlaybackViewModel) {
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Icon(Icons.Rounded.Link, contentDescription = null, tint = Tertiary, modifier = Modifier.size(20.dp))
-            Spacer(Modifier.width(10.dp))
+            Spacer(Modifier.width(Spacing.md))
             BasicTextField(
                 value = code,
                 onValueChange = { code = it },
@@ -203,10 +203,10 @@ private fun JamLobby(viewModel: PlaybackViewModel) {
                 },
                 modifier = Modifier.weight(1f),
             )
-            Spacer(Modifier.width(8.dp))
+            Spacer(Modifier.width(Spacing.sm))
             JoinPill(stringResource(R.string.jam_join), enabled = !busy && code.isNotBlank(), onClick = join)
         }
-        error?.let { Text(stringResource(it), color = Color.White, fontSize = TextSize.md, modifier = Modifier.padding(top = 12.dp)) }
+        error?.let { Text(stringResource(it), color = Color.White, fontSize = TextSize.md, modifier = Modifier.padding(top = Spacing.md)) }
     }
 }
 
@@ -258,10 +258,10 @@ private fun JamRoom(
                     },
                     color = Secondary,
                     fontSize = TextSize.md,
-                    modifier = Modifier.padding(top = 16.dp, bottom = 12.dp),
+                    modifier = Modifier.padding(top = Spacing.lg, bottom = Spacing.md),
                 )
                 track?.let { PlayerCard(viewModel, it, onOpenPlayer) }
-                Row(modifier = Modifier.padding(top = 12.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                Row(modifier = Modifier.padding(top = Spacing.md), horizontalArrangement = Arrangement.spacedBy(Spacing.md)) {
                     PillButton(Icons.Rounded.Add, stringResource(R.string.jam_add), Modifier.weight(1f), onAddSongs)
                     PillButton(Icons.Rounded.Share, stringResource(R.string.jam_share), Modifier.weight(1f)) {
                         val send = Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, shareText)
@@ -274,7 +274,7 @@ private fun JamRoom(
                     color = Color.White,
                     fontSize = TextSize.lg,
                     fontWeight = FontWeight.ExtraBold,
-                    modifier = Modifier.padding(top = 24.dp, bottom = 8.dp),
+                    modifier = Modifier.padding(top = Spacing.xxl, bottom = Spacing.sm),
                 )
                 if (queue.isEmpty()) {
                     Text(
@@ -298,7 +298,7 @@ private fun LiveBadge(connected: Boolean) {
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Box(Modifier.size(7.dp).clip(CircleShape).background(if (connected) VintTheme.colors.accent else Tertiary))
-        Spacer(Modifier.width(7.dp))
+        Spacer(Modifier.width(Spacing.sm))
         Text(stringResource(R.string.jam_live), color = Color.White, fontSize = TextSize.xs, fontWeight = FontWeight.ExtraBold, letterSpacing = 1.sp)
     }
 }
@@ -362,13 +362,13 @@ private fun QueueRow(track: Track, onClick: () -> Unit) {
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Cover(track.albumImageUrl, 48.dp, 8.dp)
-        Spacer(Modifier.width(12.dp))
+        Spacer(Modifier.width(Spacing.md))
         Column(Modifier.weight(1f)) {
             Text(track.title, color = Color.White, fontSize = TextSize.md, fontWeight = FontWeight.Bold, maxLines = 1, overflow = TextOverflow.Ellipsis)
             Text(track.artist, color = Secondary, fontSize = TextSize.sm, maxLines = 1, overflow = TextOverflow.Ellipsis)
         }
         if (track.durationText.isNotBlank()) {
-            Spacer(Modifier.width(10.dp))
+            Spacer(Modifier.width(Spacing.md))
             Text(
                 track.durationText,
                 color = Secondary,
@@ -397,7 +397,7 @@ private fun PillButton(icon: ImageVector, text: String, modifier: Modifier, onCl
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Icon(icon, contentDescription = null, tint = Color.White, modifier = Modifier.size(18.dp))
-        Spacer(Modifier.width(8.dp))
+        Spacer(Modifier.width(Spacing.sm))
         Text(text, color = Color.White, fontSize = TextSize.md, fontWeight = FontWeight.Bold, maxLines = 1)
     }
 }

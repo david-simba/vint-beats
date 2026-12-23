@@ -1,5 +1,6 @@
 package com.davidsimba.vintbeats.feature.library.ui.components
 
+import com.davidsimba.vintbeats.core.designsystem.theme.Spacing
 import com.davidsimba.vintbeats.core.designsystem.theme.TextSize
 import com.davidsimba.vintbeats.core.designsystem.theme.Radius
 import androidx.compose.foundation.background
@@ -76,7 +77,7 @@ internal fun LibraryCardGrid(
                 )
             }
         }
-        Spacer(Modifier.height(8.dp))
+        Spacer(Modifier.height(Spacing.sm))
         Text(
             text = title,
             color = LibraryPrimary,

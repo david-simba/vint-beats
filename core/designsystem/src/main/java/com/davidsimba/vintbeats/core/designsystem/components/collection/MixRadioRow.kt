@@ -23,7 +23,7 @@ fun MixRadioRow(
     LazyRow(
         modifier = modifier,
         contentPadding = PaddingValues(horizontal = Spacing.lg),
-        horizontalArrangement = Arrangement.spacedBy(12.dp),
+        horizontalArrangement = Arrangement.spacedBy(Spacing.md),
     ) {
         item {
             PlaylistCard(

@@ -79,7 +79,7 @@ fun PlayerStickyBar(
                 .size(40.dp)
                 .clip(RoundedCornerShape(Radius.sm)),
         )
-        Spacer(Modifier.width(12.dp))
+        Spacer(Modifier.width(Spacing.md))
         Column(modifier = Modifier.weight(1f)) {
             Text(
                 text = title,
@@ -97,7 +97,7 @@ fun PlayerStickyBar(
                 overflow = TextOverflow.Ellipsis,
             )
         }
-        Spacer(Modifier.width(8.dp))
+        Spacer(Modifier.width(Spacing.sm))
         Box(
             modifier = Modifier
                 .size(44.dp)

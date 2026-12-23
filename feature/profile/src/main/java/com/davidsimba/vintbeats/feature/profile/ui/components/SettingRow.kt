@@ -64,7 +64,7 @@ fun ProfileSectionTitle(title: String) {
         fontSize = TextSize.sm,
         fontWeight = FontWeight.ExtraBold,
         letterSpacing = 1.sp,
-        modifier = Modifier.padding(start = 4.dp, bottom = 8.dp),
+        modifier = Modifier.padding(start = Spacing.xs, bottom = Spacing.sm),
     )
 }
 
@@ -108,7 +108,7 @@ fun ProfileEditPill(text: String, onClick: () -> Unit) {
                 tint = Primary,
                 modifier = Modifier.size(14.dp),
             )
-            Spacer(Modifier.width(6.dp))
+            Spacer(Modifier.width(Spacing.sm))
             Text(text = text, color = Primary, fontSize = TextSize.sm, fontWeight = FontWeight.Bold)
         }
     }
@@ -140,7 +140,7 @@ fun ProfileSupportCard(title: String, subtitle: String, onClick: () -> Unit) {
                 modifier = Modifier.size(20.dp),
             )
         }
-        Spacer(Modifier.width(14.dp))
+        Spacer(Modifier.width(Spacing.lg))
         Column(modifier = Modifier.weight(1f)) {
             Text(text = title, color = Primary, fontSize = TextSize.lg, fontWeight = FontWeight.ExtraBold)
             Text(text = subtitle, color = Secondary, fontSize = TextSize.md)
@@ -184,12 +184,12 @@ fun ProfileToggleRow(
                 modifier = Modifier.size(18.dp),
             )
         }
-        Spacer(Modifier.width(14.dp))
+        Spacer(Modifier.width(Spacing.lg))
         Column(modifier = Modifier.weight(1f)) {
             Text(text = title, color = Primary, fontSize = TextSize.lg, fontWeight = FontWeight.Bold)
             Text(text = subtitle, color = Secondary, fontSize = TextSize.sm)
         }
-        Spacer(Modifier.width(12.dp))
+        Spacer(Modifier.width(Spacing.md))
         ProfileSwitch(checked)
     }
 }
@@ -223,7 +223,7 @@ fun ProfileIconNavRow(
                 modifier = Modifier.size(18.dp),
             )
         }
-        Spacer(Modifier.width(14.dp))
+        Spacer(Modifier.width(Spacing.lg))
         Column(modifier = Modifier.weight(1f)) {
             Text(text = title, color = Primary, fontSize = TextSize.lg, fontWeight = FontWeight.Bold)
             Text(text = subtitle, color = Secondary, fontSize = TextSize.sm)
@@ -262,7 +262,7 @@ fun ProfileIconNavRow(
         ) {
             Icon(imageVector = icon, contentDescription = null, tint = Primary, modifier = Modifier.size(18.dp))
         }
-        Spacer(Modifier.width(14.dp))
+        Spacer(Modifier.width(Spacing.lg))
         Column(modifier = Modifier.weight(1f)) {
             Text(text = title, color = Primary, fontSize = TextSize.lg, fontWeight = FontWeight.Bold)
             Text(text = subtitle, color = Secondary, fontSize = TextSize.sm)
@@ -276,10 +276,10 @@ fun ProfileIconNavRow(
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Box(Modifier.size(7.dp).clip(CircleShape).background(VintTheme.colors.accent))
-                Spacer(Modifier.width(6.dp))
+                Spacer(Modifier.width(Spacing.sm))
                 Text(text = badge, color = VintTheme.colors.accent, fontSize = TextSize.sm, fontWeight = FontWeight.Bold)
             }
-            Spacer(Modifier.width(8.dp))
+            Spacer(Modifier.width(Spacing.sm))
         }
         Icon(
             imageVector = Icons.Rounded.ChevronRight,
@@ -341,7 +341,7 @@ fun ProfileNavRow(title: String, trailingText: String? = null, onClick: () -> Un
         )
         if (!trailingText.isNullOrBlank()) {
             Text(text = trailingText, color = Tertiary, fontSize = TextSize.md)
-            Spacer(Modifier.width(8.dp))
+            Spacer(Modifier.width(Spacing.sm))
         }
         Icon(
             imageVector = Icons.Rounded.ChevronRight,

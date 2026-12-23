@@ -43,18 +43,18 @@ fun ArtistsSection(
     onArtistClick: (artistId: String) -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    Column(modifier = modifier.padding(bottom = 32.dp)) {
+    Column(modifier = modifier.padding(bottom = Spacing.xxxl)) {
         Text(
             text = stringResource(R.string.home_tus_artistas),
             color = VintTheme.colors.ink,
             fontSize = TextSize.xl,
             fontWeight = FontWeight.ExtraBold,
-            modifier = Modifier.padding(start = 20.dp, end = 20.dp, bottom = 12.dp),
+            modifier = Modifier.padding(start = Spacing.xl, end = Spacing.xl, bottom = Spacing.md),
         )
         // Sin padding a la derecha: el carrusel llega hasta el borde de la pantalla.
         LazyRow(
             contentPadding = PaddingValues(start = Spacing.xl),
-            horizontalArrangement = Arrangement.spacedBy(16.dp),
+            horizontalArrangement = Arrangement.spacedBy(Spacing.lg),
         ) {
             items(artists, key = { it.id }) { artist ->
                 val name = artist.artistName ?: artist.title
@@ -67,7 +67,7 @@ fun ArtistsSection(
                         .semantics(mergeDescendants = true) { contentDescription = description }
                         .clickable(role = Role.Button) { onArtistClick(artistId) },
                     horizontalAlignment = Alignment.CenterHorizontally,
-                    verticalArrangement = Arrangement.spacedBy(8.dp),
+                    verticalArrangement = Arrangement.spacedBy(Spacing.sm),
                 ) {
                     AsyncImage(
                         model = artist.thumbnailUrl,

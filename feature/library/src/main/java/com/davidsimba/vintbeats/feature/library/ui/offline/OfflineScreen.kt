@@ -91,7 +91,7 @@ fun OfflineScreen(
                             )
                         }
                     } else {
-                        Spacer(Modifier.height(6.dp))
+                        Spacer(Modifier.height(Spacing.sm))
                         tracks.forEach { track ->
                             TrackCard(
                                 title = track.title,

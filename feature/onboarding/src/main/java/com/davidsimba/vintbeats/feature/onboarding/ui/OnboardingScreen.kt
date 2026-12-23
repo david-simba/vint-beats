@@ -106,7 +106,8 @@ internal val Dark: Color
     @Composable @ReadOnlyComposable get() = VintTheme.colors.page
 internal val Muted: Color
     @Composable @ReadOnlyComposable get() = VintTheme.colors.muted
-internal val Soft = Color(0xFFD4D4D8)
+internal val Soft: Color
+    @Composable @ReadOnlyComposable get() = VintTheme.colors.soft
 internal val Dim: Color
     @Composable @ReadOnlyComposable get() = VintTheme.colors.mutedDeep
 internal val Track: Color
@@ -177,7 +178,7 @@ internal fun ProgressBar(filled: Int, modifier: Modifier = Modifier) {
         modifier = modifier
             .height(4.dp)
             .semantics(mergeDescendants = true) { contentDescription = description },
-        horizontalArrangement = Arrangement.spacedBy(6.dp),
+        horizontalArrangement = Arrangement.spacedBy(Spacing.sm),
     ) {
         repeat(ONBOARDING_STEPS) { index ->
             Box(
@@ -283,21 +284,21 @@ private fun WelcomeStep(viewModel: OnboardingViewModel) {
                 modifier = Modifier.fillMaxWidth().padding(top = Spacing.sm),
             )
 
-            Spacer(Modifier.height(28.dp))
+            Spacer(Modifier.height(Spacing.xxxl))
             Avatar(
                 photoPath = if (usePhoto) photoPath else null,
                 photoVersion = 0L,
                 robot = robot,
                 size = 112.dp,
             )
-            Spacer(Modifier.height(20.dp))
+            Spacer(Modifier.height(Spacing.xl))
 
             val groupDescription = stringResource(R.string.onboarding_avatar_group)
             Row(
                 modifier = Modifier
                     .selectableGroup()
                     .semantics { contentDescription = groupDescription },
-                horizontalArrangement = Arrangement.spacedBy(14.dp),
+                horizontalArrangement = Arrangement.spacedBy(Spacing.lg),
             ) {
                 UploadOption(
                     photoPath = photoPath,
@@ -317,10 +318,10 @@ private fun WelcomeStep(viewModel: OnboardingViewModel) {
                 text = if (usePhoto) stringResource(R.string.onboarding_avatar_your_photo) else robot.displayName,
                 color = Dim,
                 fontSize = TextSize.sm,
-                modifier = Modifier.padding(top = 12.dp),
+                modifier = Modifier.padding(top = Spacing.md),
             )
 
-            Spacer(Modifier.height(28.dp))
+            Spacer(Modifier.height(Spacing.xxxl))
             TextField(
                 value = name,
                 onValueChange = viewModel::onNameChange,
@@ -335,14 +336,14 @@ private fun WelcomeStep(viewModel: OnboardingViewModel) {
                 ),
                 keyboardActions = KeyboardActions(onDone = { viewModel.goToArtists() }),
             )
-            Spacer(Modifier.height(20.dp))
+            Spacer(Modifier.height(Spacing.xl))
         }
 
         PrimaryButton(
             text = stringResource(R.string.onboarding_continue),
             enabled = name.isNotBlank(),
             onClick = viewModel::goToArtists,
-            modifier = Modifier.padding(top = 12.dp, bottom = 20.dp).navigationBarsPadding(),
+            modifier = Modifier.padding(top = Spacing.md, bottom = Spacing.xl).navigationBarsPadding(),
         )
     }
 }
@@ -402,7 +403,7 @@ private fun ArtistsStep(viewModel: OnboardingViewModel) {
         Column(modifier = Modifier.fillMaxSize()) {
             Row(
                 verticalAlignment = Alignment.CenterVertically,
-                modifier = Modifier.padding(start = 8.dp, end = 20.dp, top = 8.dp),
+                modifier = Modifier.padding(start = Spacing.sm, end = Spacing.xl, top = Spacing.sm),
             ) {
                 IconButton(onClick = viewModel::goBack, modifier = Modifier.size(44.dp)) {
                     Icon(
@@ -414,19 +415,19 @@ private fun ArtistsStep(viewModel: OnboardingViewModel) {
                 ProgressBar(filled = 2, modifier = Modifier.weight(1f).padding(start = Spacing.xs))
             }
 
-            Column(modifier = Modifier.padding(horizontal = 20.dp)) {
+            Column(modifier = Modifier.padding(horizontal = Spacing.xl)) {
                 Text(
                     text = stringResource(R.string.onboarding_pick_artists),
                     color = White,
                     fontSize = TextSize.xxxl,
                     fontWeight = FontWeight.ExtraBold,
-                    modifier = Modifier.padding(top = 20.dp),
+                    modifier = Modifier.padding(top = Spacing.xl),
                 )
                 Text(
                     text = stringResource(R.string.onboarding_pick_artists_subtitle),
                     color = Muted,
                     fontSize = TextSize.md,
-                    modifier = Modifier.padding(top = 6.dp),
+                    modifier = Modifier.padding(top = Spacing.sm),
                 )
 
                 SelectionRow(selected = selected, onRemove = viewModel::toggleArtist)
@@ -494,7 +495,7 @@ private fun SelectionRow(selected: List<Artist>, onRemove: (Artist) -> Unit) {
     ) {
         repeat(MIN_ARTISTS) { index ->
             val artist = visible.getOrNull(index)
-            Box(modifier = Modifier.padding(end = 12.dp).size(52.dp)) {
+            Box(modifier = Modifier.padding(end = Spacing.md).size(52.dp)) {
                 if (artist == null) {
                     Box(
                         Modifier
@@ -578,7 +579,7 @@ private fun SearchBox(query: String, onQueryChange: (String) -> Unit) {
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Icon(Icons.Rounded.Search, contentDescription = null, tint = Muted, modifier = Modifier.size(20.dp))
-                Spacer(Modifier.width(10.dp))
+                Spacer(Modifier.width(Spacing.md))
                 Box(modifier = Modifier.weight(1f), contentAlignment = Alignment.CenterStart) {
                     if (!hasText) {
                         Text(
@@ -614,14 +615,14 @@ private fun EmptySearchState() {
             fontSize = TextSize.lg,
             fontWeight = FontWeight.ExtraBold,
             textAlign = TextAlign.Center,
-            modifier = Modifier.padding(top = 16.dp),
+            modifier = Modifier.padding(top = Spacing.lg),
         )
         Text(
             text = stringResource(R.string.onboarding_empty_body),
             color = Muted,
             fontSize = TextSize.md,
             textAlign = TextAlign.Center,
-            modifier = Modifier.padding(top = 6.dp),
+            modifier = Modifier.padding(top = Spacing.sm),
         )
     }
 }

@@ -309,7 +309,7 @@ private fun RecentSearchRow(
                 .clip(thumbnailShape)
                 .background(VintTheme.colors.page)
         )
-        Spacer(Modifier.width(14.dp))
+        Spacer(Modifier.width(Spacing.lg))
         TrackInfo(
             title = item.title,
             artist = item.subtitle ?: "",

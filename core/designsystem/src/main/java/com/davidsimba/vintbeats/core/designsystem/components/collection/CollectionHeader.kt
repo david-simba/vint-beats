@@ -140,7 +140,7 @@ fun CollectionHeader(
                     overflow = TextOverflow.Ellipsis
                 )
                 if (!subtitle.isNullOrBlank()) {
-                    Spacer(Modifier.height(4.dp))
+                    Spacer(Modifier.height(Spacing.xs))
                     Text(
                         text = subtitle,
                         color = VintTheme.colors.ink.copy(alpha = 0.7f),
@@ -152,12 +152,12 @@ fun CollectionHeader(
             }
 
             if (onDownloadAll != null) {
-                Spacer(Modifier.width(12.dp))
+                Spacer(Modifier.width(Spacing.md))
                 DownloadAllButton(state = downloadState, onClick = onDownloadAll)
             }
 
             if (onPlayAll != null) {
-                Spacer(Modifier.width(12.dp))
+                Spacer(Modifier.width(Spacing.md))
                 Box(
                     contentAlignment = Alignment.Center,
                     modifier = Modifier

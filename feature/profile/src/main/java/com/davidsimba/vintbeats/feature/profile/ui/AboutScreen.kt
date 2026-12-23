@@ -1,5 +1,6 @@
 package com.davidsimba.vintbeats.feature.profile.ui
 
+import com.davidsimba.vintbeats.core.designsystem.theme.Spacing
 import com.davidsimba.vintbeats.core.designsystem.theme.TextSize
 import com.davidsimba.vintbeats.core.designsystem.theme.VintTheme
 import androidx.compose.foundation.Image
@@ -56,7 +57,7 @@ fun AboutScreen(onBack: () -> Unit) {
                 color = PageText,
                 fontSize = 32.sp,
                 fontWeight = FontWeight.Black,
-                modifier = Modifier.padding(top = 8.dp),
+                modifier = Modifier.padding(top = Spacing.sm),
             )
             Text(
                 text = "${stringResource(R.string.about_version)} $versionName",
@@ -70,7 +71,7 @@ fun AboutScreen(onBack: () -> Unit) {
                 fontSize = TextSize.lg,
                 fontWeight = FontWeight.ExtraBold,
                 textAlign = TextAlign.Center,
-                modifier = Modifier.padding(top = 20.dp),
+                modifier = Modifier.padding(top = Spacing.xl),
             )
             Text(
                 text = stringResource(R.string.about_description),
@@ -78,11 +79,11 @@ fun AboutScreen(onBack: () -> Unit) {
                 fontSize = TextSize.md,
                 lineHeight = 21.sp,
                 textAlign = TextAlign.Center,
-                modifier = Modifier.padding(top = 8.dp, start = 12.dp, end = 12.dp),
+                modifier = Modifier.padding(top = Spacing.sm, start = Spacing.md, end = Spacing.md),
             )
         }
 
-        Spacer(Modifier.height(28.dp))
+        Spacer(Modifier.height(Spacing.xxxl))
 
         Column(
             modifier = Modifier.fillMaxWidth(),

@@ -99,21 +99,21 @@ fun ReportProblemScreen(onBack: () -> Unit) {
             lineHeight = 21.sp,
         )
 
-        Spacer(Modifier.height(24.dp))
+        Spacer(Modifier.height(Spacing.xxl))
         Text(
             text = stringResource(R.string.report_category_label).uppercase(),
             color = PageMuted,
             fontSize = TextSize.sm,
             fontWeight = FontWeight.ExtraBold,
             letterSpacing = 1.sp,
-            modifier = Modifier.padding(start = 4.dp, bottom = 8.dp),
+            modifier = Modifier.padding(start = Spacing.xs, bottom = Spacing.sm),
         )
         Row(
             modifier = Modifier
                 .fillMaxWidth()
                 .horizontalScroll(rememberScrollState())
                 .selectableGroup(),
-            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            horizontalArrangement = Arrangement.spacedBy(Spacing.sm),
         ) {
             categories.forEachIndexed { index, label ->
                 val selected = index == category
@@ -137,7 +137,7 @@ fun ReportProblemScreen(onBack: () -> Unit) {
             }
         }
 
-        Spacer(Modifier.height(20.dp))
+        Spacer(Modifier.height(Spacing.xl))
         BasicTextField(
             value = text,
             onValueChange = { text = it },
@@ -163,10 +163,10 @@ fun ReportProblemScreen(onBack: () -> Unit) {
             modifier = Modifier.fillMaxWidth(),
         )
 
-        Spacer(Modifier.height(16.dp))
+        Spacer(Modifier.height(Spacing.lg))
         Row(verticalAlignment = Alignment.Top) {
             Icon(Icons.Rounded.Info, contentDescription = null, tint = PageDim, modifier = Modifier.size(18.dp))
-            Spacer(Modifier.width(10.dp))
+            Spacer(Modifier.width(Spacing.md))
             Text(
                 text = stringResource(R.string.report_info),
                 color = PageDim,
@@ -176,7 +176,7 @@ fun ReportProblemScreen(onBack: () -> Unit) {
             )
         }
 
-        Spacer(Modifier.height(24.dp))
+        Spacer(Modifier.height(Spacing.xxl))
         ProfilePrimaryButton(
             text = stringResource(R.string.report_send),
             enabled = text.isNotBlank(),
@@ -200,7 +200,7 @@ fun ReportProblemScreen(onBack: () -> Unit) {
                 text = stringResource(R.string.report_no_email, VINT_EMAIL),
                 color = PageMuted,
                 fontSize = TextSize.sm,
-                modifier = Modifier.padding(top = 12.dp),
+                modifier = Modifier.padding(top = Spacing.md),
             )
         }
     }

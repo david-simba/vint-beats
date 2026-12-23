@@ -1,5 +1,6 @@
 package com.davidsimba.vintbeats.core.designsystem.components.inputs
 
+import androidx.compose.runtime.ReadOnlyComposable
 import com.davidsimba.vintbeats.core.designsystem.theme.TextSize
 import com.davidsimba.vintbeats.core.designsystem.theme.VintTheme
 import com.davidsimba.vintbeats.core.designsystem.theme.Spacing
@@ -47,8 +48,8 @@ fun TextField(
     keyboardActions: KeyboardActions = KeyboardActions.Default,
 ) {
     Column(modifier = modifier.fillMaxWidth()) {
-        Text(text = label, color = Color(0xFFD4D4D8), fontSize = TextSize.md, fontWeight = FontWeight.Bold)
-        Spacer(Modifier.height(8.dp))
+        Text(text = label, color = VintTheme.colors.soft, fontSize = TextSize.md, fontWeight = FontWeight.Bold)
+        Spacer(Modifier.height(Spacing.sm))
         BasicTextField(
             value = value,
             onValueChange = onValueChange,

@@ -57,14 +57,14 @@ fun NoConnectionState(
             fontSize = TextSize.lg,
             fontWeight = FontWeight.ExtraBold,
             textAlign = TextAlign.Center,
-            modifier = Modifier.padding(top = 16.dp),
+            modifier = Modifier.padding(top = Spacing.lg),
         )
         Text(
             text = stringResource(R.string.no_connection_message),
             color = VintTheme.colors.muted,
             fontSize = TextSize.md,
             textAlign = TextAlign.Center,
-            modifier = Modifier.padding(top = 6.dp),
+            modifier = Modifier.padding(top = Spacing.sm),
         )
         Box(
             modifier = Modifier

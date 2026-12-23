@@ -72,7 +72,7 @@ fun ArtistDiscographyScreen(
 
     Box(modifier = Modifier.fillMaxSize().background(VintTheme.colors.page).statusBarsPadding()) {
         Row(
-            modifier = Modifier.padding(horizontal = 4.dp, vertical = 4.dp),
+            modifier = Modifier.padding(horizontal = Spacing.xs, vertical = Spacing.xs),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             IconButton(onClick = onBack) {
@@ -122,7 +122,7 @@ fun ArtistDiscographyScreen(
                                     text = stringResource(R.string.artist_discography_empty),
                                     color = VintTheme.colors.muted,
                                     fontSize = TextSize.md,
-                                    modifier = Modifier.padding(top = 8.dp),
+                                    modifier = Modifier.padding(top = Spacing.sm),
                                 )
                             }
                         }
@@ -150,12 +150,12 @@ private fun DiscographyGrid(
     LazyVerticalGrid(
         columns = GridCells.Fixed(2),
         contentPadding = PaddingValues(start = Spacing.xl, end = Spacing.xl, bottom = 120.dp),
-        horizontalArrangement = Arrangement.spacedBy(12.dp),
-        verticalArrangement = Arrangement.spacedBy(16.dp),
+        horizontalArrangement = Arrangement.spacedBy(Spacing.md),
+        verticalArrangement = Arrangement.spacedBy(Spacing.lg),
         modifier = Modifier.fillMaxSize(),
     ) {
         item(span = { GridItemSpan(maxLineSpan) }) {
-            LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            LazyRow(horizontalArrangement = Arrangement.spacedBy(Spacing.sm)) {
                 // Las pestañas sin contenido se ocultan, salvo la seleccionada.
                 val shown = DiscographyTab.entries.filter { tab ->
                     tabs == null || tab == selected || when (tab) {
