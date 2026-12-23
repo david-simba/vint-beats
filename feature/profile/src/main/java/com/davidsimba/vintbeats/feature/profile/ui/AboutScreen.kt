@@ -1,5 +1,6 @@
 package com.davidsimba.vintbeats.feature.profile.ui
 
+import com.davidsimba.vintbeats.core.designsystem.theme.TextSize
 import com.davidsimba.vintbeats.core.designsystem.theme.VintTheme
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -60,13 +61,13 @@ fun AboutScreen(onBack: () -> Unit) {
             Text(
                 text = "${stringResource(R.string.about_version)} $versionName",
                 color = PageDim,
-                fontSize = 13.sp,
+                fontSize = TextSize.md,
                 modifier = Modifier.padding(top = 2.dp),
             )
             Text(
                 text = stringResource(R.string.about_tagline),
                 color = PageText,
-                fontSize = 17.sp,
+                fontSize = TextSize.lg,
                 fontWeight = FontWeight.ExtraBold,
                 textAlign = TextAlign.Center,
                 modifier = Modifier.padding(top = 20.dp),
@@ -74,7 +75,7 @@ fun AboutScreen(onBack: () -> Unit) {
             Text(
                 text = stringResource(R.string.about_description),
                 color = PageMuted,
-                fontSize = 14.sp,
+                fontSize = TextSize.md,
                 lineHeight = 21.sp,
                 textAlign = TextAlign.Center,
                 modifier = Modifier.padding(top = 8.dp, start = 12.dp, end = 12.dp),
@@ -88,8 +89,8 @@ fun AboutScreen(onBack: () -> Unit) {
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.spacedBy(2.dp),
         ) {
-            Text(text = stringResource(R.string.about_created_by), color = PageDim, fontSize = 12.sp)
-            Text(text = stringResource(R.string.about_copyright), color = PageDim, fontSize = 12.sp)
+            Text(text = stringResource(R.string.about_created_by), color = PageDim, fontSize = TextSize.sm)
+            Text(text = stringResource(R.string.about_copyright), color = PageDim, fontSize = TextSize.sm)
         }
     }
 }

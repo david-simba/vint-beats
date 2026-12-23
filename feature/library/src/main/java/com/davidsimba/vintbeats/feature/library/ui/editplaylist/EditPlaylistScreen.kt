@@ -1,5 +1,6 @@
 package com.davidsimba.vintbeats.feature.library.ui.editplaylist
 
+import com.davidsimba.vintbeats.core.designsystem.theme.TextSize
 import com.davidsimba.vintbeats.core.designsystem.theme.VintTheme
 import com.davidsimba.vintbeats.core.designsystem.theme.Spacing
 import com.davidsimba.vintbeats.core.designsystem.theme.Radius
@@ -84,7 +85,7 @@ fun EditPlaylistScreen(
             Text(
                 text = stringResource(R.string.edit_playlist_title),
                 color = VintTheme.colors.ink,
-                fontSize = 20.sp,
+                fontSize = TextSize.xl,
                 fontWeight = FontWeight.Bold
             )
         }
@@ -151,14 +152,14 @@ private fun EditTrackRow(
             Text(
                 text = track.trackTitle,
                 color = VintTheme.colors.ink,
-                fontSize = 14.sp,
+                fontSize = TextSize.md,
                 fontWeight = FontWeight.Medium,
                 maxLines = 1
             )
             Text(
                 text = track.subtitle(),
                 color = VintTheme.colors.muted,
-                fontSize = 12.sp,
+                fontSize = TextSize.sm,
                 maxLines = 1
             )
         }

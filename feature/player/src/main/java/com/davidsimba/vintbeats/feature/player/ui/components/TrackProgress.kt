@@ -1,5 +1,6 @@
 package com.davidsimba.vintbeats.feature.player.ui.components
 
+import com.davidsimba.vintbeats.core.designsystem.theme.TextSize
 import androidx.compose.runtime.ReadOnlyComposable
 import com.davidsimba.vintbeats.core.designsystem.theme.VintTheme
 import com.davidsimba.vintbeats.core.designsystem.theme.Spacing
@@ -60,7 +61,7 @@ fun TrackProgress(progress: Float, durationMs: Long, onSeek: (Float) -> Unit, mo
         Text(
             text = progressTime((shown * durationMs).toLong()),
             color = Muted,
-            fontSize = 11.sp,
+            fontSize = TextSize.xs,
             fontWeight = FontWeight.SemiBold,
             modifier = Modifier.widthIn(min = 34.dp),
         )
@@ -105,7 +106,7 @@ fun TrackProgress(progress: Float, durationMs: Long, onSeek: (Float) -> Unit, mo
         Text(
             text = progressTime(durationMs),
             color = Muted,
-            fontSize = 11.sp,
+            fontSize = TextSize.xs,
             fontWeight = FontWeight.SemiBold,
             textAlign = TextAlign.End,
             modifier = Modifier.widthIn(min = 34.dp),

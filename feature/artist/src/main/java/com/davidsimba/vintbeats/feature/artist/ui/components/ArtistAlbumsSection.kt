@@ -1,5 +1,6 @@
 package com.davidsimba.vintbeats.feature.artist.ui.components
 
+import com.davidsimba.vintbeats.core.designsystem.theme.TextSize
 import com.davidsimba.vintbeats.core.designsystem.theme.VintTheme
 import com.davidsimba.vintbeats.core.designsystem.theme.Spacing
 import com.davidsimba.vintbeats.core.designsystem.theme.Radius
@@ -76,7 +77,7 @@ fun ArtistDiscographySection(
             Text(
                 text = stringResource(R.string.artist_discography),
                 color = Color.White,
-                fontSize = 20.sp,
+                fontSize = TextSize.xl,
                 fontWeight = FontWeight.ExtraBold,
                 modifier = Modifier.weight(1f),
             )
@@ -92,7 +93,7 @@ fun ArtistDiscographySection(
                 Text(
                     text = stringResource(R.string.artist_see_all),
                     color = Color.White,
-                    fontSize = 13.sp,
+                    fontSize = TextSize.md,
                     fontWeight = FontWeight.Bold,
                 )
             }
@@ -119,7 +120,7 @@ fun ArtistDiscographySection(
             Text(
                 text = stringResource(R.string.artist_no_singles),
                 color = VintTheme.colors.muted,
-                fontSize = 14.sp,
+                fontSize = TextSize.md,
                 modifier = Modifier.padding(start = 20.dp, end = 20.dp, top = 16.dp),
             )
         }
@@ -162,7 +163,7 @@ internal fun FilterPill(text: String, selected: Boolean, onClick: () -> Unit) {
             Text(
                 text = text,
                 color = if (selected) VintTheme.colors.page else Color.White,
-                fontSize = 13.sp,
+                fontSize = TextSize.md,
                 fontWeight = FontWeight.Bold,
             )
         }
@@ -200,7 +201,7 @@ internal fun DiscographyCard(album: Album, onClick: () -> Unit, modifier: Modifi
         Text(
             text = album.title,
             color = Color.White,
-            fontSize = 14.sp,
+            fontSize = TextSize.md,
             fontWeight = FontWeight.Bold,
             maxLines = 2,
             overflow = TextOverflow.Ellipsis,
@@ -209,7 +210,7 @@ internal fun DiscographyCard(album: Album, onClick: () -> Unit, modifier: Modifi
         Text(
             text = subtitle,
             color = VintTheme.colors.muted,
-            fontSize = 12.sp,
+            fontSize = TextSize.sm,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
         )

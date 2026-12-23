@@ -1,5 +1,6 @@
 package com.davidsimba.vintbeats.feature.profile.ui
 
+import com.davidsimba.vintbeats.core.designsystem.theme.TextSize
 import com.davidsimba.vintbeats.core.designsystem.theme.VintTheme
 import com.davidsimba.vintbeats.core.designsystem.theme.Spacing
 import com.davidsimba.vintbeats.core.designsystem.theme.Radius
@@ -71,7 +72,7 @@ fun ShareAppScreen(onBack: () -> Unit) {
         Text(
             text = stringResource(R.string.share_heading),
             color = PageText,
-            fontSize = 22.sp,
+            fontSize = TextSize.xxl,
             fontWeight = FontWeight.ExtraBold,
             textAlign = TextAlign.Center,
             modifier = Modifier.fillMaxWidth(),
@@ -79,7 +80,7 @@ fun ShareAppScreen(onBack: () -> Unit) {
         Text(
             text = stringResource(R.string.share_body),
             color = PageMuted,
-            fontSize = 14.sp,
+            fontSize = TextSize.md,
             lineHeight = 21.sp,
             textAlign = TextAlign.Center,
             modifier = Modifier.fillMaxWidth().padding(top = Spacing.sm, start = Spacing.sm, end = Spacing.sm),
@@ -90,7 +91,7 @@ fun ShareAppScreen(onBack: () -> Unit) {
         Text(
             text = stringResource(R.string.share_link_label).uppercase(),
             color = PageMuted,
-            fontSize = 12.sp,
+            fontSize = TextSize.sm,
             fontWeight = FontWeight.ExtraBold,
             letterSpacing = 1.sp,
             modifier = Modifier.padding(start = 4.dp, bottom = 8.dp),
@@ -108,7 +109,7 @@ fun ShareAppScreen(onBack: () -> Unit) {
             Text(
                 text = VINT_LINK.removePrefix("https://"),
                 color = PageText,
-                fontSize = 14.sp,
+                fontSize = TextSize.md,
                 fontWeight = FontWeight.Bold,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
@@ -134,7 +135,7 @@ fun ShareAppScreen(onBack: () -> Unit) {
         Text(
             text = if (copied) stringResource(R.string.share_copied) else "",
             color = VintTheme.colors.accent,
-            fontSize = 12.sp,
+            fontSize = TextSize.sm,
             fontWeight = FontWeight.Bold,
             modifier = Modifier.padding(start = 4.dp, top = 6.dp).height(16.dp),
         )
@@ -154,7 +155,7 @@ fun ShareAppScreen(onBack: () -> Unit) {
         Text(
             text = stringResource(R.string.share_footer),
             color = PageDim,
-            fontSize = 12.sp,
+            fontSize = TextSize.sm,
             textAlign = TextAlign.Center,
             modifier = Modifier.fillMaxWidth().padding(top = Spacing.lg),
         )

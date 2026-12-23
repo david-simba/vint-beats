@@ -1,5 +1,6 @@
 package com.davidsimba.vintbeats.feature.artist.ui.components
 
+import com.davidsimba.vintbeats.core.designsystem.theme.TextSize
 import com.davidsimba.vintbeats.core.designsystem.theme.VintTheme
 import com.davidsimba.vintbeats.core.designsystem.theme.Spacing
 import androidx.compose.foundation.layout.Arrangement
@@ -41,7 +42,7 @@ fun ArtistListenSection(
         Text(
             text = stringResource(R.string.artist_listen),
             color = Color.White,
-            fontSize = 20.sp,
+            fontSize = TextSize.xl,
             fontWeight = FontWeight.ExtraBold,
             modifier = Modifier.padding(start = 20.dp, end = 20.dp, bottom = 12.dp),
         )
@@ -62,7 +63,7 @@ fun ArtistListenSection(
                         Text(
                             text = stringResource(R.string.artist_playlist_by, artist.name),
                             color = VintTheme.colors.muted,
-                            fontSize = 12.sp,
+                            fontSize = TextSize.sm,
                             maxLines = 2,
                             overflow = TextOverflow.Ellipsis,
                             modifier = Modifier.padding(top = 8.dp),
@@ -95,7 +96,7 @@ fun ArtistListenSection(
                             Text(
                                 text = subtitle,
                                 color = VintTheme.colors.muted,
-                                fontSize = 12.sp,
+                                fontSize = TextSize.sm,
                                 maxLines = 2,
                                 overflow = TextOverflow.Ellipsis,
                                 modifier = Modifier.padding(top = 8.dp),

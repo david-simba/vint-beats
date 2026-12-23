@@ -1,5 +1,6 @@
 package com.davidsimba.vintbeats.feature.library.ui.importer
 
+import com.davidsimba.vintbeats.core.designsystem.theme.TextSize
 import androidx.compose.runtime.ReadOnlyComposable
 import com.davidsimba.vintbeats.core.designsystem.theme.VintTheme
 import com.davidsimba.vintbeats.core.designsystem.theme.Spacing
@@ -194,7 +195,7 @@ fun ImportPlaylistScreen(
             Text(
                 text = title,
                 color = Primary,
-                fontSize = 20.sp,
+                fontSize = TextSize.xl,
                 fontWeight = FontWeight.ExtraBold,
                 modifier = Modifier.padding(start = 4.dp),
             )
@@ -266,13 +267,13 @@ private fun SourceStep(onSelect: (ImportSource) -> Unit) {
             Text(
                 text = stringResource(R.string.import_source_heading),
                 color = Primary,
-                fontSize = 24.sp,
+                fontSize = TextSize.xxl,
                 fontWeight = FontWeight.ExtraBold,
             )
             Text(
                 text = stringResource(R.string.import_source_subtitle),
                 color = Secondary,
-                fontSize = 14.sp,
+                fontSize = TextSize.md,
             )
         }
         Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -311,13 +312,13 @@ private fun SourceOption(source: ImportSource, onClick: () -> Unit) {
             Text(
                 text = stringResource(source.nameRes),
                 color = Primary,
-                fontSize = 16.sp,
+                fontSize = TextSize.lg,
                 fontWeight = FontWeight.ExtraBold,
             )
             Text(
                 text = stringResource(R.string.import_source_option_subtitle),
                 color = Secondary,
-                fontSize = 12.sp,
+                fontSize = TextSize.sm,
             )
         }
         Icon(
@@ -361,20 +362,20 @@ private fun LinkStep(
                 Text(
                     text = stringResource(R.string.import_link_heading),
                     color = Primary,
-                    fontSize = 24.sp,
+                    fontSize = TextSize.xxl,
                     fontWeight = FontWeight.ExtraBold,
                 )
                 Text(
                     text = stringResource(R.string.import_link_subtitle, sourceName),
                     color = Secondary,
-                    fontSize = 14.sp,
+                    fontSize = TextSize.md,
                 )
             }
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 Text(
                     text = stringResource(R.string.import_link_label),
                     color = LabelColor,
-                    fontSize = 13.sp,
+                    fontSize = TextSize.md,
                     fontWeight = FontWeight.Bold,
                 )
                 LinkField(
@@ -391,7 +392,7 @@ private fun LinkStep(
                 Text(
                     text = error ?: stringResource(R.string.import_link_public_only),
                     color = if (error != null) ErrorColor else Hint,
-                    fontSize = 12.sp,
+                    fontSize = TextSize.sm,
                 )
             }
             OpenSourceButton(
@@ -436,7 +437,7 @@ private fun LinkField(
                 value = link,
                 onValueChange = onLinkChange,
                 singleLine = true,
-                textStyle = TextStyle(color = Primary, fontSize = 14.sp),
+                textStyle = TextStyle(color = Primary, fontSize = TextSize.md),
                 cursorBrush = SolidColor(Primary),
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Uri, imeAction = ImeAction.Search),
                 keyboardActions = KeyboardActions(onSearch = {
@@ -449,7 +450,7 @@ private fun LinkField(
                 Text(
                     text = placeholder,
                     color = Hint,
-                    fontSize = 14.sp,
+                    fontSize = TextSize.md,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                 )
@@ -470,7 +471,7 @@ private fun LinkField(
                 Text(
                     text = stringResource(R.string.import_paste),
                     color = Primary,
-                    fontSize = 13.sp,
+                    fontSize = TextSize.md,
                     fontWeight = FontWeight.ExtraBold,
                 )
             }
@@ -500,7 +501,7 @@ private fun OpenSourceButton(text: String, onClick: () -> Unit) {
         horizontalArrangement = Arrangement.Center,
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Text(text = text, color = Primary, fontSize = 14.sp, fontWeight = FontWeight.Bold)
+        Text(text = text, color = Primary, fontSize = TextSize.md, fontWeight = FontWeight.Bold)
         Spacer(Modifier.width(8.dp))
         Icon(
             imageVector = Icons.AutoMirrored.Rounded.OpenInNew,
@@ -536,7 +537,7 @@ private fun PrimaryButton(
             Text(
                 text = text,
                 color = contentColor,
-                fontSize = 16.sp,
+                fontSize = TextSize.lg,
                 fontWeight = FontWeight.ExtraBold,
             )
         }
@@ -575,7 +576,7 @@ private fun PreviewStep(
                     Text(
                         text = preview.title,
                         color = Primary,
-                        fontSize = 20.sp,
+                        fontSize = TextSize.xl,
                         fontWeight = FontWeight.ExtraBold,
                         maxLines = 2,
                         overflow = TextOverflow.Ellipsis,
@@ -588,20 +589,20 @@ private fun PreviewStep(
                             stringResource(preview.source.nameRes),
                         ),
                         color = Secondary,
-                        fontSize = 13.sp,
+                        fontSize = TextSize.md,
                     )
                 }
             }
             Text(
                 text = if (failed) stringResource(R.string.import_failed) else stringResource(R.string.import_preview_note),
                 color = if (failed) ErrorColor else Secondary,
-                fontSize = 13.sp,
+                fontSize = TextSize.md,
             )
             Column {
                 Text(
                     text = stringResource(R.string.import_preview_songs),
                     color = Secondary,
-                    fontSize = 13.sp,
+                    fontSize = TextSize.md,
                     fontWeight = FontWeight.Bold,
                     modifier = Modifier.padding(bottom = 4.dp),
                 )
@@ -612,7 +613,7 @@ private fun PreviewStep(
                     Text(
                         text = stringResource(R.string.import_preview_more, extra),
                         color = Hint,
-                        fontSize = 13.sp,
+                        fontSize = TextSize.md,
                         modifier = Modifier.padding(top = 8.dp),
                     )
                 }
@@ -696,7 +697,7 @@ private fun SongRow(
             Text(
                 text = title,
                 color = Primary,
-                fontSize = 14.sp,
+                fontSize = TextSize.md,
                 fontWeight = FontWeight.Bold,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
@@ -704,7 +705,7 @@ private fun SongRow(
             Text(
                 text = subtitle,
                 color = subtitleColor,
-                fontSize = 12.sp,
+                fontSize = TextSize.sm,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )
@@ -740,7 +741,7 @@ private fun ImportingStep(
         Text(
             text = stringResource(R.string.import_importing),
             color = Primary,
-            fontSize = 22.sp,
+            fontSize = TextSize.xxl,
             fontWeight = FontWeight.ExtraBold,
         )
         Box(
@@ -761,7 +762,7 @@ private fun ImportingStep(
         Text(
             text = stringResource(R.string.import_importing_progress, progress, total, preview.title),
             color = Secondary,
-            fontSize = 13.sp,
+            fontSize = TextSize.md,
         )
         Spacer(Modifier.height(4.dp))
         // Las últimas 8 canciones procesadas, la más reciente arriba.
@@ -864,7 +865,7 @@ private fun ResultStep(
                     Text(
                         text = stringResource(R.string.import_result_another),
                         color = LabelColor,
-                        fontSize = 14.sp,
+                        fontSize = TextSize.md,
                         fontWeight = FontWeight.Bold,
                     )
                 }
@@ -902,14 +903,14 @@ private fun ImportedSummary(result: ImportResult, title: String, covers: List<St
     Text(
         text = stringResource(R.string.import_result_title),
         color = FoundIcon,
-        fontSize = 13.sp,
+        fontSize = TextSize.md,
         fontWeight = FontWeight.Bold,
     )
     Spacer(Modifier.height(6.dp))
     Text(
         text = title,
         color = Primary,
-        fontSize = 24.sp,
+        fontSize = TextSize.xxl,
         fontWeight = FontWeight.ExtraBold,
         textAlign = TextAlign.Center,
         maxLines = 2,
@@ -919,7 +920,7 @@ private fun ImportedSummary(result: ImportResult, title: String, covers: List<St
     Text(
         text = stringResource(R.string.import_result_in_library, result.found, result.total),
         color = Secondary,
-        fontSize = 14.sp,
+        fontSize = TextSize.md,
         textAlign = TextAlign.Center,
     )
 }
@@ -942,7 +943,7 @@ private fun NothingFoundSummary() {
     Text(
         text = stringResource(R.string.import_result_none),
         color = Primary,
-        fontSize = 22.sp,
+        fontSize = TextSize.xxl,
         fontWeight = FontWeight.ExtraBold,
         textAlign = TextAlign.Center,
     )
@@ -962,14 +963,14 @@ private fun MissingTracksCard(tracks: List<ImportTrack>, showAll: Boolean, onSho
         Text(
             text = stringResource(R.string.import_result_missing, tracks.size),
             color = LabelColor,
-            fontSize = 13.sp,
+            fontSize = TextSize.md,
             fontWeight = FontWeight.ExtraBold,
         )
         visible.forEach { track ->
             Text(
                 text = "${track.title} · ${track.artist}",
                 color = Secondary,
-                fontSize = 13.sp,
+                fontSize = TextSize.md,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )
@@ -984,7 +985,7 @@ private fun MissingTracksCard(tracks: List<ImportTrack>, showAll: Boolean, onSho
                 Text(
                     text = stringResource(R.string.import_result_see_all),
                     color = LabelColor,
-                    fontSize = 13.sp,
+                    fontSize = TextSize.md,
                     fontWeight = FontWeight.Bold,
                 )
             }

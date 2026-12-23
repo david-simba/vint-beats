@@ -1,5 +1,6 @@
 package com.davidsimba.vintbeats.feature.library.ui.components
 
+import com.davidsimba.vintbeats.core.designsystem.theme.TextSize
 import com.davidsimba.vintbeats.core.designsystem.theme.VintTheme
 import com.davidsimba.vintbeats.core.designsystem.theme.Spacing
 import com.davidsimba.vintbeats.core.designsystem.theme.Radius
@@ -64,7 +65,7 @@ internal fun LibraryFilterPill(label: String, selected: Boolean, onClick: () -> 
             Text(
                 text = label,
                 color = if (selected) VintTheme.colors.page else LibraryPrimary,
-                fontSize = 13.sp,
+                fontSize = TextSize.md,
                 fontWeight = FontWeight.Bold,
             )
         }
@@ -134,8 +135,8 @@ private fun PinnedCard(
             contentAlignment = Alignment.Center,
         ) { icon() }
         Column {
-            Text(text = title, color = LibraryPrimary, fontSize = 15.sp, fontWeight = FontWeight.ExtraBold)
-            Text(text = subtitle, color = LibrarySecondary, fontSize = 12.sp)
+            Text(text = title, color = LibraryPrimary, fontSize = TextSize.lg, fontWeight = FontWeight.ExtraBold)
+            Text(text = subtitle, color = LibrarySecondary, fontSize = TextSize.sm)
         }
     }
 }
@@ -184,7 +185,7 @@ internal fun LibraryEmptyState(
         Text(
             text = title,
             color = LibraryPrimary,
-            fontSize = 17.sp,
+            fontSize = TextSize.lg,
             fontWeight = FontWeight.ExtraBold,
             textAlign = TextAlign.Center,
         )
@@ -192,7 +193,7 @@ internal fun LibraryEmptyState(
         Text(
             text = message,
             color = LibrarySecondary,
-            fontSize = 13.sp,
+            fontSize = TextSize.md,
             textAlign = TextAlign.Center,
             modifier = Modifier.widthIn(max = 260.dp),
         )
@@ -210,7 +211,7 @@ internal fun LibraryEmptyState(
                 Text(
                     text = actionLabel,
                     color = VintTheme.colors.page,
-                    fontSize = 14.sp,
+                    fontSize = TextSize.md,
                     fontWeight = FontWeight.ExtraBold,
                 )
             }

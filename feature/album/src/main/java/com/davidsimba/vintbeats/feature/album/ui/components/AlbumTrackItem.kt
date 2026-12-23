@@ -1,5 +1,6 @@
 package com.davidsimba.vintbeats.feature.album.ui.components
 
+import com.davidsimba.vintbeats.core.designsystem.theme.TextSize
 import com.davidsimba.vintbeats.core.designsystem.theme.VintTheme
 import com.davidsimba.vintbeats.core.designsystem.theme.Spacing
 import androidx.compose.foundation.clickable
@@ -41,7 +42,7 @@ fun AlbumTrackItem(
         Text(
             text = index.toString(),
             color = VintTheme.colors.muted,
-            fontSize = 13.sp,
+            fontSize = TextSize.md,
             textAlign = TextAlign.Center,
             modifier = Modifier.width(20.dp)
         )

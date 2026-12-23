@@ -1,5 +1,6 @@
 package com.davidsimba.vintbeats
 
+import com.davidsimba.vintbeats.core.designsystem.theme.TextSize
 import com.davidsimba.vintbeats.core.designsystem.theme.VintTheme
 import com.davidsimba.vintbeats.core.designsystem.theme.Spacing
 import com.davidsimba.vintbeats.core.designsystem.theme.Radius
@@ -140,7 +141,7 @@ fun UpdateDialog(
                 Text(
                     text = stringResource(R.string.update_dialog_label, update.version),
                     color = VintTheme.colors.accent,
-                    fontSize = 11.sp,
+                    fontSize = TextSize.xs,
                     fontWeight = FontWeight.ExtraBold,
                     letterSpacing = 1.sp,
                     modifier = Modifier
@@ -152,7 +153,7 @@ fun UpdateDialog(
                 Text(
                     text = stringResource(R.string.update_dialog_title),
                     color = VintTheme.colors.ink,
-                    fontSize = 24.sp,
+                    fontSize = TextSize.xxl,
                     fontWeight = FontWeight.ExtraBold,
                     textAlign = TextAlign.Center,
                 )
@@ -160,7 +161,7 @@ fun UpdateDialog(
                 Text(
                     text = stringResource(R.string.update_dialog_body),
                     color = VintTheme.colors.muted,
-                    fontSize = 14.sp,
+                    fontSize = TextSize.md,
                     textAlign = TextAlign.Center,
                 )
                 Spacer(Modifier.height(22.dp))

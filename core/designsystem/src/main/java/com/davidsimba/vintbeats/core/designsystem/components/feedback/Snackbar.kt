@@ -1,5 +1,6 @@
 package com.davidsimba.vintbeats.core.designsystem.components.feedback
 
+import com.davidsimba.vintbeats.core.designsystem.theme.TextSize
 import com.davidsimba.vintbeats.core.designsystem.theme.VintTheme
 import com.davidsimba.vintbeats.core.designsystem.theme.Spacing
 import com.davidsimba.vintbeats.core.designsystem.theme.Radius
@@ -74,7 +75,7 @@ fun Snackbar(
             Text(
                 text = message,
                 color = VintTheme.colors.ink,
-                fontSize = 14.sp,
+                fontSize = TextSize.md,
                 fontWeight = FontWeight.Medium
             )
         }

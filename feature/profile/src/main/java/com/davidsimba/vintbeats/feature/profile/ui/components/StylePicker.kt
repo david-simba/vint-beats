@@ -1,5 +1,6 @@
 package com.davidsimba.vintbeats.feature.profile.ui.components
 
+import com.davidsimba.vintbeats.core.designsystem.theme.TextSize
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -106,7 +107,7 @@ private fun StyleOption(
         Text(
             text = name,
             color = VintTheme.colors.ink,
-            fontSize = 14.sp,
+            fontSize = TextSize.md,
             fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Normal,
             modifier = Modifier.align(Alignment.CenterHorizontally),
         )

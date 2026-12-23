@@ -1,5 +1,6 @@
 package com.davidsimba.vintbeats.feature.player.ui.components
 
+import com.davidsimba.vintbeats.core.designsystem.theme.TextSize
 import com.davidsimba.vintbeats.core.designsystem.theme.VintTheme
 import com.davidsimba.vintbeats.core.designsystem.theme.Spacing
 import com.davidsimba.vintbeats.core.designsystem.theme.Radius
@@ -83,7 +84,7 @@ fun PlayerLyricsCard(
             Text(
                 text = stringResource(R.string.player_lyrics_title),
                 color = Color.White,
-                fontSize = 16.sp,
+                fontSize = TextSize.lg,
                 fontWeight = FontWeight.ExtraBold
             )
             IconButton(
@@ -115,7 +116,7 @@ fun PlayerLyricsCard(
             Text(
                 text = stringResource(R.string.lyrics_none),
                 color = Color.White.copy(alpha = 0.6f),
-                fontSize = 15.sp,
+                fontSize = TextSize.lg,
                 lineHeight = 22.sp
             )
         } else {
@@ -144,7 +145,7 @@ fun PlayerLyricsCard(
                         Text(
                             text = line.text,
                             color = Color.White,
-                            fontSize = 20.sp,
+                            fontSize = TextSize.xl,
                             fontWeight = FontWeight.ExtraBold,
                             lineHeight = 26.sp,
                             modifier = Modifier

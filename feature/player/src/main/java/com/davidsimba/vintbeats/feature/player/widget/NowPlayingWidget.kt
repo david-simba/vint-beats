@@ -1,5 +1,6 @@
 package com.davidsimba.vintbeats.feature.player.widget
 
+import com.davidsimba.vintbeats.core.designsystem.theme.TextSize
 import com.davidsimba.vintbeats.core.designsystem.theme.Spacing
 import android.annotation.SuppressLint
 import android.content.Context
@@ -94,7 +95,7 @@ class NowPlayingWidget : GlanceAppWidget() {
             text = "No hay nada reproduciéndose",
             style = TextDefaults.defaultTextStyle.copy(
                 color = ColorProvider(R.color.widget_text_secondary),
-                fontSize = 12.sp
+                fontSize = TextSize.sm
             )
         )
     }
@@ -147,7 +148,7 @@ class NowPlayingWidget : GlanceAppWidget() {
                     maxLines = 1,
                     style = TextDefaults.defaultTextStyle.copy(
                         color = ColorProvider(R.color.widget_text_primary),
-                        fontSize = 18.sp,
+                        fontSize = TextSize.xl,
                         fontWeight = FontWeight.Bold
                     )
                 )
@@ -156,7 +157,7 @@ class NowPlayingWidget : GlanceAppWidget() {
                     maxLines = 1,
                     style = TextDefaults.defaultTextStyle.copy(
                         color = ColorProvider(R.color.widget_text_secondary),
-                        fontSize = 16.sp
+                        fontSize = TextSize.lg
                     )
                 )
             }

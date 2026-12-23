@@ -1,5 +1,6 @@
 package com.davidsimba.vintbeats.feature.profile.ui
 
+import com.davidsimba.vintbeats.core.designsystem.theme.TextSize
 import com.davidsimba.vintbeats.core.designsystem.theme.VintTheme
 import com.davidsimba.vintbeats.core.designsystem.theme.Spacing
 import com.davidsimba.vintbeats.core.designsystem.theme.Radius
@@ -66,7 +67,7 @@ fun StatsScreen(onBack: () -> Unit, viewModel: StatsViewModel = hiltViewModel())
             Text(
                 text = stringResource(R.string.stats_empty),
                 color = PageMuted,
-                fontSize = 15.sp,
+                fontSize = TextSize.lg,
                 lineHeight = 22.sp,
                 textAlign = TextAlign.Center,
                 modifier = Modifier.fillMaxWidth().padding(top = 80.dp, start = Spacing.md, end = Spacing.md),
@@ -102,7 +103,7 @@ fun StatsScreen(onBack: () -> Unit, viewModel: StatsViewModel = hiltViewModel())
         Text(
             text = stringResource(R.string.stats_clear),
             color = VintTheme.colors.accent,
-            fontSize = 14.sp,
+            fontSize = TextSize.md,
             fontWeight = FontWeight.Bold,
             textAlign = TextAlign.Center,
             modifier = Modifier
@@ -115,7 +116,7 @@ fun StatsScreen(onBack: () -> Unit, viewModel: StatsViewModel = hiltViewModel())
         Text(
             text = stringResource(R.string.stats_local_note),
             color = PageDim,
-            fontSize = 12.sp,
+            fontSize = TextSize.sm,
             textAlign = TextAlign.Center,
             modifier = Modifier.fillMaxWidth().padding(top = Spacing.xs),
         )
@@ -144,8 +145,8 @@ private fun SummaryCard(value: String, label: String, modifier: Modifier = Modif
         modifier = modifier.clip(RoundedCornerShape(Radius.xl)).background(PageCard).padding(vertical = Spacing.lg, horizontal = Spacing.sm),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
-        Text(value, color = PageText, fontSize = 22.sp, fontWeight = FontWeight.ExtraBold, maxLines = 1)
-        Text(label, color = PageMuted, fontSize = 12.sp, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.padding(top = 2.dp))
+        Text(value, color = PageText, fontSize = TextSize.xxl, fontWeight = FontWeight.ExtraBold, maxLines = 1)
+        Text(label, color = PageMuted, fontSize = TextSize.sm, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.padding(top = 2.dp))
     }
 }
 
@@ -154,7 +155,7 @@ private fun SectionTitle(text: String) {
     Text(
         text = text,
         color = PageText,
-        fontSize = 18.sp,
+        fontSize = TextSize.xl,
         fontWeight = FontWeight.ExtraBold,
         modifier = Modifier.padding(top = 28.dp, bottom = 12.dp),
     )
@@ -169,7 +170,7 @@ private fun ArtistRow(rank: Int, artist: ArtistStat, most: Int) {
         Rank(rank)
         Cover(artist.thumbnailUrl, artist.name, CircleShape)
         Column(modifier = Modifier.weight(1f).padding(start = Spacing.md)) {
-            Text(artist.name, color = PageText, fontSize = 15.sp, fontWeight = FontWeight.Bold, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            Text(artist.name, color = PageText, fontSize = TextSize.lg, fontWeight = FontWeight.Bold, maxLines = 1, overflow = TextOverflow.Ellipsis)
             Box(
                 modifier = Modifier.padding(top = 6.dp).fillMaxWidth().height(4.dp).clip(CircleShape).background(PageLine),
             ) {
@@ -181,7 +182,7 @@ private fun ArtistRow(rank: Int, artist: ArtistStat, most: Int) {
         Text(
             text = pluralStringResource(R.plurals.stats_plays_count, artist.plays, artist.plays),
             color = PageMuted,
-            fontSize = 13.sp,
+            fontSize = TextSize.md,
             modifier = Modifier.padding(start = 12.dp),
         )
     }
@@ -196,13 +197,13 @@ private fun TrackRow(rank: Int, track: TrackStat) {
         Rank(rank)
         Cover(track.thumbnailUrl, track.title, RoundedCornerShape(Radius.sm))
         Column(modifier = Modifier.weight(1f).padding(start = Spacing.md)) {
-            Text(track.title, color = PageText, fontSize = 15.sp, fontWeight = FontWeight.Bold, maxLines = 1, overflow = TextOverflow.Ellipsis)
-            Text(track.artist, color = PageMuted, fontSize = 13.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            Text(track.title, color = PageText, fontSize = TextSize.lg, fontWeight = FontWeight.Bold, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            Text(track.artist, color = PageMuted, fontSize = TextSize.md, maxLines = 1, overflow = TextOverflow.Ellipsis)
         }
         Text(
             text = pluralStringResource(R.plurals.stats_plays_count, track.plays, track.plays),
             color = PageMuted,
-            fontSize = 13.sp,
+            fontSize = TextSize.md,
             modifier = Modifier.padding(start = 12.dp),
         )
     }
@@ -213,7 +214,7 @@ private fun Rank(rank: Int) {
     Text(
         text = rank.toString(),
         color = if (rank == 1) PageText else PageDim,
-        fontSize = 14.sp,
+        fontSize = TextSize.md,
         fontWeight = FontWeight.ExtraBold,
         textAlign = TextAlign.Center,
         modifier = Modifier.width(26.dp),

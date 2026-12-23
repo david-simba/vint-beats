@@ -1,5 +1,6 @@
 package com.davidsimba.vintbeats.feature.home.ui
 
+import com.davidsimba.vintbeats.core.designsystem.theme.TextSize
 import com.davidsimba.vintbeats.core.designsystem.theme.VintTheme
 import com.davidsimba.vintbeats.core.designsystem.theme.Spacing
 import androidx.compose.foundation.background
@@ -74,7 +75,7 @@ fun QuickMixScreen(
                 Text(
                     text = stringResource(R.string.home_seleccion_rapida),
                     color = VintTheme.colors.ink,
-                    fontSize = 20.sp,
+                    fontSize = TextSize.xl,
                     fontWeight = FontWeight.ExtraBold,
                 )
             }

@@ -1,5 +1,6 @@
 package com.davidsimba.vintbeats.feature.profile.ui
 
+import com.davidsimba.vintbeats.core.designsystem.theme.TextSize
 import com.davidsimba.vintbeats.core.designsystem.theme.VintTheme
 import com.davidsimba.vintbeats.core.designsystem.theme.Spacing
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -151,7 +152,7 @@ fun EditProfileScreen(
             Text(
                 text = stringResource(R.string.edit_profile_title),
                 color = VintTheme.colors.ink,
-                fontSize = 20.sp,
+                fontSize = TextSize.xl,
                 fontWeight = FontWeight.ExtraBold,
                 modifier = Modifier.weight(1f).padding(start = Spacing.xs),
             )
@@ -182,7 +183,7 @@ fun EditProfileScreen(
                     Text(
                         text = stringResource(R.string.edit_profile_save),
                         color = pillText,
-                        fontSize = 13.sp,
+                        fontSize = TextSize.md,
                         fontWeight = FontWeight.ExtraBold,
                     )
                 }
@@ -216,7 +217,7 @@ fun EditProfileScreen(
                 Text(
                     text = stringResource(R.string.edit_profile_change_photo),
                     color = Color(0xFFD4D4D8),
-                    fontSize = 13.sp,
+                    fontSize = TextSize.md,
                     fontWeight = FontWeight.Bold,
                 )
             }
@@ -268,12 +269,12 @@ fun EditProfileScreen(
                             if (nameValid) R.string.edit_profile_name_help else R.string.edit_profile_name_help_empty
                         ),
                         color = VintTheme.colors.mutedDeep,
-                        fontSize = 12.sp,
+                        fontSize = TextSize.sm,
                     )
                     Text(
                         text = "${editName.length}/$NAME_MAX_LENGTH",
                         color = VintTheme.colors.mutedDeep,
-                        fontSize = 12.sp,
+                        fontSize = TextSize.sm,
                     )
                 }
             }

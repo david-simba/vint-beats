@@ -1,5 +1,6 @@
 package com.davidsimba.vintbeats.feature.library.ui.addtoplaylist
 
+import com.davidsimba.vintbeats.core.designsystem.theme.TextSize
 import com.davidsimba.vintbeats.core.designsystem.theme.VintTheme
 import com.davidsimba.vintbeats.core.designsystem.theme.Spacing
 import com.davidsimba.vintbeats.core.designsystem.theme.Radius
@@ -86,7 +87,7 @@ fun AddToPlaylistScreen(
                     Text(
                         text = stringResource(DsR.string.action_add_to_playlist),
                         color = VintTheme.colors.ink,
-                        fontSize = 18.sp,
+                        fontSize = TextSize.xl,
                         fontWeight = FontWeight.SemiBold,
                         modifier = Modifier.weight(1f)
                     )
@@ -109,7 +110,7 @@ fun AddToPlaylistScreen(
                         Text(
                             text = stringResource(R.string.add_to_playlist_empty),
                             color = VintTheme.colors.muted,
-                            fontSize = 14.sp
+                            fontSize = TextSize.md
                         )
                     }
                 }
@@ -170,7 +171,7 @@ private fun PlaylistPickerRow(
         Text(
             text = playlist.name,
             color = VintTheme.colors.ink,
-            fontSize = 15.sp,
+            fontSize = TextSize.lg,
             fontWeight = FontWeight.Medium,
             modifier = Modifier.weight(1f)
         )

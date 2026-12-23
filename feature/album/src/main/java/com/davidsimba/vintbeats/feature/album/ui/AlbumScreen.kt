@@ -1,5 +1,6 @@
 package com.davidsimba.vintbeats.feature.album.ui
 
+import com.davidsimba.vintbeats.core.designsystem.theme.TextSize
 import com.davidsimba.vintbeats.core.designsystem.theme.VintTheme
 import com.davidsimba.vintbeats.core.designsystem.theme.Spacing
 import com.davidsimba.vintbeats.core.designsystem.theme.Radius
@@ -155,7 +156,7 @@ fun AlbumScreen(
                                 Text(
                                     text = stringResource(R.string.album_no_tracks),
                                     color = VintTheme.colors.muted,
-                                    fontSize = 14.sp,
+                                    fontSize = TextSize.md,
                                     modifier = Modifier.padding(16.dp)
                                 )
                             }

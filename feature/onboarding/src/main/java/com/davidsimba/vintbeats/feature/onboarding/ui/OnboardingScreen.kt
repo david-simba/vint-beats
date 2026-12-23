@@ -1,5 +1,6 @@
 package com.davidsimba.vintbeats.feature.onboarding.ui
 
+import com.davidsimba.vintbeats.core.designsystem.theme.TextSize
 import androidx.compose.runtime.ReadOnlyComposable
 import com.davidsimba.vintbeats.core.designsystem.theme.VintTheme
 import com.davidsimba.vintbeats.core.designsystem.theme.Spacing
@@ -205,7 +206,7 @@ internal fun PrimaryButton(text: String, enabled: Boolean, onClick: () -> Unit, 
         Text(
             text = text,
             color = if (enabled) Dark else Dim,
-            fontSize = 16.sp,
+            fontSize = TextSize.lg,
             fontWeight = FontWeight.ExtraBold,
         )
     }
@@ -278,7 +279,7 @@ private fun WelcomeStep(viewModel: OnboardingViewModel) {
             Text(
                 text = stringResource(R.string.onboarding_welcome_subtitle),
                 color = Muted,
-                fontSize = 15.sp,
+                fontSize = TextSize.lg,
                 modifier = Modifier.fillMaxWidth().padding(top = Spacing.sm),
             )
 
@@ -315,7 +316,7 @@ private fun WelcomeStep(viewModel: OnboardingViewModel) {
             Text(
                 text = if (usePhoto) stringResource(R.string.onboarding_avatar_your_photo) else robot.displayName,
                 color = Dim,
-                fontSize = 12.sp,
+                fontSize = TextSize.sm,
                 modifier = Modifier.padding(top = 12.dp),
             )
 
@@ -417,14 +418,14 @@ private fun ArtistsStep(viewModel: OnboardingViewModel) {
                 Text(
                     text = stringResource(R.string.onboarding_pick_artists),
                     color = White,
-                    fontSize = 28.sp,
+                    fontSize = TextSize.xxxl,
                     fontWeight = FontWeight.ExtraBold,
                     modifier = Modifier.padding(top = 20.dp),
                 )
                 Text(
                     text = stringResource(R.string.onboarding_pick_artists_subtitle),
                     color = Muted,
-                    fontSize = 14.sp,
+                    fontSize = TextSize.md,
                     modifier = Modifier.padding(top = 6.dp),
                 )
 
@@ -442,7 +443,7 @@ private fun ArtistsStep(viewModel: OnboardingViewModel) {
                     results.isEmpty() -> Text(
                         text = stringResource(R.string.onboarding_no_results, query),
                         color = Muted,
-                        fontSize = 14.sp,
+                        fontSize = TextSize.md,
                         textAlign = TextAlign.Center,
                         modifier = Modifier.align(Alignment.Center).padding(horizontal = Spacing.xxxl),
                     )
@@ -549,7 +550,7 @@ private fun SelectionRow(selected: List<Artist>, onRemove: (Artist) -> Unit) {
                 stringResource(R.string.onboarding_count_of, selected.size, MIN_ARTISTS)
             },
             color = if (enough) VintTheme.colors.accent else Muted,
-            fontSize = 13.sp,
+            fontSize = TextSize.md,
             fontWeight = FontWeight.Bold,
         )
     }
@@ -562,7 +563,7 @@ private fun SearchBox(query: String, onQueryChange: (String) -> Unit) {
         value = query,
         onValueChange = onQueryChange,
         singleLine = true,
-        textStyle = TextStyle(color = White, fontSize = 16.sp, fontWeight = FontWeight.Medium),
+        textStyle = TextStyle(color = White, fontSize = TextSize.lg, fontWeight = FontWeight.Medium),
         cursorBrush = SolidColor(White),
         keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
         decorationBox = { inner ->
@@ -583,7 +584,7 @@ private fun SearchBox(query: String, onQueryChange: (String) -> Unit) {
                         Text(
                             text = stringResource(R.string.onboarding_search_placeholder),
                             color = Dim,
-                            fontSize = 16.sp,
+                            fontSize = TextSize.lg,
                         )
                     }
                     inner()
@@ -610,7 +611,7 @@ private fun EmptySearchState() {
         Text(
             text = stringResource(R.string.onboarding_empty_title),
             color = White,
-            fontSize = 17.sp,
+            fontSize = TextSize.lg,
             fontWeight = FontWeight.ExtraBold,
             textAlign = TextAlign.Center,
             modifier = Modifier.padding(top = 16.dp),
@@ -618,7 +619,7 @@ private fun EmptySearchState() {
         Text(
             text = stringResource(R.string.onboarding_empty_body),
             color = Muted,
-            fontSize = 13.sp,
+            fontSize = TextSize.md,
             textAlign = TextAlign.Center,
             modifier = Modifier.padding(top = 6.dp),
         )
@@ -649,7 +650,7 @@ private fun ArtistRow(artist: Artist, isSelected: Boolean, onClick: () -> Unit) 
             Text(
                 text = artist.name,
                 color = White,
-                fontSize = 16.sp,
+                fontSize = TextSize.lg,
                 fontWeight = FontWeight.Bold,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
@@ -657,7 +658,7 @@ private fun ArtistRow(artist: Artist, isSelected: Boolean, onClick: () -> Unit) 
             Text(
                 text = stringResource(R.string.onboarding_artist_label),
                 color = Muted,
-                fontSize = 12.sp,
+                fontSize = TextSize.sm,
             )
         }
         Box(

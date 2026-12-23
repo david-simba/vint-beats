@@ -1,5 +1,6 @@
 package com.davidsimba.vintbeats.feature.player.ui.components
 
+import com.davidsimba.vintbeats.core.designsystem.theme.TextSize
 import androidx.compose.runtime.ReadOnlyComposable
 import com.davidsimba.vintbeats.core.designsystem.theme.VintTheme
 import com.davidsimba.vintbeats.core.designsystem.theme.Spacing
@@ -86,7 +87,7 @@ fun PlayerQueueCard(
         Text(
             text = stringResource(R.string.queue_up_next),
             color = Color.White,
-            fontSize = 16.sp,
+            fontSize = TextSize.lg,
             fontWeight = FontWeight.ExtraBold,
         )
         Spacer(Modifier.height(8.dp))
@@ -95,7 +96,7 @@ fun PlayerQueueCard(
             Text(
                 text = stringResource(if (isQueueLoading) R.string.queue_loading else R.string.queue_empty),
                 color = Secondary,
-                fontSize = 13.sp,
+                fontSize = TextSize.md,
                 textAlign = TextAlign.Center,
                 modifier = Modifier
                     .fillMaxWidth()
@@ -135,7 +136,7 @@ fun PlayerQueueCard(
                     Text(
                         text = stringResource(if (expanded) R.string.queue_show_less else R.string.queue_view_full),
                         color = Color.White,
-                        fontSize = 13.sp,
+                        fontSize = TextSize.md,
                         fontWeight = FontWeight.Bold,
                     )
                 }
@@ -171,7 +172,7 @@ private fun QueueRow(
                 Text(
                     text = track.title,
                     color = Color.White,
-                    fontSize = 14.sp,
+                    fontSize = TextSize.md,
                     fontWeight = FontWeight.Bold,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
@@ -179,7 +180,7 @@ private fun QueueRow(
                 Text(
                     text = track.artist,
                     color = Secondary,
-                    fontSize = 12.sp,
+                    fontSize = TextSize.sm,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                 )

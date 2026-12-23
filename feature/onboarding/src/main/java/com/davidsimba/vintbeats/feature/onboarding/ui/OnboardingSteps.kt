@@ -1,5 +1,6 @@
 package com.davidsimba.vintbeats.feature.onboarding.ui
 
+import com.davidsimba.vintbeats.core.designsystem.theme.TextSize
 import com.davidsimba.vintbeats.core.designsystem.theme.VintTheme
 import com.davidsimba.vintbeats.core.designsystem.theme.Spacing
 import com.davidsimba.vintbeats.core.designsystem.theme.Radius
@@ -139,7 +140,7 @@ private fun StepTitle(title: String, body: String) {
     Text(
         text = title,
         color = White,
-        fontSize = 28.sp,
+        fontSize = TextSize.xxxl,
         lineHeight = 34.sp,
         fontWeight = FontWeight.ExtraBold,
         modifier = Modifier.fillMaxWidth().padding(top = Spacing.xl),
@@ -147,7 +148,7 @@ private fun StepTitle(title: String, body: String) {
     Text(
         text = body,
         color = Muted,
-        fontSize = 15.sp,
+        fontSize = TextSize.lg,
         lineHeight = 21.sp,
         modifier = Modifier.fillMaxWidth().padding(top = Spacing.sm),
     )
@@ -189,7 +190,7 @@ fun ForYouStep(artistNames: List<String>, onBack: () -> Unit, onNext: () -> Unit
                 Text(
                     text = stringResource(R.string.onboarding_foryou_card_title),
                     color = White,
-                    fontSize = 18.sp,
+                    fontSize = TextSize.xl,
                     fontWeight = FontWeight.ExtraBold,
                     modifier = Modifier.weight(1f),
                 )
@@ -211,7 +212,7 @@ fun ForYouStep(artistNames: List<String>, onBack: () -> Unit, onNext: () -> Unit
             Text(
                 text = stringResource(R.string.onboarding_foryou_footer),
                 color = Muted,
-                fontSize = 13.sp,
+                fontSize = TextSize.md,
                 lineHeight = 19.sp,
                 modifier = Modifier.weight(1f),
             )
@@ -249,7 +250,7 @@ private fun RefreshPill() {
         Text(
             text = stringResource(R.string.onboarding_foryou_pill),
             color = VintTheme.colors.accent,
-            fontSize = 12.sp,
+            fontSize = TextSize.sm,
             fontWeight = FontWeight.Bold,
         )
     }
@@ -264,7 +265,7 @@ private fun ForYouRow(tile: Color, artist: String) {
             Text(
                 text = stringResource(R.string.onboarding_foryou_because, artist),
                 color = Muted,
-                fontSize = 12.sp,
+                fontSize = TextSize.sm,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
                 modifier = Modifier.padding(top = 6.dp),
@@ -273,7 +274,7 @@ private fun ForYouRow(tile: Color, artist: String) {
         Text(
             text = stringResource(R.string.onboarding_foryou_new),
             color = VintTheme.colors.accent,
-            fontSize = 10.sp,
+            fontSize = TextSize.xs,
             fontWeight = FontWeight.ExtraBold,
         )
     }
@@ -319,7 +320,7 @@ fun ImportStep(onBack: () -> Unit, onNext: () -> Unit) {
             Text(
                 text = stringResource(R.string.onboarding_import_note),
                 color = Muted,
-                fontSize = 13.sp,
+                fontSize = TextSize.md,
                 lineHeight = 19.sp,
                 modifier = Modifier.weight(1f),
             )
@@ -347,7 +348,7 @@ private fun ProfilePreviewCard() {
         Text(
             text = stringResource(R.string.onboarding_import_section),
             color = Dim,
-            fontSize = 11.sp,
+            fontSize = TextSize.xs,
             fontWeight = FontWeight.Bold,
             letterSpacing = 1.sp,
             modifier = Modifier.padding(top = 18.dp, bottom = 8.dp),
@@ -376,13 +377,13 @@ private fun ProfilePreviewCard() {
                 Text(
                     text = stringResource(R.string.onboarding_import_row_title),
                     color = White,
-                    fontSize = 15.sp,
+                    fontSize = TextSize.lg,
                     fontWeight = FontWeight.Bold,
                 )
                 Text(
                     text = stringResource(R.string.onboarding_import_row_subtitle),
                     color = Muted,
-                    fontSize = 12.sp,
+                    fontSize = TextSize.sm,
                 )
             }
         }
@@ -418,7 +419,7 @@ private fun SourceCard(
         Text(
             text = label,
             color = White,
-            fontSize = 14.sp,
+            fontSize = TextSize.md,
             fontWeight = FontWeight.Bold,
             textAlign = TextAlign.Center,
             modifier = Modifier.padding(top = 10.dp),
@@ -452,7 +453,7 @@ fun SupportStep(
         Text(
             text = stringResource(R.string.onboarding_support_title),
             color = White,
-            fontSize = 28.sp,
+            fontSize = TextSize.xxxl,
             lineHeight = 34.sp,
             fontWeight = FontWeight.ExtraBold,
             textAlign = TextAlign.Center,
@@ -461,7 +462,7 @@ fun SupportStep(
         Text(
             text = stringResource(R.string.onboarding_support_body),
             color = Muted,
-            fontSize = 15.sp,
+            fontSize = TextSize.lg,
             lineHeight = 21.sp,
             textAlign = TextAlign.Center,
             modifier = Modifier.fillMaxWidth().padding(top = Spacing.sm),
@@ -555,7 +556,7 @@ private fun ActionRow(icon: ImageVector, title: String, subtitle: String, onClic
             Text(
                 text = title,
                 color = White,
-                fontSize = 15.sp,
+                fontSize = TextSize.lg,
                 fontWeight = FontWeight.Bold,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
@@ -563,7 +564,7 @@ private fun ActionRow(icon: ImageVector, title: String, subtitle: String, onClic
             Text(
                 text = subtitle,
                 color = Muted,
-                fontSize = 12.sp,
+                fontSize = TextSize.sm,
                 maxLines = 2,
                 overflow = TextOverflow.Ellipsis,
             )
@@ -598,7 +599,7 @@ private fun LegalNotice(onOpenTerms: () -> Unit, onOpenPrivacy: () -> Unit) {
     Text(
         text = text,
         color = Dim,
-        fontSize = 12.sp,
+        fontSize = TextSize.sm,
         lineHeight = 18.sp,
         textAlign = TextAlign.Center,
         modifier = Modifier.fillMaxWidth().padding(top = Spacing.sm),

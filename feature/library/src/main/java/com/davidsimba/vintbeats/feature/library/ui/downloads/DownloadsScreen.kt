@@ -1,5 +1,6 @@
 package com.davidsimba.vintbeats.feature.library.ui.downloads
 
+import com.davidsimba.vintbeats.core.designsystem.theme.TextSize
 import com.davidsimba.vintbeats.core.designsystem.theme.VintTheme
 import com.davidsimba.vintbeats.core.designsystem.theme.Radius
 import com.davidsimba.vintbeats.core.designsystem.R as DsR
@@ -110,7 +111,7 @@ fun DownloadsScreen(
                             Text(
                                 text = stringResource(R.string.downloads_empty),
                                 color = VintTheme.colors.muted,
-                                fontSize = 14.sp
+                                fontSize = TextSize.md
                             )
                         }
                     } else {

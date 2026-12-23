@@ -1,5 +1,6 @@
 package com.davidsimba.vintbeats.feature.search.ui.components
 
+import com.davidsimba.vintbeats.core.designsystem.theme.TextSize
 import com.davidsimba.vintbeats.core.designsystem.theme.VintTheme
 import com.davidsimba.vintbeats.core.designsystem.theme.Spacing
 import com.davidsimba.vintbeats.core.designsystem.theme.Radius
@@ -38,7 +39,7 @@ fun SearchSectionTitle(text: String, modifier: Modifier = Modifier) {
     Text(
         text = text,
         color = VintTheme.colors.ink,
-        fontSize = 18.sp,
+        fontSize = TextSize.xl,
         fontWeight = FontWeight.ExtraBold,
         modifier = modifier
             .fillMaxWidth()
@@ -80,7 +81,7 @@ fun SearchResultRow(
             Text(
                 text = title,
                 color = VintTheme.colors.ink,
-                fontSize = 15.sp,
+                fontSize = TextSize.lg,
                 fontWeight = FontWeight.Bold,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
@@ -88,7 +89,7 @@ fun SearchResultRow(
             Text(
                 text = subtitle,
                 color = VintTheme.colors.muted,
-                fontSize = 13.sp,
+                fontSize = TextSize.md,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )
@@ -107,7 +108,7 @@ fun SearchNoResults(query: String, modifier: Modifier = Modifier) {
         Text(
             text = stringResource(R.string.search_no_results, query),
             color = VintTheme.colors.ink,
-            fontSize = 16.sp,
+            fontSize = TextSize.lg,
             fontWeight = FontWeight.Bold,
             textAlign = TextAlign.Center,
         )
@@ -115,7 +116,7 @@ fun SearchNoResults(query: String, modifier: Modifier = Modifier) {
         Text(
             text = stringResource(R.string.search_no_results_hint),
             color = VintTheme.colors.muted,
-            fontSize = 14.sp,
+            fontSize = TextSize.md,
             textAlign = TextAlign.Center,
         )
     }

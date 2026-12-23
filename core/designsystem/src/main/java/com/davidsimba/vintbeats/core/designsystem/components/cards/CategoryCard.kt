@@ -1,5 +1,6 @@
 package com.davidsimba.vintbeats.core.designsystem.components.cards
 
+import com.davidsimba.vintbeats.core.designsystem.theme.TextSize
 import com.davidsimba.vintbeats.core.designsystem.theme.VintTheme
 import com.davidsimba.vintbeats.core.designsystem.theme.Spacing
 import com.davidsimba.vintbeats.core.designsystem.theme.Radius
@@ -46,7 +47,7 @@ fun CategoryCard(
         Text(
             text = title,
             color = VintTheme.colors.ink,
-            fontSize = 14.sp,
+            fontSize = TextSize.md,
             fontWeight = FontWeight.Bold,
             lineHeight = 18.sp
         )

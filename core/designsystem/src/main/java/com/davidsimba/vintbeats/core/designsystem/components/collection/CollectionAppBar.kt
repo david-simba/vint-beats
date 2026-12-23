@@ -1,5 +1,6 @@
 package com.davidsimba.vintbeats.core.designsystem.components.collection
 
+import com.davidsimba.vintbeats.core.designsystem.theme.TextSize
 import com.davidsimba.vintbeats.core.designsystem.theme.VintTheme
 import com.davidsimba.vintbeats.core.designsystem.theme.Spacing
 import androidx.compose.foundation.layout.Box
@@ -79,7 +80,7 @@ fun CollectionAppBar(
             Text(
                 text = title,
                 color = VintTheme.colors.ink,
-                fontSize = 18.sp,
+                fontSize = TextSize.xl,
                 fontWeight = FontWeight.SemiBold,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,

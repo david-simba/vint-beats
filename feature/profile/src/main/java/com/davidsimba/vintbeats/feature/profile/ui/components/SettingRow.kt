@@ -1,5 +1,6 @@
 package com.davidsimba.vintbeats.feature.profile.ui.components
 
+import com.davidsimba.vintbeats.core.designsystem.theme.TextSize
 import androidx.compose.runtime.ReadOnlyComposable
 import com.davidsimba.vintbeats.core.designsystem.theme.VintTheme
 import com.davidsimba.vintbeats.core.designsystem.theme.Spacing
@@ -60,7 +61,7 @@ fun ProfileSectionTitle(title: String) {
     Text(
         text = title.uppercase(),
         color = Secondary,
-        fontSize = 12.sp,
+        fontSize = TextSize.sm,
         fontWeight = FontWeight.ExtraBold,
         letterSpacing = 1.sp,
         modifier = Modifier.padding(start = 4.dp, bottom = 8.dp),
@@ -108,7 +109,7 @@ fun ProfileEditPill(text: String, onClick: () -> Unit) {
                 modifier = Modifier.size(14.dp),
             )
             Spacer(Modifier.width(6.dp))
-            Text(text = text, color = Primary, fontSize = 12.sp, fontWeight = FontWeight.Bold)
+            Text(text = text, color = Primary, fontSize = TextSize.sm, fontWeight = FontWeight.Bold)
         }
     }
 }
@@ -141,8 +142,8 @@ fun ProfileSupportCard(title: String, subtitle: String, onClick: () -> Unit) {
         }
         Spacer(Modifier.width(14.dp))
         Column(modifier = Modifier.weight(1f)) {
-            Text(text = title, color = Primary, fontSize = 15.sp, fontWeight = FontWeight.ExtraBold)
-            Text(text = subtitle, color = Secondary, fontSize = 13.sp)
+            Text(text = title, color = Primary, fontSize = TextSize.lg, fontWeight = FontWeight.ExtraBold)
+            Text(text = subtitle, color = Secondary, fontSize = TextSize.md)
         }
         Icon(
             imageVector = Icons.Rounded.ChevronRight,
@@ -185,8 +186,8 @@ fun ProfileToggleRow(
         }
         Spacer(Modifier.width(14.dp))
         Column(modifier = Modifier.weight(1f)) {
-            Text(text = title, color = Primary, fontSize = 15.sp, fontWeight = FontWeight.Bold)
-            Text(text = subtitle, color = Secondary, fontSize = 12.sp)
+            Text(text = title, color = Primary, fontSize = TextSize.lg, fontWeight = FontWeight.Bold)
+            Text(text = subtitle, color = Secondary, fontSize = TextSize.sm)
         }
         Spacer(Modifier.width(12.dp))
         ProfileSwitch(checked)
@@ -224,8 +225,8 @@ fun ProfileIconNavRow(
         }
         Spacer(Modifier.width(14.dp))
         Column(modifier = Modifier.weight(1f)) {
-            Text(text = title, color = Primary, fontSize = 15.sp, fontWeight = FontWeight.Bold)
-            Text(text = subtitle, color = Secondary, fontSize = 12.sp)
+            Text(text = title, color = Primary, fontSize = TextSize.lg, fontWeight = FontWeight.Bold)
+            Text(text = subtitle, color = Secondary, fontSize = TextSize.sm)
         }
         Icon(
             imageVector = Icons.Rounded.ChevronRight,
@@ -263,8 +264,8 @@ fun ProfileIconNavRow(
         }
         Spacer(Modifier.width(14.dp))
         Column(modifier = Modifier.weight(1f)) {
-            Text(text = title, color = Primary, fontSize = 15.sp, fontWeight = FontWeight.Bold)
-            Text(text = subtitle, color = Secondary, fontSize = 12.sp)
+            Text(text = title, color = Primary, fontSize = TextSize.lg, fontWeight = FontWeight.Bold)
+            Text(text = subtitle, color = Secondary, fontSize = TextSize.sm)
         }
         if (badge != null) {
             Row(
@@ -276,7 +277,7 @@ fun ProfileIconNavRow(
             ) {
                 Box(Modifier.size(7.dp).clip(CircleShape).background(VintTheme.colors.accent))
                 Spacer(Modifier.width(6.dp))
-                Text(text = badge, color = VintTheme.colors.accent, fontSize = 12.sp, fontWeight = FontWeight.Bold)
+                Text(text = badge, color = VintTheme.colors.accent, fontSize = TextSize.sm, fontWeight = FontWeight.Bold)
             }
             Spacer(Modifier.width(8.dp))
         }
@@ -334,12 +335,12 @@ fun ProfileNavRow(title: String, trailingText: String? = null, onClick: () -> Un
         Text(
             text = title,
             color = Primary,
-            fontSize = 15.sp,
+            fontSize = TextSize.lg,
             fontWeight = FontWeight.SemiBold,
             modifier = Modifier.weight(1f),
         )
         if (!trailingText.isNullOrBlank()) {
-            Text(text = trailingText, color = Tertiary, fontSize = 13.sp)
+            Text(text = trailingText, color = Tertiary, fontSize = TextSize.md)
             Spacer(Modifier.width(8.dp))
         }
         Icon(

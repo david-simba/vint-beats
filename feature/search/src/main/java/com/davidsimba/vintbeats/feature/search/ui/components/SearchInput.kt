@@ -1,5 +1,6 @@
 package com.davidsimba.vintbeats.feature.search.ui.components
 
+import com.davidsimba.vintbeats.core.designsystem.theme.TextSize
 import androidx.compose.runtime.ReadOnlyComposable
 import com.davidsimba.vintbeats.core.designsystem.theme.VintTheme
 import com.davidsimba.vintbeats.core.designsystem.theme.Spacing
@@ -91,13 +92,13 @@ fun SearchInput(
         leading()
         Spacer(Modifier.width(10.dp))
         if (onClick != null) {
-            Text(text = hint, color = PlaceholderColor, fontSize = 16.sp, maxLines = 1)
+            Text(text = hint, color = PlaceholderColor, fontSize = TextSize.lg, maxLines = 1)
         } else {
             BasicTextField(
                 value = query,
                 onValueChange = onQueryChange,
                 singleLine = true,
-                textStyle = TextStyle(color = VintTheme.colors.page, fontSize = 16.sp),
+                textStyle = TextStyle(color = VintTheme.colors.page, fontSize = TextSize.lg),
                 cursorBrush = SolidColor(VintTheme.colors.page),
                 modifier = Modifier
                     .weight(1f)
@@ -105,7 +106,7 @@ fun SearchInput(
                 decorationBox = { inner ->
                     Box(contentAlignment = Alignment.CenterStart) {
                         if (query.isEmpty()) {
-                            Text(text = hint, color = PlaceholderColor, fontSize = 16.sp, maxLines = 1)
+                            Text(text = hint, color = PlaceholderColor, fontSize = TextSize.lg, maxLines = 1)
                         }
                         inner()
                     }

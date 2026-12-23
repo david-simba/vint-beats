@@ -1,5 +1,6 @@
 package com.davidsimba.vintbeats.feature.search.ui
 
+import com.davidsimba.vintbeats.core.designsystem.theme.TextSize
 import com.davidsimba.vintbeats.core.designsystem.theme.VintTheme
 import com.davidsimba.vintbeats.core.designsystem.theme.Spacing
 import com.davidsimba.vintbeats.core.designsystem.theme.Radius
@@ -117,7 +118,7 @@ fun SearchActiveScreen(
                         Text(
                             text = stringResource(R.string.search_recent_title),
                             color = VintTheme.colors.ink,
-                            fontSize = 18.sp,
+                            fontSize = TextSize.xl,
                             fontWeight = FontWeight.ExtraBold,
                             modifier = Modifier.weight(1f)
                         )
@@ -125,7 +126,7 @@ fun SearchActiveScreen(
                             Text(
                                 text = stringResource(R.string.search_clear_history),
                                 color = VintTheme.colors.accentLight,
-                                fontSize = 13.sp,
+                                fontSize = TextSize.md,
                             )
                         }
                     }
@@ -275,7 +276,7 @@ fun SearchActiveScreen(
                 Text(
                     text = state.message,
                     color = VintTheme.colors.ink,
-                    fontSize = 14.sp,
+                    fontSize = TextSize.md,
                     modifier = Modifier.align(Alignment.Center)
                 )
             }

@@ -1,5 +1,6 @@
 package com.davidsimba.vintbeats.core.designsystem.components.buttons
 
+import com.davidsimba.vintbeats.core.designsystem.theme.TextSize
 import com.davidsimba.vintbeats.core.designsystem.theme.VintTheme
 import com.davidsimba.vintbeats.core.designsystem.theme.Radius
 import androidx.compose.foundation.BorderStroke
@@ -30,7 +31,7 @@ fun FilterChip(
         Text(
             text = label,
             color = if (selected) VintTheme.colors.ink else VintTheme.colors.ink.copy(alpha = 0.5f),
-            fontSize = 13.sp,
+            fontSize = TextSize.md,
             fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Normal,
             modifier = Modifier.padding(horizontal = 14.dp, vertical = 7.dp),
         )

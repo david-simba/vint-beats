@@ -1,5 +1,6 @@
 package com.davidsimba.vintbeats.feature.library.ui.library
 
+import com.davidsimba.vintbeats.core.designsystem.theme.TextSize
 import com.davidsimba.vintbeats.core.designsystem.theme.VintTheme
 import com.davidsimba.vintbeats.core.designsystem.theme.Spacing
 import com.davidsimba.vintbeats.core.model.SavedMix
@@ -164,7 +165,7 @@ fun LibraryScreen(
             Text(
                 text = stringResource(R.string.library_recent),
                 color = LibrarySecondary,
-                fontSize = 13.sp,
+                fontSize = TextSize.md,
                 fontWeight = FontWeight.SemiBold,
             )
         }
@@ -204,7 +205,7 @@ fun LibraryScreen(
             Text(
                 text = stringResource(R.string.library_title),
                 color = LibraryPrimary,
-                fontSize = 28.sp,
+                fontSize = TextSize.xxxl,
                 fontWeight = FontWeight.ExtraBold,
                 modifier = Modifier.weight(1f),
             )

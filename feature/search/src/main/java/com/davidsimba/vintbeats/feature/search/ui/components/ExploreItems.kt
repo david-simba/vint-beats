@@ -1,5 +1,6 @@
 package com.davidsimba.vintbeats.feature.search.ui.components
 
+import com.davidsimba.vintbeats.core.designsystem.theme.TextSize
 import com.davidsimba.vintbeats.core.designsystem.theme.VintTheme
 import com.davidsimba.vintbeats.core.designsystem.theme.Spacing
 import com.davidsimba.vintbeats.core.designsystem.theme.Radius
@@ -107,7 +108,7 @@ fun CategorySheetContent(
                 modifier = Modifier.fillMaxWidth().height(200.dp),
                 contentAlignment = Alignment.Center
             ) {
-                Text(stringResource(R.string.explore_playlists_error), color = VintTheme.colors.muted, fontSize = 14.sp)
+                Text(stringResource(R.string.explore_playlists_error), color = VintTheme.colors.muted, fontSize = TextSize.md)
             }
         }
         is CategorySheetState.Success -> {
@@ -117,7 +118,7 @@ fun CategorySheetContent(
                     Text(
                         text = result.title,
                         color = VintTheme.colors.ink,
-                        fontSize = 18.sp,
+                        fontSize = TextSize.xl,
                         fontWeight = FontWeight.Bold,
                         modifier = Modifier.padding(horizontal = 20.dp, vertical = 12.dp)
                     )

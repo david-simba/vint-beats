@@ -1,5 +1,6 @@
 package com.davidsimba.vintbeats.feature.home.ui.components
 
+import com.davidsimba.vintbeats.core.designsystem.theme.TextSize
 import androidx.compose.runtime.ReadOnlyComposable
 import com.davidsimba.vintbeats.core.designsystem.theme.VintTheme
 import com.davidsimba.vintbeats.core.designsystem.theme.Spacing
@@ -67,7 +68,7 @@ fun OfflineSection(
         Text(
             text = stringResource(DsR.string.offline_section_title),
             color = VintTheme.colors.ink,
-            fontSize = 20.sp,
+            fontSize = TextSize.xl,
             fontWeight = FontWeight.ExtraBold,
             modifier = Modifier.padding(horizontal = 20.dp),
         )
@@ -124,7 +125,7 @@ private fun OfflineBadge() {
             Text(
                 text = stringResource(DsR.string.offline_badge),
                 color = Color(0xFFD4D4D8),
-                fontSize = 11.sp,
+                fontSize = TextSize.xs,
                 fontWeight = FontWeight.ExtraBold,
                 letterSpacing = 0.4.sp,
                 modifier = Modifier.padding(start = 6.dp),
@@ -154,12 +155,12 @@ private fun OfflineRow(
             Text(
                 text = title,
                 color = VintTheme.colors.ink,
-                fontSize = 15.sp,
+                fontSize = TextSize.lg,
                 fontWeight = FontWeight.ExtraBold,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )
-            Text(text = subtitle, color = Muted, fontSize = 12.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            Text(text = subtitle, color = Muted, fontSize = TextSize.sm, maxLines = 1, overflow = TextOverflow.Ellipsis)
         }
         // Área táctil de 44dp alrededor del círculo visible de 40dp.
         Box(

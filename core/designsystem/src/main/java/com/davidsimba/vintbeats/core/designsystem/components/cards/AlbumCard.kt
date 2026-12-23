@@ -1,5 +1,6 @@
 package com.davidsimba.vintbeats.core.designsystem.components.cards
 
+import com.davidsimba.vintbeats.core.designsystem.theme.TextSize
 import com.davidsimba.vintbeats.core.designsystem.theme.VintTheme
 import com.davidsimba.vintbeats.core.designsystem.theme.Radius
 import androidx.compose.foundation.background
@@ -49,7 +50,7 @@ fun AlbumCard(album: Album, onClick: () -> Unit) {
         Text(
             text = album.title,
             color = VintTheme.colors.ink,
-            fontSize = 13.sp,
+            fontSize = TextSize.md,
             fontWeight = FontWeight.SemiBold,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis
@@ -59,7 +60,7 @@ fun AlbumCard(album: Album, onClick: () -> Unit) {
             Text(
                 text = year,
                 color = VintTheme.colors.muted,
-                fontSize = 12.sp
+                fontSize = TextSize.sm
             )
         }
     }

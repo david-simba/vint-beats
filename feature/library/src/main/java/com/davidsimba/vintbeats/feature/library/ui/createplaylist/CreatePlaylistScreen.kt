@@ -1,5 +1,6 @@
 package com.davidsimba.vintbeats.feature.library.ui.createplaylist
 
+import com.davidsimba.vintbeats.core.designsystem.theme.TextSize
 import com.davidsimba.vintbeats.core.designsystem.theme.VintTheme
 import com.davidsimba.vintbeats.core.designsystem.theme.Spacing
 import com.davidsimba.vintbeats.core.designsystem.theme.Radius
@@ -146,7 +147,7 @@ fun CreatePlaylistScreen(
             Text(
                 text = stringResource(if (viewModel.isEditMode) R.string.edit_playlist_title else R.string.create_playlist_title),
                 color = VintTheme.colors.ink,
-                fontSize = 20.sp,
+                fontSize = TextSize.xl,
                 fontWeight = FontWeight.ExtraBold,
             )
         }
@@ -223,13 +224,13 @@ fun CreatePlaylistScreen(
                         Text(
                             text = stringResource(R.string.playlist_cover_add),
                             color = Color(0xFFE4E4E7),
-                            fontSize = 14.sp,
+                            fontSize = TextSize.md,
                             fontWeight = FontWeight.Bold,
                         )
                         Text(
                             text = stringResource(R.string.playlist_cover_optional),
                             color = VintTheme.colors.muted,
-                            fontSize = 12.sp,
+                            fontSize = TextSize.sm,
                         )
                     }
                 }
@@ -241,7 +242,7 @@ fun CreatePlaylistScreen(
                 Text(
                     text = nameLabel,
                     color = Color(0xFFD4D4D8),
-                    fontSize = 13.sp,
+                    fontSize = TextSize.md,
                     fontWeight = FontWeight.Bold,
                 )
                 Spacer(Modifier.height(8.dp))
@@ -251,7 +252,7 @@ fun CreatePlaylistScreen(
                     singleLine = true,
                     textStyle = TextStyle(
                         color = VintTheme.colors.ink,
-                        fontSize = 16.sp,
+                        fontSize = TextSize.lg,
                         fontWeight = FontWeight.SemiBold,
                     ),
                     cursorBrush = SolidColor(Color.White),
@@ -279,7 +280,7 @@ fun CreatePlaylistScreen(
                                 Text(
                                     text = stringResource(R.string.playlist_name_hint),
                                     color = VintTheme.colors.mutedDeep,
-                                    fontSize = 16.sp,
+                                    fontSize = TextSize.lg,
                                     fontWeight = FontWeight.SemiBold,
                                 )
                             }
@@ -294,7 +295,7 @@ fun CreatePlaylistScreen(
                 Text(
                     text = "${name.length}/$NAME_MAX_LENGTH",
                     color = VintTheme.colors.mutedDeep,
-                    fontSize = 12.sp,
+                    fontSize = TextSize.sm,
                     textAlign = TextAlign.End,
                     modifier = Modifier.fillMaxWidth().padding(top = Spacing.sm),
                 )
@@ -324,7 +325,7 @@ fun CreatePlaylistScreen(
                 Text(
                     text = stringResource(if (viewModel.isEditMode) R.string.save_playlist_action else R.string.library_create_playlist),
                     color = buttonText,
-                    fontSize = 15.sp,
+                    fontSize = TextSize.lg,
                     fontWeight = FontWeight.ExtraBold,
                 )
             }
@@ -332,7 +333,7 @@ fun CreatePlaylistScreen(
                 Text(
                     text = stringResource(R.string.playlist_add_songs_later),
                     color = VintTheme.colors.mutedDeep,
-                    fontSize = 12.sp,
+                    fontSize = TextSize.sm,
                     textAlign = TextAlign.Center,
                     modifier = Modifier.padding(top = 12.dp),
                 )

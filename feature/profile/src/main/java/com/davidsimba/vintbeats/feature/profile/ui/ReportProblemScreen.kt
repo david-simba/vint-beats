@@ -1,5 +1,6 @@
 package com.davidsimba.vintbeats.feature.profile.ui
 
+import com.davidsimba.vintbeats.core.designsystem.theme.TextSize
 import com.davidsimba.vintbeats.core.designsystem.theme.Spacing
 import com.davidsimba.vintbeats.core.designsystem.theme.Radius
 import android.content.ActivityNotFoundException
@@ -94,7 +95,7 @@ fun ReportProblemScreen(onBack: () -> Unit) {
         Text(
             text = stringResource(R.string.report_body),
             color = PageMuted,
-            fontSize = 14.sp,
+            fontSize = TextSize.md,
             lineHeight = 21.sp,
         )
 
@@ -102,7 +103,7 @@ fun ReportProblemScreen(onBack: () -> Unit) {
         Text(
             text = stringResource(R.string.report_category_label).uppercase(),
             color = PageMuted,
-            fontSize = 12.sp,
+            fontSize = TextSize.sm,
             fontWeight = FontWeight.ExtraBold,
             letterSpacing = 1.sp,
             modifier = Modifier.padding(start = 4.dp, bottom = 8.dp),
@@ -129,7 +130,7 @@ fun ReportProblemScreen(onBack: () -> Unit) {
                     Text(
                         text = label,
                         color = if (selected) PageBg else PageText,
-                        fontSize = 14.sp,
+                        fontSize = TextSize.md,
                         fontWeight = FontWeight.Bold,
                     )
                 }
@@ -140,7 +141,7 @@ fun ReportProblemScreen(onBack: () -> Unit) {
         BasicTextField(
             value = text,
             onValueChange = { text = it },
-            textStyle = TextStyle(color = PageText, fontSize = 15.sp, lineHeight = 22.sp),
+            textStyle = TextStyle(color = PageText, fontSize = TextSize.lg, lineHeight = 22.sp),
             cursorBrush = SolidColor(PageText),
             keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Sentences),
             decorationBox = { inner ->
@@ -154,7 +155,7 @@ fun ReportProblemScreen(onBack: () -> Unit) {
                         .padding(Spacing.lg),
                 ) {
                     if (text.isEmpty()) {
-                        Text(text = stringResource(R.string.report_hint), color = PageDim, fontSize = 15.sp)
+                        Text(text = stringResource(R.string.report_hint), color = PageDim, fontSize = TextSize.lg)
                     }
                     inner()
                 }
@@ -169,7 +170,7 @@ fun ReportProblemScreen(onBack: () -> Unit) {
             Text(
                 text = stringResource(R.string.report_info),
                 color = PageDim,
-                fontSize = 12.sp,
+                fontSize = TextSize.sm,
                 lineHeight = 18.sp,
                 modifier = Modifier.weight(1f),
             )
@@ -198,7 +199,7 @@ fun ReportProblemScreen(onBack: () -> Unit) {
             Text(
                 text = stringResource(R.string.report_no_email, VINT_EMAIL),
                 color = PageMuted,
-                fontSize = 12.sp,
+                fontSize = TextSize.sm,
                 modifier = Modifier.padding(top = 12.dp),
             )
         }

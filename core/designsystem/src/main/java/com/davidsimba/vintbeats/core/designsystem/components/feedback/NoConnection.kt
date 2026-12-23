@@ -1,5 +1,6 @@
 package com.davidsimba.vintbeats.core.designsystem.components.feedback
 
+import com.davidsimba.vintbeats.core.designsystem.theme.TextSize
 import com.davidsimba.vintbeats.core.designsystem.theme.VintTheme
 import com.davidsimba.vintbeats.core.designsystem.theme.Spacing
 import androidx.compose.foundation.background
@@ -53,7 +54,7 @@ fun NoConnectionState(
         Text(
             text = stringResource(R.string.no_connection_title),
             color = VintTheme.colors.ink,
-            fontSize = 17.sp,
+            fontSize = TextSize.lg,
             fontWeight = FontWeight.ExtraBold,
             textAlign = TextAlign.Center,
             modifier = Modifier.padding(top = 16.dp),
@@ -61,7 +62,7 @@ fun NoConnectionState(
         Text(
             text = stringResource(R.string.no_connection_message),
             color = VintTheme.colors.muted,
-            fontSize = 13.sp,
+            fontSize = TextSize.md,
             textAlign = TextAlign.Center,
             modifier = Modifier.padding(top = 6.dp),
         )
@@ -78,7 +79,7 @@ fun NoConnectionState(
             Text(
                 text = stringResource(R.string.no_connection_retry),
                 color = VintTheme.colors.page,
-                fontSize = 14.sp,
+                fontSize = TextSize.md,
                 fontWeight = FontWeight.ExtraBold,
             )
         }

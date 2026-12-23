@@ -1,5 +1,6 @@
 package com.davidsimba.vintbeats.feature.artist.ui.components
 
+import com.davidsimba.vintbeats.core.designsystem.theme.TextSize
 import com.davidsimba.vintbeats.core.designsystem.theme.VintTheme
 import com.davidsimba.vintbeats.core.designsystem.theme.Spacing
 import androidx.compose.foundation.background
@@ -104,7 +105,7 @@ fun ArtistHeader(
             Text(
                 text = stringResource(R.string.artist_label),
                 color = Color(0xFFD4D4D8),
-                fontSize = 13.sp,
+                fontSize = TextSize.md,
                 fontWeight = FontWeight.SemiBold,
             )
             Text(

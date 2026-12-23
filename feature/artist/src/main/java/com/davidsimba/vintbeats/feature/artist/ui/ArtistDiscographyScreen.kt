@@ -1,5 +1,6 @@
 package com.davidsimba.vintbeats.feature.artist.ui
 
+import com.davidsimba.vintbeats.core.designsystem.theme.TextSize
 import com.davidsimba.vintbeats.core.designsystem.theme.VintTheme
 import com.davidsimba.vintbeats.core.designsystem.theme.Spacing
 import androidx.compose.foundation.background
@@ -84,7 +85,7 @@ fun ArtistDiscographyScreen(
             Text(
                 text = stringResource(R.string.artist_discography),
                 color = Color.White,
-                fontSize = 20.sp,
+                fontSize = TextSize.xl,
                 fontWeight = FontWeight.ExtraBold,
             )
         }
@@ -120,7 +121,7 @@ fun ArtistDiscographyScreen(
                                 Text(
                                     text = stringResource(R.string.artist_discography_empty),
                                     color = VintTheme.colors.muted,
-                                    fontSize = 14.sp,
+                                    fontSize = TextSize.md,
                                     modifier = Modifier.padding(top = 8.dp),
                                 )
                             }

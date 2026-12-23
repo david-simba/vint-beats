@@ -1,5 +1,6 @@
 package com.davidsimba.vintbeats.feature.home.ui.components
 
+import com.davidsimba.vintbeats.core.designsystem.theme.TextSize
 import com.davidsimba.vintbeats.core.designsystem.theme.VintTheme
 import com.davidsimba.vintbeats.core.designsystem.theme.Spacing
 import androidx.compose.foundation.background
@@ -79,14 +80,14 @@ fun HomeHeader(
             Text(
                 text = stringResource(greetingRes),
                 color = VintTheme.colors.muted,
-                fontSize = 13.sp,
+                fontSize = TextSize.md,
                 fontWeight = FontWeight.Medium,
             )
             if (userName.isNotBlank()) {
                 Text(
                     text = userName,
                     color = VintTheme.colors.ink,
-                    fontSize = 22.sp,
+                    fontSize = TextSize.xxl,
                     fontWeight = FontWeight.ExtraBold,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,

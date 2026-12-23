@@ -1,5 +1,6 @@
 package com.davidsimba.vintbeats.core.designsystem.components.feedback
 
+import com.davidsimba.vintbeats.core.designsystem.theme.TextSize
 import com.davidsimba.vintbeats.core.designsystem.theme.VintTheme
 import com.davidsimba.vintbeats.core.designsystem.theme.Radius
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -30,13 +31,13 @@ fun AlertDialog(
             Text(
                 text = title,
                 color = VintTheme.colors.ink,
-                fontSize = 17.sp,
+                fontSize = TextSize.lg,
                 fontWeight = FontWeight.SemiBold,
             )
         },
         text = message?.let {
             {
-                Text(text = it, color = VintTheme.colors.muted, fontSize = 14.sp)
+                Text(text = it, color = VintTheme.colors.muted, fontSize = TextSize.md)
             }
         },
         confirmButton = {

@@ -3,7 +3,9 @@ package com.davidsimba.vintbeats.core.designsystem.theme
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Shapes
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 
 /**
  * Escala de espaciado de toda la app: paddings, separaciones y huecos entre elementos.
@@ -27,6 +29,17 @@ object Radius {
     val lg: Dp = 16.dp
     val xl: Dp = 20.dp
     val xxl: Dp = 28.dp
+}
+
+/** Escala de tamaños de texto. Cada estilo podrá cambiar la letra, pero los pasos son los mismos. */
+object TextSize {
+    val xs: TextUnit = 11.sp
+    val sm: TextUnit = 12.sp
+    val md: TextUnit = 14.sp
+    val lg: TextUnit = 16.sp
+    val xl: TextUnit = 20.sp
+    val xxl: TextUnit = 24.sp
+    val xxxl: TextUnit = 28.sp
 }
 
 /** Las mismas esquinas para los componentes de Material (diálogos, hojas, chips…). */

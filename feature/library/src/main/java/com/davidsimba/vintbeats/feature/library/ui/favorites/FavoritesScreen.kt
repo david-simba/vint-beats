@@ -1,5 +1,6 @@
 package com.davidsimba.vintbeats.feature.library.ui.favorites
 
+import com.davidsimba.vintbeats.core.designsystem.theme.TextSize
 import com.davidsimba.vintbeats.core.designsystem.theme.VintTheme
 import com.davidsimba.vintbeats.core.designsystem.theme.Radius
 import androidx.compose.foundation.background
@@ -104,7 +105,7 @@ fun FavoritesScreen(
                             Text(
                                 text = stringResource(R.string.favorites_empty),
                                 color = VintTheme.colors.muted,
-                                fontSize = 14.sp
+                                fontSize = TextSize.md
                             )
                         }
                     } else {

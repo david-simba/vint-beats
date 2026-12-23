@@ -1,5 +1,6 @@
 package com.davidsimba.vintbeats.feature.playlist
 
+import com.davidsimba.vintbeats.core.designsystem.theme.TextSize
 import com.davidsimba.vintbeats.core.designsystem.theme.VintTheme
 import com.davidsimba.vintbeats.core.designsystem.theme.Spacing
 import com.davidsimba.vintbeats.core.designsystem.theme.Radius
@@ -94,7 +95,7 @@ fun PlaylistScreen(
                     Text(
                         text = state.message,
                         color = VintTheme.colors.muted,
-                        fontSize = 14.sp,
+                        fontSize = TextSize.md,
                         modifier = Modifier.align(Alignment.Center).padding(Spacing.xxl)
                     )
                 }

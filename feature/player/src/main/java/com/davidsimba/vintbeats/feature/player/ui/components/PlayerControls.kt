@@ -1,5 +1,6 @@
 package com.davidsimba.vintbeats.feature.player.ui.components
 
+import com.davidsimba.vintbeats.core.designsystem.theme.TextSize
 import com.davidsimba.vintbeats.core.designsystem.theme.VintTheme
 import com.davidsimba.vintbeats.core.designsystem.theme.Spacing
 import androidx.compose.foundation.background
@@ -67,13 +68,13 @@ fun PlayerControls(
             Text(
                 text = if (isLoading) "--:--" else formatTime(positionMs),
                 color = Color.White.copy(alpha = 0.75f),
-                fontSize = 12.sp,
+                fontSize = TextSize.sm,
                 modifier = Modifier.weight(1f),
             )
             Text(
                 text = if (isLoading) "--:--" else formatTime(durationMs),
                 color = Color.White.copy(alpha = 0.75f),
-                fontSize = 12.sp,
+                fontSize = TextSize.sm,
             )
         }
         Row(

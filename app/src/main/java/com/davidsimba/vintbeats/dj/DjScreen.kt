@@ -1,5 +1,6 @@
 package com.davidsimba.vintbeats.dj
 
+import com.davidsimba.vintbeats.core.designsystem.theme.TextSize
 import androidx.compose.runtime.ReadOnlyComposable
 import com.davidsimba.vintbeats.core.designsystem.theme.VintTheme
 import com.davidsimba.vintbeats.core.designsystem.theme.Spacing
@@ -145,7 +146,7 @@ fun DjScreen(
                 Text(
                     text = stringResource(R.string.dj_title),
                     color = White,
-                    fontSize = 22.sp,
+                    fontSize = TextSize.xxl,
                     fontWeight = FontWeight.ExtraBold,
                     modifier = Modifier.weight(1f),
                 )
@@ -165,7 +166,7 @@ fun DjScreen(
                 Text(
                     text = stringResource(R.string.dj_change_hint),
                     color = Muted,
-                    fontSize = 12.sp,
+                    fontSize = TextSize.sm,
                     fontWeight = FontWeight.Bold,
                     modifier = Modifier.padding(top = 34.dp),
                 )
@@ -201,7 +202,7 @@ fun DjScreen(
                     Text(
                         text = stringResource(R.string.dj_start_session),
                         color = Dark,
-                        fontSize = 16.sp,
+                        fontSize = TextSize.lg,
                         fontWeight = FontWeight.ExtraBold,
                     )
                 }
@@ -219,7 +220,7 @@ fun DjScreen(
                     Text(
                         text = stringResource(R.string.dj_ask_link),
                         color = Soft,
-                        fontSize = 14.sp,
+                        fontSize = TextSize.md,
                         fontWeight = FontWeight.Bold,
                     )
                 }
@@ -257,7 +258,7 @@ fun DjScreen(
                             Text(
                                 text = track.title,
                                 color = White,
-                                fontSize = 15.sp,
+                                fontSize = TextSize.lg,
                                 fontWeight = FontWeight.ExtraBold,
                                 maxLines = 1,
                                 overflow = TextOverflow.Ellipsis,
@@ -265,7 +266,7 @@ fun DjScreen(
                             Text(
                                 text = track.artist,
                                 color = Muted,
-                                fontSize = 12.sp,
+                                fontSize = TextSize.sm,
                                 maxLines = 1,
                                 overflow = TextOverflow.Ellipsis,
                             )
@@ -349,7 +350,7 @@ private fun LiveBadge() {
         Text(
             text = stringResource(R.string.dj_live_badge),
             color = White,
-            fontSize = 11.sp,
+            fontSize = TextSize.xs,
             fontWeight = FontWeight.ExtraBold,
             letterSpacing = 1.sp,
         )
@@ -366,7 +367,7 @@ private fun IdleText(userName: String, error: DjError?) {
             text = if (userName.isBlank()) stringResource(R.string.dj_greeting_no_name)
             else stringResource(R.string.dj_greeting, userName),
             color = White,
-            fontSize = 22.sp,
+            fontSize = TextSize.xxl,
             fontWeight = FontWeight.ExtraBold,
             textAlign = TextAlign.Center,
         )
@@ -379,7 +380,7 @@ private fun IdleText(userName: String, error: DjError?) {
                 }
             ),
             color = if (error == null) Muted else White,
-            fontSize = 14.sp,
+            fontSize = TextSize.md,
             lineHeight = 20.sp,
             textAlign = TextAlign.Center,
             modifier = Modifier.padding(top = 10.dp),
@@ -400,7 +401,7 @@ private fun Subtitle(text: String) {
         Text(
             text = text,
             color = White,
-            fontSize = 18.sp,
+            fontSize = TextSize.xl,
             lineHeight = 25.sp,
             fontWeight = FontWeight.ExtraBold,
             textAlign = TextAlign.Center,
@@ -422,7 +423,7 @@ private fun PillButton(icon: ImageVector, text: String, modifier: Modifier, onCl
     ) {
         Icon(icon, null, tint = White, modifier = Modifier.size(18.dp))
         Spacer(Modifier.width(8.dp))
-        Text(text = text, color = White, fontSize = 13.sp, fontWeight = FontWeight.Bold)
+        Text(text = text, color = White, fontSize = TextSize.md, fontWeight = FontWeight.Bold)
     }
 }
 
@@ -474,7 +475,7 @@ private fun AskSheet(onDismiss: () -> Unit, onSend: (String) -> Unit) {
                             .padding(horizontal = Spacing.lg),
                         contentAlignment = Alignment.Center,
                     ) {
-                        Text(text = text, color = White, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
+                        Text(text = text, color = White, fontSize = TextSize.md, fontWeight = FontWeight.SemiBold)
                     }
                 }
             }
@@ -491,7 +492,7 @@ private fun AskSheet(onDismiss: () -> Unit, onSend: (String) -> Unit) {
                 Text(
                     text = stringResource(R.string.dj_send),
                     color = if (canSend) Dark else VintTheme.colors.mutedDeep,
-                    fontSize = 15.sp,
+                    fontSize = TextSize.lg,
                     fontWeight = FontWeight.ExtraBold,
                 )
             }

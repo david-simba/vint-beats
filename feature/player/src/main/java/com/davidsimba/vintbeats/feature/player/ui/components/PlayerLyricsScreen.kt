@@ -1,5 +1,6 @@
 package com.davidsimba.vintbeats.feature.player.ui.components
 
+import com.davidsimba.vintbeats.core.designsystem.theme.TextSize
 import com.davidsimba.vintbeats.core.designsystem.theme.Spacing
 import com.davidsimba.vintbeats.core.designsystem.theme.Radius
 import kotlin.math.roundToInt
@@ -130,7 +131,7 @@ fun PlayerLyricsScreen(
                 lines.isEmpty() -> Text(
                     text = stringResource(R.string.lyrics_none),
                     color = Color.White.copy(alpha = 0.7f),
-                    fontSize = 16.sp,
+                    fontSize = TextSize.lg,
                     textAlign = TextAlign.Center,
                     modifier = Modifier
                         .align(Alignment.Center)
@@ -188,14 +189,14 @@ private fun LyricsHeader(
             Text(
                 text = stringResource(R.string.lyrics_label),
                 color = Color.White.copy(alpha = 0.7f),
-                fontSize = 11.sp,
+                fontSize = TextSize.xs,
                 fontWeight = FontWeight.Bold,
                 letterSpacing = 1.5.sp,
             )
             Text(
                 text = if (artist.isBlank()) title else "$title · $artist",
                 color = Color.White,
-                fontSize = 14.sp,
+                fontSize = TextSize.md,
                 fontWeight = FontWeight.Bold,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
@@ -316,7 +317,7 @@ private fun LyricsList(
                 Text(
                     text = line.text,
                     color = Color.White,
-                    fontSize = 20.sp,
+                    fontSize = TextSize.xl,
                     fontWeight = FontWeight.ExtraBold,
                     lineHeight = 24.sp,
                     textAlign = TextAlign.Start,
@@ -347,7 +348,7 @@ private fun LyricsList(
                 Text(
                     text = stringResource(R.string.lyrics_back_to_current),
                     color = Color.Black,
-                    fontSize = 14.sp,
+                    fontSize = TextSize.md,
                     fontWeight = FontWeight.Bold,
                 )
             }
@@ -410,13 +411,13 @@ private fun LyricsControls(
             Text(
                 text = formatTime(positionMs),
                 color = Color.White.copy(alpha = 0.75f),
-                fontSize = 12.sp,
+                fontSize = TextSize.sm,
                 modifier = Modifier.weight(1f),
             )
             Text(
                 text = formatTime(durationMs),
                 color = Color.White.copy(alpha = 0.75f),
-                fontSize = 12.sp,
+                fontSize = TextSize.sm,
             )
         }
         Row(

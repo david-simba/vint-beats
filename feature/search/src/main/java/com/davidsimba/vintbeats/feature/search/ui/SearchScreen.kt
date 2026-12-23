@@ -1,5 +1,6 @@
 package com.davidsimba.vintbeats.feature.search.ui
 
+import com.davidsimba.vintbeats.core.designsystem.theme.TextSize
 import com.davidsimba.vintbeats.core.designsystem.theme.VintTheme
 import com.davidsimba.vintbeats.core.designsystem.theme.Spacing
 import androidx.compose.foundation.ExperimentalFoundationApi
@@ -64,7 +65,7 @@ fun SearchScreen(
                 Text(
                     text = stringResource(R.string.search_title),
                     color = VintTheme.colors.ink,
-                    fontSize = 28.sp,
+                    fontSize = TextSize.xxxl,
                     fontWeight = FontWeight.ExtraBold,
                     modifier = Modifier.padding(start = 20.dp, end = 20.dp, top = 16.dp, bottom = 16.dp)
                 )

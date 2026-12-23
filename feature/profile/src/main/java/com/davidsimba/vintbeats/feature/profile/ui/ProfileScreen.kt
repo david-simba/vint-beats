@@ -1,5 +1,6 @@
 package com.davidsimba.vintbeats.feature.profile.ui
 
+import com.davidsimba.vintbeats.core.designsystem.theme.TextSize
 import com.davidsimba.vintbeats.core.designsystem.theme.VintTheme
 import com.davidsimba.vintbeats.core.designsystem.theme.Spacing
 import com.davidsimba.vintbeats.core.designsystem.theme.Radius
@@ -123,7 +124,7 @@ fun ProfileScreen(
             Text(
                 text = stringResource(R.string.profile_title),
                 color = VintTheme.colors.ink,
-                fontSize = 28.sp,
+                fontSize = TextSize.xxxl,
                 fontWeight = FontWeight.ExtraBold,
             )
         }
@@ -142,7 +143,7 @@ fun ProfileScreen(
                 Text(
                     text = name,
                     color = VintTheme.colors.ink,
-                    fontSize = 22.sp,
+                    fontSize = TextSize.xxl,
                     fontWeight = FontWeight.ExtraBold,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
@@ -311,7 +312,7 @@ fun ProfileScreen(
                 append(stringResource(R.string.profile_by_studio_suffix))
             },
             color = Color(0xFF8E8E93),
-            fontSize = 13.sp,
+            fontSize = TextSize.md,
             textAlign = TextAlign.Center,
             modifier = Modifier
                 .fillMaxWidth()

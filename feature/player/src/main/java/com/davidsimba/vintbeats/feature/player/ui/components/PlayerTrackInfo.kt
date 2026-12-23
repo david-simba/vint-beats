@@ -1,5 +1,6 @@
 package com.davidsimba.vintbeats.feature.player.ui.components
 
+import com.davidsimba.vintbeats.core.designsystem.theme.TextSize
 import com.davidsimba.vintbeats.core.designsystem.theme.VintTheme
 import com.davidsimba.vintbeats.core.designsystem.theme.Spacing
 import androidx.compose.foundation.background
@@ -59,7 +60,7 @@ fun PlayerTrackInfo(
             Text(
                 text = title,
                 color = VintTheme.colors.ink,
-                fontSize = 20.sp,
+                fontSize = TextSize.xl,
                 fontWeight = FontWeight.Bold,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis
@@ -69,7 +70,7 @@ fun PlayerTrackInfo(
                 text = artist,
                 onClick = onArtistClick,
                 color = VintTheme.colors.ink.copy(alpha = if (onArtistClick != null) 1f else 0.7f),
-                fontSize = 14.sp,
+                fontSize = TextSize.md,
             )
             Spacer(Modifier.height(12.dp))
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -132,7 +133,7 @@ private fun SectionPill(
             Text(
                 text = text,
                 color = Color.White,
-                fontSize = 13.sp,
+                fontSize = TextSize.md,
                 fontWeight = FontWeight.Bold,
             )
         }

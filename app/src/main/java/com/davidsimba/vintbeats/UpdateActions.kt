@@ -1,5 +1,6 @@
 package com.davidsimba.vintbeats
 
+import com.davidsimba.vintbeats.core.designsystem.theme.TextSize
 import com.davidsimba.vintbeats.core.designsystem.theme.VintTheme
 import com.davidsimba.vintbeats.core.designsystem.theme.Spacing
 import androidx.compose.foundation.background
@@ -77,7 +78,7 @@ private fun DownloadProgress(download: DownloadState.Downloading) {
     val fraction = if (download.total > 0) download.bytes.toFloat() / download.total else 0f
     Column(Modifier.fillMaxWidth()) {
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-            Text(stringResource(R.string.update_downloading), color = VintTheme.colors.muted, fontSize = 13.sp)
+            Text(stringResource(R.string.update_downloading), color = VintTheme.colors.muted, fontSize = TextSize.md)
             val mb = download.bytes / 1_048_576f
             Text(
                 text = if (download.total > 0) {
@@ -89,7 +90,7 @@ private fun DownloadProgress(download: DownloadState.Downloading) {
                     stringResource(R.string.update_progress_unknown, mb)
                 },
                 color = VintTheme.colors.muted,
-                fontSize = 13.sp,
+                fontSize = TextSize.md,
             )
         }
         Box(
@@ -112,7 +113,7 @@ private fun Hint(text: String) {
     Text(
         text = text,
         color = VintTheme.colors.muted.copy(alpha = 0.8f),
-        fontSize = 12.sp,
+        fontSize = TextSize.sm,
         textAlign = TextAlign.Center,
         modifier = Modifier.fillMaxWidth().padding(bottom = Spacing.md),
     )
@@ -130,7 +131,7 @@ private fun PrimaryButton(text: String, onClick: () -> Unit) {
             .padding(horizontal = Spacing.lg, vertical = Spacing.md),
         contentAlignment = Alignment.Center,
     ) {
-        Text(text, color = VintTheme.colors.onAccent, fontSize = 16.sp, fontWeight = FontWeight.Bold)
+        Text(text, color = VintTheme.colors.onAccent, fontSize = TextSize.lg, fontWeight = FontWeight.Bold)
     }
 }
 
@@ -144,6 +145,6 @@ private fun SecondaryButton(text: String, onClick: () -> Unit) {
             .clickable(role = Role.Button, onClick = onClick),
         contentAlignment = Alignment.Center,
     ) {
-        Text(text, color = VintTheme.colors.muted, fontSize = 15.sp, fontWeight = FontWeight.Medium)
+        Text(text, color = VintTheme.colors.muted, fontSize = TextSize.lg, fontWeight = FontWeight.Medium)
     }
 }

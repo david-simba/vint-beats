@@ -1,5 +1,6 @@
 package com.davidsimba.vintbeats.feature.player.ui.components
 
+import com.davidsimba.vintbeats.core.designsystem.theme.TextSize
 import com.davidsimba.vintbeats.core.designsystem.theme.VintTheme
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -47,14 +48,14 @@ fun PlayerTopBar(
                 Text(
                     text = stringResource(R.string.playing_from_label),
                     color = VintTheme.colors.ink.copy(alpha = 0.6f),
-                    fontSize = 11.sp,
+                    fontSize = TextSize.xs,
                     fontWeight = FontWeight.Normal,
                 )
                 ClickableText(
                     text = playingFromName,
                     onClick = onPlayingFromClick,
                     color = VintTheme.colors.ink,
-                    fontSize = 13.sp,
+                    fontSize = TextSize.md,
                     fontWeight = FontWeight.SemiBold,
                 )
             }

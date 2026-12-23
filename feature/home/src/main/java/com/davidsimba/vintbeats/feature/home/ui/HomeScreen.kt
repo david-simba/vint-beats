@@ -1,5 +1,6 @@
 package com.davidsimba.vintbeats.feature.home.ui
 
+import com.davidsimba.vintbeats.core.designsystem.theme.TextSize
 import com.davidsimba.vintbeats.core.designsystem.theme.VintTheme
 import com.davidsimba.vintbeats.core.designsystem.theme.Spacing
 import androidx.compose.foundation.background
@@ -127,7 +128,7 @@ fun HomeScreen(
                 Text(
                     text = stringResource(R.string.home_empty),
                     color = VintTheme.colors.muted,
-                    fontSize = 14.sp,
+                    fontSize = TextSize.md,
                     modifier = Modifier
                         .align(Alignment.Center)
                         .padding(Spacing.xxxl)

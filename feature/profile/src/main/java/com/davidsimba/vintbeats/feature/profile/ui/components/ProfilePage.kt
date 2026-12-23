@@ -1,5 +1,6 @@
 package com.davidsimba.vintbeats.feature.profile.ui.components
 
+import com.davidsimba.vintbeats.core.designsystem.theme.TextSize
 import androidx.compose.runtime.ReadOnlyComposable
 import com.davidsimba.vintbeats.core.designsystem.theme.VintTheme
 import com.davidsimba.vintbeats.core.designsystem.theme.Spacing
@@ -83,7 +84,7 @@ fun ProfilePage(
             Text(
                 text = title,
                 color = PageText,
-                fontSize = 28.sp,
+                fontSize = TextSize.xxxl,
                 fontWeight = FontWeight.ExtraBold,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
@@ -114,7 +115,7 @@ fun LegalPage(
         Text(
             text = lastUpdated,
             color = PageDim,
-            fontSize = 12.sp,
+            fontSize = TextSize.sm,
             fontWeight = FontWeight.Bold,
             modifier = Modifier.padding(bottom = 20.dp),
         )
@@ -122,14 +123,14 @@ fun LegalPage(
             Text(
                 text = sectionTitle,
                 color = PageText,
-                fontSize = 16.sp,
+                fontSize = TextSize.lg,
                 fontWeight = FontWeight.ExtraBold,
             )
             Spacer(Modifier.height(6.dp))
             Text(
                 text = body,
                 color = PageMuted,
-                fontSize = 14.sp,
+                fontSize = TextSize.md,
                 lineHeight = 21.sp,
             )
             Spacer(Modifier.height(22.dp))
@@ -152,7 +153,7 @@ fun ProfilePrimaryButton(text: String, onClick: () -> Unit, enabled: Boolean = t
         Text(
             text = text,
             color = if (enabled) PageBg else PageDim,
-            fontSize = 16.sp,
+            fontSize = TextSize.lg,
             fontWeight = FontWeight.ExtraBold,
         )
     }

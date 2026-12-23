@@ -1,5 +1,6 @@
 package com.davidsimba.vintbeats.feature.artist.ui.components
 
+import com.davidsimba.vintbeats.core.designsystem.theme.TextSize
 import com.davidsimba.vintbeats.core.designsystem.theme.VintTheme
 import com.davidsimba.vintbeats.core.designsystem.theme.Spacing
 import com.davidsimba.vintbeats.core.designsystem.theme.Radius
@@ -72,7 +73,7 @@ fun ArtistTop5Section(
         Text(
             text = stringResource(R.string.artist_top5_title, artistName),
             color = Color.White,
-            fontSize = 20.sp,
+            fontSize = TextSize.xl,
             fontWeight = FontWeight.ExtraBold,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
@@ -159,7 +160,7 @@ private fun Top5Row(
                 Text(
                     text = track.title,
                     color = VintTheme.colors.ink,
-                    fontSize = 15.sp,
+                    fontSize = TextSize.lg,
                     fontWeight = FontWeight.Bold,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
@@ -167,7 +168,7 @@ private fun Top5Row(
                 Text(
                     text = track.artist,
                     color = VintTheme.colors.muted,
-                    fontSize = 13.sp,
+                    fontSize = TextSize.md,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                 )

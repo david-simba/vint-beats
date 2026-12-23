@@ -1,5 +1,6 @@
 package com.davidsimba.vintbeats.core.designsystem.components.collection
 
+import com.davidsimba.vintbeats.core.designsystem.theme.TextSize
 import com.davidsimba.vintbeats.core.designsystem.theme.VintTheme
 import com.davidsimba.vintbeats.core.designsystem.theme.Spacing
 import androidx.compose.ui.semantics.semantics
@@ -133,7 +134,7 @@ fun CollectionHeader(
                 Text(
                     text = title,
                     color = VintTheme.colors.ink,
-                    fontSize = 28.sp,
+                    fontSize = TextSize.xxxl,
                     fontWeight = FontWeight.Black,
                     maxLines = 2,
                     overflow = TextOverflow.Ellipsis
@@ -143,7 +144,7 @@ fun CollectionHeader(
                     Text(
                         text = subtitle,
                         color = VintTheme.colors.ink.copy(alpha = 0.7f),
-                        fontSize = 14.sp,
+                        fontSize = TextSize.md,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis
                     )

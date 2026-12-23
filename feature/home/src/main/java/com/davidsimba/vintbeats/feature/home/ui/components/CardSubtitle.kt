@@ -1,5 +1,6 @@
 package com.davidsimba.vintbeats.feature.home.ui.components
 
+import com.davidsimba.vintbeats.core.designsystem.theme.TextSize
 import com.davidsimba.vintbeats.core.designsystem.theme.VintTheme
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.height
@@ -17,7 +18,7 @@ fun CardSubtitle(text: String) {
     Text(
         text = text,
         color = VintTheme.colors.muted,
-        fontSize = 12.sp,
+        fontSize = TextSize.sm,
         maxLines = 2,
         overflow = TextOverflow.Ellipsis,
         modifier = Modifier.width(175.dp)

@@ -1,5 +1,6 @@
 package com.davidsimba.vintbeats.core.designsystem.components.cards
 
+import com.davidsimba.vintbeats.core.designsystem.theme.TextSize
 import com.davidsimba.vintbeats.core.designsystem.theme.VintTheme
 import com.davidsimba.vintbeats.core.designsystem.theme.Spacing
 import com.davidsimba.vintbeats.core.designsystem.theme.Radius
@@ -105,7 +106,7 @@ fun PlaylistCard(
         Text(
             text = stringResource(R.string.mix_this_is),
             color = VintTheme.colors.ink,
-            fontSize = 12.sp,
+            fontSize = TextSize.sm,
             fontWeight = FontWeight.SemiBold,
             textAlign = TextAlign.Center,
             modifier = Modifier
@@ -136,7 +137,7 @@ fun PlaylistCard(
         Text(
             text = name,
             color = VintTheme.colors.page,
-            fontSize = 14.sp,
+            fontSize = TextSize.md,
             fontWeight = FontWeight.ExtraBold,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,

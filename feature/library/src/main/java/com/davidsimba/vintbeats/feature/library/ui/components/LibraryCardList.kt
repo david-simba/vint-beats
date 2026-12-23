@@ -1,5 +1,6 @@
 package com.davidsimba.vintbeats.feature.library.ui.components
 
+import com.davidsimba.vintbeats.core.designsystem.theme.TextSize
 import androidx.compose.runtime.ReadOnlyComposable
 import com.davidsimba.vintbeats.core.designsystem.theme.VintTheme
 import com.davidsimba.vintbeats.core.designsystem.theme.Spacing
@@ -88,7 +89,7 @@ internal fun LibraryCardList(
             Text(
                 text = title,
                 color = LibraryPrimary,
-                fontSize = 15.sp,
+                fontSize = TextSize.lg,
                 fontWeight = FontWeight.Bold,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
@@ -96,7 +97,7 @@ internal fun LibraryCardList(
             Text(
                 text = subtitle,
                 color = LibrarySecondary,
-                fontSize = 13.sp,
+                fontSize = TextSize.md,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )

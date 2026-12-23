@@ -1,5 +1,6 @@
 package com.davidsimba.vintbeats.core.designsystem.components.feedback
 
+import com.davidsimba.vintbeats.core.designsystem.theme.TextSize
 import com.davidsimba.vintbeats.core.designsystem.theme.VintTheme
 import com.davidsimba.vintbeats.core.designsystem.theme.Spacing
 import androidx.compose.foundation.clickable
@@ -63,6 +64,6 @@ fun BottomSheetMenuItem(
             modifier = Modifier.size(22.dp)
         )
         Spacer(Modifier.width(16.dp))
-        Text(text = label, fontSize = 16.sp, color = VintTheme.colors.ink.copy(alpha = alpha))
+        Text(text = label, fontSize = TextSize.lg, color = VintTheme.colors.ink.copy(alpha = alpha))
     }
 }

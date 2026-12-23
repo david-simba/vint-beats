@@ -1,5 +1,6 @@
 package com.davidsimba.vintbeats.core.designsystem.components.cards
 
+import com.davidsimba.vintbeats.core.designsystem.theme.TextSize
 import com.davidsimba.vintbeats.core.designsystem.theme.VintTheme
 import com.davidsimba.vintbeats.core.designsystem.theme.Spacing
 import com.davidsimba.vintbeats.core.designsystem.theme.Radius
@@ -72,7 +73,7 @@ fun RadioCard(
             Text(
                 text = stringResource(R.string.home_radio),
                 color = VintTheme.colors.ink,
-                fontSize = 12.sp,
+                fontSize = TextSize.sm,
                 fontWeight = FontWeight.ExtraBold,
             )
         }
@@ -111,7 +112,7 @@ fun RadioCard(
         Text(
             text = artistName,
             color = VintTheme.colors.ink,
-            fontSize = 14.sp,
+            fontSize = TextSize.md,
             fontWeight = FontWeight.ExtraBold,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,

@@ -1,5 +1,6 @@
 package com.davidsimba.vintbeats.core.designsystem.components.inputs
 
+import com.davidsimba.vintbeats.core.designsystem.theme.TextSize
 import com.davidsimba.vintbeats.core.designsystem.theme.VintTheme
 import com.davidsimba.vintbeats.core.designsystem.theme.Spacing
 import com.davidsimba.vintbeats.core.designsystem.theme.Radius
@@ -46,7 +47,7 @@ fun TextField(
     keyboardActions: KeyboardActions = KeyboardActions.Default,
 ) {
     Column(modifier = modifier.fillMaxWidth()) {
-        Text(text = label, color = Color(0xFFD4D4D8), fontSize = 13.sp, fontWeight = FontWeight.Bold)
+        Text(text = label, color = Color(0xFFD4D4D8), fontSize = TextSize.md, fontWeight = FontWeight.Bold)
         Spacer(Modifier.height(8.dp))
         BasicTextField(
             value = value,

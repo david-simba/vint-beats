@@ -1,5 +1,6 @@
 package com.davidsimba.vintbeats.feature.home.ui.components
 
+import com.davidsimba.vintbeats.core.designsystem.theme.TextSize
 import com.davidsimba.vintbeats.core.designsystem.theme.VintTheme
 import com.davidsimba.vintbeats.core.designsystem.theme.Spacing
 import com.davidsimba.vintbeats.core.designsystem.R as DsR
@@ -31,7 +32,7 @@ fun ArtistRadioSection(
         Text(
             text = stringResource(DsR.string.home_radio),
             color = VintTheme.colors.ink,
-            fontSize = 20.sp,
+            fontSize = TextSize.xl,
             fontWeight = FontWeight.ExtraBold,
             modifier = Modifier.padding(start = 20.dp, end = 20.dp, bottom = 12.dp)
         )

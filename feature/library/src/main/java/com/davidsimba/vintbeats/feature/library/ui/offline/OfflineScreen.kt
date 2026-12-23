@@ -1,5 +1,6 @@
 package com.davidsimba.vintbeats.feature.library.ui.offline
 
+import com.davidsimba.vintbeats.core.designsystem.theme.TextSize
 import com.davidsimba.vintbeats.core.designsystem.theme.VintTheme
 import com.davidsimba.vintbeats.core.designsystem.theme.Spacing
 import com.davidsimba.vintbeats.core.designsystem.theme.Radius
@@ -85,7 +86,7 @@ fun OfflineScreen(
                             Text(
                                 text = stringResource(DsR.string.offline_recent_empty),
                                 color = VintTheme.colors.muted,
-                                fontSize = 14.sp,
+                                fontSize = TextSize.md,
                                 textAlign = TextAlign.Center,
                             )
                         }

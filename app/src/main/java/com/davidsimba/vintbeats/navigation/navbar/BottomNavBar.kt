@@ -1,5 +1,6 @@
 package com.davidsimba.vintbeats.navigation.navbar
 
+import com.davidsimba.vintbeats.core.designsystem.theme.TextSize
 import com.davidsimba.vintbeats.core.designsystem.theme.VintTheme
 import com.davidsimba.vintbeats.core.designsystem.theme.Spacing
 import com.davidsimba.vintbeats.core.designsystem.theme.Radius
@@ -126,7 +127,7 @@ fun BottomNavBar(navController: NavController, djLive: Boolean = false) {
                 Text(
                     text = label,
                     color = tint,
-                    fontSize = 10.sp,
+                    fontSize = TextSize.xs,
                     fontWeight = if (selected) FontWeight.Bold else FontWeight.Normal
                 )
             }

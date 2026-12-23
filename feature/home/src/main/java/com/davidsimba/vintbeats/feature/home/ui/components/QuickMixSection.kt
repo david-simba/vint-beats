@@ -1,5 +1,6 @@
 package com.davidsimba.vintbeats.feature.home.ui.components
 
+import com.davidsimba.vintbeats.core.designsystem.theme.TextSize
 import com.davidsimba.vintbeats.core.designsystem.theme.VintTheme
 import com.davidsimba.vintbeats.core.designsystem.theme.Spacing
 import com.davidsimba.vintbeats.core.designsystem.theme.Radius
@@ -57,7 +58,7 @@ fun QuickMixSection(
             Text(
                 text = stringResource(R.string.home_seleccion_rapida),
                 color = VintTheme.colors.ink,
-                fontSize = 20.sp,
+                fontSize = TextSize.xl,
                 fontWeight = FontWeight.ExtraBold,
             )
             if (tracks.size > COLLAPSED_COUNT) {
@@ -71,7 +72,7 @@ fun QuickMixSection(
                     Text(
                         text = stringResource(R.string.home_ver_todo),
                         color = VintTheme.colors.muted,
-                        fontSize = 14.sp,
+                        fontSize = TextSize.md,
                         fontWeight = FontWeight.SemiBold,
                     )
                 }
@@ -115,7 +116,7 @@ internal fun ParaTiRow(
             Text(
                 text = track.title,
                 color = VintTheme.colors.ink,
-                fontSize = 15.sp,
+                fontSize = TextSize.lg,
                 fontWeight = FontWeight.Bold,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
@@ -123,7 +124,7 @@ internal fun ParaTiRow(
             Text(
                 text = track.artist,
                 color = VintTheme.colors.muted,
-                fontSize = 13.sp,
+                fontSize = TextSize.md,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )

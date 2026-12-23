@@ -1,5 +1,6 @@
 package com.davidsimba.vintbeats.feature.library.ui.components
 
+import com.davidsimba.vintbeats.core.designsystem.theme.TextSize
 import com.davidsimba.vintbeats.core.designsystem.theme.Radius
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -79,7 +80,7 @@ internal fun LibraryCardGrid(
         Text(
             text = title,
             color = LibraryPrimary,
-            fontSize = 14.sp,
+            fontSize = TextSize.md,
             fontWeight = FontWeight.Bold,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
@@ -87,7 +88,7 @@ internal fun LibraryCardGrid(
         Text(
             text = subtitle,
             color = LibrarySecondary,
-            fontSize = 12.sp,
+            fontSize = TextSize.sm,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
         )
