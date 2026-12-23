@@ -102,4 +102,8 @@
     <string name="profile_updates_failed">No se pudo comprobar. Toca para reintentar</string>
     <string name="profile_updates_available">Existe una actualización · versión %1$s</string>
     <string name="profile_updates_badge">Nueva</string>
+    <string name="profile_by_studio_prefix">"by "</string>
+    <string name="profile_by_studio_name">DS Studio</string>
+    <string name="profile_by_studio_suffix">" · David Simba"</string>
+    <string name="profile_by_studio_open">Abrir la página de DS Studio</string>
 </resources>

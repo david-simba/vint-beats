@@ -1,5 +1,14 @@
 package com.davidsimba.vintbeats.feature.profile.ui
 
+import androidx.compose.ui.text.withStyle
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.draw.clip
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -154,25 +163,6 @@ fun ProfileScreen(
                 subtitle = stringResource(R.string.profile_import_subtitle),
                 onClick = onNavigateToImport,
             )
-            ProfileRowDivider()
-            ProfileIconNavRow(
-                icon = Icons.Rounded.SystemUpdate,
-                title = stringResource(R.string.profile_updates_title),
-                subtitle = when (val u = update) {
-                    UpdateState.Checking -> stringResource(R.string.profile_updates_checking)
-                    UpdateState.UpToDate -> stringResource(R.string.profile_updates_up_to_date)
-                    UpdateState.Failed -> stringResource(R.string.profile_updates_failed)
-                    is UpdateState.Available -> stringResource(R.string.profile_updates_available, u.version)
-                },
-                badge = if (update is UpdateState.Available) stringResource(R.string.profile_updates_badge) else null,
-                onClick = {
-                    when (update) {
-                        is UpdateState.Available -> viewModel.showUpdate()
-                        UpdateState.Checking -> Unit
-                        else -> viewModel.checkForUpdate()
-                    }
-                },
-            )
         }
 
         Spacer(Modifier.height(24.dp))
@@ -201,6 +191,25 @@ fun ProfileScreen(
         ProfileSectionTitle(stringResource(R.string.about_section_support))
         ProfileCard {
             ProfileIconNavRow(
+                icon = Icons.Rounded.SystemUpdate,
+                title = stringResource(R.string.profile_updates_title),
+                subtitle = when (val u = update) {
+                    UpdateState.Checking -> stringResource(R.string.profile_updates_checking)
+                    UpdateState.UpToDate -> stringResource(R.string.profile_updates_up_to_date)
+                    UpdateState.Failed -> stringResource(R.string.profile_updates_failed)
+                    is UpdateState.Available -> stringResource(R.string.profile_updates_available, u.version)
+                },
+                badge = if (update is UpdateState.Available) stringResource(R.string.profile_updates_badge) else null,
+                onClick = {
+                    when (update) {
+                        is UpdateState.Available -> viewModel.showUpdate()
+                        UpdateState.Checking -> Unit
+                        else -> viewModel.checkForUpdate()
+                    }
+                },
+            )
+            ProfileRowDivider()
+            ProfileIconNavRow(
                 icon = Icons.Rounded.Share,
                 title = stringResource(R.string.about_share_title),
                 subtitle = stringResource(R.string.about_share_subtitle),
@@ -227,13 +236,6 @@ fun ProfileScreen(
             )
             ProfileRowDivider()
             ProfileIconNavRow(
-                icon = Icons.Rounded.Code,
-                title = stringResource(R.string.profile_github_title),
-                subtitle = stringResource(R.string.profile_github_subtitle),
-                onClick = { uriHandler.openUri("https://github.com/david-simba/vint-beats") },
-            )
-            ProfileRowDivider()
-            ProfileIconNavRow(
                 icon = Icons.Rounded.PrivacyTip,
                 title = stringResource(R.string.about_privacy_title),
                 subtitle = stringResource(R.string.about_privacy_subtitle),
@@ -246,6 +248,36 @@ fun ProfileScreen(
                 subtitle = stringResource(R.string.about_terms_subtitle),
                 onClick = onNavigateToTerms,
             )
+            ProfileRowDivider()
+            ProfileIconNavRow(
+                icon = Icons.Rounded.Code,
+                title = stringResource(R.string.profile_github_title),
+                subtitle = stringResource(R.string.profile_github_subtitle),
+                onClick = { uriHandler.openUri("https://github.com/david-simba/vint-beats") },
+            )
         }
+
+        Text(
+            text = buildAnnotatedString {
+                append(stringResource(R.string.profile_by_studio_prefix))
+                withStyle(SpanStyle(color = Color(0xFFF4F4F5), fontWeight = FontWeight.Bold)) {
+                    append(stringResource(R.string.profile_by_studio_name))
+                }
+                append(stringResource(R.string.profile_by_studio_suffix))
+            },
+            color = Color(0xFF8E8E93),
+            fontSize = 13.sp,
+            textAlign = TextAlign.Center,
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(top = 28.dp)
+                .clip(RoundedCornerShape(8.dp))
+                .clickable(role = Role.Button, onClickLabel = stringResource(R.string.profile_by_studio_open)) {
+                    uriHandler.openUri(STUDIO_URL)
+                }
+                .padding(vertical = 8.dp),
+        )
     }
 }
+
+private const val STUDIO_URL = "https://ds-studio-ec.vercel.app"
