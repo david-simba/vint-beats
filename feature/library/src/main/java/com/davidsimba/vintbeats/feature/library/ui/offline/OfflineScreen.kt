@@ -77,7 +77,6 @@ fun OfflineScreen(
                 Column(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .clip(RoundedCornerShape(topStart = Radius.lg, topEnd = Radius.lg)),
                 ) {
                     if (tracks.isEmpty()) {
                         Box(

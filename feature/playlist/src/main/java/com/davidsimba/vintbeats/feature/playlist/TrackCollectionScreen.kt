@@ -114,8 +114,6 @@ fun TrackCollectionScreen(
                 Column(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .clip(RoundedCornerShape(topStart = Radius.lg, topEnd = Radius.lg))
-                        .background(VintTheme.colors.page)
                 ) {
                     Spacer(Modifier.height(Spacing.sm))
                     tracks.forEachIndexed { index, track ->

@@ -99,7 +99,6 @@ fun FavoritesScreen(
                 Column(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .clip(RoundedCornerShape(topStart = Radius.lg, topEnd = Radius.lg))
                 ) {
                     if (favorites.isEmpty()) {
                         Box(

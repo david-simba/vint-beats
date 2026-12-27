@@ -105,7 +105,6 @@ fun DownloadsScreen(
                 Column(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .clip(RoundedCornerShape(topStart = Radius.lg, topEnd = Radius.lg))
                 ) {
                     if (downloads.isEmpty()) {
                         Box(

@@ -105,7 +105,13 @@ fun CollectionHeader(
         horizontalAlignment = Alignment.CenterHorizontally,
         modifier = modifier
             .fillMaxWidth()
-            .background(Brush.verticalGradient(listOf(tint.copy(alpha = 0.55f), Color.Transparent)))
+            .background(
+                Brush.verticalGradient(
+                    0f to tint.copy(alpha = 0.55f),
+                    0.55f to tint.copy(alpha = 0.22f),
+                    1f to Color.Transparent,
+                )
+            )
             .statusBarsPadding()
             .padding(top = 64.dp, bottom = Spacing.lg)
             .padding(horizontal = Spacing.xl),

@@ -136,8 +136,6 @@ fun UserPlaylistScreen(
                 Column(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .clip(RoundedCornerShape(topStart = Radius.lg, topEnd = Radius.lg))
-                        .background(VintTheme.colors.page),
                 ) {
                     if (playlist?.tracks.isNullOrEmpty()) {
                         Column(
