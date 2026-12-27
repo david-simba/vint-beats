@@ -102,4 +102,8 @@
     <string name="jam_not_allowed">Not available during a Jam</string>
     <string name="jam_failed">Couldn\'t send that to the room</string>
     <string name="jam_ended">The room has ended</string>
+    <string name="dj_beta_badge">BETA</string>
+    <string name="dj_beta_title">Beta service</string>
+    <string name="dj_beta_message">Vint Radio is in beta and it sometimes does not work: it runs on free AI models, which can be slow, fail or be unavailable for a while. Try again in a moment.</string>
+    <string name="dj_beta_ok">Got it</string>
 </resources>
