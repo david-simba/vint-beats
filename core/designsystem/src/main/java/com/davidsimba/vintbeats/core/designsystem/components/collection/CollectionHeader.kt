@@ -85,6 +85,8 @@ fun CollectionHeader(
     imageUrls: List<String> = emptyList(),
     placeholderIcon: ImageVector,
     iconTint: Color = VintTheme.colors.ink,
+    /** La portada sin imagen se pinta con el color de acento y el icono en blanco (como el cuadro de "Para ti" en Inicio). */
+    accentPlaceholder: Boolean = false,
     isPlaying: Boolean = false,
     onPlayAll: (() -> Unit)? = null,
     /** Si no es null aparece el botón Aleatorio. */
@@ -144,10 +146,18 @@ fun CollectionHeader(
                     else -> Box(
                         modifier = Modifier
                             .fillMaxSize()
-                            .background(Brush.radialGradient(listOf(iconTint.copy(alpha = 0.18f), VintTheme.colors.surface))),
+                            .background(
+                                if (accentPlaceholder) Brush.linearGradient(listOf(VintTheme.colors.accent, VintTheme.colors.accentDeep))
+                                else Brush.radialGradient(listOf(iconTint.copy(alpha = 0.18f), VintTheme.colors.surface))
+                            ),
                         contentAlignment = Alignment.Center,
                     ) {
-                        Icon(placeholderIcon, contentDescription = null, tint = iconTint.copy(alpha = 0.5f), modifier = Modifier.size(72.dp))
+                        Icon(
+                            placeholderIcon,
+                            contentDescription = null,
+                            tint = if (accentPlaceholder) VintTheme.colors.onAccent else iconTint.copy(alpha = 0.5f),
+                            modifier = Modifier.size(if (accentPlaceholder) 88.dp else 72.dp),
+                        )
                     }
                 }
             }

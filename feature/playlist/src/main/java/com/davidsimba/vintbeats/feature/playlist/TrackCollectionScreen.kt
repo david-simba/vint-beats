@@ -92,7 +92,7 @@ fun TrackCollectionScreen(
                     subtitle = collection.subtitle,
                     imageUrl = collection.imageUrl,
                     imageUrls = collection.imageUrls,
-                    iconTint = if (collection.icon == CollectionIcon.ForYou) VintTheme.colors.accentLight else VintTheme.colors.ink,
+                    accentPlaceholder = collection.icon == CollectionIcon.ForYou,
                     placeholderIcon = if (collection.icon == CollectionIcon.ForYou) Icons.Rounded.AutoAwesome else Icons.Rounded.LibraryMusic,
                     isPlaying = playbackState.isPlayingFrom(trackIds),
                     onPlayAll = if (tracks.isNotEmpty()) {
