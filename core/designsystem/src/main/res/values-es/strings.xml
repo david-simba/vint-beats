@@ -42,4 +42,8 @@
     <string name="action_downloaded_all">Descargado</string>
     <string name="action_save_to_library">Guardar en la biblioteca</string>
     <string name="action_remove_from_library">Quitar de la biblioteca</string>
+    <string name="action_play">Reproducir</string>
+    <string name="action_pause">Pausar</string>
+    <string name="action_shuffle">Aleatorio</string>
+    <string name="collection_radio_title">Radio de %1$s</string>
 </resources>

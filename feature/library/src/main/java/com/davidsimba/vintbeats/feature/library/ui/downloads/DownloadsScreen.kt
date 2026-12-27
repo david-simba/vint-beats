@@ -95,7 +95,10 @@ fun DownloadsScreen(
                     isPlaying = playbackState.isPlayingFrom(completedDownloads.map { it.trackId }),
                     onPlayAll = if (completedDownloads.isNotEmpty()) {
                         { onPlayAll(completedDownloads) }
-                    } else null
+                    } else null,
+                    onShuffle = if (completedDownloads.isNotEmpty()) {
+                        { onPlayAll(completedDownloads.shuffled()) }
+                    } else null,
                 )
             }
             item {

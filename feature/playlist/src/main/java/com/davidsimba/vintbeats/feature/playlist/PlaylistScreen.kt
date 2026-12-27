@@ -122,6 +122,12 @@ fun PlaylistScreen(
                                     onPlayAll(detail.tracks)
                                 }
                             } else null,
+                            onShuffle = if (detail.tracks.isNotEmpty()) {
+                                {
+                                    playbackState.notifyPlaying(detail.title)
+                                    onPlayAll(detail.tracks.shuffled())
+                                }
+                            } else null,
                             onDownloadAll = if (detail.tracks.isNotEmpty()) {
                                 { trackActionsViewModel.downloadAll(detail.tracks) }
                             } else null,

@@ -70,6 +70,7 @@ fun OfflineScreen(
                     placeholderIcon = Icons.Rounded.CloudOff,
                     isPlaying = playbackState.isPlayingFrom(tracks.map { it.id }),
                     onPlayAll = if (tracks.isNotEmpty()) ({ onPlayAll(tracks) }) else null,
+                    onShuffle = if (tracks.isNotEmpty()) ({ onPlayAll(tracks.shuffled()) }) else null,
                 )
             }
             item {

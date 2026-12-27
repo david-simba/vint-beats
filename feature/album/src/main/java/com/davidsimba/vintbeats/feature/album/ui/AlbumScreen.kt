@@ -125,6 +125,13 @@ fun AlbumScreen(
                                     onPlayAlbum(state.album.tracks)
                                 }
                             } else null,
+                            onShuffle = if (state.album.tracks.isNotEmpty()) {
+                                {
+                                    playbackState.notifyPlaying(state.album.title)
+                                    viewModel.notifyPlayed()
+                                    onPlayAlbum(state.album.tracks.shuffled())
+                                }
+                            } else null,
                             onDownloadAll = if (state.album.tracks.isNotEmpty()) {
                                 { trackActionsViewModel.downloadAll(state.album.tracks) }
                             } else null,
