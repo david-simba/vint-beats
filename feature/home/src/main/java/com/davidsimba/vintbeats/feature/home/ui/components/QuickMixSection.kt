@@ -1,7 +1,8 @@
 package com.davidsimba.vintbeats.feature.home.ui.components
 
-import com.davidsimba.vintbeats.core.designsystem.components.background.rememberPaletteColor
-import androidx.compose.ui.graphics.Brush
+import com.davidsimba.vintbeats.core.designsystem.R as DsR
+import com.davidsimba.vintbeats.core.designsystem.components.image.CoverMosaic
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.material.icons.rounded.PlayArrow
 import androidx.compose.foundation.shape.CircleShape
 import com.davidsimba.vintbeats.core.designsystem.theme.TextSize
@@ -82,79 +83,107 @@ fun QuickMixSection(
                 }
             }
         }
-        // La primera canción va destacada; el resto, en filas.
-        visible.firstOrNull()?.let { featured ->
-            ParaTiFeatured(
-                track = featured,
-                onClick = { onTrackSelected(featured, tracks.drop(1)) },
-                modifier = Modifier.padding(horizontal = Spacing.xl, vertical = Spacing.md),
-            )
-        }
-        visible.drop(1).forEachIndexed { i, track ->
-            ParaTiRow(
-                track = track,
-                onClick = { onTrackSelected(track, tracks.drop(i + 2)) },
-                onMenuClick = { onMenuClick(track) },
-            )
+        // Una sola tarjeta: cabecera con el mosaico y "Reproducir", y debajo las canciones.
+        Column(
+            modifier = Modifier
+                .padding(horizontal = Spacing.xl, vertical = Spacing.md)
+                .fillMaxWidth()
+                .clip(RoundedCornerShape(Radius.lg))
+                .background(VintTheme.colors.surface)
+        ) {
+            Row(
+                modifier = Modifier.fillMaxWidth().padding(Spacing.md),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(Spacing.md),
+            ) {
+                CoverMosaic(
+                    covers = tracks.mapNotNull { it.albumImageUrl }.distinct().take(4),
+                    modifier = Modifier
+                        .size(56.dp)
+                        .clip(RoundedCornerShape(Radius.sm))
+                        .background(VintTheme.colors.raised),
+                )
+                Text(
+                    text = stringResource(DsR.string.playlist_count, tracks.size),
+                    color = VintTheme.colors.muted,
+                    fontSize = TextSize.md,
+                    fontWeight = FontWeight.SemiBold,
+                    modifier = Modifier.weight(1f),
+                )
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(Spacing.xs),
+                    modifier = Modifier
+                        .height(44.dp)
+                        .clip(CircleShape)
+                        .background(VintTheme.colors.ink)
+                        .clickable { tracks.firstOrNull()?.let { onTrackSelected(it, tracks.drop(1)) } }
+                        .padding(start = Spacing.md, end = Spacing.lg),
+                ) {
+                    Icon(Icons.Rounded.PlayArrow, contentDescription = null, tint = VintTheme.colors.page, modifier = Modifier.size(22.dp))
+                    Text(
+                        text = stringResource(DsR.string.action_play),
+                        color = VintTheme.colors.page,
+                        fontSize = TextSize.md,
+                        fontWeight = FontWeight.Bold,
+                    )
+                }
+            }
+            visible.forEachIndexed { index, track ->
+                ParaTiCardRow(
+                    track = track,
+                    onClick = { onTrackSelected(track, tracks.drop(index + 1)) },
+                    onMenuClick = { onMenuClick(track) },
+                )
+            }
+            Spacer(Modifier.height(Spacing.xs))
         }
     }
 }
 
-/** Tarjeta grande de la primera canción: portada, título, artista y un botón de play, teñida con el color de la portada. */
+/** Fila compacta para dentro de la tarjeta de "Para ti". */
 @Composable
-private fun ParaTiFeatured(track: Track, onClick: () -> Unit, modifier: Modifier = Modifier) {
-    val tint = rememberPaletteColor(track.albumImageUrl)
-    val shape = RoundedCornerShape(Radius.lg)
+private fun ParaTiCardRow(track: Track, onClick: () -> Unit, onMenuClick: () -> Unit) {
     Row(
-        modifier = modifier
+        modifier = Modifier
             .fillMaxWidth()
-            .clip(shape)
-            .background(Brush.horizontalGradient(listOf(tint, VintTheme.colors.surface)))
+            .height(60.dp)
             .clickable(onClick = onClick)
-            .padding(Spacing.md),
+            .padding(start = Spacing.md),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(Spacing.lg),
+        horizontalArrangement = Arrangement.spacedBy(Spacing.md),
     ) {
         AsyncImage(
             model = track.albumImageUrl,
             contentDescription = null,
             contentScale = ContentScale.Crop,
             modifier = Modifier
-                .size(112.dp)
-                .clip(RoundedCornerShape(Radius.md))
-                .background(VintTheme.colors.surface),
+                .size(44.dp)
+                .clip(RoundedCornerShape(Radius.xs))
+                .background(VintTheme.colors.raised),
         )
         Column(modifier = Modifier.weight(1f)) {
             Text(
                 text = track.title,
                 color = VintTheme.colors.ink,
-                fontSize = TextSize.xl,
-                fontWeight = FontWeight.ExtraBold,
-                maxLines = 2,
+                fontSize = TextSize.md,
+                fontWeight = FontWeight.Bold,
+                maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )
             Text(
                 text = track.artist,
-                color = VintTheme.colors.ink.copy(alpha = 0.7f),
-                fontSize = TextSize.md,
+                color = VintTheme.colors.muted,
+                fontSize = TextSize.sm,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
-                modifier = Modifier.padding(top = Spacing.xs),
             )
         }
-        Box(
-            contentAlignment = Alignment.Center,
-            modifier = Modifier
-                .padding(end = Spacing.sm)
-                .size(44.dp)
-                .clip(CircleShape)
-                .background(VintTheme.colors.ink),
-        ) {
+        IconButton(onClick = onMenuClick, modifier = Modifier.size(44.dp)) {
             Icon(
-                imageVector = Icons.Rounded.PlayArrow,
-                contentDescription = null,
-                tint = VintTheme.colors.page,
-                modifier = Modifier.size(26.dp),
+                imageVector = Icons.Outlined.MoreVert,
+                contentDescription = stringResource(R.string.home_mas_opciones),
+                tint = VintTheme.colors.muted,
             )
         }
     }
