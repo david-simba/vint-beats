@@ -41,7 +41,7 @@ import coil.compose.AsyncImage
 import com.davidsimba.vintbeats.core.model.Track
 import com.davidsimba.vintbeats.feature.home.R
 
-private const val COLLAPSED_COUNT = 4
+private const val COLLAPSED_COUNT = 5
 
 @Composable
 fun QuickMixSection(
@@ -183,57 +183,6 @@ private fun ParaTiCardRow(track: Track, onClick: () -> Unit, onMenuClick: () -> 
                 text = track.artist,
                 color = VintTheme.colors.muted,
                 fontSize = TextSize.sm,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
-            )
-        }
-        IconButton(onClick = onMenuClick, modifier = Modifier.size(44.dp)) {
-            Icon(
-                imageVector = Icons.Outlined.MoreVert,
-                contentDescription = stringResource(R.string.home_mas_opciones),
-                tint = VintTheme.colors.muted,
-            )
-        }
-    }
-}
-
-@Composable
-internal fun ParaTiRow(
-    track: Track,
-    onClick: () -> Unit,
-    onMenuClick: () -> Unit,
-) {
-    Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .height(60.dp)
-            .clickable(onClick = onClick)
-            .padding(start = Spacing.xl),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(Spacing.md),
-    ) {
-        AsyncImage(
-            model = track.albumImageUrl,
-            contentDescription = null,
-            contentScale = ContentScale.Crop,
-            modifier = Modifier
-                .size(52.dp)
-                .clip(RoundedCornerShape(Radius.sm))
-                .background(VintTheme.colors.surface),
-        )
-        Column(modifier = Modifier.weight(1f)) {
-            Text(
-                text = track.title,
-                color = VintTheme.colors.ink,
-                fontSize = TextSize.lg,
-                fontWeight = FontWeight.Bold,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
-            )
-            Text(
-                text = track.artist,
-                color = VintTheme.colors.muted,
-                fontSize = TextSize.md,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )

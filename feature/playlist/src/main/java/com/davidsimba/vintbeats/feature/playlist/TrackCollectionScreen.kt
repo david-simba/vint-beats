@@ -57,6 +57,8 @@ import com.davidsimba.vintbeats.core.designsystem.components.track.TrackCard
 import com.davidsimba.vintbeats.core.designsystem.R as DsR
 
 import com.davidsimba.vintbeats.core.common.CollectionStash
+import com.davidsimba.vintbeats.core.common.CollectionIcon
+import androidx.compose.material.icons.rounded.AutoAwesome
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -90,7 +92,8 @@ fun TrackCollectionScreen(
                     subtitle = collection.subtitle,
                     imageUrl = collection.imageUrl,
                     imageUrls = collection.imageUrls,
-                    placeholderIcon = Icons.Rounded.LibraryMusic,
+                    iconTint = if (collection.icon == CollectionIcon.ForYou) VintTheme.colors.accentLight else VintTheme.colors.ink,
+                    placeholderIcon = if (collection.icon == CollectionIcon.ForYou) Icons.Rounded.AutoAwesome else Icons.Rounded.LibraryMusic,
                     isPlaying = playbackState.isPlayingFrom(trackIds),
                     onPlayAll = if (tracks.isNotEmpty()) {
                         {

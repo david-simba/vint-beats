@@ -36,7 +36,6 @@ sealed class Screen(val route: String) {
     data object Collection : Screen("collection/{collectionId}") {
         fun route(collectionId: String) = "collection/${Uri.encode(collectionId)}"
     }
-    data object QuickMix : Screen("quick_mix")
     data object Favorites : Screen("favorites")
     data object Downloads : Screen("downloads")
     data object Offline : Screen("offline")

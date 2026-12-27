@@ -3,6 +3,9 @@ package com.davidsimba.vintbeats.core.common
 import com.davidsimba.vintbeats.core.model.Track
 import java.util.concurrent.ConcurrentHashMap
 
+/** Icono que se dibuja en la portada cuando la colección no tiene imagen. */
+enum class CollectionIcon { Music, ForYou }
+
 /** Una lista de canciones ya cargada (la radio de un artista, "Lo mejor de…") que se muestra en su propia pantalla. */
 data class TrackCollection(
     val id: String,
@@ -11,6 +14,7 @@ data class TrackCollection(
     val imageUrl: String?,
     val imageUrls: List<String> = emptyList(),
     val tracks: List<Track>,
+    val icon: CollectionIcon = CollectionIcon.Music,
 )
 
 /**
