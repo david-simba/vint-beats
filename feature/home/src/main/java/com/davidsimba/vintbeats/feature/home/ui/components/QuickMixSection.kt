@@ -1,7 +1,8 @@
 package com.davidsimba.vintbeats.feature.home.ui.components
 
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.material.icons.rounded.AutoAwesome
 import com.davidsimba.vintbeats.core.designsystem.R as DsR
-import com.davidsimba.vintbeats.core.designsystem.components.image.CoverMosaic
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.material.icons.rounded.PlayArrow
 import androidx.compose.foundation.shape.CircleShape
@@ -96,13 +97,20 @@ fun QuickMixSection(
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(Spacing.md),
             ) {
-                CoverMosaic(
-                    covers = tracks.mapNotNull { it.albumImageUrl }.distinct().take(4),
+                Box(
+                    contentAlignment = Alignment.Center,
                     modifier = Modifier
                         .size(56.dp)
-                        .clip(RoundedCornerShape(Radius.sm))
-                        .background(VintTheme.colors.raised),
-                )
+                        .clip(RoundedCornerShape(Radius.md))
+                        .background(Brush.linearGradient(listOf(VintTheme.colors.accent, VintTheme.colors.accentDeep))),
+                ) {
+                    Icon(
+                        imageVector = Icons.Rounded.AutoAwesome,
+                        contentDescription = null,
+                        tint = VintTheme.colors.onAccent,
+                        modifier = Modifier.size(28.dp),
+                    )
+                }
                 Text(
                     text = stringResource(DsR.string.playlist_count, tracks.size),
                     color = VintTheme.colors.muted,
