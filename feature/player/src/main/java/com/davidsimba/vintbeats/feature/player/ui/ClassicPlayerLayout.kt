@@ -120,11 +120,10 @@ fun ClassicPlayerLayout(
         color
     }
 
-    val currentLyricIndex by remember(syncedLyrics) {
-        derivedStateOf {
-            if (syncedLyrics.isEmpty()) -1
-            else syncedLyrics.indexOfLast { it.timeMs <= positionMs }
-        }
+    // positionMs es un valor, no un estado: tiene que ser una clave para que el índice siga a la reproducción.
+    val currentLyricIndex = remember(syncedLyrics, positionMs) {
+        if (syncedLyrics.isEmpty()) -1
+        else syncedLyrics.indexOfLast { it.timeMs <= positionMs }
     }
 
     val outerScrollState = rememberScrollState()
