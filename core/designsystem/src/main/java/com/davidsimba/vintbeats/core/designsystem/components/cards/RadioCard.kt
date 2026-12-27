@@ -56,20 +56,14 @@ fun RadioCard(
             .clickable(onClick = onClick)
     ) {
         Row(
-            horizontalArrangement = Arrangement.SpaceBetween,
+            horizontalArrangement = Arrangement.Center,
             verticalAlignment = Alignment.CenterVertically,
             modifier = Modifier
                 .fillMaxWidth()
                 .align(Alignment.TopStart)
                 .padding(vertical = Spacing.md)
-                .padding(start = Spacing.sm, end = Spacing.md)
+                .padding(horizontal = Spacing.md)
         ) {
-            Image(
-                painter = painterResource(R.drawable.ic_vint_logo),
-                contentDescription = null,
-                colorFilter = ColorFilter.tint(VintTheme.colors.ink, BlendMode.SrcIn),
-                modifier = Modifier.size(32.dp)
-            )
             Text(
                 text = stringResource(R.string.home_radio),
                 color = VintTheme.colors.ink,
