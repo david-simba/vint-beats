@@ -1,5 +1,9 @@
 package com.davidsimba.vintbeats.feature.home.ui.components
 
+import com.davidsimba.vintbeats.core.designsystem.components.background.rememberPaletteColor
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.material.icons.rounded.PlayArrow
+import androidx.compose.foundation.shape.CircleShape
 import com.davidsimba.vintbeats.core.designsystem.theme.TextSize
 import com.davidsimba.vintbeats.core.designsystem.theme.VintTheme
 import com.davidsimba.vintbeats.core.designsystem.theme.Spacing
@@ -78,11 +82,79 @@ fun QuickMixSection(
                 }
             }
         }
-        visible.forEachIndexed { index, track ->
+        // La primera canción va destacada; el resto, en filas.
+        visible.firstOrNull()?.let { featured ->
+            ParaTiFeatured(
+                track = featured,
+                onClick = { onTrackSelected(featured, tracks.drop(1)) },
+                modifier = Modifier.padding(horizontal = Spacing.xl, vertical = Spacing.md),
+            )
+        }
+        visible.drop(1).forEachIndexed { i, track ->
             ParaTiRow(
                 track = track,
-                onClick = { onTrackSelected(track, tracks.drop(index + 1)) },
+                onClick = { onTrackSelected(track, tracks.drop(i + 2)) },
                 onMenuClick = { onMenuClick(track) },
+            )
+        }
+    }
+}
+
+/** Tarjeta grande de la primera canción: portada, título, artista y un botón de play, teñida con el color de la portada. */
+@Composable
+private fun ParaTiFeatured(track: Track, onClick: () -> Unit, modifier: Modifier = Modifier) {
+    val tint = rememberPaletteColor(track.albumImageUrl)
+    val shape = RoundedCornerShape(Radius.lg)
+    Row(
+        modifier = modifier
+            .fillMaxWidth()
+            .clip(shape)
+            .background(Brush.horizontalGradient(listOf(tint, VintTheme.colors.surface)))
+            .clickable(onClick = onClick)
+            .padding(Spacing.md),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(Spacing.lg),
+    ) {
+        AsyncImage(
+            model = track.albumImageUrl,
+            contentDescription = null,
+            contentScale = ContentScale.Crop,
+            modifier = Modifier
+                .size(112.dp)
+                .clip(RoundedCornerShape(Radius.md))
+                .background(VintTheme.colors.surface),
+        )
+        Column(modifier = Modifier.weight(1f)) {
+            Text(
+                text = track.title,
+                color = VintTheme.colors.ink,
+                fontSize = TextSize.xl,
+                fontWeight = FontWeight.ExtraBold,
+                maxLines = 2,
+                overflow = TextOverflow.Ellipsis,
+            )
+            Text(
+                text = track.artist,
+                color = VintTheme.colors.ink.copy(alpha = 0.7f),
+                fontSize = TextSize.md,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+                modifier = Modifier.padding(top = Spacing.xs),
+            )
+        }
+        Box(
+            contentAlignment = Alignment.Center,
+            modifier = Modifier
+                .padding(end = Spacing.sm)
+                .size(44.dp)
+                .clip(CircleShape)
+                .background(VintTheme.colors.ink),
+        ) {
+            Icon(
+                imageVector = Icons.Rounded.PlayArrow,
+                contentDescription = null,
+                tint = VintTheme.colors.page,
+                modifier = Modifier.size(26.dp),
             )
         }
     }
