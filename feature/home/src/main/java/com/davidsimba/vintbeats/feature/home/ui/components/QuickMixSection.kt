@@ -100,15 +100,15 @@ fun QuickMixSection(
                 Box(
                     contentAlignment = Alignment.Center,
                     modifier = Modifier
-                        .size(56.dp)
-                        .clip(RoundedCornerShape(Radius.md))
+                        .size(44.dp)
+                        .clip(RoundedCornerShape(Radius.xs))
                         .background(Brush.linearGradient(listOf(VintTheme.colors.accent, VintTheme.colors.accentDeep))),
                 ) {
                     Icon(
                         imageVector = Icons.Rounded.AutoAwesome,
                         contentDescription = null,
                         tint = VintTheme.colors.onAccent,
-                        modifier = Modifier.size(28.dp),
+                        modifier = Modifier.size(24.dp),
                     )
                 }
                 Text(
