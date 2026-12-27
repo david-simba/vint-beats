@@ -1,5 +1,6 @@
 package com.davidsimba.vintbeats.feature.album.ui
 
+import com.davidsimba.vintbeats.core.designsystem.components.feedback.CollectionSkeleton
 import com.davidsimba.vintbeats.core.designsystem.theme.TextSize
 import com.davidsimba.vintbeats.core.designsystem.theme.VintTheme
 import com.davidsimba.vintbeats.core.designsystem.theme.Spacing
@@ -87,10 +88,7 @@ fun AlbumScreen(
     Box(modifier = Modifier.fillMaxSize()) {
         when (val state = uiState) {
             is AlbumUiState.Loading -> {
-                CircularProgressIndicator(
-                    modifier = Modifier.align(Alignment.Center),
-                    color = VintTheme.colors.muted
-                )
+                CollectionSkeleton()
             }
 
             is AlbumUiState.Error -> {

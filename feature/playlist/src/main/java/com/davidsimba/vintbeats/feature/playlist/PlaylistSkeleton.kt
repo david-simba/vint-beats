@@ -1,5 +1,6 @@
 package com.davidsimba.vintbeats.feature.playlist
 
+import com.davidsimba.vintbeats.core.designsystem.components.feedback.CollectionSkeleton
 import com.davidsimba.vintbeats.core.designsystem.theme.VintTheme
 import com.davidsimba.vintbeats.core.designsystem.theme.Spacing
 import com.davidsimba.vintbeats.core.designsystem.theme.Radius
@@ -28,46 +29,8 @@ import com.davidsimba.vintbeats.core.designsystem.components.feedback.SkeletonBl
 import com.davidsimba.vintbeats.core.designsystem.components.feedback.TrackRowSkeleton
 import com.davidsimba.vintbeats.core.designsystem.components.feedback.shimmerBrush
 
-/** Estado de carga de Playlist: portada con título y play, y la lista de canciones. */
+/** Estado de carga de Playlist: la misma cabecera con vinilo y la lista de canciones. */
 @Composable
 fun PlaylistSkeleton(modifier: Modifier = Modifier) {
-    val brush = shimmerBrush()
-    LazyColumn(
-        userScrollEnabled = false,
-        modifier = modifier.fillMaxSize().background(VintTheme.colors.pageGradient),
-    ) {
-        item {
-            Box(Modifier.fillMaxWidth().height(420.dp).background(brush)) {
-                // Mismo degradado inferior que el encabezado real, para que la lista entre sin salto.
-                Box(
-                    Modifier
-                        .matchParentSize()
-                        .background(Brush.verticalGradient(0.45f to Color.Transparent, 1f to VintTheme.colors.page))
-                )
-                Row(
-                    modifier = Modifier.align(Alignment.BottomStart).fillMaxWidth().padding(Spacing.xl),
-                    verticalAlignment = Alignment.Bottom,
-                ) {
-                    Column(Modifier.weight(1f)) {
-                        SkeletonBlock(brush, Modifier.fillMaxWidth(0.7f).height(28.dp))
-                        Spacer(Modifier.height(Spacing.sm))
-                        SkeletonBlock(brush, Modifier.width(90.dp).height(14.dp), RoundedCornerShape(Radius.xs))
-                    }
-                    Spacer(Modifier.width(Spacing.md))
-                    SkeletonBlock(brush, Modifier.size(52.dp), CircleShape)
-                }
-            }
-        }
-        item {
-            Column(
-                Modifier
-                    .fillMaxWidth()
-                    .clip(RoundedCornerShape(topStart = Radius.lg, topEnd = Radius.lg))
-                    .background(VintTheme.colors.page)
-            ) {
-                Spacer(Modifier.height(Spacing.sm))
-                repeat(8) { TrackRowSkeleton(brush) }
-            }
-        }
-    }
+    CollectionSkeleton(modifier)
 }
