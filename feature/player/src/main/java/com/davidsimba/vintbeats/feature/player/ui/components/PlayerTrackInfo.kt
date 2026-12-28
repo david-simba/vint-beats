@@ -102,7 +102,7 @@ fun PlayerTrackInfo(
     }
 }
 
-/** Pastilla de 36dp con área táctil de 44dp que lleva a una sección del reproductor. */
+/** Pastilla de 32dp con área táctil de 44dp que lleva a una sección del reproductor. */
 @Composable
 private fun SectionPill(
     icon: ImageVector,
@@ -117,23 +117,23 @@ private fun SectionPill(
     ) {
         Row(
             modifier = Modifier
-                .height(36.dp)
+                .height(32.dp)
                 .clip(CircleShape)
                 .background(Color.White.copy(alpha = 0.12f))
-                .padding(horizontal = Spacing.lg),
+                .padding(horizontal = Spacing.md),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Icon(
                 imageVector = icon,
                 contentDescription = null,
                 tint = Color.White,
-                modifier = Modifier.size(16.dp),
+                modifier = Modifier.size(14.dp),
             )
-            Spacer(Modifier.width(Spacing.sm))
+            Spacer(Modifier.width(Spacing.xs))
             Text(
                 text = text,
                 color = Color.White,
-                fontSize = TextSize.md,
+                fontSize = TextSize.card,
                 fontWeight = FontWeight.Bold,
             )
         }

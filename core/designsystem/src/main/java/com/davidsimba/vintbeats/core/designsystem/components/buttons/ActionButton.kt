@@ -34,7 +34,7 @@ fun ActionButton(
         modifier = modifier,
     ) {
         Row(
-            modifier = Modifier.padding(horizontal = Spacing.xl, vertical = Spacing.md),
+            modifier = Modifier.padding(horizontal = Spacing.lg, vertical = Spacing.sm),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(Spacing.sm),
         ) {
@@ -42,12 +42,12 @@ fun ActionButton(
                 imageVector = icon,
                 contentDescription = null,
                 tint = VintTheme.colors.ink,
-                modifier = Modifier.size(16.dp),
+                modifier = Modifier.size(14.dp),
             )
             Text(
                 text = label,
                 color = VintTheme.colors.ink,
-                fontSize = TextSize.md,
+                fontSize = TextSize.card,
                 fontWeight = FontWeight.Medium,
             )
         }
