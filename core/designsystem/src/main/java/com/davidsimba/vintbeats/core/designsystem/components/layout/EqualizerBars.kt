@@ -1,5 +1,7 @@
 package com.davidsimba.vintbeats.core.designsystem.components.layout
 
+import com.davidsimba.vintbeats.core.designsystem.theme.VintTheme
+import androidx.compose.foundation.layout.width
 import com.davidsimba.vintbeats.core.designsystem.theme.Spacing
 import com.davidsimba.vintbeats.core.designsystem.theme.Radius
 import androidx.compose.animation.core.InfiniteRepeatableSpec
@@ -85,4 +87,16 @@ fun EqualizerBars(
             )
         }
     }
+}
+
+/** Tres barras pequeñas junto al título de la canción que está activa: se mueven si suena y quedan quietas en pausa. */
+@Composable
+fun NowPlayingBars(isPlaying: Boolean, modifier: Modifier = Modifier) {
+    EqualizerBars(
+        isPlaying = isPlaying,
+        barCount = 3,
+        maxHeight = 12.dp,
+        color = VintTheme.colors.accentLight,
+        modifier = modifier.width(14.dp),
+    )
 }

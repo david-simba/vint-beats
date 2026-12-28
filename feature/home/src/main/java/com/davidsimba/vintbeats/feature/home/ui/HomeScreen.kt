@@ -200,6 +200,8 @@ fun HomeScreen(
                                 tracks = state.quickMix,
                                 onTrackSelected = onTrackSelected,
                                 onMenuClick = { selectedTrack = it },
+                                playingTrackId = playingTrackId,
+                                isTrackPlaying = isTrackPlaying,
                                 onSeeAllClick = {
                                     onQuickMixClick(
                                         TrackCollection(

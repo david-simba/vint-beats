@@ -1,5 +1,7 @@
 package com.davidsimba.vintbeats.feature.home.ui.components
 
+import androidx.compose.foundation.layout.width
+import com.davidsimba.vintbeats.core.designsystem.components.layout.NowPlayingBars
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.material.icons.rounded.AutoAwesome
 import com.davidsimba.vintbeats.core.designsystem.R as DsR
@@ -50,6 +52,8 @@ fun QuickMixSection(
     onMenuClick: (Track) -> Unit,
     onSeeAllClick: () -> Unit,
     modifier: Modifier = Modifier,
+    playingTrackId: String? = null,
+    isTrackPlaying: Boolean = false,
 ) {
     val visible = tracks.take(COLLAPSED_COUNT)
 
@@ -140,6 +144,8 @@ fun QuickMixSection(
             visible.forEachIndexed { index, track ->
                 ParaTiCardRow(
                     track = track,
+                    isActive = track.id == playingTrackId,
+                    isPlaying = isTrackPlaying,
                     onClick = { onTrackSelected(track, tracks.drop(index + 1)) },
                     onMenuClick = { onMenuClick(track) },
                 )
@@ -151,7 +157,7 @@ fun QuickMixSection(
 
 /** Fila compacta para dentro de la tarjeta de "Para ti". */
 @Composable
-private fun ParaTiCardRow(track: Track, onClick: () -> Unit, onMenuClick: () -> Unit) {
+private fun ParaTiCardRow(track: Track, isActive: Boolean, isPlaying: Boolean, onClick: () -> Unit, onMenuClick: () -> Unit) {
     Row(
         modifier = Modifier
             .fillMaxWidth()
@@ -171,14 +177,21 @@ private fun ParaTiCardRow(track: Track, onClick: () -> Unit, onMenuClick: () -> 
                 .background(VintTheme.colors.raised),
         )
         Column(modifier = Modifier.weight(1f)) {
-            Text(
-                text = track.title,
-                color = VintTheme.colors.ink,
-                fontSize = TextSize.md,
-                fontWeight = FontWeight.Bold,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
-            )
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                if (isActive) {
+                    NowPlayingBars(isPlaying = isPlaying)
+                    Spacer(Modifier.width(Spacing.sm))
+                }
+                Text(
+                    text = track.title,
+                    color = if (isActive) VintTheme.colors.accentLight else VintTheme.colors.ink,
+                    fontSize = TextSize.md,
+                    fontWeight = FontWeight.Bold,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                    modifier = Modifier.weight(1f, fill = false),
+                )
+            }
             Text(
                 text = track.artist,
                 color = VintTheme.colors.muted,

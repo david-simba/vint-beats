@@ -1,5 +1,10 @@
 package com.davidsimba.vintbeats.core.designsystem.components.track
 
+import com.davidsimba.vintbeats.core.designsystem.theme.Spacing
+import androidx.compose.ui.Alignment
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.Row
 import com.davidsimba.vintbeats.core.designsystem.theme.VintTheme
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -25,22 +30,31 @@ fun TrackInfo(
     titleColor: Color = VintTheme.colors.ink,
     artistColor: Color = VintTheme.colors.muted,
     artistWeight: FontWeight? = null,
-    textAlign: TextAlign = TextAlign.Start
+    textAlign: TextAlign = TextAlign.Start,
+    /** Contenido a la izquierda del título (por ejemplo, las barras de "sonando"). */
+    titleLeading: (@Composable () -> Unit)? = null,
 ) {
     Column(
         modifier = modifier,
         verticalArrangement = Arrangement.spacedBy(1.dp)
     ) {
-        Text(
-            text = title,
-            color = titleColor,
-            fontSize = titleSize,
-            lineHeight = titleSize,
-            fontWeight = titleWeight,
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis,
-            textAlign = textAlign
-        )
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            if (titleLeading != null) {
+                titleLeading()
+                Spacer(Modifier.width(Spacing.sm))
+            }
+            Text(
+                text = title,
+                color = titleColor,
+                fontSize = titleSize,
+                lineHeight = titleSize,
+                fontWeight = titleWeight,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+                textAlign = textAlign,
+                modifier = Modifier.weight(1f, fill = false),
+            )
+        }
         Text(
             text = artist,
             color = artistColor,
