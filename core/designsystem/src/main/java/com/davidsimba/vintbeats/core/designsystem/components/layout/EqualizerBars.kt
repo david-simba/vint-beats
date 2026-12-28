@@ -89,14 +89,35 @@ fun EqualizerBars(
     }
 }
 
-/** Tres barras pequeñas junto al título de la canción que está activa: se mueven si suena y quedan quietas en pausa. */
+/**
+ * Tres barras anchas junto al título de la canción activa. Mientras suena, la del medio se encoge cuando las
+ * de los lados crecen, y al revés; en pausa quedan quietas.
+ */
 @Composable
 fun NowPlayingBars(isPlaying: Boolean, modifier: Modifier = Modifier) {
-    EqualizerBars(
-        isPlaying = isPlaying,
-        barCount = 3,
-        maxHeight = 12.dp,
-        color = VintTheme.colors.accentLight,
-        modifier = modifier.width(14.dp),
+    val color = VintTheme.colors.accentLight
+    val transition = rememberInfiniteTransition(label = "nowPlaying")
+    val wave by transition.animateFloat(
+        initialValue = 0.25f,
+        targetValue = 1f,
+        animationSpec = InfiniteRepeatableSpec(animation = tween(durationMillis = 550), repeatMode = RepeatMode.Reverse),
+        label = "wave",
     )
+    // Lados: la ola; centro: su opuesto.
+    val side = if (isPlaying) wave else 0.6f
+    val middle = if (isPlaying) 1.25f - wave else 0.35f
+    Row(
+        modifier = modifier.height(14.dp),
+        horizontalArrangement = Arrangement.spacedBy(2.dp),
+        verticalAlignment = Alignment.Bottom,
+    ) {
+        listOf(side, middle, side).forEach { fraction ->
+            Box(
+                modifier = Modifier
+                    .width(4.dp)
+                    .fillMaxHeight(fraction.coerceIn(0.2f, 1f))
+                    .background(color, RoundedCornerShape(topStart = 2.dp, topEnd = 2.dp)),
+            )
+        }
+    }
 }
