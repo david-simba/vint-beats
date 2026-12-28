@@ -103,6 +103,8 @@ fun PlaylistScreen(
 
             is PlaylistUiState.Success -> {
                 val detail = state.detail
+                val artistName = viewModel.artistName
+                val title = if (artistName != null) "${stringResource(DsR.string.mix_this_is)} $artistName" else detail.title
                 val subtitle = stringResource(DsR.string.playlist_count, detail.tracks.size)
 
                 LazyColumn(
@@ -111,20 +113,20 @@ fun PlaylistScreen(
                 ) {
                     item {
                         CollectionHeader(
-                            title = detail.title,
+                            title = title,
                             subtitle = subtitle,
                             imageUrl = detail.thumbnailUrl,
                             placeholderIcon = Icons.Rounded.LibraryMusic,
                             isPlaying = playbackState.isPlayingFrom(detail.tracks.map { it.id }),
                             onPlayAll = if (detail.tracks.isNotEmpty()) {
                                 {
-                                    playbackState.notifyPlaying(detail.title)
+                                    playbackState.notifyPlaying(title)
                                     onPlayAll(detail.tracks)
                                 }
                             } else null,
                             onShuffle = if (detail.tracks.isNotEmpty()) {
                                 {
-                                    playbackState.notifyPlaying(detail.title)
+                                    playbackState.notifyPlaying(title)
                                     onPlayAll(detail.tracks.shuffled())
                                 }
                             } else null,
@@ -148,7 +150,7 @@ fun PlaylistScreen(
                                     isActive = playbackState.isActive(track.id),
                                     isPlaying = playbackState.isPlaying(track.id),
                                     onClick = {
-                                        playbackState.notifyPlaying(detail.title)
+                                        playbackState.notifyPlaying(title)
                                         onTrackSelected(track, detail.tracks.drop(index + 1))
                                     },
                                     trailingContent = {

@@ -98,7 +98,7 @@ fun LibraryScreen(
     val mixItems = savedMixes.map { mix ->
         LibraryItem(
             icon = Icons.Rounded.LibraryMusic,
-            title = mix.title,
+            title = mix.artistName?.let { "${stringResource(DsR.string.mix_this_is)} $it" } ?: mix.title,
             subtitle = mix.artistName?.let { stringResource(R.string.library_subtitle_mix, it) }
                 ?: stringResource(R.string.library_subtitle_mix_plain),
             onClick = { onSavedMixClick(mix) },
