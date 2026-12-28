@@ -48,7 +48,7 @@ Vint is built on third-party components that keep their own licenses. The most r
 |---|---|
 | NewPipe Extractor | GPL-3.0-or-later |
 | AndroidX (Compose, Navigation, Room, DataStore, WorkManager, Lifecycle, Media3, Glance, Palette), Hilt, OkHttp, Gson, Coil, Kotlin and coroutines | Apache License 2.0 |
-| Manrope typeface | SIL Open Font License 1.1 |
+| Manrope, Exo 2 and Orbitron typefaces | SIL Open Font License 1.1 |
 
 The complete dependency list, including Android Image Cropper and Reorderable, is in
 [`docs/LIBRARIES.md`](docs/LIBRARIES.md). Check each project for its exact license text before redistributing.
