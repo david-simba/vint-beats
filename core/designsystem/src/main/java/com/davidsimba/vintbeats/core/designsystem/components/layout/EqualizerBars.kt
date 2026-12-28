@@ -90,7 +90,7 @@ fun EqualizerBars(
 }
 
 /**
- * Tres barras anchas junto al título de la canción activa. Mientras suena, la del medio se encoge cuando las
+ * Tres barras anchas junto al título de la canción activa. Mientras suena (desde el centro, en vertical), la del medio se encoge cuando las
  * de los lados crecen, y al revés; en pausa quedan quietas.
  */
 @Composable
@@ -109,14 +109,14 @@ fun NowPlayingBars(isPlaying: Boolean, modifier: Modifier = Modifier) {
     Row(
         modifier = modifier.height(14.dp),
         horizontalArrangement = Arrangement.spacedBy(2.dp),
-        verticalAlignment = Alignment.Bottom,
+        verticalAlignment = Alignment.CenterVertically,
     ) {
         listOf(side, middle, side).forEach { fraction ->
             Box(
                 modifier = Modifier
                     .width(4.dp)
                     .fillMaxHeight(fraction.coerceIn(0.2f, 1f))
-                    .background(color, RoundedCornerShape(topStart = 2.dp, topEnd = 2.dp)),
+                    .background(color, RoundedCornerShape(2.dp)),
             )
         }
     }
