@@ -19,7 +19,6 @@ val SoraFontFamily = FontFamily(
     Font(R.font.manrope_extrabold, FontWeight.ExtraBold),
 )
 
-/** Exo 2, la letra del estilo Futuristic. Es una fuente variable: un solo archivo con todos los pesos. */
 @OptIn(androidx.compose.ui.text.ExperimentalTextApi::class)
 val ExoFontFamily = FontFamily(
     listOf(
@@ -30,7 +29,6 @@ val ExoFontFamily = FontFamily(
     },
 )
 
-/** Orbitron, la letra de los títulos del estilo Futuristic. */
 @OptIn(androidx.compose.ui.text.ExperimentalTextApi::class)
 val OrbitronFontFamily = FontFamily(
     listOf(
@@ -43,7 +41,6 @@ val OrbitronFontFamily = FontFamily(
 
 val VintBeatsTypography = vintTypography(SoraFontFamily)
 
-/** La misma escala de Material con la letra del estilo. */
 fun vintTypography(family: FontFamily) = Typography(
     displayLarge = TextStyle(fontFamily = family, fontWeight = FontWeight.Bold, fontSize = 57.sp),
     displayMedium = TextStyle(fontFamily = family, fontWeight = FontWeight.Bold, fontSize = 45.sp),

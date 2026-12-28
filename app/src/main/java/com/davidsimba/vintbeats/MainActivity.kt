@@ -62,7 +62,6 @@ class MainActivity : ComponentActivity() {
         handleIntent(intent)
         enableEdgeToEdge()
         setContent {
-            // Se lee una vez antes de pintar para que no se vea un instante el estilo de siempre.
             val styleId by prefs.styleId.collectAsStateWithLifecycle(
                 initialValue = remember { kotlinx.coroutines.runBlocking { prefs.styleId.first() } },
             )

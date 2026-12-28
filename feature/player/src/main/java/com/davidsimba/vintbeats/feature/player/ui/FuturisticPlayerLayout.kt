@@ -76,10 +76,6 @@ import com.davidsimba.vintbeats.feature.player.ui.components.formatTime
 private val CoverShape = CutCornerShape(topStart = 0.dp, topEnd = 28.dp, bottomEnd = 0.dp, bottomStart = 28.dp)
 private val ChipShape = CutCornerShape(topStart = 0.dp, topEnd = 12.dp, bottomEnd = 0.dp, bottomStart = 12.dp)
 
-/**
- * Diseño Futuristic del reproductor: una sola pantalla sin scroll, con rejilla de fondo, portada de esquinas cortadas
- * con borde encendido, título en mayúsculas con brillo y botón de play hexagonal. La letra y la cola se abren aparte.
- */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun FuturisticPlayerLayout(
@@ -101,7 +97,6 @@ fun FuturisticPlayerLayout(
             .fillMaxSize()
             .background(colors.page)
             .drawBehind {
-                // Rejilla de fondo: líneas finas con el acento muy tenue.
                 val step = 44.dp.toPx()
                 val line = colors.accent.copy(alpha = 0.07f)
                 var x = 0f

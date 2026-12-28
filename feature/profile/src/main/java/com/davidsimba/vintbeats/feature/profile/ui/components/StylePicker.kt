@@ -31,7 +31,6 @@ import com.davidsimba.vintbeats.core.designsystem.theme.Spacing
 import com.davidsimba.vintbeats.core.designsystem.theme.VintStyle
 import com.davidsimba.vintbeats.core.designsystem.theme.VintTheme
 
-/** Una tarjeta por estilo, con una vista previa pintada con sus propios colores. */
 @Composable
 fun StylePicker(
     styles: List<VintStyle>,

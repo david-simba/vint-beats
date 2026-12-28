@@ -34,9 +34,7 @@ data class VintStyle(
     val id: String,
     val colors: VintColors,
     val fontFamily: FontFamily,
-    /** Letra de los títulos grandes. */
     val displayFontFamily: FontFamily,
-    /** Qué diseño del reproductor se dibuja. */
     val playerLayout: PlayerLayoutKind,
 )
 
@@ -66,7 +64,6 @@ val VintStyleVint = VintStyle(
     ),
 )
 
-/** Frío y tecnológico, como el estilo Futurista de la web: azul noche con acento cian. */
 val VintStyleFuturistic = VintStyle(
     id = "futuristic",
     fontFamily = ExoFontFamily,
@@ -91,7 +88,6 @@ val VintStyleFuturistic = VintStyle(
     ),
 )
 
-/** Estilos que se pueden elegir en Perfil; el primero es el de siempre. */
 val VintStyles = listOf(VintStyleVint, VintStyleFuturistic)
 
 fun vintStyleById(id: String?): VintStyle = VintStyles.firstOrNull { it.id == id } ?: VintStyleVint
