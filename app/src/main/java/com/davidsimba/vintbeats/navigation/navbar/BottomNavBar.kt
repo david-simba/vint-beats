@@ -88,9 +88,9 @@ fun BottomNavBar(navController: NavController, djLive: Boolean = false) {
                     .heightIn(min = 40.dp)
                     .clickable(role = Role.Tab) {
                         if (currentRoute != item.screen.route) {
-                            if (item.screen == Screen.Home) {
-                                navController.popBackStack(Screen.Home.route, inclusive = false)
-                            } else {
+                            // Si la pestaña ya está en la pila (p. ej. estamos en una playlist abierta desde ella),
+                            // se vuelve a su raíz; restaurar el estado guardado reabriría esa misma playlist.
+                            if (!navController.popBackStack(item.screen.route, inclusive = false)) {
                                 navController.navigate(item.screen.route) {
                                     popUpTo(navController.graph.startDestinationId) {
                                         saveState = true
