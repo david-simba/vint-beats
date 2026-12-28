@@ -1,5 +1,7 @@
 package com.davidsimba.vintbeats.feature.artist.ui.components
 
+import com.davidsimba.vintbeats.core.ui.CollectionPlaybackState
+import com.davidsimba.vintbeats.core.designsystem.components.layout.NowPlayingBars
 import com.davidsimba.vintbeats.core.designsystem.theme.TextSize
 import com.davidsimba.vintbeats.core.designsystem.theme.VintTheme
 import com.davidsimba.vintbeats.core.designsystem.theme.Spacing
@@ -66,6 +68,7 @@ fun ArtistTop5Section(
     onTrackClick: (Track) -> Unit,
     onTrackMenuClick: (Track) -> Unit,
     modifier: Modifier = Modifier,
+    playbackState: CollectionPlaybackState = CollectionPlaybackState(),
 ) {
     val top = tracks.take(5)
     if (top.isEmpty()) return
@@ -85,6 +88,8 @@ fun ArtistTop5Section(
                 track = track,
                 onClick = { onTrackClick(track) },
                 onMenuClick = { onTrackMenuClick(track) },
+                isActive = playbackState.isActive(track.id),
+                isPlaying = playbackState.isPlaying(track.id),
             )
         }
     }
@@ -97,6 +102,8 @@ private fun Top5Row(
     track: Track,
     onClick: () -> Unit,
     onMenuClick: () -> Unit,
+    isActive: Boolean,
+    isPlaying: Boolean,
 ) {
     val density = LocalDensity.current
     val strokePx = with(density) { 1.5.dp.toPx() }
@@ -157,14 +164,21 @@ private fun Top5Row(
             )
             Spacer(Modifier.width(Spacing.md))
             Column(modifier = Modifier.weight(1f)) {
-                Text(
-                    text = track.title,
-                    color = VintTheme.colors.ink,
-                    fontSize = TextSize.lg,
-                    fontWeight = FontWeight.Bold,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
-                )
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    if (isActive) {
+                        NowPlayingBars(isPlaying = isPlaying)
+                        Spacer(Modifier.width(Spacing.sm))
+                    }
+                    Text(
+                        text = track.title,
+                        color = if (isActive) VintTheme.colors.accentLight else VintTheme.colors.ink,
+                        fontSize = TextSize.lg,
+                        fontWeight = FontWeight.Bold,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                        modifier = Modifier.weight(1f, fill = false),
+                    )
+                }
                 Text(
                     text = track.artist,
                     color = VintTheme.colors.muted,

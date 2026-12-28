@@ -378,6 +378,10 @@ fun NavGraph(
                             onAlbumSelected = { album ->
                                 navController.navigate(Screen.Album.route(album.id))
                             },
+                            playbackState = CollectionPlaybackState(
+                                playingTrackId = playingTrackId,
+                                isTrackPlaying = isTrackPlaying,
+                            ),
                             viewModel = viewModel
                         )
                     }
@@ -420,7 +424,11 @@ fun NavGraph(
                         },
                         onNavigateToAddToPlaylist = {
                             navController.navigate(Screen.AddToPlaylist.route)
-                        }
+                        },
+                        playbackState = CollectionPlaybackState(
+                            playingTrackId = playingTrackId,
+                            isTrackPlaying = isTrackPlaying,
+                        ),
                     )
                 }
                 composable(

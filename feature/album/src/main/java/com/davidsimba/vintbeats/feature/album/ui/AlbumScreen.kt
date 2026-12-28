@@ -152,7 +152,9 @@ fun AlbumScreen(
                                             viewModel.notifyPlayed()
                                             onTrackSelected(track, state.album.tracks.drop(index + 1))
                                         },
-                                        onMenuClick = { selectedTrack = track }
+                                        onMenuClick = { selectedTrack = track },
+                                        isActive = playbackState.isActive(track.id),
+                                        isPlaying = playbackState.isPlaying(track.id),
                                     )
                                 }
                             } else {

@@ -1,5 +1,6 @@
 package com.davidsimba.vintbeats.feature.artist.ui
 
+import com.davidsimba.vintbeats.core.ui.CollectionPlaybackState
 import androidx.compose.ui.res.stringResource
 import com.davidsimba.vintbeats.core.designsystem.R as DsR
 import com.davidsimba.vintbeats.core.common.TrackCollection
@@ -54,6 +55,7 @@ fun ArtistScreen(
     onAlbumSelected: (Album) -> Unit,
     onSeeAllDiscography: (browseId: String, initialTab: String) -> Unit = { _, _ -> },
     onNavigateToAddToPlaylist: () -> Unit = {},
+    playbackState: CollectionPlaybackState = CollectionPlaybackState(),
     viewModel: ArtistViewModel = hiltViewModel(),
     trackActionsViewModel: TrackActionsViewModel = hiltViewModel()
 ) {
@@ -114,6 +116,7 @@ fun ArtistScreen(
                                 onTrackClick = onTrackSelected,
                                 onTrackMenuClick = { selectedTrack = it },
                                 modifier = Modifier.padding(top = Spacing.xxxl),
+                                playbackState = playbackState,
                             )
                         }
                     }

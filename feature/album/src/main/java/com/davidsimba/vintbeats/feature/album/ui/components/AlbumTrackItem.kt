@@ -1,5 +1,6 @@
 package com.davidsimba.vintbeats.feature.album.ui.components
 
+import com.davidsimba.vintbeats.core.designsystem.components.layout.NowPlayingBars
 import com.davidsimba.vintbeats.core.designsystem.theme.TextSize
 import com.davidsimba.vintbeats.core.designsystem.theme.VintTheme
 import com.davidsimba.vintbeats.core.designsystem.theme.Spacing
@@ -29,7 +30,9 @@ fun AlbumTrackItem(
     index: Int,
     track: Track,
     onClick: () -> Unit,
-    onMenuClick: () -> Unit
+    onMenuClick: () -> Unit,
+    isActive: Boolean = false,
+    isPlaying: Boolean = false,
 ) {
     Row(
         modifier = Modifier
@@ -51,7 +54,9 @@ fun AlbumTrackItem(
             artist = track.artist,
             modifier = Modifier.weight(1f),
             titleSize = 14.sp,
-            artistSize = 12.sp
+            artistSize = 12.sp,
+            titleColor = if (isActive) VintTheme.colors.accentLight else VintTheme.colors.ink,
+            titleLeading = if (isActive) ({ NowPlayingBars(isPlaying = isPlaying) }) else null,
         )
         IconButton(
             onClick = onMenuClick,

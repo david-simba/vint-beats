@@ -1,5 +1,6 @@
 package com.davidsimba.vintbeats.feature.search.ui.components
 
+import com.davidsimba.vintbeats.core.designsystem.components.layout.NowPlayingBars
 import com.davidsimba.vintbeats.core.designsystem.theme.TextSize
 import com.davidsimba.vintbeats.core.designsystem.theme.VintTheme
 import com.davidsimba.vintbeats.core.designsystem.theme.Spacing
@@ -56,6 +57,8 @@ fun SearchResultRow(
     circular: Boolean,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
+    isActive: Boolean = false,
+    isPlaying: Boolean = false,
 ) {
     val description = stringResource(R.string.search_result_description, title, subtitle)
     Row(
@@ -78,14 +81,21 @@ fun SearchResultRow(
         )
         Spacer(Modifier.width(Spacing.md))
         Column(modifier = Modifier.weight(1f)) {
-            Text(
-                text = title,
-                color = VintTheme.colors.ink,
-                fontSize = TextSize.md,
-                fontWeight = FontWeight.Bold,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
-            )
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                if (isActive) {
+                    NowPlayingBars(isPlaying = isPlaying)
+                    Spacer(Modifier.width(Spacing.sm))
+                }
+                Text(
+                    text = title,
+                    color = if (isActive) VintTheme.colors.accentLight else VintTheme.colors.ink,
+                    fontSize = TextSize.md,
+                    fontWeight = FontWeight.Bold,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                    modifier = Modifier.weight(1f, fill = false),
+                )
+            }
             Text(
                 text = subtitle,
                 color = VintTheme.colors.muted,
