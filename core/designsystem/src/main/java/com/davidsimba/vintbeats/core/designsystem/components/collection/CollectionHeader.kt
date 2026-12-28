@@ -1,5 +1,25 @@
 package com.davidsimba.vintbeats.core.designsystem.components.collection
 
+import com.davidsimba.vintbeats.core.designsystem.theme.Radius
+import com.davidsimba.vintbeats.core.designsystem.components.background.rememberLightPaletteColor
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.draw.shadow
+import androidx.compose.ui.draw.clip
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.material.icons.rounded.Shuffle
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.layout.offset
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.Canvas
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.core.LinearEasing
+import androidx.compose.animation.core.Animatable
+import androidx.compose.foundation.layout.Arrangement
 import com.davidsimba.vintbeats.core.designsystem.theme.TextSize
 import com.davidsimba.vintbeats.core.designsystem.theme.VintTheme
 import com.davidsimba.vintbeats.core.designsystem.theme.Spacing
@@ -52,6 +72,10 @@ sealed interface DownloadAllState {
     data object Done : DownloadAllState
 }
 
+/**
+ * Cabecera de álbum, playlist o colección: la portada con un disco de vinilo asomando por detrás (gira mientras suena),
+ * sobre un degradado del color de la portada, y debajo título, subtítulo y las acciones.
+ */
 @Composable
 fun CollectionHeader(
     modifier: Modifier = Modifier,
@@ -61,123 +85,186 @@ fun CollectionHeader(
     imageUrls: List<String> = emptyList(),
     placeholderIcon: ImageVector,
     iconTint: Color = VintTheme.colors.ink,
-    containerHeight: Dp = 420.dp,
-    imageAlignment: Alignment = Alignment.Center,
+    /** La portada sin imagen se pinta con el color de acento y el icono en blanco (como el cuadro de "Para ti" en Inicio). */
+    accentPlaceholder: Boolean = false,
     isPlaying: Boolean = false,
     onPlayAll: (() -> Unit)? = null,
-    /** Si no es null aparece el botón de descargar todo, a la izquierda del de reproducir. */
+    /** Si no es null aparece el botón Aleatorio. */
+    onShuffle: (() -> Unit)? = null,
+    /** Si no es null aparece el botón de descargar todo. */
     onDownloadAll: (() -> Unit)? = null,
     downloadState: DownloadAllState = DownloadAllState.Idle,
 ) {
-    Box(
+    val tint = rememberLightPaletteColor(imageUrl ?: imageUrls.firstOrNull(), VintTheme.colors.accent)
+    val rotation = remember { Animatable(0f) }
+    LaunchedEffect(isPlaying) {
+        if (isPlaying) {
+            while (true) rotation.animateTo(rotation.value + 360f, tween(7000, easing = LinearEasing))
+        }
+    }
+
+    Column(
+        horizontalAlignment = Alignment.CenterHorizontally,
         modifier = modifier
             .fillMaxWidth()
-            .height(containerHeight)
-            .clipToBounds()
-    ) {
-        if (imageUrl != null) {
-            AsyncImage(
-                model = imageUrl,
-                contentDescription = null,
-                contentScale = ContentScale.Crop,
-                alignment = imageAlignment,
-                modifier = Modifier.fillMaxSize()
+            .background(
+                Brush.verticalGradient(
+                    0f to tint.copy(alpha = 0.55f),
+                    0.55f to tint.copy(alpha = 0.22f),
+                    1f to Color.Transparent,
+                )
             )
-        } else if (imageUrls.isNotEmpty()) {
-            CoverMosaic(covers = imageUrls, modifier = Modifier.fillMaxSize())
-        } else {
+            .statusBarsPadding()
+            .padding(top = 64.dp, bottom = Spacing.lg)
+            .padding(horizontal = Spacing.xl),
+    ) {
+        // El contenedor mide cover + lo que asoma el disco (igual que en la web).
+        Box(modifier = Modifier.width(COVER_SIZE + VINYL_PEEK).height(COVER_SIZE)) {
+            Vinyl(
+                labelColor = tint,
+                rotation = { rotation.value },
+                modifier = Modifier
+                    .offset(x = COVER_SIZE - VINYL_SIZE + VINYL_PEEK, y = Spacing.sm)
+                    .size(VINYL_SIZE),
+            )
+            val shape = RoundedCornerShape(Radius.md)
             Box(
                 modifier = Modifier
-                    .fillMaxSize()
-                    .background(
-                        Brush.radialGradient(
-                            colors = listOf(
-                                iconTint.copy(alpha = 0.12f),
-                                VintTheme.colors.page
-                            ),
-                            radius = 800f
-                        )
-                    ),
-                contentAlignment = Alignment.Center
+                    .size(COVER_SIZE)
+                    .shadow(20.dp, shape)
+                    .clip(shape)
+                    .background(VintTheme.colors.surface)
             ) {
-                Icon(
-                    imageVector = placeholderIcon,
-                    contentDescription = null,
-                    tint = iconTint.copy(alpha = 0.2f),
-                    modifier = Modifier.size(120.dp)
-                )
-            }
-        }
-
-        Box(
-            modifier = Modifier
-                .fillMaxSize()
-                .background(
-                    Brush.verticalGradient(
-                        colorStops = arrayOf(
-                            0.0f to Color.Black.copy(alpha = 0.0f),
-                            0.45f to Color.Black.copy(alpha = 0.1f),
-                            1.0f to VintTheme.colors.page
-                        )
+                when {
+                    imageUrl != null -> AsyncImage(
+                        model = imageUrl,
+                        contentDescription = null,
+                        contentScale = ContentScale.Crop,
+                        modifier = Modifier.fillMaxSize(),
                     )
-                )
-        )
-
-        Row(
-            modifier = Modifier
-                .align(Alignment.BottomStart)
-                .fillMaxWidth()
-                .padding(Spacing.xl),
-            verticalAlignment = Alignment.Bottom
-        ) {
-            Column(modifier = Modifier.weight(1f)) {
-                Text(
-                    text = title,
-                    color = VintTheme.colors.ink,
-                    fontSize = TextSize.xxxl,
-                    fontWeight = FontWeight.Black,
-                    maxLines = 2,
-                    overflow = TextOverflow.Ellipsis
-                )
-                if (!subtitle.isNullOrBlank()) {
-                    Spacer(Modifier.height(Spacing.xs))
-                    Text(
-                        text = subtitle,
-                        color = VintTheme.colors.ink.copy(alpha = 0.7f),
-                        fontSize = TextSize.md,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis
-                    )
-                }
-            }
-
-            if (onDownloadAll != null) {
-                Spacer(Modifier.width(Spacing.md))
-                DownloadAllButton(state = downloadState, onClick = onDownloadAll)
-            }
-
-            if (onPlayAll != null) {
-                Spacer(Modifier.width(Spacing.md))
-                Box(
-                    contentAlignment = Alignment.Center,
-                    modifier = Modifier
-                        .size(52.dp)
-                        .border(1.5.dp, VintTheme.colors.ink.copy(alpha = 0.4f), CircleShape)
-                ) {
-                    IconButton(
-                        onClick = onPlayAll,
-                        modifier = Modifier.size(52.dp)
+                    imageUrls.isNotEmpty() -> CoverMosaic(covers = imageUrls, modifier = Modifier.fillMaxSize())
+                    else -> Box(
+                        modifier = Modifier
+                            .fillMaxSize()
+                            .background(
+                                if (accentPlaceholder) Brush.linearGradient(listOf(VintTheme.colors.accent, VintTheme.colors.accentDeep))
+                                else Brush.radialGradient(listOf(iconTint.copy(alpha = 0.18f), VintTheme.colors.surface))
+                            ),
+                        contentAlignment = Alignment.Center,
                     ) {
                         Icon(
-                            imageVector = if (isPlaying) Icons.Rounded.Pause else Icons.Rounded.PlayArrow,
-                            contentDescription = stringResource(R.string.action_play_all),
-                            tint = VintTheme.colors.ink,
-                            modifier = Modifier.size(30.dp)
+                            placeholderIcon,
+                            contentDescription = null,
+                            tint = if (accentPlaceholder) VintTheme.colors.onAccent else iconTint.copy(alpha = 0.5f),
+                            modifier = Modifier.size(if (accentPlaceholder) 88.dp else 72.dp),
                         )
                     }
                 }
             }
         }
+
+        Text(
+            text = title,
+            color = VintTheme.colors.ink,
+            fontSize = TextSize.xxxl,
+            fontWeight = FontWeight.Black,
+            textAlign = TextAlign.Center,
+            maxLines = 2,
+            overflow = TextOverflow.Ellipsis,
+            modifier = Modifier.padding(top = Spacing.xl),
+        )
+        if (!subtitle.isNullOrBlank()) {
+            Text(
+                text = subtitle,
+                color = VintTheme.colors.ink.copy(alpha = 0.7f),
+                fontSize = TextSize.md,
+                fontWeight = FontWeight.SemiBold,
+                textAlign = TextAlign.Center,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+                modifier = Modifier.padding(top = Spacing.xs),
+            )
+        }
+
+        Row(
+            horizontalArrangement = Arrangement.spacedBy(Spacing.sm, Alignment.CenterHorizontally),
+            verticalAlignment = Alignment.CenterVertically,
+            modifier = Modifier.padding(top = Spacing.lg),
+        ) {
+            if (onPlayAll != null) {
+                HeaderPill(
+                    label = stringResource(if (isPlaying) R.string.action_pause else R.string.action_play),
+                    icon = if (isPlaying) Icons.Rounded.Pause else Icons.Rounded.PlayArrow,
+                    filled = true,
+                    onClick = onPlayAll,
+                )
+            }
+            if (onShuffle != null) {
+                val shuffleLabel = stringResource(R.string.action_shuffle)
+                IconButton(
+                    onClick = onShuffle,
+                    modifier = Modifier
+                        .size(48.dp)
+                        .border(1.5.dp, VintTheme.colors.ink.copy(alpha = 0.4f), CircleShape),
+                ) {
+                    Icon(Icons.Rounded.Shuffle, contentDescription = shuffleLabel, tint = VintTheme.colors.ink, modifier = Modifier.size(24.dp))
+                }
+            }
+            if (onDownloadAll != null) DownloadAllButton(state = downloadState, onClick = onDownloadAll)
+        }
+    }
+}
+
+private val COVER_SIZE = 192.dp
+private val VINYL_SIZE = 176.dp
+private val VINYL_PEEK = 56.dp
+
+@Composable
+private fun HeaderPill(label: String, icon: ImageVector, filled: Boolean, onClick: () -> Unit) {
+    val ink = VintTheme.colors.ink
+    val content = if (filled) VintTheme.colors.page else ink
+    Row(
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(Spacing.sm),
+        modifier = Modifier
+            .height(48.dp)
+            .clip(CircleShape)
+            .then(if (filled) Modifier.background(ink) else Modifier.border(1.5.dp, ink.copy(alpha = 0.4f), CircleShape))
+            .clickable(role = Role.Button, onClick = onClick)
+            .padding(horizontal = Spacing.xl),
+    ) {
+        Icon(icon, contentDescription = null, tint = content, modifier = Modifier.size(22.dp))
+        Text(text = label, color = content, fontSize = TextSize.md, fontWeight = FontWeight.Bold)
+    }
+}
+
+/** Disco de vinilo: surcos, etiqueta del color de la portada, agujero y un brillo que gira con él. */
+@Composable
+private fun Vinyl(labelColor: Color, rotation: () -> Float, modifier: Modifier = Modifier) {
+    Canvas(modifier = modifier.graphicsLayer { rotationZ = rotation() }) {
+        val radius = size.minDimension / 2f
+        drawCircle(Color(0xFF0A0A0C), radius)
+        var ring = radius
+        while (ring > radius * 0.22f) {
+            drawCircle(Color(0xFF222228), ring, style = Stroke(1.dp.toPx()))
+            ring -= 4.dp.toPx()
+        }
+        drawCircle(labelColor, radius * 0.19f)
+        drawCircle(Color(0xFF101014), radius * 0.03f)
+        drawCircle(
+            brush = Brush.sweepGradient(
+                0f to Color.Transparent,
+                0.08f to Color.Transparent,
+                0.12f to Color.White.copy(alpha = 0.14f),
+                0.17f to Color.Transparent,
+                0.58f to Color.Transparent,
+                0.62f to Color.White.copy(alpha = 0.09f),
+                0.67f to Color.Transparent,
+                1f to Color.Transparent,
+                center = center,
+            ),
+            radius = radius,
+        )
     }
 }
 
@@ -190,37 +277,52 @@ private fun DownloadAllButton(state: DownloadAllState, onClick: () -> Unit) {
             DownloadAllState.Done -> R.string.action_downloaded_all
         }
     )
-    Box(
-        contentAlignment = Alignment.Center,
-        modifier = Modifier
-            .size(52.dp)
-            .border(1.5.dp, VintTheme.colors.ink.copy(alpha = 0.4f), CircleShape)
-            .semantics { contentDescription = description }
-    ) {
-        when (state) {
-            DownloadAllState.Idle -> IconButton(onClick = onClick, modifier = Modifier.size(52.dp)) {
-                Icon(Icons.Rounded.Download, contentDescription = null, tint = VintTheme.colors.ink, modifier = Modifier.size(26.dp))
+    val ink = VintTheme.colors.ink
+    val border = ink.copy(alpha = 0.4f)
+    when (state) {
+        // Mientras baja: una píldora con el aro y "3/12", así se ve cuánto falta.
+        is DownloadAllState.InProgress -> Row(
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(Spacing.sm),
+            modifier = Modifier
+                .height(48.dp)
+                .border(1.5.dp, border, CircleShape)
+                .padding(horizontal = Spacing.lg)
+                .semantics { contentDescription = description }
+        ) {
+            val total = state.total.coerceAtLeast(1)
+            if (state.done > 0) {
+                CircularProgressIndicator(
+                    progress = { state.done.toFloat() / total },
+                    color = ink,
+                    trackColor = ink.copy(alpha = 0.2f),
+                    strokeWidth = 2.5.dp,
+                    modifier = Modifier.size(20.dp),
+                )
+            } else {
+                CircularProgressIndicator(color = ink, strokeWidth = 2.5.dp, modifier = Modifier.size(20.dp))
             }
-            is DownloadAllState.InProgress -> {
-                // Aro con lo ya descargado; mientras no haya ninguna, gira.
-                if (state.done > 0) {
-                    CircularProgressIndicator(
-                        progress = { state.done.toFloat() / state.total.coerceAtLeast(1) },
-                        color = VintTheme.colors.ink,
-                        trackColor = VintTheme.colors.ink.copy(alpha = 0.2f),
-                        strokeWidth = 2.5.dp,
-                        modifier = Modifier.size(26.dp),
-                    )
-                } else {
-                    CircularProgressIndicator(color = VintTheme.colors.ink, strokeWidth = 2.5.dp, modifier = Modifier.size(26.dp))
+            Text(
+                text = "${state.done}/${state.total}",
+                color = ink,
+                fontSize = TextSize.md,
+                fontWeight = FontWeight.SemiBold,
+            )
+        }
+        else -> Box(
+            contentAlignment = Alignment.Center,
+            modifier = Modifier
+                .size(48.dp)
+                .border(1.5.dp, border, CircleShape)
+                .semantics { contentDescription = description }
+        ) {
+            if (state == DownloadAllState.Done) {
+                Icon(Icons.Rounded.DownloadDone, contentDescription = null, tint = ink, modifier = Modifier.size(26.dp))
+            } else {
+                IconButton(onClick = onClick, modifier = Modifier.size(48.dp)) {
+                    Icon(Icons.Rounded.Download, contentDescription = null, tint = ink, modifier = Modifier.size(26.dp))
                 }
             }
-            DownloadAllState.Done -> Icon(
-                Icons.Rounded.DownloadDone,
-                contentDescription = null,
-                tint = VintTheme.colors.ink,
-                modifier = Modifier.size(26.dp),
-            )
         }
     }
 }

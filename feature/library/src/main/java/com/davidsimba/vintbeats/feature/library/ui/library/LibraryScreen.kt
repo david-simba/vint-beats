@@ -1,5 +1,6 @@
 package com.davidsimba.vintbeats.feature.library.ui.library
 
+import com.davidsimba.vintbeats.core.ui.ProfileAvatar
 import androidx.compose.runtime.ReadOnlyComposable
 import com.davidsimba.vintbeats.core.designsystem.theme.TextSize
 import com.davidsimba.vintbeats.core.designsystem.theme.VintTheme
@@ -98,7 +99,7 @@ fun LibraryScreen(
     val mixItems = savedMixes.map { mix ->
         LibraryItem(
             icon = Icons.Rounded.LibraryMusic,
-            title = mix.title,
+            title = mix.artistName?.let { "${stringResource(DsR.string.mix_this_is)} $it" } ?: mix.title,
             subtitle = mix.artistName?.let { stringResource(R.string.library_subtitle_mix, it) }
                 ?: stringResource(R.string.library_subtitle_mix_plain),
             onClick = { onSavedMixClick(mix) },
@@ -203,6 +204,8 @@ fun LibraryScreen(
                 .padding(start = Spacing.xl, end = Spacing.md, top = Spacing.md, bottom = Spacing.sm),
             verticalAlignment = Alignment.CenterVertically,
         ) {
+            ProfileAvatar()
+            Spacer(Modifier.width(Spacing.md))
             Text(
                 text = stringResource(R.string.library_title),
                 color = LibraryPrimary,

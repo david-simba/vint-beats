@@ -81,7 +81,7 @@ internal fun LibraryCardGrid(
         Text(
             text = title,
             color = LibraryPrimary,
-            fontSize = TextSize.md,
+            fontSize = TextSize.card,
             fontWeight = FontWeight.Bold,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,

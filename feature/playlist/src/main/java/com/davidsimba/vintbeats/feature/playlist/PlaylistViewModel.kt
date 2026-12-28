@@ -24,7 +24,8 @@ class PlaylistViewModel @Inject constructor(
     private val playlistId: String = checkNotNull(savedStateHandle["playlistId"])
     private val navThumbnailUrl: String? = savedStateHandle["thumbnailUrl"]
     private val artistId: String? = savedStateHandle["artistId"]
-    private val artistName: String? = savedStateHandle["artistName"]
+    /** Si viene de "Lo mejor de…", el nombre del artista; la pantalla arma el título en el idioma del usuario. */
+    val artistName: String? = savedStateHandle["artistName"]
 
     private val _uiState = MutableStateFlow<PlaylistUiState>(PlaylistUiState.Loading)
     val uiState: StateFlow<PlaylistUiState> = _uiState.asStateFlow()
@@ -58,7 +59,6 @@ class PlaylistViewModel @Inject constructor(
             }
             _uiState.value = if (detail != null) {
                 val overridden = detail.copy(
-                    title = if (artistName != null) "This Is $artistName" else detail.title,
                     thumbnailUrl = navThumbnailUrl ?: detail.thumbnailUrl
                 )
                 PlaylistUiState.Success(overridden)

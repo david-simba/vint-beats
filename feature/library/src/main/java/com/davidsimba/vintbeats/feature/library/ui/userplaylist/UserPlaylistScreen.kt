@@ -120,6 +120,12 @@ fun UserPlaylistScreen(
                             onPlayAll(playlist!!.tracks)
                         }
                     } else null,
+                    onShuffle = if (playlist?.tracks?.isNotEmpty() == true) {
+                        {
+                            playbackState.notifyPlaying(title)
+                            onPlayAll(playlist!!.tracks.shuffled())
+                        }
+                    } else null,
                     onDownloadAll = if (playlist?.tracks?.isNotEmpty() == true) {
                         { trackActionsViewModel.downloadAll(playlist!!.tracks.map { it.toTrack() }) }
                     } else null,
@@ -130,8 +136,6 @@ fun UserPlaylistScreen(
                 Column(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .clip(RoundedCornerShape(topStart = Radius.lg, topEnd = Radius.lg))
-                        .background(VintTheme.colors.page),
                 ) {
                     if (playlist?.tracks.isNullOrEmpty()) {
                         Column(

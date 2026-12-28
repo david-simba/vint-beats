@@ -1,5 +1,6 @@
 package com.davidsimba.vintbeats.feature.album.ui
 
+import com.davidsimba.vintbeats.core.designsystem.components.feedback.CollectionSkeleton
 import com.davidsimba.vintbeats.core.designsystem.theme.TextSize
 import com.davidsimba.vintbeats.core.designsystem.theme.VintTheme
 import com.davidsimba.vintbeats.core.designsystem.theme.Spacing
@@ -87,10 +88,7 @@ fun AlbumScreen(
     Box(modifier = Modifier.fillMaxSize()) {
         when (val state = uiState) {
             is AlbumUiState.Loading -> {
-                CircularProgressIndicator(
-                    modifier = Modifier.align(Alignment.Center),
-                    color = VintTheme.colors.muted
-                )
+                CollectionSkeleton()
             }
 
             is AlbumUiState.Error -> {
@@ -125,6 +123,13 @@ fun AlbumScreen(
                                     onPlayAlbum(state.album.tracks)
                                 }
                             } else null,
+                            onShuffle = if (state.album.tracks.isNotEmpty()) {
+                                {
+                                    playbackState.notifyPlaying(state.album.title)
+                                    viewModel.notifyPlayed()
+                                    onPlayAlbum(state.album.tracks.shuffled())
+                                }
+                            } else null,
                             onDownloadAll = if (state.album.tracks.isNotEmpty()) {
                                 { trackActionsViewModel.downloadAll(state.album.tracks) }
                             } else null,
@@ -135,8 +140,6 @@ fun AlbumScreen(
                         Column(
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .clip(RoundedCornerShape(topStart = Radius.lg, topEnd = Radius.lg))
-                                .background(VintTheme.colors.page)
                         ) {
                             if (state.album.tracks.isNotEmpty()) {
                                 Spacer(Modifier.height(Spacing.sm))
@@ -149,7 +152,9 @@ fun AlbumScreen(
                                             viewModel.notifyPlayed()
                                             onTrackSelected(track, state.album.tracks.drop(index + 1))
                                         },
-                                        onMenuClick = { selectedTrack = track }
+                                        onMenuClick = { selectedTrack = track },
+                                        isActive = playbackState.isActive(track.id),
+                                        isPlaying = playbackState.isPlaying(track.id),
                                     )
                                 }
                             } else {

@@ -1,5 +1,6 @@
 package com.davidsimba.vintbeats.feature.search.ui
 
+import com.davidsimba.vintbeats.core.ui.CollectionPlaybackState
 import com.davidsimba.vintbeats.core.designsystem.theme.TextSize
 import com.davidsimba.vintbeats.core.designsystem.theme.VintTheme
 import com.davidsimba.vintbeats.core.designsystem.theme.Spacing
@@ -67,6 +68,7 @@ fun SearchActiveScreen(
     onTrackSelected: (Track) -> Unit,
     onArtistSelected: (Artist) -> Unit,
     onAlbumSelected: (Album) -> Unit,
+    playbackState: CollectionPlaybackState = CollectionPlaybackState(),
     viewModel: SearchViewModel = hiltViewModel()
 ) {
     BackHandler(onBack = onBack)
@@ -215,6 +217,8 @@ fun SearchActiveScreen(
                                 thumbnailUrl = track.albumImageUrl,
                                 circular = false,
                                 onClick = { openTrack(track) },
+                                isActive = playbackState.isActive(track.id),
+                                isPlaying = playbackState.isPlaying(track.id),
                             )
                             album != null -> SearchResultRow(
                                 title = album.title,
@@ -234,6 +238,8 @@ fun SearchActiveScreen(
                                 thumbnailUrl = track.albumImageUrl,
                                 circular = false,
                                 onClick = { openTrack(track) },
+                                isActive = playbackState.isActive(track.id),
+                                isPlaying = playbackState.isPlaying(track.id),
                             )
                         }
                     }

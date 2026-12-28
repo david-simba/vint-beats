@@ -114,16 +114,6 @@ fun PlaylistCard(
                 .padding(top = Spacing.md)
         )
 
-        Image(
-            painter = painterResource(R.drawable.ic_vint_logo),
-            contentDescription = null,
-            colorFilter = ColorFilter.tint(VintTheme.colors.ink, BlendMode.SrcIn),
-            modifier = Modifier
-                .size(32.dp)
-                .align(Alignment.TopStart)
-                .padding(top = Spacing.sm, start = Spacing.sm)
-        )
-
         AsyncImage(
             model = thumbnailUrl,
             contentDescription = name,
@@ -137,7 +127,7 @@ fun PlaylistCard(
         Text(
             text = name,
             color = VintTheme.colors.page,
-            fontSize = TextSize.md,
+            fontSize = TextSize.card,
             fontWeight = FontWeight.ExtraBold,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,

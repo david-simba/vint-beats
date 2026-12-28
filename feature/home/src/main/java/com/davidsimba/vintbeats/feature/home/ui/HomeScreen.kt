@@ -1,5 +1,7 @@
 package com.davidsimba.vintbeats.feature.home.ui
 
+import com.davidsimba.vintbeats.core.common.CollectionIcon
+import com.davidsimba.vintbeats.core.common.TrackCollection
 import com.davidsimba.vintbeats.core.designsystem.theme.TextSize
 import com.davidsimba.vintbeats.core.designsystem.theme.VintTheme
 import com.davidsimba.vintbeats.core.designsystem.theme.Spacing
@@ -60,7 +62,7 @@ fun HomeScreen(
     onNavigateToAddToPlaylist: () -> Unit = {},
     onFavoritesClick: () -> Unit = {},
     onArtistClick: (artistId: String) -> Unit = {},
-    onQuickMixClick: () -> Unit = {},
+    onQuickMixClick: (TrackCollection) -> Unit = {},
     onDownloadsClick: () -> Unit = {},
     onRecentlyListenedClick: () -> Unit = {},
     onProfileClick: () -> Unit = {},
@@ -192,11 +194,26 @@ fun HomeScreen(
 
                     item {
                         if (state.quickMix.isNotEmpty()) {
+                            val forYouTitle = stringResource(R.string.home_seleccion_rapida)
+                            val forYouCount = stringResource(com.davidsimba.vintbeats.core.designsystem.R.string.playlist_count, state.quickMix.size)
                             QuickMixSection(
                                 tracks = state.quickMix,
                                 onTrackSelected = onTrackSelected,
                                 onMenuClick = { selectedTrack = it },
-                                onSeeAllClick = onQuickMixClick,
+                                playingTrackId = playingTrackId,
+                                isTrackPlaying = isTrackPlaying,
+                                onSeeAllClick = {
+                                    onQuickMixClick(
+                                        TrackCollection(
+                                            id = "for_you",
+                                            title = forYouTitle,
+                                            subtitle = forYouCount,
+                                            imageUrl = null,
+                                            tracks = state.quickMix,
+                                            icon = CollectionIcon.ForYou,
+                                        )
+                                    )
+                                },
                             )
                         } else if (state.loading.quickMix) {
                             QuickMixSkeleton()

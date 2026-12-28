@@ -1,5 +1,6 @@
 package com.davidsimba.vintbeats.dj
 
+import com.davidsimba.vintbeats.core.ui.ProfileAvatar
 import com.davidsimba.vintbeats.core.designsystem.theme.TextSize
 import androidx.compose.runtime.ReadOnlyComposable
 import com.davidsimba.vintbeats.core.designsystem.theme.VintTheme
@@ -112,6 +113,7 @@ fun DjScreen(
     val positionMs by playbackViewModel.positionMs.collectAsStateWithLifecycle()
     val durationMs by playbackViewModel.durationMs.collectAsStateWithLifecycle()
     var showAsk by rememberSaveable { mutableStateOf(false) }
+    var showBetaInfo by rememberSaveable { mutableStateOf(false) }
 
     val loading = state.phase == DjPhase.Loading
     val live = state.phase != DjPhase.Idle
@@ -132,6 +134,24 @@ fun DjScreen(
                 )
             ),
     ) {
+        if (showBetaInfo) {
+            androidx.compose.material3.AlertDialog(
+                onDismissRequest = { showBetaInfo = false },
+                containerColor = VintTheme.colors.raised,
+                shape = RoundedCornerShape(Radius.lg),
+                title = {
+                    Text(stringResource(R.string.dj_beta_title), color = VintTheme.colors.ink, fontSize = TextSize.lg, fontWeight = FontWeight.SemiBold)
+                },
+                text = {
+                    Text(stringResource(R.string.dj_beta_message), color = VintTheme.colors.muted, fontSize = TextSize.md)
+                },
+                confirmButton = {
+                    androidx.compose.material3.TextButton(onClick = { showBetaInfo = false }) {
+                        Text(stringResource(R.string.dj_beta_ok), color = VintTheme.colors.accentLight, fontWeight = FontWeight.SemiBold)
+                    }
+                },
+            )
+        }
         Column(
             modifier = Modifier
                 .weight(1f)
@@ -143,13 +163,17 @@ fun DjScreen(
                 modifier = Modifier.fillMaxWidth().statusBarsPadding().padding(horizontal = Spacing.xl, vertical = Spacing.lg),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
+                ProfileAvatar()
+                Spacer(Modifier.width(Spacing.md))
                 Text(
                     text = stringResource(R.string.dj_title),
                     color = White,
-                    fontSize = TextSize.xxl,
+                    fontSize = TextSize.xxxl,
                     fontWeight = FontWeight.ExtraBold,
-                    modifier = Modifier.weight(1f),
                 )
+                Spacer(Modifier.width(Spacing.md))
+                BetaBadge(onClick = { showBetaInfo = true })
+                Spacer(Modifier.weight(1f))
                 if (live) LiveBadge()
             }
             Spacer(Modifier.height(Spacing.xl))
@@ -333,6 +357,23 @@ fun DjScreen(
             },
         )
     }
+}
+
+/** Etiqueta "BETA" junto al título; al tocarla se explica por qué el servicio puede fallar. */
+@Composable
+private fun BetaBadge(onClick: () -> Unit) {
+    Text(
+        text = stringResource(R.string.dj_beta_badge),
+        color = VintTheme.colors.accentLight,
+        fontSize = TextSize.xs,
+        fontWeight = FontWeight.ExtraBold,
+        letterSpacing = 1.sp,
+        modifier = Modifier
+            .clip(CircleShape)
+            .border(1.dp, VintTheme.colors.accentLight.copy(alpha = 0.6f), CircleShape)
+            .clickable(role = Role.Button, onClick = onClick)
+            .padding(horizontal = Spacing.sm, vertical = Spacing.xs),
+    )
 }
 
 @Composable

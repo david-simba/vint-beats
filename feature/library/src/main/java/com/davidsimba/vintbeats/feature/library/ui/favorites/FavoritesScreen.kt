@@ -89,14 +89,16 @@ fun FavoritesScreen(
                     isPlaying = playbackState.isPlayingFrom(favorites.map { it.trackId }),
                     onPlayAll = if (favorites.isNotEmpty()) {
                         { onPlayAll(favorites) }
-                    } else null
+                    } else null,
+                    onShuffle = if (favorites.isNotEmpty()) {
+                        { onPlayAll(favorites.shuffled()) }
+                    } else null,
                 )
             }
             item {
                 Column(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .clip(RoundedCornerShape(topStart = Radius.lg, topEnd = Radius.lg))
                 ) {
                     if (favorites.isEmpty()) {
                         Box(

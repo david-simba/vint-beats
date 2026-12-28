@@ -1,5 +1,6 @@
 package com.davidsimba.vintbeats
 
+import com.davidsimba.vintbeats.core.ui.LocalOpenProfile
 import com.davidsimba.vintbeats.feature.player.ui.PlayerLaunch
 import android.Manifest
 import android.content.Intent
@@ -87,7 +88,10 @@ class MainActivity : ComponentActivity() {
                         onDismiss = appUpdates::dialogDismissed,
                     )
                 }
-                CompositionLocalProvider(LocalIsOnline provides isOnline) {
+                CompositionLocalProvider(
+                    LocalIsOnline provides isOnline,
+                    LocalOpenProfile provides { navController.navigate(Screen.Profile.route) { launchSingleTop = true } },
+                ) {
                     NavGraph(
                         navController = navController,
                         startDestination = Screen.Home.route,

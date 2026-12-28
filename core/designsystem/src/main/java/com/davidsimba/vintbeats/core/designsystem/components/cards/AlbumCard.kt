@@ -51,7 +51,7 @@ fun AlbumCard(album: Album, onClick: () -> Unit) {
         Text(
             text = album.title,
             color = VintTheme.colors.ink,
-            fontSize = TextSize.md,
+            fontSize = TextSize.card,
             fontWeight = FontWeight.SemiBold,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis

@@ -81,7 +81,7 @@ fun ArtistsSection(
                     Text(
                         text = name,
                         color = VintTheme.colors.ink,
-                        fontSize = TextSize.md,
+                        fontSize = TextSize.card,
                         fontWeight = FontWeight.SemiBold,
                         textAlign = TextAlign.Center,
                         maxLines = 1,

@@ -105,4 +105,8 @@
     <string name="jam_not_allowed">No disponible durante un Jam</string>
     <string name="jam_failed">No se pudo enviar el cambio a la sala</string>
     <string name="jam_ended">La sala terminó</string>
+    <string name="dj_beta_badge">BETA</string>
+    <string name="dj_beta_title">Servicio en beta</string>
+    <string name="dj_beta_message">Vint Radio está en beta y a veces no funciona: usa modelos de IA gratuitos, que pueden ir lentos, fallar o no estar disponibles por un rato. Prueba de nuevo en un momento.</string>
+    <string name="dj_beta_ok">Entendido</string>
 </resources>

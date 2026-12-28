@@ -56,6 +56,6 @@ class SearchHistoryDataStore @Inject constructor(
 
     companion object {
         private val KEY_ITEMS = stringPreferencesKey("recent_items")
-        private const val MAX_ENTRIES = 8
+        private const val MAX_ENTRIES = 16
     }
 }

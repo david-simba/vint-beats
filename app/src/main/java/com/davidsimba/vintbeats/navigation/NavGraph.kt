@@ -76,7 +76,6 @@ import com.davidsimba.vintbeats.feature.library.ui.favorites.FavoritesScreen
 import com.davidsimba.vintbeats.feature.library.ui.library.LibraryScreen
 import com.davidsimba.vintbeats.feature.library.ui.userplaylist.UserPlaylistScreen
 import com.davidsimba.vintbeats.feature.home.ui.HomeScreen
-import com.davidsimba.vintbeats.feature.home.ui.QuickMixScreen
 import com.davidsimba.vintbeats.feature.player.ui.PlaybackViewModel
 import com.davidsimba.vintbeats.player.playSaved
 import com.davidsimba.vintbeats.core.ui.AddToPlaylistController
@@ -92,12 +91,14 @@ import com.davidsimba.vintbeats.feature.player.ui.components.MiniPlayer
 import com.davidsimba.vintbeats.feature.player.ui.JamScreen
 import com.davidsimba.vintbeats.core.designsystem.components.background.Background
 import com.davidsimba.vintbeats.navigation.navbar.BottomNavBar
+import com.davidsimba.vintbeats.core.common.CollectionStash
+import com.davidsimba.vintbeats.core.common.TrackCollection
+import com.davidsimba.vintbeats.feature.playlist.TrackCollectionScreen
 import kotlin.time.Duration.Companion.milliseconds
 import com.davidsimba.vintbeats.core.designsystem.R as DsR
 
 private val bottomNavRoutes = setOf(
     Screen.Home.route,
-    Screen.QuickMix.route,
     Screen.Search.route,
     Screen.SearchActive.route,
     Screen.Library.route,
@@ -107,6 +108,7 @@ private val bottomNavRoutes = setOf(
     Screen.ArtistDiscography.route,
     Screen.Album.route,
     Screen.Playlist.route,
+    Screen.Collection.route,
     Screen.Favorites.route,
     Screen.Downloads.route,
     Screen.Offline.route,
@@ -123,6 +125,7 @@ fun NavGraph(
     pendingNavRoute: String? = null,
     onPendingNavHandled: () -> Unit = {},
 ) {
+    val context = androidx.compose.ui.platform.LocalContext.current
     LaunchedEffect(pendingNavRoute) {
         if (pendingNavRoute != null) {
             navController.navigate(pendingNavRoute) { launchSingleTop = true }
@@ -282,10 +285,17 @@ fun NavGraph(
                         },
                         onRadioSelected = { radio ->
                             if (radio.tracks.isNotEmpty()) {
-                                playbackViewModel.playTrack(
-                                    radio.tracks.first(),
-                                    newQueue = radio.tracks.drop(1)
+                                val id = CollectionStash.put(
+                                    TrackCollection(
+                                        id = "radio_${radio.artistId}",
+                                        title = context.getString(DsR.string.collection_radio_title, radio.artistName),
+                                        subtitle = context.getString(DsR.string.playlist_count, radio.tracks.size),
+                                        imageUrl = null,
+                                        imageUrls = radio.artistImages,
+                                        tracks = radio.tracks,
+                                    )
                                 )
+                                navController.navigate(Screen.Collection.route(id))
                             }
                         },
                         onNavigateToOnboarding = {
@@ -297,24 +307,11 @@ fun NavGraph(
                             navController.navigate(Screen.AddToPlaylist.route)
                         },
                         onFavoritesClick = { navController.navigate(Screen.Favorites.route) },
-                        onQuickMixClick = { navController.navigate(Screen.QuickMix.route) },
+                        onQuickMixClick = { navController.navigate(Screen.Collection.route(CollectionStash.put(it))) },
                         onDownloadsClick = { navController.navigate(Screen.Downloads.route) },
                         onRecentlyListenedClick = { navController.navigate(Screen.Offline.route) },
                         onProfileClick = { navController.navigate(Screen.Profile.route) { launchSingleTop = true } },
                         onArtistClick = { id -> navController.navigate(Screen.Artist.route(id)) }
-                    )
-                }
-                composable(route = Screen.QuickMix.route) {
-                    val homeEntry = remember(it) { navController.getBackStackEntry(Screen.Home.route) }
-                    QuickMixScreen(
-                        playingTrackId = playingTrackId,
-                        onBack = { navController.popBackStack() },
-                        onTrackSelected = { track, queue ->
-                            playbackViewModel.setPlayingFrom(null)
-                            playbackViewModel.playTrack(track, newQueue = queue)
-                        },
-                        onNavigateToAddToPlaylist = { navController.navigate(Screen.AddToPlaylist.route) },
-                        viewModel = hiltViewModel(homeEntry),
                     )
                 }
                 composable(
@@ -381,6 +378,10 @@ fun NavGraph(
                             onAlbumSelected = { album ->
                                 navController.navigate(Screen.Album.route(album.id))
                             },
+                            playbackState = CollectionPlaybackState(
+                                playingTrackId = playingTrackId,
+                                isTrackPlaying = isTrackPlaying,
+                            ),
                             viewModel = viewModel
                         )
                     }
@@ -403,6 +404,9 @@ fun NavGraph(
                             playbackViewModel.setPlayingFrom(null)
                             playbackViewModel.playTrack(track, newQueue = queue)
                         },
+                        onOpenCollection = { collection ->
+                            navController.navigate(Screen.Collection.route(CollectionStash.put(collection)))
+                        },
                         onMixPlaylistSelected = { playlistId ->
                             navController.navigate(Screen.Playlist.route(playlistId))
                         },
@@ -420,7 +424,11 @@ fun NavGraph(
                         },
                         onNavigateToAddToPlaylist = {
                             navController.navigate(Screen.AddToPlaylist.route)
-                        }
+                        },
+                        playbackState = CollectionPlaybackState(
+                            playingTrackId = playingTrackId,
+                            isTrackPlaying = isTrackPlaying,
+                        ),
                     )
                 }
                 composable(
@@ -500,6 +508,37 @@ fun NavGraph(
                                 launchSingleTop = true
                             }
                         },
+                    )
+                }
+                composable(
+                    route = Screen.Collection.route,
+                    arguments = listOf(navArgument("collectionId") { type = NavType.StringType }),
+                    enterTransition = { slideInHorizontally(animationSpec = tween(220), initialOffsetX = { it }) },
+                    exitTransition = { ExitTransition.None },
+                    popEnterTransition = { EnterTransition.None },
+                    popExitTransition = { slideOutHorizontally(animationSpec = tween(220), targetOffsetX = { it }) }
+                ) { backStackEntry ->
+                    val collectionId = backStackEntry.arguments?.getString("collectionId") ?: ""
+                    val collectionRoute = Screen.Collection.route(collectionId)
+                    TrackCollectionScreen(
+                        collectionId = collectionId,
+                        onBack = { navController.popBackStack() },
+                        onTrackSelected = { track, queue ->
+                            playbackViewModel.playTrack(track, newQueue = queue.filter { it.id != track.id })
+                        },
+                        onPlayAll = { tracks ->
+                            if (tracks.isNotEmpty()) {
+                                playbackViewModel.playTrack(tracks.first(), newQueue = tracks.drop(1))
+                            }
+                        },
+                        onNavigateToAddToPlaylist = { navController.navigate(Screen.AddToPlaylist.route) },
+                        playbackState = CollectionPlaybackState(
+                            playingTrackId = playingTrackId,
+                            isTrackPlaying = isTrackPlaying,
+                            onSetPlayingFrom = { name ->
+                                playbackViewModel.setPlayingFrom(PlayingFrom(name, collectionRoute))
+                            }
+                        ),
                     )
                 }
                 composable(
@@ -701,7 +740,7 @@ fun NavGraph(
                         onBack = { navController.popBackStack() },
                         onTrackClick = { track, queue ->
                             playbackViewModel.setPlayingFrom(PlayingFrom(offlineLabel, Screen.Offline.route))
-                            playbackViewModel.playTrack(track, newQueue = queue.filter { it.id != track.id })
+                            playbackViewModel.playTrack(track, newQueue = queue.dropWhile { it.id != track.id }.drop(1))
                         },
                         onPlayAll = { tracks ->
                             if (tracks.isNotEmpty()) {

@@ -42,4 +42,9 @@
     <string name="action_downloaded_all">Downloaded</string>
     <string name="action_save_to_library">Save to library</string>
     <string name="action_remove_from_library">Remove from library</string>
+    <string name="action_play">Play</string>
+    <string name="action_pause">Pause</string>
+    <string name="action_shuffle">Shuffle</string>
+    <string name="collection_radio_title">%1$s Radio</string>
+    <string name="action_open_profile">Open profile</string>
 </resources>

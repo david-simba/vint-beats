@@ -14,8 +14,8 @@ import androidx.compose.ui.layout.ContentScale
 import coil.compose.AsyncImage
 
 /**
- * Portada de una playlist hecha con las portadas de sus canciones: con 4 o más, una cuadrícula 2x2;
- * con menos, la primera completa; sin ninguna, `placeholder`. Ocupa el tamaño que le dé quien la usa.
+ * Portada de una playlist hecha con las portadas de sus canciones: con 4 o más, una cuadrícula 2x2; con 3, una grande y dos apiladas;
+ * con 2, dos mitades; con 1, esa completa; sin ninguna, `placeholder`. Ocupa el tamaño que le dé quien la usa.
  */
 @Composable
 fun CoverMosaic(
@@ -28,24 +28,28 @@ fun CoverMosaic(
             covers.size >= 4 -> Column(modifier = Modifier.fillMaxSize()) {
                 covers.take(4).chunked(2).forEach { pair ->
                     Row(modifier = Modifier.weight(1f).fillMaxWidth()) {
-                        pair.forEach { url ->
-                            AsyncImage(
-                                model = url,
-                                contentDescription = null,
-                                contentScale = ContentScale.Crop,
-                                modifier = Modifier.weight(1f).fillMaxHeight(),
-                            )
-                        }
+                        pair.forEach { url -> MosaicImage(url, Modifier.weight(1f).fillMaxHeight()) }
                     }
                 }
             }
-            covers.isNotEmpty() -> AsyncImage(
-                model = covers.first(),
-                contentDescription = null,
-                contentScale = ContentScale.Crop,
-                modifier = Modifier.fillMaxSize(),
-            )
+            // Tres: una grande a la izquierda y dos apiladas a la derecha.
+            covers.size == 3 -> Row(modifier = Modifier.fillMaxSize()) {
+                MosaicImage(covers[0], Modifier.weight(1f).fillMaxHeight())
+                Column(modifier = Modifier.weight(1f).fillMaxHeight()) {
+                    MosaicImage(covers[1], Modifier.weight(1f).fillMaxWidth())
+                    MosaicImage(covers[2], Modifier.weight(1f).fillMaxWidth())
+                }
+            }
+            covers.size == 2 -> Row(modifier = Modifier.fillMaxSize()) {
+                covers.forEach { url -> MosaicImage(url, Modifier.weight(1f).fillMaxHeight()) }
+            }
+            covers.isNotEmpty() -> MosaicImage(covers.first(), Modifier.fillMaxSize())
             else -> placeholder()
         }
     }
+}
+
+@Composable
+private fun MosaicImage(url: String, modifier: Modifier) {
+    AsyncImage(model = url, contentDescription = null, contentScale = ContentScale.Crop, modifier = modifier)
 }

@@ -18,7 +18,7 @@
     <string name="artist_albums">Álbumes</string>
     <string name="artist_see_all">Ver todo</string>
     <string name="artist_no_singles">Aún no hay sencillos ni EP disponibles.</string>
-    <string name="artist_top5_title">Top 5 de %1$s</string>
+    <string name="artist_top5_title">Populares</string>
     <string name="artist_top5_item">Número %1$d, %2$s, %3$s. Reproducir</string>
     <string name="artist_only_singles">Sencillos</string>
     <string name="artist_only_eps">EP</string>

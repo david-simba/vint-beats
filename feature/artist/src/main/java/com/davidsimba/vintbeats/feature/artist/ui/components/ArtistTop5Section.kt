@@ -1,5 +1,7 @@
 package com.davidsimba.vintbeats.feature.artist.ui.components
 
+import com.davidsimba.vintbeats.core.ui.CollectionPlaybackState
+import com.davidsimba.vintbeats.core.designsystem.components.layout.NowPlayingBars
 import com.davidsimba.vintbeats.core.designsystem.theme.TextSize
 import com.davidsimba.vintbeats.core.designsystem.theme.VintTheme
 import com.davidsimba.vintbeats.core.designsystem.theme.Spacing
@@ -47,9 +49,9 @@ import coil.compose.AsyncImage
 import com.davidsimba.vintbeats.core.model.Track
 import com.davidsimba.vintbeats.feature.artist.R
 
-private val RowMinHeight = 72.dp
-private val NumberWidth = 44.dp
-private val CoverSize = 56.dp
+private val RowMinHeight = 64.dp
+private val RankWidth = 28.dp
+private val CoverSize = 48.dp
 
 /** Otros artistas de la canción (sin el artista de la página); vacío si es solo de él. */
 internal fun otherArtists(track: Track, pageArtist: String): String =
@@ -58,34 +60,49 @@ internal fun otherArtists(track: Track, pageArtist: String): String =
         .filter { it.isNotBlank() && !it.equals(pageArtist.trim(), ignoreCase = true) }
         .joinToString(", ")
 
-/** "Top 5 de <artista>": lista vertical con las 5 canciones más populares. Se oculta si no hay canciones. */
+/**
+ * "Populares": las 5 canciones más populares en una sola tarjeta, con el puesto, la portada,
+ * el título y el artista. La que suena resalta su puesto con las barras y el título en acento.
+ * Se oculta si no hay canciones.
+ */
 @Composable
 fun ArtistTop5Section(
-    artistName: String,
     tracks: List<Track>,
     onTrackClick: (Track) -> Unit,
     onTrackMenuClick: (Track) -> Unit,
     modifier: Modifier = Modifier,
+    playbackState: CollectionPlaybackState = CollectionPlaybackState(),
 ) {
     val top = tracks.take(5)
     if (top.isEmpty()) return
     Column(modifier = modifier.fillMaxWidth()) {
         Text(
-            text = stringResource(R.string.artist_top5_title, artistName),
-            color = Color.White,
+            text = stringResource(R.string.artist_top5_title),
+            color = VintTheme.colors.ink,
             fontSize = TextSize.xl,
             fontWeight = FontWeight.ExtraBold,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
-            modifier = Modifier.padding(start = Spacing.xl, end = Spacing.xl, bottom = Spacing.sm),
+            modifier = Modifier.padding(start = Spacing.xl, end = Spacing.xl, bottom = Spacing.md),
         )
-        top.forEachIndexed { index, track ->
-            Top5Row(
-                number = index + 1,
-                track = track,
-                onClick = { onTrackClick(track) },
-                onMenuClick = { onTrackMenuClick(track) },
-            )
+        Column(
+            modifier = Modifier
+                .padding(horizontal = Spacing.lg)
+                .fillMaxWidth()
+                .clip(RoundedCornerShape(Radius.xl))
+                .background(VintTheme.colors.surface)
+                .padding(vertical = Spacing.xs),
+        ) {
+            top.forEachIndexed { index, track ->
+                Top5Row(
+                    number = index + 1,
+                    track = track,
+                    onClick = { onTrackClick(track) },
+                    onMenuClick = { onTrackMenuClick(track) },
+                    isActive = playbackState.isActive(track.id),
+                    isPlaying = playbackState.isPlaying(track.id),
+                )
+            }
         }
     }
 }
@@ -97,11 +114,9 @@ private fun Top5Row(
     track: Track,
     onClick: () -> Unit,
     onMenuClick: () -> Unit,
+    isActive: Boolean,
+    isPlaying: Boolean,
 ) {
-    val density = LocalDensity.current
-    val strokePx = with(density) { 1.5.dp.toPx() }
-    // El número es decorativo: su tamaño no sigue la fuente del sistema para que quepa siempre en 44dp.
-    val numberSize = (58f / density.fontScale).sp
     val description = stringResource(R.string.artist_top5_item, number, track.title, track.artist)
     val longClickLabel = stringResource(R.string.artist_track_options, track.title)
 
@@ -123,29 +138,26 @@ private fun Top5Row(
                     onClick = onClick,
                     onLongClick = onMenuClick,
                 )
-                .padding(start = Spacing.xl),
+                .padding(start = Spacing.md),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            Box(modifier = Modifier.width(NumberWidth), contentAlignment = Alignment.Center) {
-                Text(
-                    text = number.toString(),
-                    style = TextStyle(
-                        fontSize = numberSize,
-                        fontWeight = FontWeight.ExtraBold,
-                        color = VintTheme.colors.muted.copy(alpha = 0.6f),
-                        drawStyle = Stroke(width = strokePx),
-                        platformStyle = PlatformTextStyle(includeFontPadding = false),
-                        lineHeightStyle = LineHeightStyle(
-                            alignment = LineHeightStyle.Alignment.Center,
-                            trim = LineHeightStyle.Trim.Both,
-                        ),
-                    ),
-                    maxLines = 1,
-                    softWrap = false,
-                    modifier = Modifier.wrapContentSize(unbounded = true).clearAndSetSemantics { },
-                )
+            Box(
+                modifier = Modifier.width(RankWidth).clearAndSetSemantics { },
+                contentAlignment = Alignment.Center,
+            ) {
+                if (isActive) {
+                    NowPlayingBars(isPlaying = isPlaying)
+                } else {
+                    Text(
+                        text = number.toString(),
+                        color = VintTheme.colors.muted,
+                        fontSize = TextSize.md,
+                        fontWeight = FontWeight.Bold,
+                        maxLines = 1,
+                    )
+                }
             }
-            Spacer(Modifier.width(Spacing.md))
+            Spacer(Modifier.width(Spacing.sm))
             AsyncImage(
                 model = track.albumImageUrl,
                 contentDescription = null,
@@ -153,14 +165,14 @@ private fun Top5Row(
                 modifier = Modifier
                     .size(CoverSize)
                     .clip(RoundedCornerShape(Radius.sm))
-                    .background(VintTheme.colors.surface),
+                    .background(VintTheme.colors.raised),
             )
             Spacer(Modifier.width(Spacing.md))
             Column(modifier = Modifier.weight(1f)) {
                 Text(
                     text = track.title,
-                    color = VintTheme.colors.ink,
-                    fontSize = TextSize.lg,
+                    color = if (isActive) VintTheme.colors.accentLight else VintTheme.colors.ink,
+                    fontSize = TextSize.md,
                     fontWeight = FontWeight.Bold,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
@@ -168,7 +180,7 @@ private fun Top5Row(
                 Text(
                     text = track.artist,
                     color = VintTheme.colors.muted,
-                    fontSize = TextSize.md,
+                    fontSize = TextSize.sm,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                 )
@@ -179,8 +191,8 @@ private fun Top5Row(
                 imageVector = Icons.Outlined.MoreVert,
                 contentDescription = longClickLabel,
                 tint = VintTheme.colors.muted,
+                modifier = Modifier.size(20.dp),
             )
         }
-        Spacer(Modifier.width(Spacing.sm))
     }
 }

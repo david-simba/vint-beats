@@ -1,5 +1,6 @@
 package com.davidsimba.vintbeats.core.designsystem.components.track
 
+import com.davidsimba.vintbeats.core.designsystem.components.layout.NowPlayingBars
 import com.davidsimba.vintbeats.core.designsystem.theme.VintTheme
 import com.davidsimba.vintbeats.core.designsystem.theme.Spacing
 import com.davidsimba.vintbeats.core.designsystem.theme.Radius
@@ -83,24 +84,6 @@ fun TrackCard(
                         )
                     }
                 }
-            } else if (isActive) {
-                Box(
-                    modifier = Modifier
-                        .matchParentSize()
-                        .background(Color.Black.copy(alpha = 0.25f))
-                )
-                if (isPlaying) {
-                    EqualizerBars(
-                        isPlaying = true,
-                        barCount = 3,
-                        maxHeight = (imageSize.value * 0.25f).dp,
-                        color = VintTheme.colors.ink.copy(0.75f),
-                        modifier = Modifier
-                            .align(Alignment.BottomEnd)
-                            .padding(end = Spacing.xs)
-                            .size(width = imageSize * 0.4f, height = imageSize * 0.25f)
-                    )
-                }
             }
         }
 
@@ -109,7 +92,9 @@ fun TrackCard(
             artist = artist,
             modifier = Modifier.weight(1f),
             titleSize = 14.sp,
-            artistSize = 12.sp
+            artistSize = 12.sp,
+            titleColor = if (isActive) VintTheme.colors.accentLight else VintTheme.colors.ink,
+            titleLeading = if (isActive) ({ NowPlayingBars(isPlaying = isPlaying) }) else null,
         )
 
         if (!isDownloading) {

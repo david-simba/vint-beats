@@ -1,5 +1,6 @@
 package com.davidsimba.vintbeats.feature.home.ui.components
 
+import com.davidsimba.vintbeats.core.designsystem.theme.VintTheme
 import com.davidsimba.vintbeats.core.designsystem.theme.Spacing
 import com.davidsimba.vintbeats.core.designsystem.theme.Radius
 import androidx.compose.foundation.background
@@ -28,7 +29,7 @@ import com.davidsimba.vintbeats.core.designsystem.components.feedback.shimmerBru
 fun QuickMixSkeleton() {
     val brush = shimmerBrush()
 
-    Column(modifier = Modifier.padding(bottom = Spacing.md)) {
+    Column(modifier = Modifier.padding(bottom = Spacing.xxxl)) {
         Box(
             modifier = Modifier
                 .padding(horizontal = Spacing.xl, vertical = Spacing.xs)
@@ -37,47 +38,37 @@ fun QuickMixSkeleton() {
                 .clip(RoundedCornerShape(Radius.sm))
                 .background(brush)
         )
-        Spacer(Modifier.height(Spacing.lg))
-        repeat(4) {
+        // La misma tarjeta que "Para ti": cabecera con icono, cantidad y botón, y cinco filas.
+        Column(
+            modifier = Modifier
+                .padding(horizontal = Spacing.xl, vertical = Spacing.md)
+                .fillMaxWidth()
+                .clip(RoundedCornerShape(Radius.lg))
+                .background(VintTheme.colors.surface)
+        ) {
             Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(horizontal = Spacing.xl, vertical = Spacing.md),
+                modifier = Modifier.fillMaxWidth().padding(Spacing.md),
                 verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(Spacing.lg)
+                horizontalArrangement = Arrangement.spacedBy(Spacing.md),
             ) {
-                Box(
-                    modifier = Modifier
-                        .size(54.dp)
-                        .clip(RoundedCornerShape(Radius.sm))
-                        .background(brush)
-                )
-                Column(
-                    modifier = Modifier.weight(1f),
-                    verticalArrangement = Arrangement.spacedBy(Spacing.sm)
-                ) {
-                    Box(
-                        modifier = Modifier
-                            .fillMaxWidth(0.6f)
-                            .height(13.dp)
-                            .clip(RoundedCornerShape(Radius.xs))
-                            .background(brush)
-                    )
-                    Box(
-                        modifier = Modifier
-                            .fillMaxWidth(0.4f)
-                            .height(11.dp)
-                            .clip(RoundedCornerShape(Radius.xs))
-                            .background(brush)
-                    )
-                }
-                Box(
-                    modifier = Modifier
-                        .size(20.dp)
-                        .clip(RoundedCornerShape(Radius.xs))
-                        .background(brush)
-                )
+                Box(Modifier.size(44.dp).clip(RoundedCornerShape(Radius.xs)).background(brush))
+                Box(Modifier.weight(1f).height(14.dp).clip(RoundedCornerShape(Radius.xs)).background(brush))
+                Box(Modifier.width(120.dp).height(44.dp).clip(CircleShape).background(brush))
             }
+            repeat(5) {
+                Row(
+                    modifier = Modifier.fillMaxWidth().height(60.dp).padding(start = Spacing.md, end = Spacing.lg),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(Spacing.md),
+                ) {
+                    Box(Modifier.size(44.dp).clip(RoundedCornerShape(Radius.xs)).background(brush))
+                    Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(Spacing.sm)) {
+                        Box(Modifier.fillMaxWidth(0.6f).height(13.dp).clip(RoundedCornerShape(Radius.xs)).background(brush))
+                        Box(Modifier.fillMaxWidth(0.4f).height(11.dp).clip(RoundedCornerShape(Radius.xs)).background(brush))
+                    }
+                }
+            }
+            Spacer(Modifier.height(Spacing.xs))
         }
     }
 }

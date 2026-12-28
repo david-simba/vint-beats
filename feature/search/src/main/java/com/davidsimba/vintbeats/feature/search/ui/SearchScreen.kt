@@ -1,5 +1,10 @@
 package com.davidsimba.vintbeats.feature.search.ui
 
+import androidx.compose.ui.Alignment
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.Row
+import com.davidsimba.vintbeats.core.ui.ProfileAvatar
 import com.davidsimba.vintbeats.core.designsystem.theme.TextSize
 import com.davidsimba.vintbeats.core.designsystem.theme.VintTheme
 import com.davidsimba.vintbeats.core.designsystem.theme.Spacing
@@ -62,13 +67,19 @@ fun SearchScreen(
         // Padding inferior amplio para que el mini player y la barra no tapen la última fila.
         LazyColumn(contentPadding = PaddingValues(bottom = 120.dp)) {
             item {
-                Text(
-                    text = stringResource(R.string.search_title),
-                    color = VintTheme.colors.ink,
-                    fontSize = TextSize.xxxl,
-                    fontWeight = FontWeight.ExtraBold,
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
                     modifier = Modifier.padding(start = Spacing.xl, end = Spacing.xl, top = Spacing.lg, bottom = Spacing.lg)
-                )
+                ) {
+                    ProfileAvatar()
+                    Spacer(Modifier.width(Spacing.md))
+                    Text(
+                        text = stringResource(R.string.search_title),
+                        color = VintTheme.colors.ink,
+                        fontSize = TextSize.xxxl,
+                        fontWeight = FontWeight.ExtraBold,
+                    )
+                }
             }
             stickyHeader {
                 Box(

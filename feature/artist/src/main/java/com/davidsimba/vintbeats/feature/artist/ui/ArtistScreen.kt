@@ -1,5 +1,9 @@
 package com.davidsimba.vintbeats.feature.artist.ui
 
+import com.davidsimba.vintbeats.core.ui.CollectionPlaybackState
+import androidx.compose.ui.res.stringResource
+import com.davidsimba.vintbeats.core.designsystem.R as DsR
+import com.davidsimba.vintbeats.core.common.TrackCollection
 import com.davidsimba.vintbeats.core.designsystem.theme.VintTheme
 import com.davidsimba.vintbeats.core.designsystem.theme.Spacing
 import com.davidsimba.vintbeats.core.designsystem.components.feedback.LocalIsOnline
@@ -45,10 +49,13 @@ fun ArtistScreen(
     onTrackSelected: (Track) -> Unit,
     onPlayMixTrack: (Track, List<Track>) -> Unit = { _, _ -> },
     onMixPlaylistSelected: (playlistId: String) -> Unit = {},
+    /** Abre una lista ya cargada (radio, "Lo mejor de…") en su propia pantalla. */
+    onOpenCollection: (TrackCollection) -> Unit = {},
     onPlayArtist: (List<Track>) -> Unit,
     onAlbumSelected: (Album) -> Unit,
     onSeeAllDiscography: (browseId: String, initialTab: String) -> Unit = { _, _ -> },
     onNavigateToAddToPlaylist: () -> Unit = {},
+    playbackState: CollectionPlaybackState = CollectionPlaybackState(),
     viewModel: ArtistViewModel = hiltViewModel(),
     trackActionsViewModel: TrackActionsViewModel = hiltViewModel()
 ) {
@@ -104,11 +111,11 @@ fun ArtistScreen(
                     if (state.topTracks.isNotEmpty()) {
                         item {
                             ArtistTop5Section(
-                                artistName = state.artist.name,
                                 tracks = state.topTracks,
                                 onTrackClick = onTrackSelected,
                                 onTrackMenuClick = { selectedTrack = it },
                                 modifier = Modifier.padding(top = Spacing.xxxl),
+                                playbackState = playbackState,
                             )
                         }
                     }
@@ -126,6 +133,10 @@ fun ArtistScreen(
                     }
                     if (state.mix != null || state.radio != null || state.mixLoading || state.radioLoading) {
                         item {
+                            val mixTitle = "${stringResource(DsR.string.mix_this_is)} ${state.artist.name}"
+                            val radioTitle = stringResource(DsR.string.collection_radio_title, state.artist.name)
+                            val mixCount = stringResource(DsR.string.playlist_count, state.mix?.tracks?.size ?: 0)
+                            val radioCount = stringResource(DsR.string.playlist_count, state.radio?.tracks?.size ?: 0)
                             ArtistListenSection(
                                 artist = state.artist,
                                 mix = state.mix,
@@ -139,12 +150,30 @@ fun ArtistScreen(
                                     if (mixPlaylistId != null) {
                                         onMixPlaylistSelected(mixPlaylistId)
                                     } else if (mix.tracks.isNotEmpty()) {
-                                        onPlayMixTrack(mix.tracks.first(), mix.tracks.drop(1))
+                                        onOpenCollection(
+                                            TrackCollection(
+                                                id = "mix_${state.artist.id}",
+                                                title = mixTitle,
+                                                subtitle = mixCount,
+                                                imageUrl = mix.thumbnailUrl.toHighRes(),
+                                                tracks = mix.tracks,
+                                            )
+                                        )
                                     }
                                 },
                                 onRadioClick = {
-                                    state.radio?.tracks?.let { tracks ->
-                                        if (tracks.isNotEmpty()) onPlayMixTrack(tracks.first(), tracks.drop(1))
+                                    val radio = state.radio ?: return@ArtistListenSection
+                                    if (radio.tracks.isNotEmpty()) {
+                                        onOpenCollection(
+                                            TrackCollection(
+                                                id = "radio_${state.artist.id}",
+                                                title = radioTitle,
+                                                subtitle = radioCount,
+                                                imageUrl = null,
+                                                imageUrls = radio.artistImages,
+                                                tracks = radio.tracks,
+                                            )
+                                        )
                                     }
                                 },
                                 modifier = Modifier.padding(top = Spacing.xxxl),

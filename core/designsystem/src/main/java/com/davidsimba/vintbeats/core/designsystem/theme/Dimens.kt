@@ -35,6 +35,8 @@ object Radius {
 object TextSize {
     val xs: TextUnit = 11.sp
     val sm: TextUnit = 12.sp
+    /** Títulos de tarjetas (playlists, álbumes, artistas, accesos rápidos). */
+    val card: TextUnit = 13.sp
     val md: TextUnit = 14.sp
     val lg: TextUnit = 16.sp
     val xl: TextUnit = 20.sp
