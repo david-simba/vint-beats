@@ -81,7 +81,7 @@ fun SearchResultRow(
             Text(
                 text = title,
                 color = VintTheme.colors.ink,
-                fontSize = TextSize.lg,
+                fontSize = TextSize.md,
                 fontWeight = FontWeight.Bold,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
@@ -89,7 +89,7 @@ fun SearchResultRow(
             Text(
                 text = subtitle,
                 color = VintTheme.colors.muted,
-                fontSize = TextSize.md,
+                fontSize = TextSize.sm,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )
