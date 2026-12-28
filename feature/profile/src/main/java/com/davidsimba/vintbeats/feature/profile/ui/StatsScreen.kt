@@ -231,7 +231,6 @@ private fun Cover(url: String?, description: String, shape: androidx.compose.ui.
     )
 }
 
-/** "3 h 20 min" o "45 min"; con menos de un minuto, "<1 min". */
 private fun formatListened(ms: Long): String {
     val minutes = ms / 60_000
     return when {

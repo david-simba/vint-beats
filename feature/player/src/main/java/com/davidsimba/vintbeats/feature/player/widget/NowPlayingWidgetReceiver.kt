@@ -16,7 +16,6 @@ class NowPlayingWidgetReceiver : GlanceAppWidgetReceiver() {
 
     override fun onUpdate(context: Context, appWidgetManager: AppWidgetManager, appWidgetIds: IntArray) {
         super.onUpdate(context, appWidgetManager, appWidgetIds)
-        // Reset isPlaying when widget is updated by system (boot/restore) — app may not be running
         CoroutineScope(Dispatchers.IO).launch {
             val glanceId = GlanceAppWidgetManager(context)
                 .getGlanceIds(NowPlayingWidget::class.java).firstOrNull() ?: return@launch

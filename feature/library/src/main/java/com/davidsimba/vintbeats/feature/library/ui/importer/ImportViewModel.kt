@@ -45,14 +45,12 @@ class ImportViewModel @Inject constructor(
 
     fun onLinkChange(link: String) = _state.update { it.copy(link = link, error = null) }
 
-    /** Cambiar de origen descarta el enlace escrito para el anterior. */
     fun onSourceChange() = _state.update { ImportUiState() }
 
     fun clearPreview() = _state.update { it.copy(preview = null, importFailed = false) }
 
     private var importJob: Job? = null
 
-    /** Crea la playlist con la pantalla abierta; si el usuario sale, la importación se cancela. */
     fun startImport() {
         val preview = _state.value.preview ?: return
         if (importJob?.isActive == true) return
@@ -74,7 +72,6 @@ class ImportViewModel @Inject constructor(
         _state.update { it.copy(isImporting = false, progress = 0, items = emptyList()) }
     }
 
-    /** Vuelve al estado inicial para importar otra playlist. */
     fun reset() = _state.update { ImportUiState() }
 
     fun search(source: ImportSource) {
@@ -97,7 +94,6 @@ class ImportViewModel @Inject constructor(
     }
 }
 
-/** Guarda el estado de una canción (reemplaza el anterior de la misma posición) y recalcula cuántas van. */
 private fun ImportUiState.withStatus(status: ImportTrackStatus): ImportUiState {
     val updated = (items.filterNot { it.index == status.index } + status).sortedBy { it.index }
     return copy(items = updated, progress = updated.count { it.state != ImportItemState.Searching })

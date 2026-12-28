@@ -39,14 +39,11 @@ import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.async
 import javax.inject.Inject
 
-/** NewPipe como fuente principal y el backend como respaldo (ver [YouTubeStreamService]). */
 class AppStreamResolver @Inject constructor(
     private val streamService: YouTubeStreamService,
     private val backendService: BackendService,
 ) : StreamResolver {
-    // URLs ya resueltas: repetir o pasar a una canción preparada no vuelve a esperar a NewPipe.
     private val resolved = ConcurrentHashMap<String, Pair<String, Long>>()
-    // Resoluciones en curso, con su propio scope: si el player pide una que se está preparando, se suma a ella.
     private val inFlight = ConcurrentHashMap<String, Deferred<String>>()
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
 
@@ -77,7 +74,6 @@ class AppStreamResolver @Inject constructor(
         return request.await()
     }
 
-    /** Solo resuelve con el extractor: el backend se usa de respaldo y no debe descargar audio que nadie escucha. */
     override suspend fun prefetch(trackId: String) {
         runCatching { resolve(trackId) }
     }
@@ -87,12 +83,10 @@ class AppStreamResolver @Inject constructor(
     }
 
     private companion object {
-        /** Las URLs de stream caducan en horas; 30 minutos es seguro de sobra. */
         const val URL_TTL_MS = 30 * 60 * 1000L
     }
 }
 
-/** Letras del backend y, si no hay, de LrcLib. */
 class AppLyricsProvider @Inject constructor(
     private val backendService: BackendService,
     private val lrcLibService: LrcLibService,
@@ -104,7 +98,6 @@ class AppLyricsProvider @Inject constructor(
     }
 }
 
-/** Busca al artista por su nombre; con varios artistas ("A, B" o "A & B") usa el primero. */
 class AppArtistLookup @Inject constructor(
     private val backendService: BackendService,
 ) : ArtistLookup {
@@ -122,7 +115,6 @@ class AppUpNextProvider @Inject constructor(
     override suspend fun upNext(track: Track): List<Track> = queueService.getUpNextTracks(track)
 }
 
-/** Puente entre el player y la biblioteca del usuario (favoritos y descargas). */
 class AppPlayerLibrary @Inject constructor(
     private val repository: TrackRepository,
     private val scheduler: DownloadScheduler,
@@ -150,7 +142,6 @@ class AppPlayerLibrary @Inject constructor(
         }
     }
 
-    // La descarga se hace en segundo plano; el enlace de stream se pide de nuevo allí porque puede caducar.
     override suspend fun download(track: Track, streamUrl: String?) = scheduler.enqueue(track)
 }
 

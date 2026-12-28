@@ -222,7 +222,6 @@ private fun LyricsList(
     val density = LocalDensity.current
     val targetPx = with(density) { ActiveLineOffset.toPx() }
 
-    // El scroll automático se pausa si el usuario desliza y se retoma a los 3 s sin interacción.
     var paused by remember { mutableStateOf(false) }
     val programmatic = remember { booleanArrayOf(false) }
 
@@ -243,7 +242,6 @@ private fun LyricsList(
         programmatic[0] = true
         try {
             if (info != null) {
-                // La posición reportada no incluye el padding superior de la lista.
                 val delta = info.offset - (targetPx - listState.layoutInfo.beforeContentPadding)
                 if (abs(delta) > 1f) {
                     listState.animateScrollBy(delta, tween(600, easing = LinearOutSlowInEasing))
@@ -256,8 +254,6 @@ private fun LyricsList(
         }
     }
 
-    // "Volver a la línea actual" solo hace falta si la línea activa ya no se ve. Cuenta como visible
-    // mientras su centro no quede fuera de la lista ni en lo más apagado de los degradados.
     val currentLineVisible by remember(listState, currentIndex, density) {
         derivedStateOf {
             val info = listState.layoutInfo
@@ -356,7 +352,6 @@ private fun LyricsList(
     }
 }
 
-/** Alto del degradado de arriba: crece con el scroll, así al inicio no tapa la primera línea. */
 private fun LazyListState.topFadePx(maxPx: Float): Float =
     if (firstVisibleItemIndex > 0) maxPx else minOf(firstVisibleItemScrollOffset.toFloat(), maxPx)
 
@@ -482,7 +477,6 @@ private fun LyricsControls(
     }
 }
 
-/** Barra de progreso blanca: pista al 25%, relleno y punto de 14dp. Se puede arrastrar. */
 @Composable
 internal fun LyricsProgressBar(
     positionMs: Long,

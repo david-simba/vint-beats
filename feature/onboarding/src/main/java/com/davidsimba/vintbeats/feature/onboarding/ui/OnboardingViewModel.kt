@@ -61,7 +61,6 @@ class OnboardingViewModel @Inject constructor(
     private val _robot = MutableStateFlow(AvatarRobot.Default)
     val robot: StateFlow<AvatarRobot> = _robot.asStateFlow()
 
-    /** true si el avatar elegido es la foto propia; false si es un robot. */
     private val _usePhoto = MutableStateFlow(false)
     val usePhoto: StateFlow<Boolean> = _usePhoto.asStateFlow()
 
@@ -111,7 +110,6 @@ class OnboardingViewModel @Inject constructor(
                 }.getOrNull()
             }
             _photoPath.value = path
-            // Si falló la copia se mantiene el avatar anterior.
             if (path != null) _usePhoto.value = true
         }
     }
@@ -122,7 +120,6 @@ class OnboardingViewModel @Inject constructor(
         viewModelScope.launch {
             onboardingPreferences.setName(_name.value.trim())
             onboardingPreferences.setAvatarRobot(_robot.value.id)
-            // Con foto se guarda la ruta; con robot se limpia, porque la foto tiene prioridad sobre el robot.
             onboardingPreferences.setPhotoUri(if (_usePhoto.value) _photoPath.value else null)
             artists.forEach { artistRepository.saveArtist(it.id, it.name, it.thumbnailUrl) }
             onboardingPreferences.setComplete(true)

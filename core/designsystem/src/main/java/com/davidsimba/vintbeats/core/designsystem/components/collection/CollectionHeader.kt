@@ -65,17 +65,12 @@ import coil.compose.AsyncImage
 import com.davidsimba.vintbeats.core.designsystem.components.image.CoverMosaic
 import com.davidsimba.vintbeats.core.designsystem.R
 
-/** Estado del botón "Descargar todo" de un álbum o playlist. */
 sealed interface DownloadAllState {
     data object Idle : DownloadAllState
     data class InProgress(val done: Int, val total: Int) : DownloadAllState
     data object Done : DownloadAllState
 }
 
-/**
- * Cabecera de álbum, playlist o colección: la portada con un disco de vinilo asomando por detrás (gira mientras suena),
- * sobre un degradado del color de la portada, y debajo título, subtítulo y las acciones.
- */
 @Composable
 fun CollectionHeader(
     modifier: Modifier = Modifier,
@@ -85,13 +80,10 @@ fun CollectionHeader(
     imageUrls: List<String> = emptyList(),
     placeholderIcon: ImageVector,
     iconTint: Color = VintTheme.colors.ink,
-    /** La portada sin imagen se pinta con el color de acento y el icono en blanco (como el cuadro de "Para ti" en Inicio). */
     accentPlaceholder: Boolean = false,
     isPlaying: Boolean = false,
     onPlayAll: (() -> Unit)? = null,
-    /** Si no es null aparece el botón Aleatorio. */
     onShuffle: (() -> Unit)? = null,
-    /** Si no es null aparece el botón de descargar todo. */
     onDownloadAll: (() -> Unit)? = null,
     downloadState: DownloadAllState = DownloadAllState.Idle,
 ) {
@@ -118,7 +110,6 @@ fun CollectionHeader(
             .padding(top = 64.dp, bottom = Spacing.lg)
             .padding(horizontal = Spacing.xl),
     ) {
-        // El contenedor mide cover + lo que asoma el disco (igual que en la web).
         Box(modifier = Modifier.width(COVER_SIZE + VINYL_PEEK).height(COVER_SIZE)) {
             Vinyl(
                 labelColor = tint,
@@ -238,7 +229,6 @@ private fun HeaderPill(label: String, icon: ImageVector, filled: Boolean, onClic
     }
 }
 
-/** Disco de vinilo: surcos, etiqueta del color de la portada, agujero y un brillo que gira con él. */
 @Composable
 private fun Vinyl(labelColor: Color, rotation: () -> Float, modifier: Modifier = Modifier) {
     Canvas(modifier = modifier.graphicsLayer { rotationZ = rotation() }) {
@@ -280,7 +270,6 @@ private fun DownloadAllButton(state: DownloadAllState, onClick: () -> Unit) {
     val ink = VintTheme.colors.ink
     val border = ink.copy(alpha = 0.4f)
     when (state) {
-        // Mientras baja: una píldora con el aro y "3/12", así se ve cuánto falta.
         is DownloadAllState.InProgress -> Row(
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(Spacing.sm),

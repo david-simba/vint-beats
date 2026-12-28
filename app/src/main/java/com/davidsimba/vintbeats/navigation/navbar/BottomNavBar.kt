@@ -43,7 +43,6 @@ import com.davidsimba.vintbeats.R
 import com.davidsimba.vintbeats.navigation.Screen
 import com.davidsimba.vintbeats.core.designsystem.R as DsR
 
-/** Cada pestaña tiene un icono de contorno y otro relleno para cuando está seleccionada. */
 data class BottomNavBarItem(
     val screen: Screen,
     @StringRes val label: Int,
@@ -88,8 +87,6 @@ fun BottomNavBar(navController: NavController, djLive: Boolean = false) {
                     .heightIn(min = 40.dp)
                     .clickable(role = Role.Tab) {
                         if (currentRoute != item.screen.route) {
-                            // Si la pestaña ya está en la pila (p. ej. estamos en una playlist abierta desde ella),
-                            // se vuelve a su raíz; restaurar el estado guardado reabriría esa misma playlist.
                             if (!navController.popBackStack(item.screen.route, inclusive = false)) {
                                 navController.navigate(item.screen.route) {
                                     popUpTo(navController.graph.startDestinationId) {

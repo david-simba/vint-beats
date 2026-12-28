@@ -119,7 +119,6 @@ fun DjScreen(
     val live = state.phase != DjPhase.Idle
     val startSession = { djViewModel.start(playbackViewModel) }
 
-    // En vivo, el fondo se tiñe con el color claro de la portada actual (degradado suave hacia el fondo oscuro).
     val tint = rememberLightPaletteColor(if (live) currentTrack?.albumImageUrl else null, VintTheme.colors.accent)
     val tintAlpha by animateFloatAsState(if (live) 0.4f else 0f, tween(600), label = "dj_bg_tint")
 
@@ -359,7 +358,6 @@ fun DjScreen(
     }
 }
 
-/** Etiqueta "BETA" junto al título; al tocarla se explica por qué el servicio puede fallar. */
 @Composable
 private fun BetaBadge(onClick: () -> Unit) {
     Text(
@@ -429,7 +427,6 @@ private fun IdleText(userName: String, error: DjError?) {
     }
 }
 
-/** Texto grande del DJ: cada vez que cambia, aparece y sube 8dp en 500ms. */
 @Composable
 private fun Subtitle(text: String) {
     var shown by remember { mutableStateOf(false) }

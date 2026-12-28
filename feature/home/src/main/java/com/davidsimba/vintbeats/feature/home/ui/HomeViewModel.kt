@@ -38,7 +38,6 @@ import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
-/** Qué partes del feed siguen esperando respuesta de la red. */
 data class FeedLoading(
     val quickMix: Boolean = false,
     val sections: Boolean = false,
@@ -72,7 +71,6 @@ class HomeViewModel @Inject constructor(
 
     val isOnline: StateFlow<Boolean> = connectivity.isOnline
 
-    /** Descargadas y escuchadas hace poco: alimentan la sección "Disponible sin conexión" del Inicio. */
     val offlineLists: StateFlow<OfflineLists> = offlineTracksRepository.lists()
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), OfflineLists())
 
@@ -143,7 +141,6 @@ class HomeViewModel @Inject constructor(
     private val recentCollections: StateFlow<List<RecentCollection>> = recentCollectionsRepository.getRecent()
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), emptyList())
 
-    /** "Canciones que te gustan" primero; luego álbumes, canciones y playlists recientes, intercalados y sin duplicados. */
     val quickAccess: StateFlow<List<QuickAccessItem>> = combine(recentAlbums, recentTracks, recentCollections) { albums, tracks, collections ->
         val albumItems = albums.map { QuickAccessItem.Album(it.albumId, it.title, it.thumbnailUrl) }
         val playlistItems = collections.filter { it.kind == RecentCollectionKind.PLAYLIST }.map {
@@ -164,7 +161,6 @@ class HomeViewModel @Inject constructor(
         }
     }
 
-    /** Carga el feed. Se vuelve a llamar al recuperar internet para completar lo que faltó. */
     fun loadFeed() {
         if (feedJob?.isActive == true) return
         if (_quickMix.value.isNotEmpty() && _extraSections.value.isNotEmpty() && _artistRadios.value.isNotEmpty()) return
@@ -177,7 +173,6 @@ class HomeViewModel @Inject constructor(
                 return@launch
             }
 
-            // Para ti: instant from local DB, no network needed
             _paraPlaylists.value = artists.map { artist ->
                 PlaylistItem(
                     id = artist.artistId,
@@ -190,13 +185,11 @@ class HomeViewModel @Inject constructor(
             }
             _initialLoad.value = false
 
-            // Restore from cache if data is from today
             val cached = homeFeedCache.get(allowStale = !connectivity.isOnline.value)
             if (cached != null) {
                 if (cached.quickMix.isNotEmpty()) _quickMix.value = cached.quickMix
                 if (cached.extraSections.isNotEmpty()) _extraSections.value = cached.extraSections
                 if (cached.artistRadios.isNotEmpty()) _artistRadios.value = cached.artistRadios
-                // Only a complete feed is final for the day: a part that failed earlier is requested again.
                 val complete = cached.quickMix.isNotEmpty() &&
                     cached.extraSections.isNotEmpty() &&
                     cached.artistRadios.isNotEmpty()
@@ -205,7 +198,6 @@ class HomeViewModel @Inject constructor(
 
             if (!connectivity.isOnline.value) return@launch
 
-            // Fetch whatever is still missing (everything on a cache miss), updating the UI as each part completes
             val artistInputs = artists.map { ArtistInput(it.artistId, it.name, it.thumbnailUrl) }
 
             _feedLoading.value = FeedLoading(
@@ -238,7 +230,6 @@ class HomeViewModel @Inject constructor(
                 }
             }
 
-            // Las radios se piden en paralelo y cada una aparece en cuanto llega, en el orden de los artistas.
             val radiosDeferred = async {
                 if (_artistRadios.value.isNotEmpty()) return@async _artistRadios.value
                 try {
@@ -261,7 +252,6 @@ class HomeViewModel @Inject constructor(
             val extra = extraDeferred.await()
             val radios = radiosDeferred.await()
 
-            // Only cache if we got meaningful data (guards against offline first-run)
             if (mix.isNotEmpty() || extra.isNotEmpty()) {
                 homeFeedCache.save(mix, extra, radios)
             }

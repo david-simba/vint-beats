@@ -36,7 +36,6 @@ import com.davidsimba.vintbeats.core.designsystem.components.feedback.SkeletonBl
 import com.davidsimba.vintbeats.core.designsystem.components.feedback.TrackRowSkeleton
 import com.davidsimba.vintbeats.core.designsystem.components.feedback.shimmerBrush
 
-/** Estado de carga de toda la pantalla de Artista: cabecera, discografía y canciones. */
 @Composable
 fun ArtistScreenSkeleton(onBack: () -> Unit, modifier: Modifier = Modifier) {
     val brush = shimmerBrush()
@@ -66,7 +65,6 @@ fun ArtistScreenSkeleton(onBack: () -> Unit, modifier: Modifier = Modifier) {
     }
 }
 
-/** Tarjeta de carga de "Para escuchar" (playlist o radio), del mismo tamaño que las reales. */
 @Composable
 fun ListenCardSkeleton(brush: Brush = shimmerBrush(), size: Dp = 180.dp) {
     Column(Modifier.width(size)) {

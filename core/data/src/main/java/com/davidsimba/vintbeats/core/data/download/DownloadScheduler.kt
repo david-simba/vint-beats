@@ -16,19 +16,12 @@ import dagger.hilt.android.qualifiers.ApplicationContext
 import javax.inject.Inject
 import javax.inject.Singleton
 
-/** Encola la descarga de una canción con WorkManager: sigue aunque se salga de la pantalla o se cierre la app. */
 @Singleton
 class DownloadScheduler @Inject constructor(
     @ApplicationContext private val context: Context,
 ) {
-    /** Pone una canción al final de la cola de descargas. */
     fun enqueue(track: Track) = enqueueAll(listOf(track), silent = false)
 
-    /**
-     * Pone varias canciones al final de la cola (un álbum o una playlist). Se bajan de una en una, en orden:
-     * una cadena de trabajos única, así solo hay una descarga activa, una notificación y el reproductor no compite.
-     * Si una canción ya está en el teléfono, su turno termina al instante.
-     */
     fun enqueueAll(tracks: List<Track>, silent: Boolean = tracks.size > 1) {
         if (tracks.isEmpty()) return
         val requests = tracks.mapIndexed { index, track -> request(track, silent, index + 1, tracks.size) }
@@ -59,7 +52,6 @@ class DownloadScheduler @Inject constructor(
             .setExpedited(OutOfQuotaPolicy.RUN_AS_NON_EXPEDITED_WORK_REQUEST)
             .build()
 
-    /** Canciones con una descarga en cola o en curso (aún sin conexión, o ya bajando). */
     val activeTrackIds: Flow<Set<String>> = WorkManager.getInstance(context)
         .getWorkInfosByTagFlow(TAG)
         .map { infos ->

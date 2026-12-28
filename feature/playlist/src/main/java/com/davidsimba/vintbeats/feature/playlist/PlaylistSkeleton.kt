@@ -29,7 +29,6 @@ import com.davidsimba.vintbeats.core.designsystem.components.feedback.SkeletonBl
 import com.davidsimba.vintbeats.core.designsystem.components.feedback.TrackRowSkeleton
 import com.davidsimba.vintbeats.core.designsystem.components.feedback.shimmerBrush
 
-/** Estado de carga de Playlist: la misma cabecera con vinilo y la lista de canciones. */
 @Composable
 fun PlaylistSkeleton(modifier: Modifier = Modifier) {
     CollectionSkeleton(modifier)

@@ -44,10 +44,6 @@ private val White: Color
 private val Muted: Color
     @Composable @ReadOnlyComposable get() = VintTheme.colors.muted
 
-/**
- * Línea de tiempo de la canción: el tiempo transcurrido al inicio de la barra y la duración al final.
- * Se toca o se arrastra para mover la posición (área táctil de 44dp).
- */
 @Composable
 fun TrackProgress(progress: Float, durationMs: Long, onSeek: (Float) -> Unit, modifier: Modifier = Modifier) {
     val seek by rememberUpdatedState(onSeek)
@@ -94,7 +90,6 @@ fun TrackProgress(progress: Float, durationMs: Long, onSeek: (Float) -> Unit, mo
             Box(modifier = Modifier.fillMaxWidth().height(barHeight).clip(CircleShape).background(White.copy(alpha = 0.15f))) {
                 Box(modifier = Modifier.fillMaxWidth(shown).fillMaxHeight().background(White))
             }
-            // Círculo que marca la posición: indica que la barra se puede mover.
             Box(
                 modifier = Modifier
                     .align(Alignment.CenterStart)
@@ -114,7 +109,6 @@ fun TrackProgress(progress: Float, durationMs: Long, onSeek: (Float) -> Unit, mo
     }
 }
 
-/** "m:ss" a partir de milisegundos. */
 private fun progressTime(ms: Long): String {
     val totalSeconds = (ms.coerceAtLeast(0L) / 1000).toInt()
     return "%d:%02d".format(totalSeconds / 60, totalSeconds % 60)

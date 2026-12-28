@@ -72,10 +72,6 @@ import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.launch
 
-/**
- * Diseño clásico del reproductor: portada cuadrada que crece al hacer scroll, controles, letra y cola debajo,
- * barra fija y gestos para cambiar de canción. Solo dibuja: el estado llega en [state] y lo que se toca sale por [actions].
- */
 @Composable
 fun ClassicPlayerLayout(
     state: PlayerUiState,
@@ -105,10 +101,8 @@ fun ClassicPlayerLayout(
     val topBarName = state.topBarName
 
     val paletteColor = rememberPaletteColor(trackForCard?.albumImageUrl)
-    // Tarjetas (Letra, A continuación): blanco al 8% sobre el fondo del reproductor.
     val cardBgColor = remember(paletteColor) { Color.White.copy(alpha = 0.08f).compositeOver(paletteColor) }
 
-    // Fondo de la letra: el de la portada, oscurecido si hace falta para que el texto blanco cumpla 4.5:1.
     val lyricsBackground = remember(cardBgColor) {
         val hsl = FloatArray(3)
         ColorUtils.colorToHSL(cardBgColor.toArgb(), hsl)
@@ -120,7 +114,6 @@ fun ClassicPlayerLayout(
         color
     }
 
-    // positionMs es un valor, no un estado: tiene que ser una clave para que el índice siga a la reproducción.
     val currentLyricIndex = remember(syncedLyrics, positionMs) {
         if (syncedLyrics.isEmpty()) -1
         else syncedLyrics.indexOfLast { it.timeMs <= positionMs }
@@ -128,17 +121,14 @@ fun ClassicPlayerLayout(
 
     val outerScrollState = rememberScrollState()
 
-    // Portada cuadrada: crece hasta ser un header de ancho completo mientras se hace scroll; después sube con el contenido.
     val density = LocalDensity.current
     var coverX by remember { mutableFloatStateOf(0f) }
-    var coverY0 by remember { mutableFloatStateOf(0f) } // posición con el scroll en 0
+    var coverY0 by remember { mutableFloatStateOf(0f) }
     var coverSide by remember { mutableFloatStateOf(0f) }
-    // Distancia de scroll que dura el crecimiento; si el recorrido es corto, se usa todo.
     var rootHeight by remember { mutableFloatStateOf(0f) }
     var lyricsBlockPx by remember { mutableFloatStateOf(0f) }
     var groupPx by remember { mutableFloatStateOf(0f) }
     var infoPx by remember { mutableFloatStateOf(0f) }
-    // Posición (en el contenido con scroll) de las tarjetas, para saltar a ellas desde los botones.
     var lyricsTopPx by remember { mutableFloatStateOf(0f) }
     var queueTopPx by remember { mutableFloatStateOf(0f) }
     val statusTopPx = WindowInsets.statusBars.getTop(density)
@@ -156,8 +146,6 @@ fun ClassicPlayerLayout(
             )
         }
     }
-    // Recorrido hasta que la portada es header y el reproductor queda debajo de ella.
-    // Solo el título/artista sube sobre la imagen; progreso y controles quedan justo debajo de ella.
     val growDistance: () -> Float = { maxOf(rootHeight - componentWidth - (groupPx - infoPx), 1f) }
     val growEnd: () -> Float = { minOf(growDistance(), outerScrollState.maxValue.toFloat()) }
     val growProgress: () -> Float = {
@@ -165,7 +153,6 @@ fun ClassicPlayerLayout(
         if (end <= 1f) 0f else (outerScrollState.value / end).coerceIn(0f, 1f)
     }
 
-    // Al soltar el scroll se fija en una etapa: cuadrada, portada como header o barra fija con la letra debajo.
     LaunchedEffect(outerScrollState, coverAsBackground) {
         var gestureStart = outerScrollState.value
         snapshotFlow { outerScrollState.isScrollInProgress }
@@ -176,7 +163,6 @@ fun ClassicPlayerLayout(
                 }
                 val value = outerScrollState.value
                 val grow = growEnd()
-                // 24dp extra: la tarjeta de letra queda un poco más arriba, más cerca de la barra.
                 val stickyStart = (controlsBottomPx - statusTopPx - with(density) { (PlayerStickyBarHeight - 24.dp).toPx() })
                     .coerceAtMost(outerScrollState.maxValue.toFloat())
                 val stages = buildList {
@@ -187,7 +173,6 @@ fun ClassicPlayerLayout(
                 val hi = stages.firstOrNull { it > value }
                 val lo = stages.lastOrNull { it <= value }
                 if (hi != null && lo != null && value > lo) {
-                    // Un gesto hacia abajo avanza a la siguiente etapa con poco recorrido; hacia arriba, retrocede igual.
                     val span = hi - lo
                     val target = if (value >= gestureStart) {
                         if (value - lo > span * 0.1f) hi else lo
@@ -200,7 +185,6 @@ fun ClassicPlayerLayout(
                             tween(250),
                         )
                     } catch (e: CancellationException) {
-                        // Un gesto del usuario interrumpió la animación: solo se cancela ese salto, no el efecto.
                         currentCoroutineContext().ensureActive()
                     }
                 }
@@ -241,19 +225,16 @@ fun ClassicPlayerLayout(
                         val f = growProgress()
                         val size = lerp(coverSide, componentWidth, f)
                         val scale = size / coverSide
-                        // Pasado el crecimiento, la portada sube con el resto del contenido.
                         val extraScroll = maxOf(0f, outerScrollState.value - growEnd())
                         transformOrigin = TransformOrigin(0f, 0f)
                         scaleX = scale
                         scaleY = scale
                         translationX = lerp(coverX, 0f, f)
                         translationY = lerp(coverY0, 0f, f) - extraScroll
-                        // Esquinas: 12dp en reposo, rectas en el header (en coordenadas locales).
                         shape = RoundedCornerShape(lerp(Radius.md.toPx(), 0f, f))
                         clip = true
                     }
             )
-            // Degradado al final de la imagen, que aparece al crecer, para fundirla con el fondo.
             val fadeHeightPx = componentWidth * 0.55f
             Box(
                 modifier = Modifier
@@ -414,11 +395,9 @@ fun ClassicPlayerLayout(
                             .padding(top = Spacing.lg)
                             .onGloballyPositioned { queueTopPx = it.positionInRoot().y + outerScrollState.value }
                     )
-                    // Abajo: 40dp más la barra de gestos.
                     Spacer(Modifier.height(40.dp + with(density) { navBottomPx.toDp() }))
                 }
                 if (!coverAsBackground) {
-                    // Completa el recorrido para que el scroll termine con las letras pegadas bajo la portada.
                     Spacer(
                         Modifier
                             .fillMaxWidth()

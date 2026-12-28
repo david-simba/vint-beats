@@ -38,7 +38,6 @@ gradlePlugin {
     }
 }
 
-// Gradle compila este módulo con su Kotlin embebido, más antiguo que el de los plugins (compileOnly) que ya van en Kotlin 2.5.
 tasks.withType<org.jetbrains.kotlin.gradle.tasks.KotlinCompile>().configureEach {
     compilerOptions.freeCompilerArgs.add("-Xskip-metadata-version-check")
 }

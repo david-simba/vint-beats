@@ -35,7 +35,6 @@ import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import com.davidsimba.vintbeats.core.data.update.DownloadState
 
-/** Parte baja de la hoja: botones, progreso, instalar o error según [download]. */
 @Composable
 fun UpdateActions(
     download: DownloadState,
@@ -52,7 +51,6 @@ fun UpdateActions(
         }
         is DownloadState.Downloading -> DownloadProgress(download)
         is DownloadState.Ready -> {
-            // Se vuelve a mirar al regresar de Ajustes.
             var canInstall by remember { mutableStateOf(ApkInstaller.canInstall(context)) }
             LifecycleResumeEffect(Unit) {
                 canInstall = ApkInstaller.canInstall(context)

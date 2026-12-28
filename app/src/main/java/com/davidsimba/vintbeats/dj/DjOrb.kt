@@ -49,56 +49,44 @@ private val HaloSize = 480.dp
 private val LiveRed = Color(0xFFF0473A)
 private val NoteColor = Color(0xFFFF8A80)
 
-/**
- * Colibrí central del DJ: en reposo ([live] = false) o al aire ([live] = true).
- * Al aire es solo la ilustración con un halo rojo que respira y un balanceo suave; en reposo, la ilustración pálida con su halo tenue.
- * Con [busy] la imagen se atenúa y no acepta toques.
- */
 @Composable
 fun DjOrb(
     live: Boolean,
     busy: Boolean,
-    /** Color del halo en reposo. Al aire el halo es rojo. */
     haloTint: Color = VintTheme.colors.accent,
     contentDescription: String,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val context = LocalContext.current
-    // "Reducir animaciones" del sistema deja la escala de animaciones en 0: todo queda quieto.
     val reduceMotion = remember {
         Settings.Global.getFloat(context.contentResolver, Settings.Global.ANIMATOR_DURATION_SCALE, 1f) == 0f
     }
     val transition = rememberInfiniteTransition(label = "dj_orb")
-    // Reposo: respiración lenta del halo.
     val idleBreathe by transition.animateFloat(
         initialValue = 0f,
         targetValue = 1f,
         animationSpec = infiniteRepeatable(tween(3000), RepeatMode.Reverse),
         label = "idle_breathe",
     )
-    // Al aire: halo con ciclo de 2,4s (1,2s de ida y 1,2s de vuelta).
     val liveBreathe by transition.animateFloat(
         initialValue = 0f,
         targetValue = 1f,
         animationSpec = infiniteRepeatable(tween(1200, easing = FastOutSlowInEasing), RepeatMode.Reverse),
         label = "live_breathe",
     )
-    // Balanceo vertical suave del colibrí: ciclo de 2,8s (1,4s subiendo y 1,4s bajando) con curva senoidal.
     val sway by transition.animateFloat(
         initialValue = 0f,
         targetValue = 1f,
         animationSpec = infiniteRepeatable(tween(1400, easing = EaseInOutSine), RepeatMode.Reverse),
         label = "sway",
     )
-    // Vaivén de izquierda a derecha, más lento que el balanceo vertical para que el movimiento no sea mecánico.
     val drift by transition.animateFloat(
         initialValue = 0f,
         targetValue = 1f,
         animationSpec = infiniteRepeatable(tween(2600, easing = EaseInOutSine), RepeatMode.Reverse),
         label = "drift",
     )
-    // Notas musicales: una vuelta completa cada 5s; cada nota va desfasada de las demás.
     val notesProgress by transition.animateFloat(
         initialValue = 0f,
         targetValue = 1f,
@@ -136,7 +124,6 @@ fun DjOrb(
                     .background(Brush.radialGradient(listOf(haloTint.copy(alpha = 0.19f), Color.Transparent)), CircleShape),
             )
         }
-        // Zona táctil del orbe. Sin clip ni ripple: la ilustración desborda el círculo y no debe recortarse.
         Box(
             modifier = Modifier
                 .size(OrbSize)
@@ -150,7 +137,6 @@ fun DjOrb(
                 .semantics { this.contentDescription = contentDescription },
             contentAlignment = Alignment.Center,
         ) {
-            // Al aire, las notas suben desde la parte baja del colibrí, por detrás de la ilustración.
             if (live && !reduceMotion) MusicNotes(progress = notesProgress)
             val imageWidth = if (live) LiveImageWidth else IdleImageWidth
             Image(
@@ -161,7 +147,6 @@ fun DjOrb(
                     .requiredSize(width = imageWidth, height = imageWidth * 0.859f)
                     .graphicsLayer {
                         if (live) {
-                            // Sube hasta 4dp, va de -8dp a 8dp en horizontal y gira de -1° a 2°, con el pivote cerca del cuerpo.
                             translationY = -4.dp.toPx() * swayT
                             translationX = (-8f + 16f * driftT).dp.toPx()
                             rotationZ = -1f + 3f * swayT
@@ -177,7 +162,6 @@ fun DjOrb(
 private val NoteXOffsets = listOf((-46).dp, 10.dp, 62.dp, (-18).dp, 36.dp)
 private val NoteSizes = listOf(16.dp, 20.dp, 15.dp, 18.dp, 14.dp)
 
-/** Notas que suben desde la parte baja del colibrí (cola y aro), se mecen a los lados y se desvanecen. */
 @Composable
 private fun MusicNotes(progress: Float) {
     NoteXOffsets.forEachIndexed { i, x ->

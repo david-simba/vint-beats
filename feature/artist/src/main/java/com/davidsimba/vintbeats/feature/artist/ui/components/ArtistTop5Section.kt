@@ -53,18 +53,12 @@ private val RowMinHeight = 64.dp
 private val RankWidth = 28.dp
 private val CoverSize = 48.dp
 
-/** Otros artistas de la canción (sin el artista de la página); vacío si es solo de él. */
 internal fun otherArtists(track: Track, pageArtist: String): String =
     track.artist.split(",", "&", " x ", " feat. ")
         .map { it.trim() }
         .filter { it.isNotBlank() && !it.equals(pageArtist.trim(), ignoreCase = true) }
         .joinToString(", ")
 
-/**
- * "Populares": las 5 canciones más populares en una sola tarjeta, con el puesto, la portada,
- * el título y el artista. La que suena resalta su puesto con las barras y el título en acento.
- * Se oculta si no hay canciones.
- */
 @Composable
 fun ArtistTop5Section(
     tracks: List<Track>,

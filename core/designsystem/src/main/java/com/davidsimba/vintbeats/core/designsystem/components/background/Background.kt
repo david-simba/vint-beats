@@ -46,11 +46,6 @@ fun rememberPaletteColor(thumbnailUrl: String?): Color {
     return animateColorAsState(raw, animationSpec = tween(600), label = "paletteColor").value
 }
 
-/**
- * Color claro y vivo de la portada, para teñir fondos con un degradado suave.
- * La saturación y la luminosidad se limitan para que el resultado no sea ni grisáceo ni deslumbrante;
- * sin portada o sin color útil devuelve [fallback]. El cambio se anima en 600 ms.
- */
 @Composable
 fun rememberLightPaletteColor(thumbnailUrl: String?, fallback: Color): Color {
     val context = LocalContext.current

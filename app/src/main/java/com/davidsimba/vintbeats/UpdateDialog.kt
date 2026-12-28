@@ -55,7 +55,6 @@ import com.davidsimba.vintbeats.core.data.update.UpdateState
 
 private val SheetShape = RoundedCornerShape(Radius.xxl)
 
-/** Colibrí DJ de 120dp que sube 6dp en 3 s y vuelve; quieto si el sistema pide reducir el movimiento. */
 @Composable
 private fun FloatingHummingbird() {
     val context = LocalContext.current
@@ -78,9 +77,6 @@ private fun FloatingHummingbird() {
     )
 }
 
-/**
- * Aviso de nueva versión como hoja inferior flotante (12dp de margen). Con `force` no se puede descartar.
- */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun UpdateDialog(
@@ -112,7 +108,6 @@ fun UpdateDialog(
                 .background(VintTheme.colors.surface)
                 .border(1.dp, VintTheme.colors.muted.copy(alpha = 0.2f), SheetShape)
                 .drawBehind {
-                    // Brillo radial suave del acento detrás de la parte superior.
                     drawRect(
                         Brush.radialGradient(
                             colors = listOf(glowColor, Color.Transparent),
@@ -168,7 +163,6 @@ fun UpdateDialog(
                 UpdateActions(
                     download = download,
                     force = update.force,
-                    // Solo los enlaces directos a un APK se bajan dentro de la app.
                     onDownload = {
                         if (update.url.startsWith("https://") && update.url.substringBefore('?').endsWith(".apk")) {
                             onDownload()

@@ -64,10 +64,6 @@ private const val CollapsedCount = 4
 private val Secondary: Color
     @Composable @ReadOnlyComposable get() = VintTheme.colors.muted
 
-/**
- * Tarjeta "A continuación": las 4 siguientes canciones de la cola. "Ver cola completa" la despliega
- * en el mismo lugar; las filas se reordenan con el asa y se quitan deslizando.
- */
 @Composable
 fun PlayerQueueCard(
     queue: List<Track>,

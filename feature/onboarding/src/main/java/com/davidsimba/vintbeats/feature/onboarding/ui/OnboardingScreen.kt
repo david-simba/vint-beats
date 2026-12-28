@@ -116,10 +116,8 @@ internal val Field: Color
     @Composable @ReadOnlyComposable get() = VintTheme.colors.surface
 private const val MIN_ARTISTS = 3
 
-/** Bienvenida, Artistas, Para ti, Importar y Apoya y comparte. */
 internal const val ONBOARDING_STEPS = 5
 
-/** true si el usuario desactivó las animaciones del sistema (escala 0). */
 @Composable
 internal fun rememberReduceMotion(): Boolean {
     val context = LocalContext.current
@@ -170,7 +168,6 @@ fun OnboardingScreen(
     }
 }
 
-/** Barra de progreso de [ONBOARDING_STEPS] segmentos: [filled] en acento y el resto en gris. */
 @Composable
 internal fun ProgressBar(filled: Int, modifier: Modifier = Modifier) {
     val description = stringResource(R.string.onboarding_progress, filled, ONBOARDING_STEPS)
@@ -192,7 +189,6 @@ internal fun ProgressBar(filled: Int, modifier: Modifier = Modifier) {
     }
 }
 
-/** Botón principal de ancho completo: blanco activo, gris desactivado. */
 @Composable
 internal fun PrimaryButton(text: String, enabled: Boolean, onClick: () -> Unit, modifier: Modifier = Modifier) {
     Box(
@@ -461,7 +457,6 @@ private fun ArtistsStep(viewModel: OnboardingViewModel) {
             }
         }
 
-        // Botón fijo con un desvanecido detrás para que la lista no se corte en seco.
         Column(
             modifier = Modifier
                 .align(Alignment.BottomCenter)
@@ -484,7 +479,6 @@ private fun ArtistsStep(viewModel: OnboardingViewModel) {
     }
 }
 
-/** Tres círculos con los últimos artistas elegidos y el contador a la derecha. */
 @Composable
 private fun SelectionRow(selected: List<Artist>, onRemove: (Artist) -> Unit) {
     val outlineColor = VintTheme.colors.outline
@@ -521,7 +515,6 @@ private fun SelectionRow(selected: List<Artist>, onRemove: (Artist) -> Unit) {
                         modifier = Modifier.matchParentSize().clip(CircleShape).background(Track),
                     )
                     val removeDescription = stringResource(R.string.onboarding_remove_artist, artist.name)
-                    // Área táctil de 44dp alrededor de la "x" visible de 20dp.
                     Box(
                         modifier = Modifier
                             .align(Alignment.TopEnd)

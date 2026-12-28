@@ -16,7 +16,6 @@ import kotlinx.coroutines.flow.asStateFlow
 import javax.inject.Inject
 import javax.inject.Singleton
 
-/** Sigue la red por defecto del sistema: hay internet cuando la red está validada (sale a internet de verdad). */
 @Singleton
 class NetworkMonitor @Inject constructor(
     @ApplicationContext context: Context,

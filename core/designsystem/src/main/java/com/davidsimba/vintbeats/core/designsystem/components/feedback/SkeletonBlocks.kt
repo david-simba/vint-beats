@@ -27,7 +27,6 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.unit.dp
 
-/** Bloque gris con el brillo de [shimmerBrush], base de todos los skeletons. */
 @Composable
 fun SkeletonBlock(
     brush: Brush,
@@ -37,7 +36,6 @@ fun SkeletonBlock(
     Box(modifier = modifier.clip(shape).background(brush))
 }
 
-/** Fila de canción de carga: portada, dos líneas de texto. */
 @Composable
 fun TrackRowSkeleton(brush: Brush, modifier: Modifier = Modifier) {
     Row(
@@ -53,10 +51,6 @@ fun TrackRowSkeleton(brush: Brush, modifier: Modifier = Modifier) {
     }
 }
 
-/**
- * Estado de carga de una colección (playlist, álbum): la portada con el disco detrás, título, subtítulo, botones
- * y la lista. Replica las medidas de `CollectionHeader` para que al cargar no haya saltos.
- */
 @Composable
 fun CollectionSkeleton(modifier: Modifier = Modifier, rows: Int = 8) {
     val brush = shimmerBrush()

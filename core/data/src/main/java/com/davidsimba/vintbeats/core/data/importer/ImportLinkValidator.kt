@@ -2,7 +2,6 @@ package com.davidsimba.vintbeats.core.data.importer
 
 import java.net.URI
 
-/** Comprueba que un enlace sea de una playlist del servicio elegido. */
 object ImportLinkValidator {
     private val spotifyPath = Regex("^(/intl-[a-zA-Z-]+)?/playlist/[A-Za-z0-9]+/?$")
     private val youtubeHosts = setOf("music.youtube.com", "www.youtube.com", "youtube.com", "m.youtube.com")

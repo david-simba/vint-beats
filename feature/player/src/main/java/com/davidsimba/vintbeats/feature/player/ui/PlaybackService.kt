@@ -40,7 +40,6 @@ class PlaybackService : MediaSessionService() {
                 true
             )
             .setHandleAudioBecomingNoisy(true)
-            // Suena con 1 s de audio en vez de los 2,5 s por defecto.
             .setLoadControl(
                 DefaultLoadControl.Builder()
                     .setBufferDurationsMs(
@@ -76,7 +75,6 @@ class PlaybackService : MediaSessionService() {
             }
         })
 
-        // El service no conoce la Activity de la app: usa su intent de lanzamiento.
         val activityIntent = (packageManager.getLaunchIntentForPackage(packageName) ?: Intent()).apply {
             flags = Intent.FLAG_ACTIVITY_SINGLE_TOP or Intent.FLAG_ACTIVITY_CLEAR_TOP
             putExtra(PlayerLaunch.EXTRA_OPEN_PLAYER, true)
@@ -93,7 +91,6 @@ class PlaybackService : MediaSessionService() {
 
     override fun onGetSession(controllerInfo: MediaSession.ControllerInfo) = mediaSession
 
-    // Keep foreground service alive during track transitions (STATE_IDLE between setMediaItem→prepare)
     override fun onUpdateNotification(session: MediaSession, startInForegroundRequired: Boolean) {
         super.onUpdateNotification(
             session,

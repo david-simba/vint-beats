@@ -10,10 +10,6 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.davidsimba.vintbeats.core.model.Track
 import com.davidsimba.vintbeats.feature.player.R
 
-/**
- * Lo que un diseño del reproductor necesita para dibujarse. Los diseños no conocen el ViewModel:
- * leen esto y avisan de lo que el usuario toca mediante [PlayerActions].
- */
 @Immutable
 data class PlayerUiState(
     val currentTrack: Track?,
@@ -27,7 +23,6 @@ data class PlayerUiState(
     val isLoadingLyrics: Boolean,
     val queue: List<Track>,
     val isQueueLoading: Boolean,
-    /** Dentro de una sala no se puede reordenar la cola. */
     val canReorderQueue: Boolean,
     val isFavorite: Boolean,
     val isDownloading: Boolean,
@@ -35,12 +30,10 @@ data class PlayerUiState(
     val repeatMode: Int,
     val shuffleEnabled: Boolean,
     val coverAsBackground: Boolean,
-    /** Texto de la barra superior: la sala o desde dónde se reproduce. */
     val topBarName: String?,
     val inJam: Boolean,
 )
 
-/** Todo lo que se puede hacer desde el reproductor, sin saber quién lo hace. */
 class PlayerActions(
     val onBack: () -> Unit,
     val onOpenOptions: () -> Unit,
@@ -50,7 +43,6 @@ class PlayerActions(
     val onTogglePlayPause: () -> Unit,
     val onSkipPrevious: () -> Unit,
     val onSkipNext: () -> Unit,
-    /** Deslizar hacia atrás: vuelve a la anterior aunque la canción lleve unos segundos. */
     val onForceSkipPrevious: () -> Unit,
     val onToggleRepeat: () -> Unit,
     val onToggleShuffle: () -> Unit,
@@ -80,7 +72,6 @@ fun rememberPlayerUiState(viewModel: PlaybackViewModel): PlayerUiState {
     val repeatMode by viewModel.repeatMode.collectAsStateWithLifecycle()
     val shuffleEnabled by viewModel.shuffleEnabled.collectAsStateWithLifecycle()
 
-    // En una sala, la barra superior la anuncia.
     val topBarName = jam?.let { stringResource(R.string.jam_top_bar, it.members.coerceAtLeast(1)) } ?: playingFrom?.name
 
     return PlayerUiState(

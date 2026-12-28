@@ -31,7 +31,6 @@ fun TrackInfo(
     artistColor: Color = VintTheme.colors.muted,
     artistWeight: FontWeight? = null,
     textAlign: TextAlign = TextAlign.Start,
-    /** Contenido a la izquierda del título (por ejemplo, las barras de "sonando"). */
     titleLeading: (@Composable () -> Unit)? = null,
 ) {
     Column(

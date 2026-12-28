@@ -43,7 +43,6 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
-/** Pastilla de filtro de 36dp con área táctil de 44dp. */
 @Composable
 internal fun LibraryFilterPill(label: String, selected: Boolean, onClick: () -> Unit) {
     Box(
@@ -73,7 +72,6 @@ internal fun LibraryFilterPill(label: String, selected: Boolean, onClick: () -> 
     }
 }
 
-/** Dos accesos fijos lado a lado: Me gusta y Descargas. */
 @Composable
 internal fun LibraryPinnedCards(
     likedTitle: String,
@@ -142,7 +140,6 @@ private fun PinnedCard(
     }
 }
 
-/** Estado vacío: borde punteado, ícono, título, texto y, si aplica, botón de crear playlist. */
 @Composable
 internal fun LibraryEmptyState(
     title: String,

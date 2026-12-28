@@ -20,7 +20,6 @@ data class RecentCollectionEntity(
     val artistName: String?,
     val playedAt: Long = System.currentTimeMillis()
 ) {
-    /** Devuelve null si el tipo guardado ya no existe (filas de versiones anteriores). */
     fun toDomain(): RecentCollection? {
         val kind = RecentCollectionKind.entries.firstOrNull { it.name == kind } ?: return null
         return RecentCollection(

@@ -41,13 +41,10 @@ val VintageBlue = Color(0xFF5577BB)
 val VintageBlueDeep = Color(0xFF334488)
 val VintageBlueLight = Color(0xFF7799DD)
 
-// Tokens del rediseño (Home, barra inferior y mini player)
 val colorAcento = VintageRed
 
-// Vint Red: un poco más claro que el acento base; para botones y interruptores.
 val VintRed = Color(0xFFDC5A5A)
 
-// Provisional: acento de la barra inferior hasta que se defina el color de acento definitivo.
 val colorAcentoBarra = Color(0XFFFFFFFF)
 val Fondo = Color(0xFF0E0E10)
 val Superficie = Color(0xFF1C1C1F)

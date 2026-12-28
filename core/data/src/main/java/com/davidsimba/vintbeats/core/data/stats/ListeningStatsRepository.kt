@@ -28,11 +28,9 @@ data class ListeningTotals(val plays: Int, val listenedMs: Long, val artists: In
     val isEmpty: Boolean get() = plays == 0 && listenedMs == 0L
 }
 
-/** Estadísticas de escucha, solo en este teléfono. Quien las llama decide si están activadas. */
 @Singleton
 class ListeningStatsRepository @Inject constructor(private val dao: ListeningStatsDao) {
 
-    /** Suma [ms] de escucha a [track]; [countsAsPlay] añade además una reproducción. */
     suspend fun record(track: Track, ms: Long, countsAsPlay: Boolean) {
         val now = System.currentTimeMillis()
         dao.insertIfAbsent(

@@ -24,7 +24,6 @@ class PlaylistViewModel @Inject constructor(
     private val playlistId: String = checkNotNull(savedStateHandle["playlistId"])
     private val navThumbnailUrl: String? = savedStateHandle["thumbnailUrl"]
     private val artistId: String? = savedStateHandle["artistId"]
-    /** Si viene de "Lo mejor de…", el nombre del artista; la pantalla arma el título en el idioma del usuario. */
     val artistName: String? = savedStateHandle["artistName"]
 
     private val _uiState = MutableStateFlow<PlaylistUiState>(PlaylistUiState.Loading)
@@ -37,7 +36,6 @@ class PlaylistViewModel @Inject constructor(
         load()
     }
 
-    /** Guarda o quita el acceso en la biblioteca; lo guardado se vuelve a pedir al abrirlo, así se mantiene al día. */
     fun toggleSave() {
         val state = _uiState.value as? PlaylistUiState.Success ?: return
         viewModelScope.launch {

@@ -25,7 +25,6 @@ import com.davidsimba.vintbeats.core.model.ArtistMix
 import com.davidsimba.vintbeats.core.model.ArtistRadio
 import com.davidsimba.vintbeats.feature.artist.R
 
-/** "Para escuchar": las mismas tarjetas del Home (playlist del artista y radio). */
 @Composable
 fun ArtistListenSection(
     artist: Artist,

@@ -195,7 +195,6 @@ fun SearchActiveScreen(
                 if (state.tracks.isEmpty() && state.artists.isEmpty() && state.albums.isEmpty()) {
                     item { SearchNoResults(query = query) }
                 } else {
-                    // Mejor resultado: el primer artista; si no hay, la primera canción; si no, el primer álbum.
                     item(key = "mejor_resultado_titulo") {
                         SearchSectionTitle(stringResource(R.string.search_best_result))
                     }
@@ -334,7 +333,6 @@ private fun RecentSearchRow(
     }
 }
 
-// El modelo de álbum no trae el nombre del artista; se usa el año cuando existe.
 @Composable
 private fun albumSubtitle(album: Album): String =
     album.year?.takeIf { it.isNotBlank() }

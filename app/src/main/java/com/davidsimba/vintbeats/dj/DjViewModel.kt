@@ -36,10 +36,8 @@ enum class DjError { RateLimited, NotFound, Generic }
 data class DjUiState(
     val phase: DjPhase = DjPhase.Idle,
     val error: DjError? = null,
-    /** Lo último que dijo el DJ. */
     val caption: String = "",
     val speaking: Boolean = false,
-    /** El DJ está preparando un cambio de rumbo. */
     val changing: Boolean = false,
 )
 
@@ -65,7 +63,6 @@ class DjViewModel @Inject constructor(
     private val _state = MutableStateFlow(DjUiState())
     val state: StateFlow<DjUiState> = _state.asStateFlow()
 
-    // Canciones que puso el DJ, y los textos de enlace entre sets.
     private val djTrackIds = mutableSetOf<String>()
     private val outroAfter = mutableMapOf<String, String>()
     private val introBefore = mutableMapOf<String, String>()
@@ -80,7 +77,6 @@ class DjViewModel @Inject constructor(
     private val language: String
         get() = if (Locale.getDefault().language == "es") "Spanish" else "English"
 
-    /** Empieza una sesión. Sin [userPrompt] usa el último pedido (reintento) o una mezcla general. */
     fun start(playbackViewModel: PlaybackViewModel, userPrompt: String? = null) {
         if (_state.value.phase == DjPhase.Loading) return
         if (playbackViewModel.jam.value != null) {
@@ -111,17 +107,12 @@ class DjViewModel @Inject constructor(
         _state.value = DjUiState(phase = DjPhase.Live, caption = session.intro)
         val tracks = session.items.map { it.track }
         playbackViewModel.setPlayingFrom(null)
-        // La canción arranca ya con el volumen bajo y el DJ habla por encima.
         if (session.intro.isNotBlank()) playbackViewModel.setDucked(true)
         playbackViewModel.playTrack(tracks.first(), newQueue = tracks.drop(1))
         if (session.intro.isNotBlank()) speakOverMusic(listOf(session.intro))
         monitorQueue(playbackViewModel)
     }
 
-    /**
-     * Registra un set: su cierre se dice tras su última canción y, si no es el primero,
-     * su apertura (un enlace corto) antes de su primera canción. La apertura del primer set se dice al empezar.
-     */
     private fun register(session: DjSession, isFirstSet: Boolean = false) {
         val ids = session.items.map { it.track.id }
         djTrackIds += ids
@@ -129,10 +120,6 @@ class DjViewModel @Inject constructor(
         if (!isFirstSet && session.intro.isNotBlank()) ids.firstOrNull()?.let { introBefore[it] = session.intro }
     }
 
-    /**
-     * Antes de cada canción: si cambia de set, el DJ dice el cierre del anterior y la apertura del nuevo.
-     * La canción no se espera: arranca con el volumen bajo y el DJ habla por encima.
-     */
     private fun beforePlay(track: Track) {
         val lines = listOfNotNull(lastPlayedId?.let { outroAfter.remove(it) }, introBefore.remove(track.id))
         lastPlayedId = track.id
@@ -141,7 +128,6 @@ class DjViewModel @Inject constructor(
         speakOverMusic(lines)
     }
 
-    /** Dice las líneas con la música baja y, al terminar (o ser reemplazado por otro turno), sube el volumen. */
     private fun speakOverMusic(lines: List<String>) {
         speakJob?.cancel()
         val job = viewModelScope.launch(start = CoroutineStart.LAZY) {
@@ -152,7 +138,6 @@ class DjViewModel @Inject constructor(
                     speaker.speak(line)
                 }
             } finally {
-                // Si otro turno ya tomó el relevo, él se encarga del volumen y del estado.
                 if (speakJob === self) {
                     _state.value = _state.value.copy(speaking = false)
                     playback?.setDucked(false)
@@ -163,11 +148,9 @@ class DjViewModel @Inject constructor(
         job.start()
     }
 
-    /** Cuando quedan pocas canciones por sonar, pide otra tanda con lo ya reproducido. */
     private fun monitorQueue(playbackViewModel: PlaybackViewModel) {
         monitorJob?.cancel()
         monitorJob = viewModelScope.launch {
-            // Si el usuario pone una canción que no es del DJ (desde otra pantalla), el DJ se apaga.
             launch {
                 playbackViewModel.currentTrack.collect { track ->
                     if (track != null && track.id !in djTrackIds) stop()
@@ -194,7 +177,6 @@ class DjViewModel @Inject constructor(
         }
     }
 
-    /** Cambia de rumbo: pide otra tanda con un mood distinto y la reproduce de inmediato. */
     fun changeCourse() {
         val pb = playback ?: return
         val current = _state.value
@@ -208,7 +190,6 @@ class DjViewModel @Inject constructor(
                 val favorites = savedArtists.getSavedArtists().first().map { it.name }.take(FAVORITES_LIMIT)
                 val result = backend.djSession(CHANGE_COURSE_PROMPT, language, recent, favorites, next = true)
                 if (result is DjResult.Success) {
-                    // El rumbo anterior queda atrás: se descartan sus cierres pendientes.
                     outroAfter.clear()
                     introBefore.clear()
                     register(result.session)

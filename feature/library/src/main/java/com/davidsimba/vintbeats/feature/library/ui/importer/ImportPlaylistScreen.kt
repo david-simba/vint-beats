@@ -90,7 +90,6 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.davidsimba.vintbeats.feature.library.R
 
-/** Pasos internos de la importación; la flecha de arriba retrocede uno. */
 private enum class ImportStep { Source, Link, Preview, Importing, Result }
 
 private val ImportSource.nameRes: Int
@@ -99,7 +98,6 @@ private val ImportSource.nameRes: Int
         ImportSource.YouTubeMusic -> R.string.import_source_youtube_music
     }
 
-/** Íconos genéricos, sin logos de las marcas. */
 private val ImportSource.icon: ImageVector
     get() = when (this) {
         ImportSource.Spotify -> Icons.Rounded.MusicNote
@@ -133,7 +131,6 @@ private val CardColor: Color
 private val IconCircle: Color
     @Composable @ReadOnlyComposable get() = VintTheme.colors.raised
 
-/** Importar una playlist de Spotify o YouTube Music. Una sola pantalla con pasos internos. */
 @Composable
 fun ImportPlaylistScreen(
     onBack: () -> Unit,
@@ -159,7 +156,6 @@ fun ImportPlaylistScreen(
             ImportStep.Result -> onBack()
         }
     }
-    // Al encontrar la playlist se pasa a la vista previa.
     LaunchedEffect(state.preview) {
         if (state.preview != null) step = ImportStep.Preview
     }
@@ -514,7 +510,6 @@ private fun OpenSourceButton(text: String, onClick: () -> Unit) {
     }
 }
 
-/** Botón principal de ancho completo: blanco activo, gris desactivado; con carga no acepta toques. */
 @Composable
 private fun PrimaryButton(
     text: String,
@@ -631,7 +626,6 @@ private fun PreviewStep(
     }
 }
 
-/** Mosaico de portadas con esquinas redondeadas; sin portadas muestra una nota sobre fondo gris. */
 @Composable
 private fun MosaicTile(
     covers: List<String>,
@@ -659,7 +653,6 @@ private fun MosaicTile(
     )
 }
 
-/** Fila de 52dp: portada de 40dp (gris con nota si no hay), título, subtítulo y un indicador opcional a la derecha. */
 @Composable
 private fun SongRow(
     title: String,
@@ -767,7 +760,6 @@ private fun ImportingStep(
             fontSize = TextSize.md,
         )
         Spacer(Modifier.height(Spacing.xs))
-        // Las últimas 8 canciones procesadas, la más reciente arriba.
         items.takeLast(LIVE_ROWS_LIMIT).asReversed().forEach { status ->
             key(status.index) {
                 val missing = status.state == ImportItemState.NotFound
@@ -786,7 +778,6 @@ private fun ImportingStep(
 private val FoundIcon = Color(0xFF6EE7A0)
 private val NotFoundIcon = Color(0xFFF08A8F)
 
-/** Indicador de 22dp: círculo girando mientras busca, ✓ verde si la encontró, ✗ rojo si no. */
 @Composable
 private fun StatusIndicator(state: ImportItemState) {
     Box(modifier = Modifier.size(22.dp), contentAlignment = Alignment.Center) {
@@ -878,7 +869,6 @@ private fun ResultStep(
     }
 }
 
-/** Mosaico de 168dp con la insignia ✓ y los textos de la playlist importada. */
 @Composable
 private fun ImportedSummary(result: ImportResult, title: String, covers: List<String>) {
     Box(modifier = Modifier.size(168.dp)) {
@@ -927,7 +917,6 @@ private fun ImportedSummary(result: ImportResult, title: String, covers: List<St
     )
 }
 
-/** Ninguna canción se encontró: no se creó la playlist. */
 @Composable
 private fun NothingFoundSummary() {
     Box(
@@ -995,7 +984,6 @@ private fun MissingTracksCard(tracks: List<ImportTrack>, showAll: Boolean, onSho
     }
 }
 
-/** Abre la app del servicio si está instalada y, si no, su web. */
 private fun openSource(context: android.content.Context, source: ImportSource) {
     val intent = context.packageManager.getLaunchIntentForPackage(source.appPackage)
         ?: Intent(Intent.ACTION_VIEW, Uri.parse(source.webUrl))

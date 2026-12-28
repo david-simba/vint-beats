@@ -46,7 +46,6 @@ fun ExploreCard(
             .semantics { contentDescription = description }
             .clickable(role = Role.Button, onClick = onClick)
     ) {
-        // Cuadrado decorativo, solo adorno.
         Box(
             modifier = Modifier
                 .align(Alignment.BottomEnd)

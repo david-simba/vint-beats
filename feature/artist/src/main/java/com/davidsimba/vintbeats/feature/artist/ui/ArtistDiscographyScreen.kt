@@ -47,7 +47,6 @@ import com.davidsimba.vintbeats.feature.artist.ui.components.ListenCardSkeleton
 
 private enum class DiscographyTab { Albums, Singles, Eps }
 
-/** "Ver todo" de la discografía: todos los álbumes, sencillos y EP del artista, por pestañas. */
 @Composable
 fun ArtistDiscographyScreen(
     onBack: () -> Unit,
@@ -156,7 +155,6 @@ private fun DiscographyGrid(
     ) {
         item(span = { GridItemSpan(maxLineSpan) }) {
             LazyRow(horizontalArrangement = Arrangement.spacedBy(Spacing.sm)) {
-                // Las pestañas sin contenido se ocultan, salvo la seleccionada.
                 val shown = DiscographyTab.entries.filter { tab ->
                     tabs == null || tab == selected || when (tab) {
                         DiscographyTab.Albums -> tabs.albums.isNotEmpty()

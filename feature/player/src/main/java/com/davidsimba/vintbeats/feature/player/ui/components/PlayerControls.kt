@@ -36,10 +36,6 @@ import androidx.compose.ui.unit.sp
 import androidx.media3.common.Player
 import com.davidsimba.vintbeats.feature.player.R
 
-/**
- * Controles del reproductor, con el mismo diseño que los de la pantalla de letras:
- * barra blanca arrastrable, tiempos al 75% y botón de play blanco de 64dp.
- */
 @Composable
 fun PlayerControls(
     isPlaying: Boolean,

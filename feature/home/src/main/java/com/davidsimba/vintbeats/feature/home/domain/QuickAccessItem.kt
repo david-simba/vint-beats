@@ -8,7 +8,6 @@ sealed interface QuickAccessItem {
     val title: String?
     val thumbnailUrl: String?
 
-    /** "Canciones que te gustan": el título sale de strings.xml, por eso es null. */
     data object Favorites : QuickAccessItem {
         override val key = "favorites"
         override val title: String? = null

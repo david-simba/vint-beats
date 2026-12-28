@@ -38,7 +38,6 @@ fun QuickMixSkeleton() {
                 .clip(RoundedCornerShape(Radius.sm))
                 .background(brush)
         )
-        // La misma tarjeta que "Para ti": cabecera con icono, cantidad y botón, y cinco filas.
         Column(
             modifier = Modifier
                 .padding(horizontal = Spacing.xl, vertical = Spacing.md)
@@ -104,7 +103,6 @@ fun HomeSectionSkeleton() {
                             Box(modifier = Modifier.fillMaxWidth().weight(1f).background(brush))
                             Box(modifier = Modifier.fillMaxWidth().weight(1f).background(brush))
                         }
-                        // App icon placeholder
                         Box(
                             modifier = Modifier
                                 .align(Alignment.TopStart)
@@ -113,7 +111,6 @@ fun HomeSectionSkeleton() {
                                 .clip(RoundedCornerShape(Radius.xs))
                                 .background(brush)
                         )
-                        // "This is" label
                         Box(
                             modifier = Modifier
                                 .align(Alignment.TopCenter)
@@ -123,7 +120,6 @@ fun HomeSectionSkeleton() {
                                 .clip(RoundedCornerShape(Radius.xs))
                                 .background(brush)
                         )
-                        // Artist image block
                         Box(
                             modifier = Modifier
                                 .width(108.dp)
@@ -132,7 +128,6 @@ fun HomeSectionSkeleton() {
                                 .clip(RoundedCornerShape(Radius.xs))
                                 .background(brush)
                         )
-                        // Artist name
                         Box(
                             modifier = Modifier
                                 .align(Alignment.BottomCenter)
@@ -143,7 +138,6 @@ fun HomeSectionSkeleton() {
                                 .background(brush)
                         )
                     }
-                    // CardSubtitle placeholder
                     Spacer(Modifier.height(Spacing.md))
                     Box(
                         modifier = Modifier
@@ -189,7 +183,6 @@ fun ArtistRadioSkeleton() {
                             Box(modifier = Modifier.fillMaxWidth().weight(1f).background(brush))
                             Box(modifier = Modifier.fillMaxWidth().weight(1f).background(brush))
                         }
-                        // App icon placeholder
                         Box(
                             modifier = Modifier
                                 .align(Alignment.TopStart)
@@ -198,7 +191,6 @@ fun ArtistRadioSkeleton() {
                                 .clip(RoundedCornerShape(Radius.xs))
                                 .background(brush)
                         )
-                        // "Radio" label
                         Box(
                             modifier = Modifier
                                 .align(Alignment.TopEnd)
@@ -208,7 +200,6 @@ fun ArtistRadioSkeleton() {
                                 .clip(RoundedCornerShape(Radius.xs))
                                 .background(brush)
                         )
-                        // 3 circles
                         Box(
                             modifier = Modifier
                                 .width(175.dp)
@@ -237,7 +228,6 @@ fun ArtistRadioSkeleton() {
                                     .align(Alignment.CenterEnd)
                             )
                         }
-                        // Artist name
                         Box(
                             modifier = Modifier
                                 .align(Alignment.BottomStart)
@@ -248,7 +238,6 @@ fun ArtistRadioSkeleton() {
                                 .background(brush)
                         )
                     }
-                    // CardSubtitle placeholder
                     Spacer(Modifier.height(Spacing.md))
                     Box(
                         modifier = Modifier

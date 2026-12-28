@@ -55,7 +55,6 @@ class LibraryViewModel @Inject constructor(
     val isGridView: StateFlow<Boolean> = preferences.isGridView
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), false)
 
-    /** null = sin filtro (se ve todo). Tocar el filtro activo lo desmarca. */
     private val _filter = MutableStateFlow<LibraryFilter?>(null)
     val filter: StateFlow<LibraryFilter?> = _filter.asStateFlow()
 

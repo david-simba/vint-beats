@@ -55,7 +55,6 @@ private val Tertiary: Color
 private val Primary: Color
     @Composable @ReadOnlyComposable get() = VintTheme.colors.ink
 
-/** Título de sección en mayúsculas ("AJUSTES", "ACERCA DE"). */
 @Composable
 fun ProfileSectionTitle(title: String) {
     Text(
@@ -68,7 +67,6 @@ fun ProfileSectionTitle(title: String) {
     )
 }
 
-/** Tarjeta con filas separadas por una línea de 1dp. */
 @Composable
 fun ProfileCard(modifier: Modifier = Modifier, content: @Composable ColumnScope.() -> Unit) {
     Column(
@@ -85,7 +83,6 @@ fun ProfileRowDivider() {
     Box(Modifier.fillMaxWidth().height(1.dp).background(VintTheme.colors.raised))
 }
 
-/** Botón "Editar perfil": pastilla de 32dp con borde y área táctil de 44dp. */
 @Composable
 fun ProfileEditPill(text: String, onClick: () -> Unit) {
     Box(
@@ -114,7 +111,6 @@ fun ProfileEditPill(text: String, onClick: () -> Unit) {
     }
 }
 
-/** Tarjeta destacada "Apoya al creador"; toda ella es un solo elemento táctil. */
 @Composable
 fun ProfileSupportCard(title: String, subtitle: String, onClick: () -> Unit) {
     Row(
@@ -154,7 +150,6 @@ fun ProfileSupportCard(title: String, subtitle: String, onClick: () -> Unit) {
     }
 }
 
-/** Fila de ajuste con interruptor; tocar cualquier parte de la fila lo cambia. */
 @Composable
 fun ProfileToggleRow(
     icon: ImageVector,
@@ -194,7 +189,6 @@ fun ProfileToggleRow(
     }
 }
 
-/** Fila de navegación con ícono en cuadrado de 36dp, título, subtítulo y chevron. */
 @Composable
 fun ProfileIconNavRow(
     iconRes: Int,
@@ -237,7 +231,6 @@ fun ProfileIconNavRow(
     }
 }
 
-/** Igual que la fila con ícono de recurso, pero con un [ImageVector] de Material. */
 @Composable
 fun ProfileIconNavRow(
     icon: ImageVector,
@@ -290,7 +283,6 @@ fun ProfileIconNavRow(
     }
 }
 
-/** Interruptor de 52x32dp: solo dibuja el estado, el toque lo gestiona la fila. */
 @Composable
 private fun ProfileSwitch(checked: Boolean) {
     val track by animateColorAsState(
@@ -321,7 +313,6 @@ private fun ProfileSwitch(checked: Boolean) {
     }
 }
 
-/** Fila de navegación de al menos 56dp, con valor opcional (p. ej. la versión) y chevron. */
 @Composable
 fun ProfileNavRow(title: String, trailingText: String? = null, onClick: () -> Unit) {
     Row(

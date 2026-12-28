@@ -30,7 +30,6 @@ class HomeFeedCache @Inject constructor(
     private val dataStore = context.homeFeedDataStore
     private val gson = Gson()
 
-    /** Con [allowStale] (sin internet) devuelve el último feed guardado aunque no sea de hoy. */
     suspend fun get(allowStale: Boolean = false): CachedHomeFeed? {
         val prefs = dataStore.data.first()
         val cachedDate = prefs[KEY_DATE] ?: return null

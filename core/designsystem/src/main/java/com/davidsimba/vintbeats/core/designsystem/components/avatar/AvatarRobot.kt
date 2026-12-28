@@ -4,7 +4,6 @@ import androidx.annotation.DrawableRes
 import androidx.compose.ui.graphics.Color
 import com.davidsimba.vintbeats.core.designsystem.R
 
-/** Robots disponibles como avatar. [id] es lo que se guarda en las preferencias. */
 enum class AvatarRobot(
     val id: String,
     val displayName: String,

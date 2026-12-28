@@ -91,7 +91,6 @@ fun PlayerLyricsCard(
                 onClick = onExpand,
                 modifier = Modifier.size(44.dp)
             ) {
-                // Círculo de 36dp algo más oscuro que la tarjeta; el área táctil sigue siendo de 44dp.
                 Box(
                     modifier = Modifier
                         .size(36.dp)
@@ -136,7 +135,6 @@ fun PlayerLyricsCard(
                             animationSpec = tween(400),
                             label = "lyric_alpha"
                         )
-                        // La línea actual (blanca) respira: más espacio arriba y abajo.
                         val verticalPadding by animateDpAsState(
                             targetValue = if (index == currentIndex) 16.dp else 5.dp,
                             animationSpec = tween(400),

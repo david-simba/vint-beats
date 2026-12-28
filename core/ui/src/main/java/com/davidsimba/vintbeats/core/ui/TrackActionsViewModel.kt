@@ -39,11 +39,9 @@ class TrackActionsViewModel @Inject constructor(
 
     val downloadProgress: StateFlow<Map<String, Float>> = progressStore.progress
 
-    /** Canciones con una descarga en cola o en curso. */
     val queuedTrackIds: StateFlow<Set<String>> = scheduler.activeTrackIds
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), emptySet())
 
-    /** Descarga las canciones de [tracks] que aún no están en el teléfono ni en cola. */
     fun downloadAll(tracks: List<Track>) {
         val skip = downloadedTrackIds.value + queuedTrackIds.value + downloadingTrackIds.value
         scheduler.enqueueAll(tracks.filter { it.id !in skip })
@@ -66,7 +64,6 @@ class TrackActionsViewModel @Inject constructor(
     }
 }
 
-/** Estado del botón "Descargar todo" de [trackIds], según lo descargado y lo que está en cola o bajando. */
 fun downloadAllState(trackIds: List<String>, downloaded: Set<String>, busy: Set<String>): DownloadAllState {
     if (trackIds.isEmpty()) return DownloadAllState.Idle
     val done = trackIds.count { it in downloaded }

@@ -59,7 +59,6 @@ fun ArtistDiscographySection(
     onSeeAll: (initialTab: String) -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    // Álbumes y "Sencillos y EP" se muestran siempre; Colaboraciones solo si hay datos.
     val available = DiscographyFilter.entries.filter { f ->
         f != DiscographyFilter.Collaborations || albums.any { it.filter() == f }
     }

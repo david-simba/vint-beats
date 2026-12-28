@@ -43,7 +43,6 @@ interface ListeningStatsDao {
         now: Long,
     )
 
-    // Con un solo MAX() SQLite toma artistId y la portada de la fila más reciente de cada artista.
     @Query(
         "SELECT artist AS name, artistId AS artistId, thumbnailUrl AS thumbnailUrl, SUM(plays) AS plays, " +
             "SUM(listenedMs) AS listenedMs, MAX(lastPlayedAt) FROM listening_stats " +

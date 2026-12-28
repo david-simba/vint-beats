@@ -102,7 +102,6 @@ fun PlayerTrackInfo(
     }
 }
 
-/** Pastilla de 32dp con área táctil de 44dp que lleva a una sección del reproductor. */
 @Composable
 private fun SectionPill(
     icon: ImageVector,

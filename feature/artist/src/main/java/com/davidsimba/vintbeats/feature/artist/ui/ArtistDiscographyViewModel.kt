@@ -26,7 +26,6 @@ class ArtistDiscographyViewModel @Inject constructor(
 
     private val browseId: String = checkNotNull(savedStateHandle["browseId"])
 
-    /** Pestaña con la que se abre la pantalla: "albums", "singles" o "eps". */
     val initialTab: String = savedStateHandle["tab"] ?: "albums"
 
     private val _uiState = MutableStateFlow<DiscographyUiState>(DiscographyUiState.Loading)

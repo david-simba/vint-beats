@@ -43,7 +43,6 @@ import com.davidsimba.vintbeats.feature.artist.R
 private val HeaderHeight = 380.dp
 private val HeaderFade = 200.dp
 
-/** Encabezado de la pantalla de Artista: foto de borde a borde, degradado inferior y nombre. */
 @Composable
 fun ArtistHeader(
     name: String,
@@ -80,7 +79,6 @@ fun ArtistHeader(
             onToggleFollow = onToggleFollow,
             modifier = Modifier.align(Alignment.TopEnd),
         )
-        // Reproducir: a la derecha, a la altura del final del nombre.
         Box(
             modifier = Modifier
                 .align(Alignment.BottomEnd)
@@ -123,7 +121,6 @@ fun ArtistHeader(
     }
 }
 
-/** Corazón para seguir al artista: relleno en el color de acento si ya se sigue, solo contorno si no. */
 @Composable
 fun ArtistFollowButton(
     isFollowing: Boolean,

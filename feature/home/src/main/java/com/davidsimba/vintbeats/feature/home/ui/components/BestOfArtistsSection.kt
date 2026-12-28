@@ -20,7 +20,6 @@ import com.davidsimba.vintbeats.core.designsystem.components.cards.PlaylistCard
 import com.davidsimba.vintbeats.core.model.PlaylistItem
 import com.davidsimba.vintbeats.feature.home.R
 
-/** Las tarjetas de siempre de la playlist del artista; la etiqueta ("This is" / "Lo mejor de") depende del idioma. */
 @Composable
 fun BestOfArtistsSection(
     artists: List<PlaylistItem>,
@@ -35,7 +34,6 @@ fun BestOfArtistsSection(
             fontWeight = FontWeight.ExtraBold,
             modifier = Modifier.padding(start = Spacing.xl, end = Spacing.xl, bottom = Spacing.md),
         )
-        // Sin padding a la derecha: el carrusel llega hasta el borde de la pantalla.
         LazyRow(
             contentPadding = PaddingValues(start = Spacing.xl),
             horizontalArrangement = Arrangement.spacedBy(Spacing.md),

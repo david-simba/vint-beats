@@ -12,11 +12,6 @@ import javax.inject.Singleton
 import com.davidsimba.vintbeats.core.common.SnackbarController
 import com.davidsimba.vintbeats.core.common.SnackbarEvent
 
-/**
- * Descarga una canción al almacenamiento local y actualiza la biblioteca.
- * Único lugar con esta lógica; se ejecuta desde [DownloadWorker].
- * [resume] salta la guarda de "ya descargando": WorkManager garantiza una sola descarga por canción.
- */
 @Singleton
 class TrackDownloader @Inject constructor(
     private val repository: TrackRepository,
@@ -24,11 +19,9 @@ class TrackDownloader @Inject constructor(
     private val progressStore: DownloadProgressStore,
     @ApplicationContext private val context: Context,
 ) {
-    /** [streamUrl] opcional: si ya se resolvió, se reutiliza. Devuelve false si la descarga falló. */
     suspend fun download(track: Track, streamUrl: String? = null, resume: Boolean = false, silent: Boolean = false): Boolean {
         val saved = repository.getTrackByVideoId(track.id)
         if (!resume && saved?.isDownloading == true) return true
-        // Ya está en el teléfono (p. ej. repetida en la cola): no se baja otra vez.
         if (saved?.audioFilePath?.let { File(it).length() > 0 } == true) return true
         try {
             repository.startDownload(track)
