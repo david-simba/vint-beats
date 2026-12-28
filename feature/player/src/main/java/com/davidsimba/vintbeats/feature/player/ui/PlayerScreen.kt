@@ -51,7 +51,7 @@ fun PlayerScreen(
 
     when (VintTheme.playerLayout) {
         PlayerLayoutKind.Classic -> ClassicPlayerLayout(state = state, actions = actions)
-        PlayerLayoutKind.Futuro -> FuturoPlayerLayout(state = state, actions = actions)
+        PlayerLayoutKind.Futuristic -> FuturisticPlayerLayout(state = state, actions = actions)
     }
 
     val hasLocalFile = state.hasLocalFile

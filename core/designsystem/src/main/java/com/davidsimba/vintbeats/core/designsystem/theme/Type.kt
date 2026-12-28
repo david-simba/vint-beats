@@ -19,7 +19,7 @@ val SoraFontFamily = FontFamily(
     Font(R.font.manrope_extrabold, FontWeight.ExtraBold),
 )
 
-/** Exo 2, la letra del estilo Futuro. Es una fuente variable: un solo archivo con todos los pesos. */
+/** Exo 2, la letra del estilo Futuristic. Es una fuente variable: un solo archivo con todos los pesos. */
 @OptIn(androidx.compose.ui.text.ExperimentalTextApi::class)
 val ExoFontFamily = FontFamily(
     listOf(
@@ -30,7 +30,7 @@ val ExoFontFamily = FontFamily(
     },
 )
 
-/** Orbitron, la letra de los títulos del estilo Futuro. */
+/** Orbitron, la letra de los títulos del estilo Futuristic. */
 @OptIn(androidx.compose.ui.text.ExperimentalTextApi::class)
 val OrbitronFontFamily = FontFamily(
     listOf(

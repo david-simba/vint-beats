@@ -77,12 +77,12 @@ private val CoverShape = CutCornerShape(topStart = 0.dp, topEnd = 28.dp, bottomE
 private val ChipShape = CutCornerShape(topStart = 0.dp, topEnd = 12.dp, bottomEnd = 0.dp, bottomStart = 12.dp)
 
 /**
- * Diseño Futuro del reproductor: una sola pantalla sin scroll, con rejilla de fondo, portada de esquinas cortadas
+ * Diseño Futuristic del reproductor: una sola pantalla sin scroll, con rejilla de fondo, portada de esquinas cortadas
  * con borde encendido, título en mayúsculas con brillo y botón de play hexagonal. La letra y la cola se abren aparte.
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun FuturoPlayerLayout(
+fun FuturisticPlayerLayout(
     state: PlayerUiState,
     actions: PlayerActions,
 ) {

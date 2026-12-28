@@ -129,5 +129,5 @@
     </plurals>
     <string name="profile_style_section">Estilo</string>
     <string name="profile_style_vint">Vint</string>
-    <string name="profile_style_futuro">Futuro</string>
+    <string name="profile_style_futuristic">Futuro</string>
 </resources>

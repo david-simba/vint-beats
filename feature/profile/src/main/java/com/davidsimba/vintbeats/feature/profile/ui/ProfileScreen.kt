@@ -223,7 +223,7 @@ fun ProfileScreen(
                 nameOf = { style ->
                     stringResource(
                         when (style.id) {
-                            "futuro" -> R.string.profile_style_futuro
+                            "futuristic" -> R.string.profile_style_futuristic
                             else -> R.string.profile_style_vint
                         },
                     )

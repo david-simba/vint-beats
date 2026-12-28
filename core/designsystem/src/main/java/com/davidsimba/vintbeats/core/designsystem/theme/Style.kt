@@ -53,7 +53,7 @@ data class VintStyle(
     val playerLayout: PlayerLayoutKind,
 )
 
-enum class PlayerLayoutKind { Classic, Futuro }
+enum class PlayerLayoutKind { Classic, Futuristic }
 
 val VintStyleVint = VintStyle(
     id = "vint",
@@ -80,11 +80,11 @@ val VintStyleVint = VintStyle(
 )
 
 /** Frío y tecnológico, como el estilo Futurista de la web: azul noche con acento cian. */
-val VintStyleFuturo = VintStyle(
-    id = "futuro",
+val VintStyleFuturistic = VintStyle(
+    id = "futuristic",
     fontFamily = ExoFontFamily,
     displayFontFamily = OrbitronFontFamily,
-    playerLayout = PlayerLayoutKind.Futuro,
+    playerLayout = PlayerLayoutKind.Futuristic,
     colors = VintColors(
         page = Color(0xFF05080F),
         surface = Color(0xFF0B1424),
@@ -105,7 +105,7 @@ val VintStyleFuturo = VintStyle(
 )
 
 /** Estilos que se pueden elegir en Perfil; el primero es el de siempre. */
-val VintStyles = listOf(VintStyleVint, VintStyleFuturo)
+val VintStyles = listOf(VintStyleVint, VintStyleFuturistic)
 
 fun vintStyleById(id: String?): VintStyle = VintStyles.firstOrNull { it.id == id } ?: VintStyleVint
 
