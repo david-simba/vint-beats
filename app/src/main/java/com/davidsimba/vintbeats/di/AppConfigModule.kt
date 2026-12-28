@@ -8,7 +8,6 @@ import dagger.hilt.components.SingletonComponent
 import javax.inject.Named
 import javax.inject.Singleton
 
-/** Configuración que solo conoce :app (BuildConfig) y que los módulos core necesitan. */
 @Module
 @InstallIn(SingletonComponent::class)
 object AppConfigModule {

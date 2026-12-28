@@ -10,7 +10,6 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.stateIn
 import javax.inject.Inject
 
-/** Datos del avatar de perfil que se muestra junto al título de las pestañas principales. */
 @HiltViewModel
 class ProfileAvatarViewModel @Inject constructor(
     preferences: OnboardingPreferences,

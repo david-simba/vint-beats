@@ -48,7 +48,7 @@ class MainActivity : ComponentActivity() {
 
     private val notificationPermissionLauncher = registerForActivityResult(
         ActivityResultContracts.RequestPermission()
-    ) { /* no-op */ }
+    ) {}
 
     private var pendingNavRoute by mutableStateOf<String?>(null)
 
@@ -58,7 +58,6 @@ class MainActivity : ComponentActivity() {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
             notificationPermissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
         }
-        // Una sola consulta por inicio; al rotar la pantalla no se repite.
         if (savedInstanceState == null) lifecycleScope.launch { appUpdates.check() }
         handleIntent(intent)
         enableEdgeToEdge()
@@ -73,7 +72,6 @@ class MainActivity : ComponentActivity() {
                 val updateState by appUpdates.state.collectAsStateWithLifecycle()
                 val showUpdateDialog by appUpdates.showDialog.collectAsStateWithLifecycle()
                 val download by appUpdates.download.collectAsStateWithLifecycle()
-                // Al terminar la descarga se abre el instalador, aunque la hoja ya esté cerrada.
                 LaunchedEffect(download) {
                     val ready = download as? DownloadState.Ready ?: return@LaunchedEffect
                     if (ApkInstaller.canInstall(this@MainActivity) && appUpdates.consumeInstallPrompt()) {

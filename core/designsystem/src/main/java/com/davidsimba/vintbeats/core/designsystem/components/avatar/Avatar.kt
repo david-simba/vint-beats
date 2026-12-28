@@ -31,10 +31,6 @@ import coil.compose.AsyncImage
 import coil.request.ImageRequest
 import java.io.File
 
-/**
- * Avatar circular: la foto si existe o, si no, el [robot] elegido sobre su color de fondo.
- * Con [showCameraBadge] todo el avatar es un botón (con descripción [clickLabel]) y lleva la insignia de cámara.
- */
 @Composable
 fun Avatar(
     photoPath: String?,
@@ -53,7 +49,6 @@ fun Avatar(
             .size(size)
             .then(
                 if (clickable) {
-                    // Sin recorte ni ripple rectangular: la insignia sobresale del círculo.
                     Modifier
                         .clickable(
                             interactionSource = remember { MutableInteractionSource() },

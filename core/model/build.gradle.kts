@@ -7,7 +7,6 @@ android {
 }
 
 dependencies {
-    // Solo para la anotación @Immutable de los modelos
     implementation(platform(libs.androidx.compose.bom))
     api(libs.androidx.compose.runtime)
 }

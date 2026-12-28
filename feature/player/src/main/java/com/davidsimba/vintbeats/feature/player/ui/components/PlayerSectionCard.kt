@@ -14,7 +14,6 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 
-/** Contenedor de las tarjetas del reproductor (Letra, A continuación): radio 16dp y padding de 20dp. */
 @Composable
 internal fun PlayerSectionCard(
     backgroundColor: Color,

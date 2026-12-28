@@ -63,7 +63,6 @@ class ArtistViewModel @Inject constructor(
         }
     }
 
-    // Cada parte se aplica en cuanto llega, sin esperar a las demás.
     private fun loadMix(artistId: String, artistName: String) {
         viewModelScope.launch {
             val mix = runCatching { repository.getArtistMix(artistId, artistName) }.getOrNull()

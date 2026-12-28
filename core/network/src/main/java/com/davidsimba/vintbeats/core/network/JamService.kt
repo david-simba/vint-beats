@@ -23,19 +23,15 @@ import javax.inject.Inject
 import javax.inject.Named
 import javax.inject.Singleton
 
-/** Cliente del módulo `jam` de vint-backend: el mismo que usa la web. */
 @Singleton
 class JamService @Inject constructor(
     @Named("backend") private val client: OkHttpClient,
     @Named("backendUrl") private val baseUrl: String,
 ) {
-    // El servidor exige las claves anulables (artistId, albumImageUrl) aunque vayan en null.
     private val gson = GsonBuilder().serializeNulls().create()
 
-    // Identifica a este oyente: al reconectar, el servidor reemplaza su conexión y no cuenta a otro.
     private val listenerId = UUID.randomUUID().toString()
 
-    // El servidor manda un latido cada 20 s: 45 s de silencio es una conexión muerta.
     private val streamClient by lazy { client.newBuilder().readTimeout(45, TimeUnit.SECONDS).build() }
 
     suspend fun create(queue: List<Track>, index: Int, playing: Boolean, position: Double): JamSnapshot =
@@ -61,7 +57,6 @@ class JamService @Inject constructor(
         post("/jam/$id/commands", body)
     }
 
-    /** Estados de la sala en vivo (SSE). Termina con error si se corta la conexión. */
     fun events(id: String): Flow<JamSnapshot> = callbackFlow {
         val call = streamClient.newCall(
             Request.Builder().url("$baseUrl/jam/$id/events?client=$listenerId").header("Accept", "text/event-stream").build()
@@ -73,7 +68,6 @@ class JamService @Inject constructor(
                     val source = response.body!!.source()
                     while (true) {
                         val line = source.readUtf8Line() ?: break
-                        // Los latidos empiezan por ":" y se ignoran.
                         if (line.startsWith("data: ")) send(parse(line.removePrefix("data: ")))
                     }
                 }
@@ -126,7 +120,6 @@ class JamService @Inject constructor(
         )
     }
 
-    // Los límites son los del esquema del servidor.
     private fun Track.toWire() = WireTrack(
         id = id,
         title = title.take(300),

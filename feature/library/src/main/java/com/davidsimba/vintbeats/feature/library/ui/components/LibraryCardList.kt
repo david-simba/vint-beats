@@ -37,7 +37,6 @@ import coil.compose.AsyncImage
 import com.davidsimba.vintbeats.core.designsystem.components.image.CoverMosaic
 import com.davidsimba.vintbeats.core.designsystem.components.layout.ImageShape
 
-/** Fila de 64dp: portada de 52dp (circular para artistas), título y subtítulo. */
 @Composable
 internal fun LibraryCardList(
     modifier: Modifier = Modifier,

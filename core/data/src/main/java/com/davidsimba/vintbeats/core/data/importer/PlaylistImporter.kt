@@ -7,7 +7,6 @@ import com.davidsimba.vintbeats.core.model.Track
 import kotlinx.coroutines.CancellationException
 import javax.inject.Inject
 
-/** `playlistId` es null cuando no se encontró ninguna canción y por eso no se creó la playlist. */
 data class ImportResult(
     val playlistId: Int?,
     val found: Int,
@@ -17,7 +16,6 @@ data class ImportResult(
 
 enum class ImportItemState { Searching, Found, NotFound }
 
-/** Estado de una canción durante la importación; `coverUrl` es la portada de origen o, si no hay, la de Vint. */
 data class ImportTrackStatus(
     val index: Int,
     val track: ImportTrack,
@@ -25,13 +23,11 @@ data class ImportTrackStatus(
     val coverUrl: String?,
 )
 
-/** Empareja cada canción importada con Vint y crea la playlist en la biblioteca del usuario. */
 class PlaylistImporter @Inject constructor(
     private val searchRepository: SearchRepository,
     private val trackRepository: TrackRepository,
     private val playlistRepository: PlaylistRepository,
 ) {
-    /** `onStatus` avisa de cada canción: "buscando" y luego "encontrada" o "no encontrada". La playlist se crea al final, solo si hay canciones. */
     suspend fun import(preview: ImportPreview, onStatus: (ImportTrackStatus) -> Unit): ImportResult {
         val matched = LinkedHashMap<String, Track>()
         val notFound = mutableListOf<ImportTrack>()

@@ -51,7 +51,6 @@ fun ArtistsSection(
             fontWeight = FontWeight.ExtraBold,
             modifier = Modifier.padding(start = Spacing.xl, end = Spacing.xl, bottom = Spacing.md),
         )
-        // Sin padding a la derecha: el carrusel llega hasta el borde de la pantalla.
         LazyRow(
             contentPadding = PaddingValues(start = Spacing.xl),
             horizontalArrangement = Arrangement.spacedBy(Spacing.lg),

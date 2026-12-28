@@ -3,7 +3,6 @@ package com.davidsimba.vintbeats.core.database
 import androidx.room.migration.Migration
 import androidx.sqlite.db.SupportSQLiteDatabase
 
-/** Añade el historial de playlists y radios recientes sin tocar el resto de tablas. */
 val MIGRATION_1_2 = object : Migration(1, 2) {
     override fun migrate(db: SupportSQLiteDatabase) {
         db.execSQL(
@@ -24,7 +23,6 @@ val MIGRATION_1_2 = object : Migration(1, 2) {
     }
 }
 
-/** Añade las estadísticas de escucha (solo se llenan si el usuario las activa). */
 val MIGRATION_2_3 = object : Migration(2, 3) {
     override fun migrate(db: SupportSQLiteDatabase) {
         db.execSQL(
@@ -42,7 +40,6 @@ val MIGRATION_2_3 = object : Migration(2, 3) {
     }
 }
 
-/** Añade los accesos a playlists y "Lo mejor de" guardados en la biblioteca. */
 val MIGRATION_3_4 = object : Migration(3, 4) {
     override fun migrate(db: SupportSQLiteDatabase) {
         db.execSQL(

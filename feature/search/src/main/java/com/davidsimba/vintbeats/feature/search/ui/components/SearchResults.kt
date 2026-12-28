@@ -48,7 +48,6 @@ fun SearchSectionTitle(text: String, modifier: Modifier = Modifier) {
     )
 }
 
-/** Fila de resultado: 60dp de alto, portada de 52dp (circular para artistas). */
 @Composable
 fun SearchResultRow(
     title: String,

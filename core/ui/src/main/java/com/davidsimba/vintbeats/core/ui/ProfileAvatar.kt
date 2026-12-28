@@ -20,13 +20,8 @@ import com.davidsimba.vintbeats.core.designsystem.components.avatar.Avatar
 import com.davidsimba.vintbeats.core.designsystem.components.avatar.AvatarRobot
 import com.davidsimba.vintbeats.core.designsystem.theme.VintTheme
 
-/** Acción de abrir el perfil; la provee la navegación una sola vez para que cualquier pantalla pueda mostrar el avatar. */
 val LocalOpenProfile = compositionLocalOf<() -> Unit> { {} }
 
-/**
- * Acceso al perfil: la foto (o el robot) del usuario, con un punto si hay una versión nueva.
- * Va a la izquierda del título de las pestañas principales.
- */
 @Composable
 fun ProfileAvatar(
     modifier: Modifier = Modifier,

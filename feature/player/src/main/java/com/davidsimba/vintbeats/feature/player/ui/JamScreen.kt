@@ -95,7 +95,6 @@ private val Tertiary: Color
     @Composable @ReadOnlyComposable get() = VintTheme.colors.mutedDeep
 private val Soft = Color.White.copy(alpha = 0.08f)
 
-/** Pestaña "Juntos": sin sala, crear o entrar con un código; dentro, lo que suena y la cola compartida. */
 @Composable
 fun JamScreen(viewModel: PlaybackViewModel, onAddSongs: () -> Unit, onOpenPlayer: () -> Unit) {
     val jam by viewModel.jam.collectAsStateWithLifecycle()
@@ -226,7 +225,6 @@ private fun JamRoom(
     val queue by viewModel.queue.collectAsStateWithLifecycle()
     val shareText = stringResource(R.string.jam_share_text, viewModel.jamLink(room.id))
     val members = room.members.coerceAtLeast(1)
-    // Como en el DJ, el fondo se tiñe con el color claro de la portada.
     val tint = rememberLightPaletteColor(track?.albumImageUrl, VintTheme.colors.accent)
     val tintAlpha by animateFloatAsState(if (track != null) 0.4f else 0f, tween(600), label = "jam_bg_tint")
 
@@ -309,7 +307,6 @@ private fun LiveBadge(connected: Boolean) {
     }
 }
 
-/** La misma tarjeta de reproductor que el DJ al aire. */
 @Composable
 private fun PlayerCard(viewModel: PlaybackViewModel, track: Track, onOpenPlayer: () -> Unit) {
     val state by viewModel.playerState.collectAsStateWithLifecycle()

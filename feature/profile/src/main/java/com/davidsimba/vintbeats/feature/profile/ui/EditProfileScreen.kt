@@ -78,7 +78,6 @@ fun EditProfileScreen(
     val avatarRobot by viewModel.avatarRobot.collectAsStateWithLifecycle()
 
     var editName by remember(name) { mutableStateOf(name) }
-    // La foto y el robot elegidos son un borrador: solo se guardan al pulsar "Guardar".
     val draft by viewModel.avatarDraft.collectAsStateWithLifecycle()
     val shownPhotoPath = draft.photoPath ?: if (draft.robot != null) null else photoPath
     val shownPhotoVersion = if (draft.photoPath != null) draft.photoVersion else photoVersion

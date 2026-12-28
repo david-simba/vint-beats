@@ -37,7 +37,6 @@ data class CategoryPlaylistsResult(
     val playlists: List<PlaylistSummary>
 )
 
-/** Canción de una playlist de Spotify: solo título y artista, sin `id`; la app la empareja con Vint. */
 data class SpotifyTrack(val title: String, val artist: String)
 
 data class SpotifyPlaylist(
@@ -46,7 +45,6 @@ data class SpotifyPlaylist(
     val tracks: List<SpotifyTrack>,
 )
 
-/** Respuesta de `/app/version`: la última versión publicada y si la instalada ya quedó atrás. */
 data class AppVersionInfo(
     val latestVersion: String,
     val minVersion: String?,
@@ -72,7 +70,6 @@ class BackendService @Inject constructor(
 ) {
     private val gson = Gson()
 
-    // La IA con modelos gratuitos puede tardar bastante más que el resto de endpoints.
     private val djClient: OkHttpClient by lazy { client.newBuilder().readTimeout(45, TimeUnit.SECONDS).build() }
 
     @Volatile private var categoriesCache: List<ExploreCategory>? = null
@@ -88,7 +85,6 @@ class BackendService @Inject constructor(
     suspend fun searchArtists(query: String, limit: Int = 10): List<Artist> =
         getList("/search/artists?q=${query.encode()}&limit=$limit", "results")
 
-    /** [lite] omite el mix y la radio (lentos): se piden aparte con [getArtistMix] y [getArtistRadio]. */
     suspend fun getArtistDetail(browseId: String, lite: Boolean = false): ArtistDetail? =
         get("/artist/$browseId" + if (lite) "?lite=1" else "") { body ->
         val root = JsonParser.parseString(body).asJsonObject
@@ -121,11 +117,9 @@ class BackendService @Inject constructor(
         ArtistDetail(artist, topTracks, songsBrowseId, albums, mix, radio)
     }
 
-    /** Últimos singles y EPs del artista (el más nuevo primero). Vacío si no hay o falla. */
     suspend fun getArtistSingles(browseId: String, limit: Int = 7): List<Album> =
         getList("/artist/$browseId/singles?limit=$limit", "singles")
 
-    /** Discografía completa; null si la petición falla, para poder mostrar un error. */
     suspend fun getArtistDiscography(browseId: String): ArtistDiscography? =
         get("/artist/$browseId/discography") { body ->
             val root = JsonParser.parseString(body).asJsonObject
@@ -213,13 +207,11 @@ class BackendService @Inject constructor(
             gson.fromJson(body, PlaylistDetail::class.java)
         }
 
-    /** Lee una playlist pública de Spotify desde su enlace; null si es privada, no existe o falla. */
     suspend fun getSpotifyPlaylist(link: String): SpotifyPlaylist? =
         get("/spotify/playlist?url=${link.encode()}") { body ->
             gson.fromJson(body, SpotifyPlaylist::class.java)
         }
 
-    /** Pregunta al backend si hay una versión más nueva que [current]; null si falla. */
     suspend fun getAppVersion(current: String): AppVersionInfo? =
         get("/app/version?current=${current.encode()}") { body ->
             gson.fromJson(body, AppVersionInfo::class.java)
@@ -249,7 +241,6 @@ class BackendService @Inject constructor(
             } catch (_: Exception) { emptyList() }
         }
 
-    /** Pide al DJ una tanda de canciones. [next] = true usa `/dj/next` (continuar con lo ya sonado en [recent]). */
     suspend fun djSession(
         prompt: String,
         language: String,

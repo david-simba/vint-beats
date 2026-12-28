@@ -41,13 +41,8 @@ import androidx.compose.ui.unit.sp
 import coil.compose.AsyncImage
 import com.davidsimba.vintbeats.feature.player.R
 
-/** Alto de la barra fija (sin la zona de la barra de estado). */
 val PlayerStickyBarHeight: Dp = 72.dp
 
-/**
- * Barra superior fija que aparece al bajar a la letra: portada, canción, artista y play/pausa al final.
- * Tocarla devuelve al inicio del reproductor.
- */
 @Composable
 fun PlayerStickyBar(
     coverUrl: String?,
@@ -131,7 +126,6 @@ fun PlayerStickyBar(
             }
         }
     }
-    // Borde fino y sombra suave para que la barra se distinga por encima del contenido.
     Box(
         modifier = Modifier
             .fillMaxWidth()

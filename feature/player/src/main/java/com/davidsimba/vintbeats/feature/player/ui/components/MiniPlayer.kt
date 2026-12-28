@@ -93,7 +93,6 @@ fun MiniPlayer(
     onTogglePlayPause: () -> Unit,
     onSkipNext: () -> Unit,
     onSkipPrevious: () -> Unit,
-    /** Con una sesión en vivo (DJ o Jam): su subtítulo y su botón, sin Me gusta / Siguiente. */
     live: MiniPlayerLive? = null,
     onTap: () -> Unit
 ) {
@@ -113,7 +112,6 @@ fun MiniPlayer(
             .padding(start = Spacing.sm, end = Spacing.sm)
             .clip(RoundedCornerShape(Radius.md))
             .pointerInput(live != null) {
-                // En una sesión en vivo no se salta con el gesto: no hay botón Siguiente.
                 if (live != null) return@pointerInput
                 awaitEachGesture {
                     val down = awaitFirstDown(requireUnconsumed = false)
@@ -191,8 +189,6 @@ fun MiniPlayer(
                     )
                 }
 
-                // Text slides proportionally: scaled so current exits and next enters
-                // exactly in sync with the swipe distance, regardless of zone width.
                 val scale = if (componentWidth > 0f) textZoneWidth / componentWidth else 1f
                 val textOffset = (offsetX.value * scale).roundToInt()
                 val overallFraction = if (componentWidth > 0f) (kotlin.math.abs(offsetX.value) / componentWidth).coerceIn(0f, 1f) else 0f
@@ -302,7 +298,6 @@ fun MiniPlayer(
     }
 }
 
-/** Sesión en vivo que anuncia el mini player. [onOpen] lleva a su pantalla. */
 class MiniPlayerLive(
     val subtitle: String,
     val icon: Painter,
@@ -310,7 +305,6 @@ class MiniPlayerLive(
     val onOpen: () -> Unit,
 )
 
-/** 40dp con fondo colorAcento dentro de un área táctil de 44dp. */
 @Composable
 private fun LiveButton(live: MiniPlayerLive) {
     Box(

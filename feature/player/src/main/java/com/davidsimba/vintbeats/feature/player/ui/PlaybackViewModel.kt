@@ -62,10 +62,6 @@ import kotlinx.coroutines.withContext
 import java.io.File
 import javax.inject.Inject
 
-/**
- * Reproduce una cola de [Track]. No sabe de biblioteca, descargas ni de dónde sale el audio:
- * todo eso entra por las interfaces de `feature.player.contract`.
- */
 @HiltViewModel
 class PlaybackViewModel @OptIn(UnstableApi::class)
 @Inject constructor(
@@ -96,7 +92,6 @@ class PlaybackViewModel @OptIn(UnstableApi::class)
         .distinctUntilChanged()
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), null)
 
-    /** Estado de la canción actual en la biblioteca (favorito, descarga, archivo local). */
     @OptIn(ExperimentalCoroutinesApi::class)
     val libraryStatus: StateFlow<TrackLibraryStatus> = currentlyPlayingTrackId
         .flatMapLatest { id -> if (id == null) flowOf(TrackLibraryStatus()) else library.status(id) }
@@ -159,28 +154,20 @@ class PlaybackViewModel @OptIn(UnstableApi::class)
 
     private val artistIdByName = mutableMapOf<String, String>()
 
-    /** Id del artista de [track]: el que trae la canción o, si falta, el que se encuentra por su nombre. */
     suspend fun resolveArtistId(track: Track): String? {
         track.artistId?.let { return it }
         artistIdByName[track.artist]?.let { return it }
         return artistLookup.artistId(track.artist)?.also { artistIdByName[track.artist] = it }
     }
 
-    /**
-     * Se ejecuta con la canción ya resuelta y justo antes de reproducirla (lo usa el DJ para hablar antes de cada tema).
-     * Si el usuario salta de canción mientras corre, la corrutina se cancela.
-     */
     var beforePlayHook: (suspend (Track) -> Unit)? = null
 
-    // El volumen real es el producto de dos niveles independientes: el del DJ hablando (duck)
-    // y el del fundido entre canciones (fade).
     private var duckLevel = 1f
     private var fadeLevel = 1f
     private var duckJob: Job? = null
     private var fadeInJob: Job? = null
     private var endFadeJob: Job? = null
 
-    /** Con el DJ activo: cada canción se desvanece al final y la siguiente entra con un fundido. */
     var fadeBetweenTracks = false
         private set
 
@@ -188,7 +175,6 @@ class PlaybackViewModel @OptIn(UnstableApi::class)
         mediaController?.volume = duckLevel * fadeLevel
     }
 
-    /** Activa o desactiva los fundidos entre canciones (el DJ lo enciende al empezar y lo apaga al parar). */
     fun setFadeBetweenTracks(enabled: Boolean) {
         if (fadeBetweenTracks == enabled) return
         fadeBetweenTracks = enabled
@@ -199,10 +185,6 @@ class PlaybackViewModel @OptIn(UnstableApi::class)
         if (enabled && mediaController?.isPlaying == true) startEndFade()
     }
 
-    /**
-     * Baja el volumen del reproductor (o lo restaura) con un fundido corto. El DJ lo usa para
-     * que la canción suene por debajo mientras habla.
-     */
     fun setDucked(ducked: Boolean) {
         duckJob?.cancel()
         duckJob = viewModelScope.launch(Dispatchers.Main) {
@@ -218,7 +200,6 @@ class PlaybackViewModel @OptIn(UnstableApi::class)
         }
     }
 
-    /** Entrada suave de la canción que acaba de empezar. */
     private fun startFadeIn() {
         Log.d(TAG, "fade-in start")
         fadeInJob?.cancel()
@@ -234,7 +215,6 @@ class PlaybackViewModel @OptIn(UnstableApi::class)
         }
     }
 
-    /** Vigila el final de la canción y baja el volumen en los últimos [FADE_OUT_MS]. */
     private fun startEndFade() {
         endFadeJob?.cancel()
         if (!fadeBetweenTracks) return
@@ -249,7 +229,6 @@ class PlaybackViewModel @OptIn(UnstableApi::class)
                         fadeLevel = (remaining.toFloat() / FADE_OUT_MS).coerceIn(0f, 1f)
                         applyVolume()
                     } else if (fadeLevel < 1f && fadeInJob?.isActive != true) {
-                        // Se volvió atrás en la canción tras empezar a desvanecerse.
                         fadeLevel = 1f
                         applyVolume()
                     }
@@ -259,10 +238,6 @@ class PlaybackViewModel @OptIn(UnstableApi::class)
         }
     }
 
-    // ── Escuchar juntos ─────────────────────────────────────────────────────
-    // Dentro de una sala manda el servidor: las acciones del usuario se le envían como órdenes
-    // y el reproductor local solo sigue los estados que llegan.
-
     private val _jam = MutableStateFlow<JamState?>(null)
     val jam: StateFlow<JamState?> = _jam.asStateFlow()
 
@@ -271,19 +246,15 @@ class PlaybackViewModel @OptIn(UnstableApi::class)
     private var roomJob: Job? = null
     private var loadingId: String? = null
 
-    // Estadísticas de escucha (solo si el usuario las activó): tiempo de la canción actual y si ya contó.
     private var statsTrackId: String? = null
     private var statsListenedMs = 0L
     private var statsPlayCounted = false
 
-    /** Canción que ya se reintentó tras un fallo, para no entrar en bucle. Se limpia cuando suena. */
     private var retriedTrackId: String? = null
-    /** Tras cargar o reanudar, volver a alinear en cuanto suene (cargar tarda unos segundos). */
     private var pendingAlign = false
 
     fun jamLink(id: String): String = jamClient.link(id)
 
-    /** Abre una sala con lo que hay en el reproductor. Devuelve el mensaje de error, si lo hay. */
     suspend fun createJam(): Int? = jamRequest {
         val before = _history.value.takeLast(50)
         val current = _currentTrack.value
@@ -299,7 +270,6 @@ class PlaybackViewModel @OptIn(UnstableApi::class)
         connectJam(snapshot.id)
     }
 
-    /** [input] es el código de la sala o su enlace. */
     suspend fun joinJam(input: String): Int? {
         val id = input.trim().trimEnd('/').substringAfterLast('/').lowercase()
         if (!JAM_ID.matches(id)) return R.string.jam_not_found
@@ -358,7 +328,6 @@ class PlaybackViewModel @OptIn(UnstableApi::class)
         }
     }
 
-    /** Sale de la sala; lo que suena sigue sonando solo en este teléfono. */
     fun leaveJam() {
         roomJob?.cancel()
         room = null
@@ -386,7 +355,6 @@ class PlaybackViewModel @OptIn(UnstableApi::class)
     private fun isRoomTrackLoaded(): Boolean =
         roomTrack()?.id.let { it != null && it == mediaController?.currentMediaItem?.mediaId }
 
-    /** Segundo (en ms) por el que va la sala ahora mismo. */
     private fun roomPositionMs(): Long {
         val snapshot = room ?: return 0L
         val elapsed = if (snapshot.playing) SystemClock.elapsedRealtime() - roomReceivedAt else 0L
@@ -404,7 +372,6 @@ class PlaybackViewModel @OptIn(UnstableApi::class)
             _playerState.value = PlayerState.Idle
             return
         }
-        // Ya se está resolviendo: al terminar usará el último estado de la sala.
         if (playbackJob?.isActive == true && loadingId == track.id) return
         if (controller.currentMediaItem?.mediaId != track.id || _playerState.value is PlayerState.Error) {
             startTrack(track, snapshot.queue.drop(snapshot.index + 1), preserveHistory = true)
@@ -444,7 +411,6 @@ class PlaybackViewModel @OptIn(UnstableApi::class)
         }
     }
 
-    /** En la sala nadie pisa la cola de los demás: la canción elegida suena a continuación. */
     private fun addToRoom(track: Track) {
         if (roomTrack()?.id == track.id) {
             SnackbarController.emit(SnackbarEvent.JamAlreadyPlaying)
@@ -454,7 +420,6 @@ class PlaybackViewModel @OptIn(UnstableApi::class)
         SnackbarController.emit(SnackbarEvent.JamAdded)
     }
 
-    /** Agrega canciones al final de la cola, sin repetir las que ya están. */
     fun appendToQueue(tracks: List<Track>) {
         if (room != null) return
         val known = (_queue.value + listOfNotNull(_currentTrack.value) + _history.value).map { it.id }.toSet()
@@ -481,8 +446,6 @@ class PlaybackViewModel @OptIn(UnstableApi::class)
             }
         }, ContextCompat.getMainExecutor(context))
 
-        // Estadísticas de escucha (solo con la opción activada): cada 5 s de reproducción se suma ese tiempo
-        // a la canción y, pasados 30 s (o la mitad si es muy corta), cuenta como una reproducción.
         viewModelScope.launch {
             while (true) {
                 delay(STATS_TICK_MS)
@@ -501,7 +464,6 @@ class PlaybackViewModel @OptIn(UnstableApi::class)
             }
         }
 
-        // Receive next/previous triggered by notification buttons or track end.
         viewModelScope.launch {
             PlaybackEventBus.events.collect { event ->
                 when (event) {
@@ -529,10 +491,8 @@ class PlaybackViewModel @OptIn(UnstableApi::class)
 
     private fun setupControllerListener(controller: MediaController) {
         controller.addListener(object : Player.Listener {
-            // Cubre también la notificación, el widget y los auriculares, que actúan sobre el reproductor.
             override fun onPlayWhenReadyChanged(playWhenReady: Boolean, reason: Int) {
                 val snapshot = room ?: return
-                // Las pausas del sistema (llamada, auriculares desconectados) son solo de este teléfono.
                 if (reason != Player.PLAY_WHEN_READY_CHANGE_REASON_USER_REQUEST || !isRoomTrackLoaded()) return
                 if (playWhenReady == snapshot.playing) {
                     if (playWhenReady) pendingAlign = true
@@ -540,7 +500,6 @@ class PlaybackViewModel @OptIn(UnstableApi::class)
                 }
                 sendToRoom(
                     if (playWhenReady) JamCommand.Resume(roomPositionMs() / 1000.0)
-                    // Sin audio cargado (error), la posición local no sirve: vale la de la sala.
                     else JamCommand.Pause(
                         (if (controller.playbackState == Player.STATE_IDLE) roomPositionMs() else controller.currentPosition) / 1000.0
                     )
@@ -554,7 +513,6 @@ class PlaybackViewModel @OptIn(UnstableApi::class)
             ) {
                 if (room == null || reason != Player.DISCONTINUITY_REASON_SEEK || !isRoomTrackLoaded()) return
                 val target = newPosition.positionMs
-                // Los saltos de la propia sincronización caen donde va la sala.
                 val duration = controller.duration
                 if (abs(target - roomPositionMs()) <= 2_000L || (duration > 0 && target >= duration - 1_000L)) return
                 sendToRoom(JamCommand.Seek(target / 1000.0))
@@ -598,7 +556,6 @@ class PlaybackViewModel @OptIn(UnstableApi::class)
                         else                                          -> "IDLE"
                     }
                 }")
-                // En una sala en pausa la canción carga sin llegar a sonar: ya no está "cargando".
                 if (room != null && playbackState == Player.STATE_READY && !controller.playWhenReady) {
                     _playerState.value = PlayerState.Idle
                     _positionMs.value = controller.currentPosition
@@ -621,10 +578,6 @@ class PlaybackViewModel @OptIn(UnstableApi::class)
         })
     }
 
-    /**
-     * Las URLs de YouTube a veces fallan la primera vez (caducadas o rechazadas) y a la segunda funcionan.
-     * Se descarta la URL guardada y se vuelve a intentar una vez, desde donde iba, antes de mostrar el error.
-     */
     private fun retryFailedTrack(failedId: String?, positionMs: Long) {
         val track = _currentTrack.value ?: return
         if (failedId == null || failedId != track.id || retriedTrackId == failedId) return
@@ -646,7 +599,6 @@ class PlaybackViewModel @OptIn(UnstableApi::class)
         Log.d(TAG, "playTrack: ${track.id} '${track.title}'")
         if (_currentTrack.value?.id == track.id && mediaController?.isPlaying == true) {
             Log.d(TAG, "playTrack: skipped (already playing)")
-            // Misma canción sonando: solo se adopta la cola del nuevo contexto.
             if (newQueue != null) {
                 _queue.value = newQueue.filter { it.id != track.id }
                 _originalQueue.value = emptyList()
@@ -715,7 +667,6 @@ class PlaybackViewModel @OptIn(UnstableApi::class)
                     Log.d(TAG, "playTrack: ${track.id} → local file $localPath")
                     Uri.fromFile(File(localPath)).toString()
                 }
-                // Completa en la caché: suena sin internet y sin resolver el stream (más rápido).
                 cachedAudio.isCached(track.id) -> {
                     Log.d(TAG, "playTrack: ${track.id} → audio cache")
                     cacheKey = track.id
@@ -728,7 +679,6 @@ class PlaybackViewModel @OptIn(UnstableApi::class)
                     return@launch
                 }
                 else -> {
-                    // Si la primera resolución falla se descarta lo guardado y se intenta una vez más.
                     var failure: Throwable? = null
                     var resolved: String? = null
                     for (attempt in 1..2) {
@@ -764,7 +714,6 @@ class PlaybackViewModel @OptIn(UnstableApi::class)
                 val snapshot = room
                 if (snapshot != null) {
                     pendingAlign = snapshot.playing
-                    // Un pequeño adelanto compensa lo que tarda en arrancar y evita un segundo salto.
                     controller.setMediaItem(mediaItem, roomPositionMs() + if (snapshot.playing) START_LEAD_MS else 0L)
                     controller.playWhenReady = snapshot.playing
                     controller.prepare()
@@ -782,7 +731,6 @@ class PlaybackViewModel @OptIn(UnstableApi::class)
                     applyVolume()
                 }
                 controller.play()
-                // PlayerState.Playing se asigna en onIsPlayingChanged cuando ExoPlayer realmente reproduce
             }
         }
         prefetchAdjacentTracks()
@@ -888,7 +836,6 @@ class PlaybackViewModel @OptIn(UnstableApi::class)
 
     fun skipToNext() {
         room?.let { snapshot ->
-            // El final de una canción que la sala ya dejó atrás no cuenta.
             if (mediaController?.playbackState == Player.STATE_ENDED && !isRoomTrackLoaded()) return
             sendToRoom(
                 if (snapshot.index < snapshot.queue.lastIndex) JamCommand.Jump(snapshot.index + 1, from = snapshot.index)
@@ -962,7 +909,6 @@ class PlaybackViewModel @OptIn(UnstableApi::class)
         }
     }
 
-    /** La canción restaurada aún no suena, pero su letra y "A continuación" deben verse ya. */
     private fun loadRestoredExtras(track: Track) {
         _isLoadingLyrics.value = true
         viewModelScope.launch {
@@ -1024,9 +970,7 @@ class PlaybackViewModel @OptIn(UnstableApi::class)
     companion object {
         private const val TAG = "PlaybackViewModel"
         private val JAM_ID = Regex("[a-z0-9]{4,12}")
-        /** Volumen de la música mientras habla el DJ. */
         private const val DUCKED_VOLUME = 0.2f
-        /** Fundidos entre canciones con el DJ activo. */
         private const val FADE_OUT_MS = 3_000L
         private const val FADE_IN_MS = 1_500L
         private const val FADE_STEP_MS = 50L
@@ -1034,7 +978,6 @@ class PlaybackViewModel @OptIn(UnstableApi::class)
         private const val STATS_TICK_MS = 5_000L
         private const val STATS_PLAY_MS = 30_000L
         private const val C_TIME_UNSET = Long.MIN_VALUE + 1
-        // URI sin uso real: con la canción completa en caché, ExoPlayer la sirve por su clave y no toca la red.
         private const val OFFLINE_PLACEHOLDER_URI = "https://offline.vint.invalid/"
     }
 }

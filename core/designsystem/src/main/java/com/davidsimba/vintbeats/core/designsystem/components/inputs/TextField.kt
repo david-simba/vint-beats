@@ -33,7 +33,6 @@ import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
-/** Campo de texto de una línea con etiqueta: 52dp, fondo #1C1C1F, radio 12dp y borde de 1.5dp configurable. */
 @Composable
 fun TextField(
     value: String,

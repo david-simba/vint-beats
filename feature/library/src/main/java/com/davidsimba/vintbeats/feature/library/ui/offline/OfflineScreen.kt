@@ -39,7 +39,6 @@ import com.davidsimba.vintbeats.core.designsystem.components.track.TrackCard
 import com.davidsimba.vintbeats.core.model.Track
 import com.davidsimba.vintbeats.core.ui.CollectionPlaybackState
 
-/** "Escuchadas hace poco": canciones que ya escuchaste completas y quedaron guardadas solas; suenan sin internet. */
 @Composable
 fun OfflineScreen(
     onBack: () -> Unit,

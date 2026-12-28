@@ -6,10 +6,6 @@ import javax.inject.Inject
 class YouTubeQueueService @Inject constructor(
     private val backendService: BackendService
 ) {
-    /**
-     * "A continuación" de [track]. Si el endpoint `/queue` falla o viene vacío, se completa con
-     * canciones del mismo artista (y, si no alcanza, del mismo título) vía búsqueda.
-     */
     suspend fun getUpNextTracks(track: Track): List<Track> {
         val queue = backendService.getQueue(track.id).filter { it.id != track.id }
         if (queue.isNotEmpty()) return queue

@@ -32,7 +32,6 @@ import coil.compose.AsyncImage
 import com.davidsimba.vintbeats.core.designsystem.components.image.CoverMosaic
 import com.davidsimba.vintbeats.core.designsystem.components.layout.ImageShape
 
-/** Celda de la vista en cuadrícula: mismos textos y radios que la fila de lista. */
 @Composable
 internal fun LibraryCardGrid(
     modifier: Modifier = Modifier,

@@ -3,7 +3,6 @@ package com.davidsimba.vintbeats.core.data.importer
 import com.davidsimba.vintbeats.core.network.BackendService
 import javax.inject.Inject
 
-/** Lee una playlist pública de YouTube Music con el endpoint `/playlist/:id` del backend. */
 class YouTubeImportRepository @Inject constructor(
     private val backend: BackendService,
 ) {

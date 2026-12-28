@@ -94,7 +94,6 @@ fun HomeScreen(
             onNavigateToOnboarding()
         }
     }
-    // También al volver el internet: completa lo que no pudo cargar sin conexión.
     LaunchedEffect(needsOnboarding, isOnline) {
         if (needsOnboarding == false) viewModel.loadFeed()
     }
@@ -176,7 +175,6 @@ fun HomeScreen(
                         )
                     }
 
-                    // Solo sin internet: debajo de los accesos rápidos y encima de "Para ti".
                     if (!isOnline) {
                         item(key = "disponible_sin_conexion") {
                             OfflineSection(

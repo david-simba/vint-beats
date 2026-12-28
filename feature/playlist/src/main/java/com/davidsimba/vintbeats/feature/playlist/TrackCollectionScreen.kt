@@ -72,7 +72,6 @@ fun TrackCollectionScreen(
     trackActionsViewModel: TrackActionsViewModel = hiltViewModel()
 ) {
     val collection = remember(collectionId) { CollectionStash.get(collectionId) }
-    // Sin colección (el proceso se reinició): no hay nada que mostrar.
     LaunchedEffect(collection) { if (collection == null) onBack() }
     if (collection == null) return
 

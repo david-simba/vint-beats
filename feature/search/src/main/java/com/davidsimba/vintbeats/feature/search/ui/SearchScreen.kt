@@ -64,7 +64,6 @@ fun SearchScreen(
     }
 
     Box(modifier = Modifier.fillMaxSize().background(VintTheme.colors.page).statusBarsPadding()) {
-        // Padding inferior amplio para que el mini player y la barra no tapen la última fila.
         LazyColumn(contentPadding = PaddingValues(bottom = 120.dp)) {
             item {
                 Row(

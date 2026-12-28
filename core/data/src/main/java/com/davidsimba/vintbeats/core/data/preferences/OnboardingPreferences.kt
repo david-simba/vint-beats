@@ -25,7 +25,6 @@ class OnboardingPreferences @Inject constructor(
     val isComplete: Flow<Boolean> = dataStore.data.map { it[KEY_COMPLETE] ?: false }
     val userName: Flow<String> = dataStore.data.map { it[KEY_NAME] ?: "" }
     val photoUri: Flow<String?> = dataStore.data.map { it[KEY_PHOTO_URI] }
-    /** Robot elegido como avatar ("bip", "bop" o "zip"). Si hay foto, la foto tiene prioridad. */
     val avatarRobot: Flow<String> = dataStore.data.map { it[KEY_AVATAR_ROBOT] ?: "bip" }
     val photoVersion: Flow<Long> = dataStore.data.map { it[KEY_PHOTO_VERSION] ?: 0L }
     val autoDownloadFavorites: Flow<Boolean> = dataStore.data.map { it[KEY_AUTO_DOWNLOAD_FAVORITES] ?: false }

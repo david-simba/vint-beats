@@ -21,10 +21,6 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 import com.davidsimba.vintbeats.core.designsystem.R
 
-/**
- * Botón circular de 44dp sobre negro al 35% para los controles que flotan sobre la portada
- * (volver, seguir…). Respeta la barra de estado. Es el mismo en Artista y en Playlist.
- */
 @Composable
 fun FloatingCircleButton(
     onClick: () -> Unit,

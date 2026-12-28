@@ -140,7 +140,6 @@ fun NavGraph(
     val downloadSuccessMsg = stringResource(R.string.download_success)
     val downloadErrorMsg = stringResource(R.string.download_error)
 
-    // Avisa al perder y al recuperar la conexión (no al abrir la app).
     val isOnline = LocalIsOnline.current
     var wasOnline by remember { mutableStateOf(isOnline) }
     LaunchedEffect(isOnline) {
@@ -164,9 +163,7 @@ fun NavGraph(
     val playbackViewModel: PlaybackViewModel = hiltViewModel()
     val djViewModel: DjViewModel = hiltViewModel()
     val djState by djViewModel.state.collectAsStateWithLifecycle()
-    // Con el DJ al aire se oculta el mini player (la pantalla del DJ ocupa su espacio); la barra inferior se queda.
     val djLive = djState.phase == DjPhase.Live
-    // En una sala manda la cola compartida: el DJ se apaga.
     val jam by playbackViewModel.jam.collectAsStateWithLifecycle()
     LaunchedEffect(jam != null) { if (jam != null) djViewModel.stop() }
     val djImmersive = currentRoute == Screen.Dj.route && djState.phase != DjPhase.Idle
@@ -185,7 +182,6 @@ fun NavGraph(
     val hasActivePlayback = currentTrack != null
     val showMiniPlayer = hasActivePlayback && currentRoute != Screen.Player.route && currentRoute != Screen.Profile.route && currentRoute != Screen.Stats.route && currentRoute != Screen.EditProfile.route && currentRoute != Screen.ImportPlaylist.route && currentRoute != Screen.About.route && currentRoute != Screen.Terms.route && currentRoute != Screen.Privacy.route && currentRoute != Screen.ShareApp.route && currentRoute != Screen.ReportProblem.route && currentRoute != Screen.CreatePlaylist.route &&
         !djImmersive &&
-        // La sala ya muestra lo que suena con sus controles.
         !(jam != null && currentRoute == Screen.Jam.route)
 
     val miniTitle: String? = currentTrack?.title
@@ -240,8 +236,6 @@ fun NavGraph(
                             else -> null
                         },
                         onTap = {
-                            // Con el DJ al aire el mini player lleva a la pantalla del DJ, no al reproductor normal.
-                            // En una sala lleva a la pantalla del Jam.
                             if (jam != null) {
                                 openTab(Screen.Jam.route)
                             } else {

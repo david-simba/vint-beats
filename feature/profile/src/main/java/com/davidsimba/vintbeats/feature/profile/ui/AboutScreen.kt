@@ -96,7 +96,6 @@ fun AboutScreen(onBack: () -> Unit) {
     }
 }
 
-/** Colibrí de Vint con un brillo radial suave en acento detrás. */
 @Composable
 internal fun LogoHero(size: androidx.compose.ui.unit.Dp) {
     Box(

@@ -20,7 +20,6 @@ import com.davidsimba.vintbeats.core.model.HomeSectionPlaylists
 import com.davidsimba.vintbeats.core.designsystem.components.cards.PlaylistCard
 import com.davidsimba.vintbeats.feature.home.R
 
-/** Las secciones del feed llegan del backend con su título en español; aquí se localizan las conocidas. */
 internal fun isFansSection(title: String) = title.contains("fans", ignoreCase = true)
 
 @Composable
@@ -43,7 +42,6 @@ fun PlaylistSection(
             fontWeight = FontWeight.ExtraBold,
             modifier = Modifier.padding(start = Spacing.xl, end = Spacing.xl, bottom = Spacing.md)
         )
-        // Sin padding a la derecha: el carrusel llega hasta el borde de la pantalla.
         LazyRow(
             contentPadding = PaddingValues(start = Spacing.xl),
             horizontalArrangement = Arrangement.spacedBy(Spacing.md)

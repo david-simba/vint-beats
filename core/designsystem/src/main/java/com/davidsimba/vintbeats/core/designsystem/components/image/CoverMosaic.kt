@@ -13,10 +13,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.ContentScale
 import coil.compose.AsyncImage
 
-/**
- * Portada de una playlist hecha con las portadas de sus canciones: con 4 o más, una cuadrícula 2x2; con 3, una grande y dos apiladas;
- * con 2, dos mitades; con 1, esa completa; sin ninguna, `placeholder`. Ocupa el tamaño que le dé quien la usa.
- */
 @Composable
 fun CoverMosaic(
     covers: List<String>,
@@ -32,7 +28,6 @@ fun CoverMosaic(
                     }
                 }
             }
-            // Tres: una grande a la izquierda y dos apiladas a la derecha.
             covers.size == 3 -> Row(modifier = Modifier.fillMaxSize()) {
                 MosaicImage(covers[0], Modifier.weight(1f).fillMaxHeight())
                 Column(modifier = Modifier.weight(1f).fillMaxHeight()) {

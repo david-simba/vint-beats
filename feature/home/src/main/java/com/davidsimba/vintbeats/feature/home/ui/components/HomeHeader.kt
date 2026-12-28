@@ -64,7 +64,6 @@ fun HomeHeader(
                 clickable = true,
             )
             if (showUpdateDot) {
-                // Punto rojo: hay una versión nueva; el detalle está en Perfil > Actualizaciones.
                 Box(
                     modifier = Modifier
                         .align(Alignment.TopEnd)

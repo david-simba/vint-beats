@@ -31,10 +31,8 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.davidsimba.vintbeats.core.designsystem.R
 
-/** true si hay internet. Lo provee la raíz de la app; por defecto se asume conectado. */
 val LocalIsOnline = compositionLocalOf { true }
 
-/** Estado de pantalla completa para cuando algo no carga porque no hay internet. */
 @Composable
 fun NoConnectionState(
     onRetry: () -> Unit,

@@ -83,7 +83,6 @@ private const val LANDING_URL = "https://vint-music.vercel.app/app"
 private const val KOFI_URL = "https://ko-fi.com/davidsimbaec"
 private const val GITHUB_URL = "https://github.com/david-simba/vint-beats"
 
-/** Encabezado de los pasos 3-5: botón volver de 44dp y la barra de progreso. */
 @Composable
 private fun StepHeader(filled: Int, onBack: () -> Unit) {
     Row(
@@ -101,7 +100,6 @@ private fun StepHeader(filled: Int, onBack: () -> Unit) {
     }
 }
 
-/** Estructura común: encabezado fijo, contenido con scroll y botones fijos abajo (nunca se tapan). */
 @Composable
 private fun StepScaffold(
     filled: Int,
@@ -154,8 +152,6 @@ private fun StepTitle(title: String, body: String) {
     )
 }
 
-// ───────────────────────── Paso 3: Para ti cada 24 horas ─────────────────────────
-
 @Composable
 fun ForYouStep(artistNames: List<String>, onBack: () -> Unit, onNext: () -> Unit) {
     val tiles = listOf(
@@ -164,7 +160,6 @@ fun ForYouStep(artistNames: List<String>, onBack: () -> Unit, onNext: () -> Unit
         Dim,
         Track,
     )
-    // Solo ilustrativo: con menos de 4 artistas se repiten.
     val names = if (artistNames.isEmpty()) emptyList() else List(4) { artistNames[it % artistNames.size] }
 
     StepScaffold(
@@ -221,7 +216,6 @@ fun ForYouStep(artistNames: List<String>, onBack: () -> Unit, onNext: () -> Unit
     }
 }
 
-/** Pastilla "Nuevo en 24 h" con un ícono de refrescar que gira despacio (3 s por vuelta). */
 @Composable
 private fun RefreshPill() {
     val reduceMotion = rememberReduceMotion()
@@ -280,8 +274,6 @@ private fun ForYouRow(tile: Color, artist: String) {
     }
 }
 
-// ───────────────────────── Paso 4: Importa tus playlists ─────────────────────────
-
 @Composable
 fun ImportStep(onBack: () -> Unit, onNext: () -> Unit) {
     StepScaffold(
@@ -329,7 +321,6 @@ fun ImportStep(onBack: () -> Unit, onNext: () -> Unit) {
     }
 }
 
-/** Imitación decorativa del Perfil: avatar gris, la sección "Tu música" y la fila de importar resaltada. No es interactiva. */
 @Composable
 private fun ProfilePreviewCard() {
     Column(
@@ -390,7 +381,6 @@ private fun ProfilePreviewCard() {
     }
 }
 
-/** Tarjeta de origen con ícono genérico, sin logos de marca. */
 @Composable
 private fun SourceCard(
     label: String,
@@ -426,8 +416,6 @@ private fun SourceCard(
         )
     }
 }
-
-// ───────────────────────── Paso 5: Apoya y comparte ─────────────────────────
 
 @Composable
 fun SupportStep(
@@ -498,7 +486,6 @@ fun SupportStep(
     }
 }
 
-/** Colibrí de 170dp con flotación suave (sube 8dp en 3 s) y un brillo radial en acento detrás. */
 @Composable
 private fun FloatingHummingbird() {
     val reduceMotion = rememberReduceMotion()
@@ -532,7 +519,6 @@ private fun FloatingHummingbird() {
     }
 }
 
-/** Fila tocable de 76dp: ícono en círculo, título, subtítulo y chevron. */
 @Composable
 private fun ActionRow(icon: ImageVector, title: String, subtitle: String, onClick: () -> Unit) {
     Row(
@@ -578,7 +564,6 @@ private fun ActionRow(icon: ImageVector, title: String, subtitle: String, onClic
     }
 }
 
-/** Aviso de aceptación en un solo párrafo, con los dos documentos como enlaces dentro del texto. */
 @Composable
 private fun LegalNotice(onOpenTerms: () -> Unit, onOpenPrivacy: () -> Unit) {
     val terms = stringResource(R.string.onboarding_terms_link)

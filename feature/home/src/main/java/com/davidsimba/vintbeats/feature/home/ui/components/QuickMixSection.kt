@@ -88,7 +88,6 @@ fun QuickMixSection(
                 }
             }
         }
-        // Una sola tarjeta: cabecera con el mosaico y "Reproducir", y debajo las canciones.
         Column(
             modifier = Modifier
                 .padding(horizontal = Spacing.xl, vertical = Spacing.md)
@@ -155,7 +154,6 @@ fun QuickMixSection(
     }
 }
 
-/** Fila compacta para dentro de la tarjeta de "Para ti". */
 @Composable
 private fun ParaTiCardRow(track: Track, isActive: Boolean, isPlaying: Boolean, onClick: () -> Unit, onMenuClick: () -> Unit) {
     Row(

@@ -18,10 +18,6 @@ import androidx.compose.ui.unit.dp
 import coil.compose.AsyncImage
 import kotlin.math.roundToInt
 
-/**
- * Portada como cuadro. Mantiene el gesto de deslizar entre canciones: las portadas anterior y siguiente
- * entran por los lados, igual que en [PlayerBackground].
- */
 @Composable
 fun PlayerCover(
     currentImageUrl: String?,

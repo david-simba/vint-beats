@@ -13,11 +13,8 @@ import java.io.File
 import javax.inject.Inject
 import javax.inject.Singleton
 
-/** Lo que suena sin internet, en dos listas que no se repiten entre sí. */
 data class OfflineLists(
-    /** Canciones descargadas (archivo local). */
     val downloaded: List<Track> = emptyList(),
-    /** Canciones escuchadas completas que siguen en la caché de audio y no están descargadas. */
     val cached: List<Track> = emptyList(),
 )
 

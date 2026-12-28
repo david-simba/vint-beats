@@ -8,7 +8,7 @@ import com.davidsimba.vintbeats.core.model.ArtistMix
 import com.davidsimba.vintbeats.core.model.ArtistRadio
 
 interface ArtistRepository {
-    suspend fun getArtistDetail(browseId: String): ArtistDetail /* sin mix ni radio */
+    suspend fun getArtistDetail(browseId: String): ArtistDetail
     suspend fun getArtistSingles(browseId: String): List<Album>
     suspend fun getArtistDiscography(browseId: String): ArtistDiscography
     suspend fun getArtistMix(artistId: String, artistName: String): ArtistMix?

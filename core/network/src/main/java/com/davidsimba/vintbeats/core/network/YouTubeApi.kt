@@ -36,7 +36,6 @@ internal fun buildAndroidHeaders(): Headers = Headers.Builder()
     .add("X-YouTube-Client-Version", "17.31.35")
     .build()
 
-// JSON navigation helpers
 internal fun JsonObject.obj(key: String): JsonObject? =
     get(key)?.takeIf { it.isJsonObject }?.asJsonObject
 

@@ -8,40 +8,27 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontFamily
 
-/** Colores con significado. Las pantallas piden `VintTheme.colors.accent`, nunca un valor concreto. */
 @Immutable
 data class VintColors(
-    /** Fondo de pantalla. */
     val page: Color,
-    /** Tarjetas y paneles sobre el fondo. */
     val surface: Color,
-    /** Elementos elevados sobre una tarjeta: chips, campos, iconos en recuadro. */
     val raised: Color,
-    /** Bordes y separadores. */
     val outline: Color,
-    /** Texto e iconos principales. */
     val ink: Color,
-    /** Texto secundario. */
     val muted: Color,
-    /** Texto terciario, iconos apagados. */
     val mutedDeep: Color,
-    /** Texto secundario más claro: etiquetas y subtítulos que deben leerse bien. */
     val soft: Color,
-    /** Errores y acciones destructivas. */
     val danger: Color,
     val accent: Color,
     val accentLight: Color,
     val accentDeep: Color,
-    /** Texto e iconos sobre el color de acento. */
     val onAccent: Color,
-    /** Degradado del fondo: de arriba a abajo. */
     val gradientTop: Color,
     val gradientBottom: Color,
 ) {
     val pageGradient: Brush get() = Brush.verticalGradient(listOf(gradientTop, gradientBottom))
 }
 
-/** Un estilo completo de la app: colores y letra. Las formas del reproductor vendrán después. */
 @Immutable
 data class VintStyle(
     val id: String,

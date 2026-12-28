@@ -26,7 +26,7 @@ object CacheModule {
     @Singleton
     fun provideSimpleCache(@ApplicationContext context: Context): SimpleCache {
         val cacheDir = File(context.cacheDir, "audio_cache")
-        val evictor = LeastRecentlyUsedCacheEvictor(200L * 1024 * 1024) // 200 MB
+        val evictor = LeastRecentlyUsedCacheEvictor(200L * 1024 * 1024)
         return SimpleCache(cacheDir, evictor, StandaloneDatabaseProvider(context))
     }
 

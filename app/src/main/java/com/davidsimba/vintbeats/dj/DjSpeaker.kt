@@ -10,7 +10,6 @@ import java.util.UUID
 import java.util.concurrent.ConcurrentHashMap
 import kotlin.coroutines.resume
 
-/** Voz del DJ con el TextToSpeech del sistema, en el idioma del teléfono. */
 class DjSpeaker(context: Context) {
     private val pending = ConcurrentHashMap<String, CancellableContinuation<Unit>>()
 
@@ -37,7 +36,6 @@ class DjSpeaker(context: Context) {
         id?.let { pending.remove(it) }?.let { if (it.isActive) it.resume(Unit) }
     }
 
-    /** Habla y espera a que termine. Si la voz no está lista, vuelve enseguida; si se cancela, calla. */
     suspend fun speak(text: String) {
         if (text.isBlank() || !ready) return
         suspendCancellableCoroutine { cont ->

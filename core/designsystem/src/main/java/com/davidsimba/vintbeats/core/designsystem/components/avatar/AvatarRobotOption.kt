@@ -16,7 +16,6 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 
-/** Anillo de selección: 3dp en acento, separado 3dp del círculo (se dibuja hacia fuera). */
 fun Modifier.selectionRing(selected: Boolean): Modifier = composed {
     val color = VintTheme.colors.accent
     drawBehind {
@@ -30,7 +29,6 @@ fun Modifier.selectionRing(selected: Boolean): Modifier = composed {
     }
 }
 
-/** Opción redonda de 60dp para elegir un robot como avatar. Para usar dentro de un `selectableGroup`. */
 @Composable
 fun AvatarRobotOption(
     robot: AvatarRobot,

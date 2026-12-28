@@ -34,19 +34,13 @@ sealed interface UpdateState {
     ) : UpdateState
 }
 
-/** Descarga del APK de la actualización. */
 sealed interface DownloadState {
     data object Idle : DownloadState
-    /** [total] es 0 si el servidor no dice el tamaño. */
     data class Downloading(val bytes: Long, val total: Long) : DownloadState
     data class Ready(val file: File) : DownloadState
     data object Failed : DownloadState
 }
 
-/**
- * Última versión publicada en el backend. Es un singleton para que el modal de inicio, el punto rojo
- * del Home y la fila de Perfil compartan el mismo resultado.
- */
 @Singleton
 class AppUpdateRepository @Inject constructor(
     private val backend: BackendService,
@@ -55,24 +49,20 @@ class AppUpdateRepository @Inject constructor(
     private val _state = MutableStateFlow<UpdateState>(UpdateState.Checking)
     val state: StateFlow<UpdateState> = _state.asStateFlow()
 
-    // El modal se muestra una sola vez por inicio de la app (vive lo que vive el proceso).
     private val _dialogShown = MutableStateFlow(false)
 
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
 
-    /** `true` cuando hay que enseñar el modal: hay actualización y aún no se mostró en este inicio. */
     val showDialog: StateFlow<Boolean> = combine(_state, _dialogShown) { state, shown ->
         state is UpdateState.Available && !shown
     }.stateIn(scope, SharingStarted.Eagerly, false)
 
-    /** `true` cuando hay una versión nueva (punto rojo). */
     val hasUpdate: StateFlow<Boolean> = _state
         .map { it is UpdateState.Available }
         .stateIn(scope, SharingStarted.Eagerly, false)
 
     fun dialogDismissed() { _dialogShown.value = true }
 
-    /** Vuelve a abrir la hoja (desde Perfil). */
     fun showSheet() { _dialogShown.value = false }
 
     private val _download = MutableStateFlow<DownloadState>(DownloadState.Idle)
@@ -81,17 +71,14 @@ class AppUpdateRepository @Inject constructor(
     private var downloadJob: Job? = null
     private var installPrompted = false
 
-    // No sigue redirecciones de https a http.
     private val client by lazy { OkHttpClient.Builder().followSslRedirects(false).build() }
 
-    /** `true` solo la primera vez tras cada descarga: el instalador se abre solo una vez. */
     fun consumeInstallPrompt(): Boolean {
         if (installPrompted) return false
         installPrompted = true
         return true
     }
 
-    /** Baja el APK a la caché. Sigue aunque se cierre la hoja; si ya hay una en marcha, no hace nada. */
     fun startDownload(url: String) {
         if (downloadJob?.isActive == true) return
         installPrompted = false
@@ -136,7 +123,6 @@ class AppUpdateRepository @Inject constructor(
         return apk
     }
 
-    /** Evita abrir el instalador con otro paquete o con una versión que no sea más nueva. */
     @Suppress("DEPRECATION")
     private fun checkIsNewerVint(file: File) {
         val pm = context.packageManager
@@ -149,7 +135,6 @@ class AppUpdateRepository @Inject constructor(
     }
 
     suspend fun check() {
-        // Con una descarga en marcha o lista no se vuelve a consultar: ocultaría la hoja.
         if (_download.value is DownloadState.Downloading || _download.value is DownloadState.Ready) return
         _state.value = UpdateState.Checking
         val current = runCatching {

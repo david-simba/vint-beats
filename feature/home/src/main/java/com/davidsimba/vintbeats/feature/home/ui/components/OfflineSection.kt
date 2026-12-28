@@ -51,7 +51,6 @@ private val DividerColor: Color
 private val Muted: Color
     @Composable @ReadOnlyComposable get() = VintTheme.colors.muted
 
-/** "Disponible sin conexión": una tarjeta con dos filas, las descargas y las escuchadas hace poco. */
 @Composable
 fun OfflineSection(
     downloaded: List<Track>,
@@ -62,7 +61,6 @@ fun OfflineSection(
     isOnline: Boolean,
     modifier: Modifier = Modifier,
 ) {
-    // Sin descargas ni escuchadas no hay nada que ofrecer: la sección no aparece.
     if (downloaded.isEmpty() && cached.isEmpty()) return
     Column(modifier = modifier.padding(top = Spacing.lg, bottom = Spacing.xxxl)) {
         Text(
@@ -109,7 +107,6 @@ fun OfflineSection(
     }
 }
 
-/** Etiqueta "SIN CONEXIÓN" que aparece arriba de las filas mientras el teléfono no tiene internet. */
 @Composable
 private fun OfflineBadge() {
     Box(modifier = Modifier.padding(top = Spacing.sm, bottom = Spacing.xs)) {
@@ -162,7 +159,6 @@ private fun OfflineRow(
             )
             Text(text = subtitle, color = Muted, fontSize = TextSize.sm, maxLines = 1, overflow = TextOverflow.Ellipsis)
         }
-        // Área táctil de 44dp alrededor del círculo visible de 40dp.
         Box(
             modifier = Modifier
                 .size(44.dp)
@@ -181,7 +177,6 @@ private fun OfflineRow(
     }
 }
 
-/** Portadas de las 2 primeras canciones: la primera delante (42dp) y la segunda detrás (40dp), corrida 20dp. Sin segunda canción, detrás va un recuadro gris. */
 @Composable
 private fun OverlappedCovers(tracks: List<Track>) {
     Box(modifier = Modifier.width(62.dp).height(42.dp)) {

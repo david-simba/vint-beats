@@ -32,7 +32,6 @@ class ProfileViewModel @Inject constructor(
 
     init { checkForUpdate() }
 
-    /** Consulta al backend si hay una versión más nueva que la instalada. */
     fun checkForUpdate() {
         viewModelScope.launch { updates.check() }
     }
@@ -79,15 +78,9 @@ class ProfileViewModel @Inject constructor(
         viewModelScope.launch { prefs.setAutoDownloadFavorites(enabled) }
     }
 
-    /**
-     * Cambios de avatar sin confirmar. Se guardan de verdad solo con [saveProfile];
-     * si el usuario sale sin guardar, se descartan.
-     */
     data class AvatarDraft(
-        /** Foto recortada en un archivo temporal (aún no es la foto del perfil). */
         val photoPath: String? = null,
         val photoVersion: Long = 0L,
-        /** Robot elegido; al elegirlo se descarta la foto. */
         val robot: AvatarRobot? = null,
     ) {
         val isEmpty get() = photoPath == null && robot == null
@@ -102,13 +95,11 @@ class ProfileViewModel @Inject constructor(
         _avatarDraft.value.photoPath?.let { File(it).delete() }
     }
 
-    /** Elegir un robot lo deja como avatar en borrador y descarta la foto en borrador. */
     fun stageRobot(robot: AvatarRobot) {
         deleteDraftPhoto()
         _avatarDraft.value = AvatarDraft(robot = robot)
     }
 
-    /** Copia la foto recortada a un archivo temporal; no toca la foto guardada del perfil. */
     fun stagePhoto(uri: Uri) {
         viewModelScope.launch {
             val version = System.currentTimeMillis()
@@ -128,7 +119,6 @@ class ProfileViewModel @Inject constructor(
         }
     }
 
-    /** Guarda el nombre y el avatar en borrador, y avisa cuando todo quedó persistido. */
     fun saveProfile(name: String, onSaved: () -> Unit) {
         val draft = _avatarDraft.value
         viewModelScope.launch {
@@ -156,7 +146,6 @@ class ProfileViewModel @Inject constructor(
     }
 
     override fun onCleared() {
-        // Salir sin guardar descarta la foto temporal.
         deleteDraftPhoto()
         super.onCleared()
     }

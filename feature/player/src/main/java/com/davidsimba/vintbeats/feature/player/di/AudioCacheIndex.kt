@@ -13,11 +13,6 @@ import dagger.hilt.components.SingletonComponent
 import javax.inject.Inject
 import javax.inject.Singleton
 
-/**
- * La caché de audio guarda cada canción bajo su id (ver `MediaItem.setCustomCacheKey` en el player),
- * porque la URL del stream cambia en cada reproducción. Una canción cuenta como disponible sin internet
- * solo si todos sus bytes están en la caché.
- */
 @OptIn(UnstableApi::class)
 @Singleton
 class AudioCacheIndex @Inject constructor(

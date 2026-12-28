@@ -26,7 +26,6 @@ import com.davidsimba.vintbeats.core.model.Track
 import com.davidsimba.vintbeats.feature.player.R
 import kotlinx.coroutines.launch
 
-/** Pantalla del reproductor: reúne el estado y las acciones y deja el dibujo al diseño elegido. */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun PlayerScreen(

@@ -41,12 +41,8 @@ import androidx.compose.ui.unit.sp
 import com.davidsimba.vintbeats.feature.search.R
 
 private val PlaceholderColor: Color
-    @Composable @ReadOnlyComposable get() = VintTheme.colors.mutedDeep // contraste >= 4.5:1 sobre blanco
+    @Composable @ReadOnlyComposable get() = VintTheme.colors.mutedDeep
 
-/**
- * Campo de búsqueda de la pantalla Buscar: 48dp de alto, radio 10dp, blanco.
- * Con [onClick] es un acceso que no se escribe; sin él es un campo editable.
- */
 @Composable
 fun SearchInput(
     query: String,

@@ -52,11 +52,9 @@ internal val PageDim: Color
 internal val PageLine: Color
     @Composable @ReadOnlyComposable get() = VintTheme.colors.raised
 
-/** Enlace de descarga de Vint y correo de contacto, compartidos por las páginas de Acerca de. */
 internal const val VINT_LINK = "https://vint-music.vercel.app/app"
 internal const val VINT_EMAIL = "vintbeats.app@gmail.com"
 
-/** Estructura de las páginas internas del Perfil: fondo oscuro, encabezado con volver y contenido con scroll. */
 @Composable
 fun ProfilePage(
     title: String,
@@ -103,7 +101,6 @@ fun ProfilePage(
     }
 }
 
-/** Documento legal: fecha de actualización y secciones con título y texto. */
 @Composable
 fun LegalPage(
     title: String,
@@ -138,7 +135,6 @@ fun LegalPage(
     }
 }
 
-/** Botón principal de ancho completo: blanco activo, gris desactivado. */
 @Composable
 fun ProfilePrimaryButton(text: String, onClick: () -> Unit, enabled: Boolean = true) {
     Box(

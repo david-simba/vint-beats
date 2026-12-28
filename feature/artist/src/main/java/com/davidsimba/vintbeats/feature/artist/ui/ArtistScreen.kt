@@ -49,7 +49,6 @@ fun ArtistScreen(
     onTrackSelected: (Track) -> Unit,
     onPlayMixTrack: (Track, List<Track>) -> Unit = { _, _ -> },
     onMixPlaylistSelected: (playlistId: String) -> Unit = {},
-    /** Abre una lista ya cargada (radio, "Lo mejor de…") en su propia pantalla. */
     onOpenCollection: (TrackCollection) -> Unit = {},
     onPlayArtist: (List<Track>) -> Unit,
     onAlbumSelected: (Album) -> Unit,
@@ -180,7 +179,6 @@ fun ArtistScreen(
                             )
                         }
                     }
-                    // Espacio para que el mini player y la barra no tapen la última sección.
                     item { Spacer(Modifier.height(120.dp)) }
                 }
             }

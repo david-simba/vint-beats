@@ -5,7 +5,6 @@ import androidx.compose.ui.graphics.Color
 import com.davidsimba.vintbeats.core.model.ExploreCategory
 import com.davidsimba.vintbeats.feature.search.R
 
-// Nombres que llegan de la API (en minúsculas) -> recurso traducido. Si no está, se muestra el nombre original.
 private val categoryNames: Map<String, Int> = mapOf(
     "chill" to R.string.search_category_chill,
     "christmas" to R.string.search_category_christmas,
@@ -28,11 +27,9 @@ private fun ExploreCategory.key() = title.trim().lowercase()
 @StringRes
 internal fun ExploreCategory.nameRes(): Int? = categoryNames[key()]
 
-/** Las categorías de temporada pasan al final, sin perder el orden relativo del resto. */
 internal fun List<ExploreCategory>.seasonalLast(): List<ExploreCategory> =
     sortedBy { it.key() in seasonalNames }
 
-// Tonos de la paleta anterior, oscurecidos hasta lograr contraste >= 4.5:1 con texto blanco.
 internal val exploreCardColors = listOf(
     Color(0xFFCC4444), Color(0xFFB05F28), Color(0xFF897315), Color(0xFF627E38),
     Color(0xFF327F7F), Color(0xFF5374B7), Color(0xFF817263), Color(0xFF334488),
