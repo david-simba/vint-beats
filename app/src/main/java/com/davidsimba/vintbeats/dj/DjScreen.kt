@@ -1,5 +1,6 @@
 package com.davidsimba.vintbeats.dj
 
+import com.davidsimba.vintbeats.core.ui.ProfileAvatar
 import com.davidsimba.vintbeats.core.designsystem.theme.TextSize
 import androidx.compose.runtime.ReadOnlyComposable
 import com.davidsimba.vintbeats.core.designsystem.theme.VintTheme
@@ -162,6 +163,8 @@ fun DjScreen(
                 modifier = Modifier.fillMaxWidth().statusBarsPadding().padding(horizontal = Spacing.xl, vertical = Spacing.lg),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
+                ProfileAvatar()
+                Spacer(Modifier.width(Spacing.md))
                 Text(
                     text = stringResource(R.string.dj_title),
                     color = White,

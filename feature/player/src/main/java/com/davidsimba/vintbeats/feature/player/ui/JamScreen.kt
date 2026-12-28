@@ -1,5 +1,6 @@
 package com.davidsimba.vintbeats.feature.player.ui
 
+import com.davidsimba.vintbeats.core.ui.ProfileAvatar
 import com.davidsimba.vintbeats.core.designsystem.theme.TextSize
 import androidx.compose.runtime.ReadOnlyComposable
 import com.davidsimba.vintbeats.core.designsystem.theme.VintTheme
@@ -130,13 +131,16 @@ private fun JamLobby(viewModel: PlaybackViewModel) {
             .padding(horizontal = Spacing.xl, vertical = Spacing.lg),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
-        Text(
-            stringResource(R.string.jam_title),
-            color = Color.White,
-            fontSize = TextSize.xxxl,
-            fontWeight = FontWeight.ExtraBold,
-            modifier = Modifier.fillMaxWidth(),
-        )
+        Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
+            ProfileAvatar()
+            Spacer(Modifier.width(Spacing.md))
+            Text(
+                stringResource(R.string.jam_title),
+                color = Color.White,
+                fontSize = TextSize.xxxl,
+                fontWeight = FontWeight.ExtraBold,
+            )
+        }
         Spacer(Modifier.height(48.dp))
         Box(Modifier.size(96.dp).clip(CircleShape).background(Soft), contentAlignment = Alignment.Center) {
             Icon(Icons.Rounded.Group, contentDescription = null, tint = Color.White, modifier = Modifier.size(46.dp))
@@ -238,6 +242,8 @@ private fun JamRoom(
         ) {
             item {
                 Row(verticalAlignment = Alignment.CenterVertically) {
+                    ProfileAvatar()
+                    Spacer(Modifier.width(Spacing.md))
                     Column(Modifier.weight(1f)) {
                         Text(stringResource(R.string.jam_title), color = Color.White, fontSize = TextSize.xxl, fontWeight = FontWeight.ExtraBold)
                         Text(
