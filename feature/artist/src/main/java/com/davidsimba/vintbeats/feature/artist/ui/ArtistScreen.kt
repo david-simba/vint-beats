@@ -111,7 +111,6 @@ fun ArtistScreen(
                     if (state.topTracks.isNotEmpty()) {
                         item {
                             ArtistTop5Section(
-                                artistName = state.artist.name,
                                 tracks = state.topTracks,
                                 onTrackClick = onTrackSelected,
                                 onTrackMenuClick = { selectedTrack = it },

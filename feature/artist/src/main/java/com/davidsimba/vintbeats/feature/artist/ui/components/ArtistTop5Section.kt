@@ -61,13 +61,12 @@ internal fun otherArtists(track: Track, pageArtist: String): String =
         .joinToString(", ")
 
 /**
- * "Top 5 de <artista>": las 5 canciones más populares en una sola tarjeta, con el puesto, la portada,
+ * "Populares": las 5 canciones más populares en una sola tarjeta, con el puesto, la portada,
  * el título y el artista. La que suena resalta su puesto con las barras y el título en acento.
  * Se oculta si no hay canciones.
  */
 @Composable
 fun ArtistTop5Section(
-    artistName: String,
     tracks: List<Track>,
     onTrackClick: (Track) -> Unit,
     onTrackMenuClick: (Track) -> Unit,
@@ -78,7 +77,7 @@ fun ArtistTop5Section(
     if (top.isEmpty()) return
     Column(modifier = modifier.fillMaxWidth()) {
         Text(
-            text = stringResource(R.string.artist_top5_title, artistName),
+            text = stringResource(R.string.artist_top5_title),
             color = VintTheme.colors.ink,
             fontSize = TextSize.xl,
             fontWeight = FontWeight.ExtraBold,
