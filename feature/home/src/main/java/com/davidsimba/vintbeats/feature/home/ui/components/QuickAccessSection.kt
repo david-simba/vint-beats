@@ -103,7 +103,7 @@ private fun QuickAccessTile(
         Text(
             text = title,
             color = VintTheme.colors.ink,
-            fontSize = TextSize.md,
+            fontSize = TextSize.card,
             fontWeight = FontWeight.Bold,
             maxLines = 2,
             overflow = TextOverflow.Ellipsis,

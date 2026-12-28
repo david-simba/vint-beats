@@ -106,7 +106,7 @@ fun RadioCard(
         Text(
             text = artistName,
             color = VintTheme.colors.ink,
-            fontSize = TextSize.md,
+            fontSize = TextSize.card,
             fontWeight = FontWeight.ExtraBold,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,

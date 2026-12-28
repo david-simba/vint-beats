@@ -127,7 +127,7 @@ fun PlaylistCard(
         Text(
             text = name,
             color = VintTheme.colors.page,
-            fontSize = TextSize.md,
+            fontSize = TextSize.card,
             fontWeight = FontWeight.ExtraBold,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,

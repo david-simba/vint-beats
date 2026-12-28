@@ -64,7 +64,7 @@ fun RecentAlbumsSection(
                     Text(
                         text = album.title,
                         color = VintTheme.colors.ink,
-                        fontSize = TextSize.md,
+                        fontSize = TextSize.card,
                         fontWeight = FontWeight.Medium,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
