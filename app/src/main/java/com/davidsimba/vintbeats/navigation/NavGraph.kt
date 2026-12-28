@@ -732,7 +732,7 @@ fun NavGraph(
                         onBack = { navController.popBackStack() },
                         onTrackClick = { track, queue ->
                             playbackViewModel.setPlayingFrom(PlayingFrom(offlineLabel, Screen.Offline.route))
-                            playbackViewModel.playTrack(track, newQueue = queue.filter { it.id != track.id })
+                            playbackViewModel.playTrack(track, newQueue = queue.dropWhile { it.id != track.id }.drop(1))
                         },
                         onPlayAll = { tracks ->
                             if (tracks.isNotEmpty()) {
