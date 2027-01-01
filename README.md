@@ -236,7 +236,7 @@ If you find Vint useful, consider supporting development:
 
 ## Legal
 
-Vint is free software, licensed under the **GNU General Public License v3.0 or later** (GPL-3.0-or-later). Copyright © 2026 David Simba. You may use, study, modify and redistribute it under the terms of that license; see [`LICENSE`](LICENSE) for the full text.
+Vint is free software, licensed under the **GNU General Public License v3.0 or later** (GPL-3.0-or-later). Copyright © 2027 David Simba. You may use, study, modify and redistribute it under the terms of that license; see [`LICENSE`](LICENSE) for the full text.
 
 The license covers the source code. The Vint name, logo and brand artwork are **not** licensed for reuse: see [`NOTICE.md`](NOTICE.md) for what is excluded and for third-party licenses.
 
@@ -250,6 +250,6 @@ All trademarks, music, artwork, and other copyrighted materials remain the prope
 
 <div align="center">
 
-Made by **[David Simba](https://vint-music.vercel.app/app)** · © 2026 Vint
+Made by **[David Simba](https://vint-music.vercel.app/app)** · © 2027 Vint
 
 </div>
